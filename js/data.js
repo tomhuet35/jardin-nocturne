@@ -65,20 +65,15 @@ const UNLOCK = {brume:1, furtive:3, nuee:5, voilee:7, colosse:10};
 /* ---------- Jardins ---------- */
 const GARDENS = [
   { name:'Le Potager de Mamie', color:'#7df0b4', ground:['#1f5a52','#1a4a5c'], path:['#6b4f7a','#9a7aa8'], decor:'potager',
-    pts:[[-24,230],[170,230],[170,120],[400,120],[400,320],[690,320]], ponds:[[95,350,58,30]],
-    deco:[{k:'tunnel', x:285, y:120, s:92}, {k:'colline', x:285, y:225, s:80}, {k:'arbre', x:560, y:170, s:80}, {k:'buisson', x:300, y:375, s:40}, {k:'buisson', x:470, y:205, s:40}, {k:'rocher', x:520, y:255, s:42}, {k:'flaque', x:560, y:390, s:48}, {k:'rocher', x:650, y:230, s:38}, {k:'arbre', x:45, y:165, s:60}, {k:'lampe', x:40, y:300, s:56}, {k:'lampe', x:230, y:300, s:56}, {k:'champi', x:640, y:398, s:40}, {k:'champi', x:480, y:40, s:40}], pool:['brume','furtive'], },
+    pts:[[-24,300],[200,300],[200,80],[430,80],[430,200],[90,200],[90,380],[560,380],[560,300],[690,300]], tree:'arbre', ponds:1, pool:['brume','furtive'], },
   { name:'Le Verger des Lucioles', color:'#ffd23f', ground:['#24553a','#1d4a46'], path:['#6a5040','#a8886a'], decor:'verger',
-    pts:[[-24,320],[130,320],[130,140],[300,140],[300,350],[480,350],[480,170],[600,170],[600,360],[690,360]], ponds:[],
-    deco:[{k:'tunnel', x:215, y:140, s:92}, {k:'pommier', x:215, y:255, s:80}, {k:'pommier', x:390, y:235, s:82}, {k:'pommier', x:540, y:270, s:62}, {k:'pommier', x:55, y:200, s:66}, {k:'colline', x:215, y:395, s:56}, {k:'flaque', x:660, y:250, s:46}, {k:'buisson', x:390, y:395, s:40}, {k:'rocher', x:660, y:90, s:40}, {k:'buisson', x:40, y:390, s:38}, {k:'lampe', x:215, y:60, s:56}, {k:'lampe', x:690, y:290, s:50}, {k:'champi', x:390, y:60, s:40}, {k:'champi', x:40, y:250, s:38}], pool:['brume','furtive','nuee'], },
+    pts:[[-24,110],[150,110],[150,330],[330,330],[330,60],[480,60],[480,250],[240,250],[240,400],[640,400],[640,300],[690,300]], tree:'pommier', ponds:1, pool:['brume','furtive','nuee'], },
   { name:'Le Jardin d’Eau', color:'#8fd8ff', ground:['#1c4f5e','#16405a'], path:['#4f5f80','#8a9ab8'], decor:'eau',
-    pts:[[-24,230],[120,230],[120,125],[520,125],[520,240],[270,240],[270,345],[690,345]], ponds:[[330,183,110,22],[110,350,65,32],[625,215,45,38]],
-    deco:[{k:'tunnel', x:320, y:125, s:92}, {k:'colline', x:560, y:293, s:58}, {k:'arbre', x:55, y:150, s:60}, {k:'arbre', x:450, y:395, s:50}, {k:'flaque', x:420, y:293, s:44}, {k:'buisson', x:200, y:300, s:40}, {k:'rocher', x:660, y:395, s:36}, {k:'lampe', x:40, y:320, s:50}, {k:'lampe', x:600, y:55, s:52}, {k:'champi', x:180, y:60, s:40}, {k:'champi', x:380, y:398, s:38}], pool:['brume','furtive','nuee','voilee'], },
+    pts:[[-24,330],[160,330],[160,90],[360,90],[360,250],[90,250],[90,400],[470,400],[470,180],[250,180]], tree:'arbre', ponds:3, pool:['brume','furtive','nuee','voilee'], },
   { name:'La Serre de Cristal', color:'#c8ecff', ground:['#2a4f6e','#223f66'], path:['#6a7aa8','#a8b8e0'], decor:'cristal',
-    pts:[[-24,330],[90,330],[90,110],[250,110],[250,330],[410,330],[410,110],[570,110],[570,330],[690,330]], ponds:[],
-    deco:[{k:'tunnel', x:330, y:330, s:92}, {k:'sapin', x:170, y:215, s:72}, {k:'sapin', x:490, y:215, s:72}, {k:'colline', x:330, y:205, s:80}, {k:'rocher', x:170, y:385, s:44}, {k:'rocher', x:645, y:215, s:44}, {k:'flaque', x:330, y:55, s:46}, {k:'sapin', x:640, y:395, s:50}, {k:'lampe', x:170, y:40, s:52}, {k:'lampe', x:490, y:40, s:52}, {k:'champi', x:40, y:230, s:38}, {k:'champi', x:490, y:398, s:40}], pool:['brume','furtive','nuee','voilee','colosse'], },
+    pts:[[-24,90],[110,90],[110,380],[260,380],[260,60],[420,60],[420,310],[180,310],[180,230],[560,230],[560,390],[690,390]], tree:'sapin', ponds:1, pool:['brume','furtive','nuee','voilee','colosse'], },
   { name:'Le Jardin de la Lune', color:'#b49cff', ground:['#2a2466','#1b1446'], path:['#5a3f98','#9a7ad8'], decor:'lune',
-    pts:[[-24,370],[600,370],[600,120],[140,120],[140,290],[470,290],[470,195],[300,195]], ponds:[],
-    deco:[{k:'tunnel', x:370, y:370, s:92}, {k:'colline', x:385, y:242, s:56}, {k:'arbreLune', x:60, y:250, s:70}, {k:'arbreLune', x:680, y:250, s:60}, {k:'arbreLune', x:215, y:205, s:58}, {k:'flaque', x:540, y:330, s:40}, {k:'buisson', x:470, y:60, s:40}, {k:'rocher', x:660, y:60, s:40}, {k:'lampe', x:40, y:150, s:56}, {k:'lampe', x:250, y:240, s:44}, {k:'champi', x:660, y:400, s:40}, {k:'champi', x:660, y:140, s:38}], pool:['brume','furtive','nuee','voilee','colosse'], },
+    pts:[[-24,240],[140,240],[140,60],[380,60],[380,380],[600,380],[600,140],[240,140],[240,310],[470,310],[470,215]], tree:'arbreLune', ponds:1, pool:['brume','furtive','nuee','voilee','colosse'], },
 ];
 
 /* ---------- Niveaux de campagne : 5 jardins × 3 niveaux ---------- */

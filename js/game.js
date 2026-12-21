@@ -52,21 +52,75 @@ function buildMap(g){
   const G = GARDENS[g], seg = []; let len = 0;
   for (let i = 0; i < G.pts.length-1; i++){
     const [x1,y1] = G.pts[i], [x2,y2] = G.pts[i+1], l = Math.hypot(x2-x1, y2-y1);
-    seg.push({x1,y1,x2,y2,l,start:len}); len += l;
+    seg.push({x1,y1,x2,y2,l,start:len,h:y1 === y2}); len += l;
   }
   const last = G.pts[G.pts.length-1];
-  MAP = {g, G, seg, len, house:{x:last[0], y:last[1]}, ponds:G.ponds, decor:[], motes:[]};
-  const r = rng(g*31 + 7);
-  for (let i = 0; i < 260 && MAP.decor.length < 110; i++){
-    const x = r()*W, y = r()*H;
-    if (seg.some(s => distSeg(x,y,s) < 28) || inPond(x, y, 6) || Math.hypot(x-last[0], y-last[1]) < 40) continue;
-    MAP.decor.push({x, y, k:r(), c:['#ff8fc7','#ffd23f','#8fd8ff','#ffffff'][Math.floor(r()*4)], s:.7 + r()*.6});
+  MAP = {g, G, seg, len, house:{x:last[0], y:last[1]}, ponds:[], deco:[], bridges:[], decor:[], motes:[]};
+  // ponts : là où le chemin se croise, le passage le plus tardif passe par-dessus
+  for (let i = 0; i < seg.length; i++) for (let j = i + 2; j < seg.length; j++){
+    const a = seg[i], b = seg[j];
+    if (a.h === b.h) continue;
+    const Hs = a.h ? a : b, Vs = a.h ? b : a, x = Vs.x1, y = Hs.y1;
+    if (x > Math.min(Hs.x1, Hs.x2) && x < Math.max(Hs.x1, Hs.x2) && y > Math.min(Vs.y1, Vs.y2) && y < Math.max(Vs.y1, Vs.y2))
+      MAP.bridges.push({x, y, lower:i, upper:j, h:b.h});
   }
+  autoDecor(G, seg, MAP.house, rng(g*977 + 5));
+  const r = rng(g*31 + 7);
   for (let i = 0; i < 18; i++) MAP.motes.push({x:r()*W, y:r()*H, p:r()*6.28, vx:(r()-.5)*6, vy:(r()-.5)*6});
 }
+// place le décor selon la place libre : gros arbres dans les angles, buissons au bord, collines là où elles couvrent le plus de chemin
+function autoDecor(G, seg, house, r){
+  const pd = (x, y) => Math.min(...seg.map(q => distSeg(x, y, q)));
+  const cand = [];
+  for (let y = 12; y <= H - 12; y += 10) for (let x = 12; x <= W - 12; x += 10) cand.push({x, y, d:pd(x, y)});
+  const samples = [];
+  for (let d = 0; d < MAP.len; d += 20){ const [x, y] = posAt(d); if (x > 0) samples.push([x, y]); }
+  const clear = (x, y, rad) => MAP.deco.every(o => Math.hypot(o.x - x, o.y - y) > rad + o.s*.42)
+    && MAP.ponds.every(([cx, cy, rx, ry]) => Math.hypot((x - cx)/(rx + rad), (y - cy)/(ry + rad)) > 1)
+    && Math.hypot(x - house.x, y - house.y) > rad + 48;
+  const edge = c => Math.min(c.x, W - c.x, c.y, H - c.y);
+  const corner = c => Math.min(...[[0,0],[W,0],[0,H],[W,H]].map(([a, b]) => Math.hypot(c.x - a, c.y - b)));
+  const uiZone = c => (c.x < 230 && c.y < 130) || (c.x > 600 && c.y < 280);
+  const place = (k, s, n, score, need = s*.4 + 26) => {
+    for (let i = 0; i < n; i++){
+      let best = null, bs = -1e9;
+      for (const c of cand){
+        if (c.d < need || !clear(c.x, c.y, s*.42)) continue;
+        const sc = score(c) + r()*6;
+        if (sc > bs){ bs = sc; best = c; }
+      }
+      if (best) MAP.deco.push({k, x:best.x, y:best.y, s});
+    }
+  };
+  // mares : ellipses dans les grands espaces libres
+  for (let i = 0; i < (G.ponds || 0); i++){
+    const rx = 62 - i*8, ry = 30 - i*3;
+    let best = null, bs = -1e9;
+    for (const c of cand){
+      if (c.x - rx < 8 || c.x + rx > W - 8 || c.y - ry < 8 || c.y + ry > H - 8 || uiZone(c)) continue;
+      if (!clear(c.x, c.y, rx*.5)) continue;
+      let ok = true;
+      for (let k = 0; k < 12 && ok; k++){ const a = k/12*6.283; if (pd(c.x + Math.cos(a)*rx, c.y + Math.sin(a)*ry) < 30) ok = false; }
+      if (!ok) continue;
+      const sc = c.d + r()*20;
+      if (sc > bs){ bs = sc; best = c; }
+    }
+    if (best) MAP.ponds.push([best.x, best.y, rx, ry]);
+  }
+  place('colline', 84, 2, c => uiZone(c) ? -1e6 : samples.filter(([x, y]) => Math.hypot(x - c.x, y - c.y) < 120).length*10 - c.d, 84*.45 + 26);
+  place(G.tree, 104, 4, c => -Math.abs(corner(c) - 70) + c.d*.15);
+  place(G.tree, 82, 3, c => (uiZone(c) ? -200 : 0) + Math.min(c.d, 140) + r()*40);
+  place('buisson', 54, 3, c => -Math.abs(edge(c) - 34) + r()*60);
+  place('buisson', 48, 3, c => -Math.abs(c.d - 64) + r()*50);
+  place('lampe', 56, 3, c => -Math.abs(c.d - 50) + r()*40);
+  place('champi', 40, 2, () => r()*100);
+  place('rocher', 40, 3, () => r()*100);
+  place('flaque', 46, 2, () => r()*100);
+}
 function posAt(d){
-  for (const s of MAP.seg) if (d <= s.start + s.l){ const t = (d-s.start)/s.l; return [s.x1+(s.x2-s.x1)*t, s.y1+(s.y2-s.y1)*t]; }
-  const s = MAP.seg[MAP.seg.length-1]; return [s.x2, s.y2];
+  const sg = MAP.seg;
+  for (let i = 0; i < sg.length; i++){ const s = sg[i]; if (d <= s.start + s.l){ const t = (d-s.start)/s.l; return [s.x1+(s.x2-s.x1)*t, s.y1+(s.y2-s.y1)*t, i]; } }
+  const s = sg[sg.length-1]; return [s.x2, s.y2, sg.length - 1];
 }
 const dist = (a, b) => Math.hypot(a.x-b.x, a.y-b.y);
 
@@ -115,8 +169,10 @@ let S = null;
 const lv = p => { const D = PLANTS[p.type]; return p.level < 2 ? D.base[p.level] : D[p.branch][p.level-2]; };
 const rangeMul = () => S && S.dim > 0 ? .65 : 1;
 const HILL = 1.2;
-const onHill = (x, y) => (MAP.G.deco || []).some(d => d.k === 'colline' && Math.hypot(d.x - x, d.y - y) < d.s*.42);
-const inTunnel = e => (MAP.G.deco || []).some(d => d.k === 'tunnel' && Math.abs(e.x - d.x) < d.s*.42 && Math.abs(e.y - d.y) < 24);
+const onHill = (x, y) => MAP.deco.some(d => d.k === 'colline' && Math.hypot(d.x - x, d.y - y) < d.s*.42);
+const underBridge = e => MAP.bridges.some(b => e.si === b.lower && Math.abs(e.x - b.x) < 30 && Math.abs(e.y - b.y) < 30);
+const onBridge = e => MAP.bridges.some(b => e.si === b.upper && Math.abs(e.x - b.x) < 46 && Math.abs(e.y - b.y) < 46);
+const inTunnel0 = e => MAP.deco.some(d => d.k === 'tunnel' && Math.abs(e.x - d.x) < d.s*.42 && Math.abs(e.y - d.y) < 24);
 const R = p => lv(p).range * rangeMul() * (p.hill ? HILL : 1);
 const glowR = p => (p.type === 'lanterne' ? lv(p).range*(p.hill ? HILL : 1) : PLANTS[p.type].glow*(1 + p.level*.12)) * rangeMul();
 const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; };
@@ -166,8 +222,8 @@ function spawn(type){
   if (!S.seenTypes.has(type)){ S.seenTypes.add(type); if (NEW_SHADOW[type]) toast(NEW_SHADOW[type], 4.5); }
   const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*.06 : hpMult(n))*S.hp*10)/10);
   const p0 = MAP.G.pts[0];
-  const d0 = -extLen(), [sx, sy] = posAt(d0);
-  S.enemies.push({type, hp, max:hp, d:d0, x:sx, y:sy, speed:d.speed*(1 + Math.min(.5, (n-1)*.01)),
+  const d0 = -extLen(), [sx, sy, si] = posAt(d0);
+  S.enemies.push({type, hp, max:hp, d:d0, x:sx, y:sy, si, speed:d.speed*(1 + Math.min(.5, (n-1)*.01)),
     reward:Math.round(d.reward*(1 + (n-1)*.03)), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
     seed:Math.random()*6.28, dead:false, dimCd:5});
 }
@@ -184,6 +240,7 @@ function burst(x, y, n, cols){
   }
 }
 const isLit = e => S.plants.some(p => p.type === 'lanterne' && dist(p, e) <= R(p));
+const inTunnel = e => underBridge(e) || inTunnel0(e);
 const targetable = e => !inTunnel(e) && (e.type !== 'voilee' || isLit(e));
 
 function update(dt){
@@ -202,7 +259,7 @@ function update(dt){
       let f = 1 - slow;
       if (e.stun > 0){ e.stun -= dt; f = 0; }
       e.d += e.speed*f*dt;
-      [e.x, e.y] = posAt(e.d);
+      [e.x, e.y, e.si] = posAt(e.d);
       if (e.hit > 0) e.hit -= dt;
       if (e.type === 'eclipse'){ e.dimCd -= dt; if (e.dimCd <= 0){ S.dim = 3; e.dimCd = 8; } }
       if (e.d >= MAP.len && !e.dead){ e.dead = true; S.lives -= SHADOWS[e.type].lives || 1; burst(MAP.house.x, MAP.house.y, 6, ['#7a6bd8']); }
@@ -453,16 +510,18 @@ function drawGround(c){
     c.fillStyle = '#2a6fa8'; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.fill();
     c.fillStyle = 'rgba(200,236,255,.35)'; c.beginPath(); c.ellipse(cx - rx*.3, cy - ry*.3, rx*.3, ry*.2, 0, 0, 7); c.fill();
   }
-  for (const d of MAP.G.deco || []) if (d.k === 'colline' || d.k === 'flaque') drawDeco(c, d);
+  for (const d of MAP.deco) if (d.k === 'colline' || d.k === 'flaque') drawDeco(c, d);
   c.lineCap = 'round'; c.lineJoin = 'round';
-  c.strokeStyle = 'rgba(8,24,16,.85)'; c.lineWidth = 50; strokePath(c);
-  c.strokeStyle = '#2f6b3f'; c.lineWidth = 43; strokePath(c);
-  c.strokeStyle = G.path[0]; c.lineWidth = 36; strokePath(c);
-  c.strokeStyle = G.path[1]; c.lineWidth = 32; strokePath(c);
+  c.strokeStyle = 'rgba(0,0,0,.22)'; c.lineWidth = 64; strokePath(c);
+  c.strokeStyle = '#3f8a4f'; c.lineWidth = 54; c.lineCap = 'round'; c.setLineDash([2, 6]); strokePath(c); c.setLineDash([]);
+  c.strokeStyle = '#2a5e3a'; c.lineWidth = 49; strokePath(c);
+  c.strokeStyle = G.path[0]; c.lineWidth = 45; strokePath(c);
+  c.strokeStyle = G.path[1]; c.lineWidth = 41; strokePath(c);
   const ch = IMG['chemin-' + (MAP.g + 1)] || IMG.chemin;
-  if (ch){ const pat = c === ctx ? (patPath ||= mkPat(ch, .2)) : mkPat(ch, .2, c); c.globalAlpha = .7; c.strokeStyle = pat; strokePath(c); c.globalAlpha = 1; }
+  if (ch){ const pat = c === ctx ? (patPath ||= mkPat(ch, .2)) : mkPat(ch, .2, c); c.globalAlpha = .85; c.strokeStyle = pat; strokePath(c); c.globalAlpha = 1; }
   else { c.setLineDash([3, 14]); c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 4; strokePath(c); c.setLineDash([]); }
-  for (const d of MAP.G.deco || []) if (BLOCKERS.includes(d.k) && d.k !== 'flaque') drawDeco(c, d);
+  c.strokeStyle = 'rgba(255,255,255,.08)'; c.lineWidth = 14; strokePath(c);
+  for (const d of MAP.deco) if (BLOCKERS.includes(d.k) && d.k !== 'flaque') drawDeco(c, d);
 }
 // un élément de décor : image générée, ou dessin simple de secours
 function drawDeco(c, d){
@@ -495,7 +554,25 @@ function drawDeco(c, d){
   else { c.fillStyle = d.k === 'sapin' ? '#7fc8ff' : d.k === 'arbreLune' ? '#9a7ad8' : '#2f7a4a'; c.beginPath(); c.arc(0, -s*.1, s*.42, 0, 7); c.fill(); }
   c.restore();
 }
-const drawTunnels = c => { for (const d of MAP.G.deco || []) if (d.k === 'tunnel') drawDeco(c, d); };
+function drawBridge(c, b){
+  const G = MAP.G, len = 92, w = 50;
+  c.save(); c.translate(b.x, b.y); if (!b.h) c.rotate(Math.PI/2);
+  c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(-len/2 - 4, -w/2 + 6, len + 8, w + 6);
+  c.fillStyle = G.path[0]; c.fillRect(-len/2, -w/2 + 3, len, w - 6);
+  c.fillStyle = G.path[1]; c.fillRect(-len/2, -w/2 + 6, len, w - 12);
+  const ch = IMG['chemin-' + (MAP.g + 1)];
+  if (ch && c === ctx){ c.globalAlpha = .85; c.fillStyle = patPath ||= mkPat(ch, .2); c.fillRect(-len/2, -w/2 + 6, len, w - 12); c.globalAlpha = 1; }
+  for (const sd of [-1, 1]){
+    const y = sd*(w/2 - 2);
+    c.fillStyle = '#3a3460'; c.beginPath(); c.roundRect(-len/2 - 2, y - 5, len + 4, 10, 5); c.fill();
+    c.fillStyle = '#b8b4d8'; c.beginPath(); c.roundRect(-len/2, y - 4, len, 7, 4); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(-len/2 + 4, y - 3, len - 8, 2);
+    for (const px of [-len/2, len/2]){ c.fillStyle = '#3a3460'; c.beginPath(); c.arc(px, y, 7, 0, 7); c.fill(); c.fillStyle = '#d8d4f0'; c.beginPath(); c.arc(px, y - 1, 5, 0, 7); c.fill(); }
+  }
+  c.restore();
+}
+const drawBridges = c => { for (const b of MAP.bridges) drawBridge(c, b); };
+const drawTunnels = c => { for (const d of MAP.deco) if (d.k === 'tunnel') drawDeco(c, d); };
 
 function draw(){
   const k = scale*dpr, t = S.time;
@@ -507,14 +584,14 @@ function draw(){
   dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.clearRect(0, 0, dark.width, dark.height);
   dctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
   const V = view(ctx);
-  dctx.globalCompositeOperation = 'source-over'; dctx.fillStyle = S.dim > 0 ? 'rgba(8,4,30,.82)' : 'rgba(14,8,48,.6)'; dctx.fillRect(V.x, V.y, V.w, V.h);
+  dctx.globalCompositeOperation = 'source-over'; dctx.fillStyle = S.dim > 0 ? 'rgba(8,4,30,.75)' : 'rgba(14,8,48,.4)'; dctx.fillRect(V.x, V.y, V.w, V.h);
   dctx.globalCompositeOperation = 'destination-out';
   const hole = (x, y, r, mid, a) => { const gr = dctx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(mid, `rgba(0,0,0,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); dctx.fillStyle = gr; dctx.beginPath(); dctx.arc(x, y, r, 0, 7); dctx.fill(); };
   for (const p of S.plants) p.type === 'lanterne' ? hole(p.x, p.y, glowR(p), .8, .95) : hole(p.x, p.y, glowR(p), .4, .6);
   for (const s of S.shots) hole(s.x, s.y, 16, .3, .6);
   for (const m of MAP.motes) hole(m.x, m.y, 12, .3, .4);
   hole(MAP.house.x, MAP.house.y, 44, .5, .8);
-  for (const d of MAP.G.deco || []){
+  for (const d of MAP.deco){
     if (d.k === 'lampe') hole(d.x, d.y - d.s*.35, 78, .45, .75);
     else if (d.k === 'champi') hole(d.x, d.y, 42, .4, .6);
   }
@@ -522,7 +599,7 @@ function draw(){
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dark, 0, 0); ctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
 
   ctx.globalCompositeOperation = 'lighter';
-  for (const d of MAP.G.deco || []) if (d.k === 'lampe' || d.k === 'champi'){
+  for (const d of MAP.deco) if (d.k === 'lampe' || d.k === 'champi'){
     const ly = d.k === 'lampe' ? d.y - d.s*.35 : d.y, lr = d.k === 'lampe' ? 64 : 34, col = d.k === 'lampe' ? '255,200,100' : '255,120,220';
     const gr = ctx.createRadialGradient(d.x, ly, 0, d.x, ly, lr); gr.addColorStop(0, `rgba(${col},${.22 + .05*Math.sin(t*2 + d.x)})`); gr.addColorStop(1, `rgba(${col},0)`);
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(d.x, ly, lr, 0, 7); ctx.fill();
@@ -537,6 +614,8 @@ function draw(){
   }
 
   for (const e of S.enemies) drawShadow(ctx, e, t);
+  drawBridges(ctx);
+  for (const e of S.enemies) if (onBridge(e)) drawShadow(ctx, e, t);
   drawTunnels(ctx);
   for (const p of S.plants) drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, p === S.moving ? .3 : 1, p.flash > 0 ? p.flash : 0);
 
@@ -584,10 +663,10 @@ function draw(){
 /* ================= Entrées ================= */
 function invalid(x, y, ignore){
   if (x < 16 || x > W-16 || y < 16 || y > H-16) return 'Trop près du bord';
-  if (MAP.seg.some(s => distSeg(x, y, s) < 27)) return 'On ne peut pas planter sur le chemin';
+  if (MAP.seg.some(s => distSeg(x, y, s) < 32)) return 'On ne peut pas planter sur le chemin';
   if (inPond(x, y, 10)) return 'On ne peut pas planter dans l’eau';
   if (Math.hypot(x-MAP.house.x, y-MAP.house.y) < 40) return 'C’est la maison !';
-  if ((MAP.G.deco || []).some(d => BLOCKERS.includes(d.k) && Math.hypot(d.x - x, d.y - y) < d.s*.38)) return 'Il y a déjà quelque chose ici';
+  if (MAP.deco.some(d => BLOCKERS.includes(d.k) && Math.hypot(d.x - x, d.y - y) < d.s*.38)) return 'Il y a déjà quelque chose ici';
   if (S.plants.some(p => p !== ignore && Math.hypot(p.x-x, p.y-y) < 28)) return 'Trop près d’une autre plante';
   return '';
 }
@@ -861,7 +940,7 @@ function showCampaign(){
 function drawThumb(c, g){
   const keep = MAP; buildMap(g);
   const x = c.getContext('2d'); x.setTransform(c.width/W, 0, 0, c.height/H, 0, 0);
-  drawGround(x); drawTunnels(x); drawHouse(x);
+  drawGround(x); drawBridges(x); drawHouse(x);
   MAP = keep;
 }
 let survPick = {g:0, diff:'normal'};
@@ -1037,5 +1116,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {get S(){ return S; }, save, play:(g, l) => startGame({mode:'campaign', g, l})};
+window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGame({mode:'campaign', g, l})};
 }
