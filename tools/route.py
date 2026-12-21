@@ -8,7 +8,7 @@ S=1536/720
 CLOSE={}
 START={}
 VIA={'1-1':[(553,125),(616,209)]}
-END={'0-1':(585,300),'2-1':(619,196),'2-2':(628,210),'1-1':(610,262)}
+END={'0-1':(549,279),'2-1':(619,196),'2-2':(628,210),'1-1':(610,262)}
 def trace(k):
     v=L[k]; res=calib.calib(k)            # garde mares, lumières, zones
     im=cv2.imread(f'/home/claude/repo/assets/img/map-{k}.jpg'); H,W=im.shape[:2]
