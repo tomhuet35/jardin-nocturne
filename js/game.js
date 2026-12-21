@@ -47,9 +47,11 @@ function distSeg(px, py, s){
   return Math.hypot(px-(s.x1+dx*t), py-(s.y1+dy*t));
 }
 const inPond = (x, y, m) => MAP.ponds.some(([cx,cy,rx,ry]) => ((x-cx)/(rx+m))**2 + ((y-cy)/(ry+m))**2 < 1);
-function buildMap(g){
+function buildMap(g, l = 0){
   patGrass = null; patPath = null;
-  const G = GARDENS[g], seg = []; let len = 0;
+  // chaque niveau peut avoir sa propre carte (LEVEL_MAPS), sinon celle du jardin
+  const LM = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${g}-${l}`];
+  const G = LM ? {...GARDENS[g], routes:undefined, artPonds:undefined, bridgeBox:undefined, ...LM} : GARDENS[g], seg = []; let len = 0;
   for (let i = 0; i < G.pts.length-1; i++){
     const [x1,y1] = G.pts[i], [x2,y2] = G.pts[i+1], l = Math.hypot(x2-x1, y2-y1);
     seg.push({x1,y1,x2,y2,l,start:len,h:y1 === y2}); len += l;
@@ -141,7 +143,7 @@ const BLOCKERS = ['arbre', 'pommier', 'sapin', 'arbreLune', 'buisson', 'rocher',
 let patGrass = null, patPath = null;
 const mkPat = (im, sc, c = ctx) => { const p = c.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'logo', 'herbe', 'chemin', ...GARDENS.filter(G => G.art).map(G => G.art), ...UIIMG, ...Object.values(DECO_IMG),
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'logo', 'herbe', 'chemin', ...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : []), ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   for (const n of names){
     const im = new Image();
@@ -198,7 +200,7 @@ function nextOpts(p){
 }
 
 function startGame(cfg){
-  buildMap(cfg.g);
+  buildMap(cfg.g, cfg.mode === 'campaign' ? cfg.l : 0);
   const base = {wave:0, state:'build', plants:[], enemies:[], shots:[], fx:[], parts:[], queue:[], waveT:0,
     placing:null, sel:null, ghost:null, speed:S ? S.speed : 1, time:0, over:false, paused:false, dim:0,
     auto:false, autoT:0, endless:false, seenTypes:new Set(['brume']), cfg};
