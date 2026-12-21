@@ -596,6 +596,7 @@ function drawDeco(c, d){
   c.restore();
 }
 function drawBridge(c, b){
+  if (MAP.G.artPath && IMG[MAP.G.art]) return;
   const G = MAP.G, len = 92, w = 50;
   c.save(); c.translate(b.x, b.y); if (!b.h) c.rotate(Math.PI/2);
   c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(-len/2 - 4, -w/2 + 6, len + 8, w + 6);
