@@ -71,11 +71,11 @@ const ASSETS = [
   ['sol-4', 'Crystal greenhouse ground at night: frosted blue grass with small ice crystals and snow sparkles.', 'texture'],
   ['sol-5', 'Moon garden ground at night: deep violet moss with tiny glowing star-shaped flowers and silver pebbles.', 'texture'],
   // Chemins des 5 jardins
-  ['chemin-1', 'Lilac dirt path with small flat grey-violet stones.', 'texture'],
-  ['chemin-2', 'Warm brown earth path with small round wooden stepping logs and pebbles.', 'texture'],
+  ['chemin-1', 'Lilac packed dirt with small flat grey-violet stones. Only this ground surface, filling the whole square edge to edge: no grass, no border, no winding path shape.', 'texture'],
+  ['chemin-2', 'Warm brown packed earth with small round wooden stepping logs and pebbles. Only this ground surface, filling the whole square edge to edge: no grass, no border, no winding path shape.', 'texture'],
   ['chemin-3', 'Wet grey-blue cobblestone path with tiny puddles reflecting the moon.', 'texture'],
-  ['chemin-4', 'Path of pale icy crystal tiles with frost.', 'texture'],
-  ['chemin-5', 'Path of glowing violet moonstone tiles with little star dust.', 'texture'],
+  ['chemin-4', 'Pale icy crystal floor tiles with frost. Only this ground surface, filling the whole square edge to edge: no grass, no border, no winding path shape.', 'texture'],
+  ['chemin-5', 'Glowing violet moonstone floor tiles with little star dust. Only this ground surface, filling the whole square edge to edge: no grass, no border, no winding path shape.', 'texture'],
   // Ressources et icônes (fond transparent, sans texte)
   ['rosee', 'Icon: a small shiny blue dew drop with a sparkle.', 'icon'],
   ['icone-coeur', 'Icon: a cute glossy pink heart.', 'icon'],
@@ -151,9 +151,9 @@ async function generate(name, desc, kind) {
 
   await fs.writeFile(path.join('assets/originals', `${name}.png`), buf);
   const px = kind ? SIZE[kind] : (SIZE[name] || SIZE.default);
-  await sharp(buf).resize(px, px, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .png({ compressionLevel: 9, palette: kind !== 'texture' })
-    .toFile(path.join('assets/img', `${name}.png`));
+  const img = sharp(buf).resize(px, px, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } });
+  if (kind === 'texture') await img.jpeg({ quality: 80, mozjpeg: true }).toFile(path.join('assets/img', `${name}.jpg`));
+  else await img.png({ compressionLevel: 9, palette: true }).toFile(path.join('assets/img', `${name}.png`));
 }
 
 await fs.mkdir('assets/img', { recursive: true });
@@ -174,7 +174,7 @@ let ok = 0, skipped = 0;
 const failed = [], todo = [];
 for (const [name, desc, kind] of ASSETS){
   if (ONLY.length && !ONLY.includes(name)) continue;
-  const exists = await fs.access(path.join('assets/img', `${name}.png`)).then(() => true, () => false);
+  const exists = await fs.access(path.join('assets/img', `${name}.${kind === 'texture' ? 'jpg' : 'png'}`)).then(() => true, () => false);
   if (exists && !FORCE){ skipped++; continue; }
   todo.push([name, desc, kind]);
 }

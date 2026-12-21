@@ -52,7 +52,7 @@ const dist = (a, b) => Math.hypot(a.x-b.x, a.y-b.y);
 /* ================= Images générées ================= */
 const IMG = {};
 let patGrass = null, patPath = null;
-const mkPat = (im, sc) => { const p = ctx.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
+const mkPat = (im, sc, c = ctx) => { const p = c.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
 function loadImages(){
   const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'herbe', 'chemin',
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
@@ -63,10 +63,10 @@ function loadImages(){
       if (n === 'rosee') dropImgs();
       if (ICONS.includes(n)) staticIcons();
       if (n === 'lumi' && story) renderStory();
-      if (n.startsWith('icone') && !screen.hidden && curScreen) curScreen();
+      if ((n.startsWith('icone') || /^(sol|chemin)-/.test(n)) && !screen.hidden && curScreen) curScreen();
       drawShopIcons();
     };
-    im.src = 'assets/img/' + n + '.png';
+    im.src = 'assets/img/' + n + (/^(sol|chemin)-/.test(n) ? '.jpg' : '.png');
   }
 }
 
@@ -354,7 +354,10 @@ function drawShadow(c, e, t){
   c.fillStyle = 'rgba(190,160,255,.22)'; c.beginPath(); c.arc(0, 0, r+5, 0, 7); c.fill();
   const spr = IMG[d.img];
   if (spr){
-    const sz = r*3.2;
+    const sz = r*(d.boss ? 3.4 : 4);
+    const gl = c.createRadialGradient(0, 0, 0, 0, 0, sz*.55);
+    gl.addColorStop(0, 'rgba(230,215,255,.55)'); gl.addColorStop(1, 'rgba(230,215,255,0)');
+    c.fillStyle = gl; c.beginPath(); c.arc(0, 0, sz*.55, 0, 7); c.fill();
     c.drawImage(spr, -sz/2, -sz/2, sz, sz);
     const tint = d.boss ? '' : e.hit > 0 ? 'rgba(255,255,255,.5)' : e.stun > 0 ? 'rgba(160,220,255,.5)' : e.slowT > 0 ? 'rgba(150,110,255,.35)' : '';
     if (tint){ c.fillStyle = tint; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); }
@@ -407,7 +410,7 @@ function drawGround(c){
   g.addColorStop(0, G.ground[0]); g.addColorStop(1, G.ground[1]);
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   const sol = IMG['sol-' + (MAP.g + 1)] || IMG.herbe;
-  if (sol && c === ctx){ patGrass ||= mkPat(sol, .3); c.fillStyle = patGrass; c.fillRect(0, 0, W, H); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+  if (sol){ const pat = c === ctx ? (patGrass ||= mkPat(sol, .3)) : mkPat(sol, .3, c); c.fillStyle = pat; c.fillRect(0, 0, W, H); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
   else for (const d of MAP.decor) drawDecor(c, d, G.decor);
   for (const [cx, cy, rx, ry] of MAP.ponds){
     c.fillStyle = '#123a5c'; c.beginPath(); c.ellipse(cx, cy, rx+5, ry+5, 0, 0, 7); c.fill();
@@ -419,7 +422,7 @@ function drawGround(c){
   c.strokeStyle = G.path[0]; c.lineWidth = 38; strokePath(c);
   c.strokeStyle = G.path[1]; c.lineWidth = 30; strokePath(c);
   const ch = IMG['chemin-' + (MAP.g + 1)] || IMG.chemin;
-  if (ch && c === ctx){ patPath ||= mkPat(ch, .2); c.globalAlpha = .7; c.strokeStyle = patPath; strokePath(c); c.globalAlpha = 1; }
+  if (ch){ const pat = c === ctx ? (patPath ||= mkPat(ch, .2)) : mkPat(ch, .2, c); c.globalAlpha = .7; c.strokeStyle = pat; strokePath(c); c.globalAlpha = 1; }
   else { c.setLineDash([3, 14]); c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 4; strokePath(c); c.setLineDash([]); }
 }
 
