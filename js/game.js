@@ -895,7 +895,7 @@ function ui(){
   shop.classList.toggle('hidden', !!p); $('info').classList.toggle('hidden', !p); drawer.classList.toggle('sel', !!p);
   if (!p) return;
   const L = lv(p);
-  setText('iName', L.name); setText('iLvl', '★'.repeat(p.level+1) + '☆'.repeat(3 - p.level));
+  setText('iName', L.name);
   { const key = `${p.type}-${p.level}-${p.branch}-${!!IMG[L.img]}`;
     if (cache.iPort !== key){ cache.iPort = key; const c = $('iPort').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 60, 60); drawPlant(c, p.type, 30, 34, L, -1, 0, 1); } }
   setText('iStats', (p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/L.rate).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
