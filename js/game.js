@@ -1012,6 +1012,7 @@ function showCampaign(){
     <div class="wbar"></div>
   </div>`, true);
   const sc = screen.querySelector('.wscroll'), lumi = screen.querySelector('.wlumi');
+  startWorldFX(sc.firstElementChild);
   const at = i => [nodes[i].x, nodes[i].y];
   const place = ([x, y]) => { lumi.style.left = x + '%'; lumi.style.top = y + '%'; };
   const show_ = (i, smooth) => { const box = sc.firstElementChild, x = nodes[i].x/100*box.offsetWidth - sc.clientWidth*.42; sc.scrollTo({left:Math.max(0, x), behavior:smooth ? 'smooth' : 'auto'}); };
@@ -1052,6 +1053,110 @@ function showCampaign(){
   };
 }
 let worldGarden = () => {};
+
+// ——— vie de la carte du monde : lumières, eau, feuilles, lucioles, étoiles ———
+const P_ = (x, y) => [x/15.36, y/5.12];   // repères pris sur l'illustration (1536 x 512)
+const WFX = {
+  lights:[[165,148,26,'#ffcf6a'],[92,106,22,'#ffc35a'],[60,150,18,'#ffc35a'],[118,165,18,'#ffb84a'],[583,150,24,'#ffcf6a'],[548,368,30,'#ffcf6a'],
+    [825,255,24,'#ffcf6a'],[912,255,24,'#ffcf6a'],[1003,122,18,'#ffd27a'],[1135,122,18,'#ffd27a'],[785,118,46,'#8fe3ff'],[1420,112,40,'#ffe27a'],
+    [1250,82,14,'#ffe27a'],[1322,86,14,'#ffe27a'],[1445,290,14,'#ffe27a'],[1475,262,14,'#ffe27a'],[1215,118,22,'#c8a8ff'],[870,190,30,'#9fb8ff'],[905,205,26,'#b49cff'],[1125,410,40,'#a8c8ff']]
+    .map(([x, y, r, c]) => [...P_(x, y), r/5.12, c]),
+  ponds:[[590,292,62,22],[880,420,70,38],[1365,352,70,18],[520,262,30,14],[1290,345,40,12]].map(([x, y, rx, ry]) => [...P_(x, y), rx/15.36, ry/5.12]),
+  falls:[[497,118,14,40],[570,215,14,40],[855,345,12,30],[1382,270,22,70]].map(([x, y, w, h]) => [...P_(x, y), w/15.36, h/5.12]),
+  moon:[...P_(920, 30), 34/5.12],
+};
+function startWorldFX(box){
+  const cv = document.createElement('canvas'); cv.className = 'wfx'; box.insertBefore(cv, box.querySelector('.wnode'));
+  const x = cv.getContext('2d'), R = Math.random, t0 = performance.now();
+  let w = 0, h = 0, dpr = 1;
+  const size = () => { w = box.offsetWidth; h = box.offsetHeight; dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = w*dpr; cv.height = h*dpr; };
+  size();
+  const X = p => p/100*w, Y = p => p/100*h;
+  const leaves = Array.from({length:26}, () => ({x:R()*100, y:R()*100, s:.6 + R()*.8, r:R()*6, v:.6 + R()*.8, ph:R()*6, c:['#7fd65a','#a8e26a','#ff9ad6','#c89cff','#f7c96a'][R()*5|0]}));
+  const flies = Array.from({length:34}, () => ({x:R()*100, y:20 + R()*60, ph:R()*6, sp:.4 + R()*.6}));
+  const stars = Array.from({length:40}, () => ({x:R()*100, y:R()*13, ph:R()*6, s:.5 + R()}));
+  const sparks = [], rings = [], drops = [];
+  let shoot = null, nextShoot = 1.5;
+  const glow = (cx, cy, r, col, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = a; x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); };
+  let last = t0;
+  const frame = now => {
+    if (!cv.isConnected) return;
+    if (box.offsetWidth !== w || box.offsetHeight !== h) size();
+    const t = (now - t0)/1000, dt = Math.min(.05, (now - last)/1000); last = now;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+    x.globalCompositeOperation = 'lighter';
+    // étoiles qui scintillent et lune qui respire
+    for (const s of stars){ const a = .25 + .75*Math.max(0, Math.sin(t*1.6*s.s + s.ph)); glow(X(s.x), Y(s.y), h*.012*s.s, 'rgba(255,255,240,1)', a*.8); }
+    glow(X(WFX.moon[0]), Y(WFX.moon[1]), Y(WFX.moon[2])*2.2, 'rgba(200,220,255,.55)', .55 + .2*Math.sin(t*.8));
+    // étoile filante
+    nextShoot -= dt;
+    if (!shoot && nextShoot <= 0){ shoot = {x:10 + R()*70, y:1 + R()*6, vx:(R() < .5 ? -1 : 1)*(28 + R()*18), vy:9 + R()*6, life:0}; nextShoot = 3 + R()*5; }
+    if (shoot){
+      shoot.life += dt; shoot.x += shoot.vx*dt*(h/w)*3; shoot.y += shoot.vy*dt;
+      const hx = X(shoot.x), hy = Y(shoot.y), tx = hx - shoot.vx*h*.006, ty = hy - shoot.vy*h*.006;
+      const g = x.createLinearGradient(hx, hy, tx, ty); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(160,190,255,0)');
+      x.globalAlpha = Math.max(0, 1 - shoot.life/1.2); x.strokeStyle = g; x.lineWidth = h*.006; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(hx, hy); x.lineTo(tx, ty); x.stroke();
+      glow(hx, hy, h*.02, 'rgba(255,255,255,1)', x.globalAlpha);
+      if (shoot.life > 1.2) shoot = null;
+    }
+    // lumières qui s'allument une par une puis vacillent
+    WFX.lights.forEach(([lx, ly, r, c], i) => {
+      const on = Math.min(1, Math.max(0, (t - .25 - i*.12)/.5));
+      if (!on) return;
+      const fl = .72 + .14*Math.sin(t*7.3 + i*2.1) + .1*Math.sin(t*13.1 + i) ;
+      const pop = on < 1 ? 1 + .6*Math.sin(on*Math.PI) : 1;
+      glow(X(lx), Y(ly), Y(r)*1.25*pop, c, on*fl*.75);
+      glow(X(lx), Y(ly), Y(r)*.35, 'rgba(255,255,230,1)', on*fl*.55);
+    });
+    // eau : reflets qui scintillent et ronds dans l'eau
+    if (R() < dt*14){ const p = WFX.ponds[R()*WFX.ponds.length|0], a = R()*6.28, d = Math.sqrt(R())*.85; sparks.push({x:p[0] + Math.cos(a)*p[2]*d, y:p[1] + Math.sin(a)*p[3]*d, life:0, max:.6 + R()*.8}); }
+    if (R() < dt*1.4){ const p = WFX.ponds[R()*WFX.ponds.length|0], a = R()*6.28, d = Math.sqrt(R())*.6; rings.push({x:p[0] + Math.cos(a)*p[2]*d, y:p[1] + Math.sin(a)*p[3]*d, life:0}); }
+    for (let i = sparks.length - 1; i >= 0; i--){
+      const s = sparks[i]; s.life += dt; const k = s.life/s.max; if (k >= 1){ sparks.splice(i, 1); continue; }
+      const a = Math.sin(k*Math.PI), cx = X(s.x), cy = Y(s.y), r = h*.012*a;
+      x.globalAlpha = a*.9; x.strokeStyle = '#eaffff'; x.lineWidth = Math.max(1, h*.002);
+      x.beginPath(); x.moveTo(cx - r, cy); x.lineTo(cx + r, cy); x.moveTo(cx, cy - r*.7); x.lineTo(cx, cy + r*.7); x.stroke();
+      glow(cx, cy, r*1.4, 'rgba(160,230,255,1)', a*.5);
+    }
+    x.globalCompositeOperation = 'source-over';
+    for (let i = rings.length - 1; i >= 0; i--){
+      const r = rings[i]; r.life += dt; if (r.life > 2){ rings.splice(i, 1); continue; }
+      const k = r.life/2; x.globalAlpha = (1 - k)*.55; x.strokeStyle = '#cfefff'; x.lineWidth = Math.max(1, h*.0025);
+      x.beginPath(); x.ellipse(X(r.x), Y(r.y), h*.05*k + 2, h*.018*k + 1, 0, 0, 7); x.stroke();
+    }
+    // cascades qui coulent
+    for (const [fx, fy, fw, fh] of WFX.falls) if (R() < dt*16) drops.push({x:fx + (R() - .5)*fw, y:fy - fh/2, top:fy - fh/2, len:fh, v:fh*(1.2 + R()*.6), l:2 + R()*3});
+    x.globalCompositeOperation = 'lighter';
+    for (let i = drops.length - 1; i >= 0; i--){
+      const d = drops[i]; d.y += d.v*dt; if (d.y > d.top + d.len){ drops.splice(i, 1); continue; }
+      x.globalAlpha = .55; x.strokeStyle = '#e8fbff'; x.lineWidth = Math.max(1, h*.003);
+      x.beginPath(); x.moveTo(X(d.x), Y(d.y)); x.lineTo(X(d.x), Y(d.y + d.l)); x.stroke();
+    }
+    // lucioles qui se promènent
+    for (const f of flies){
+      f.x += Math.cos(t*f.sp + f.ph)*dt*.9; f.y += Math.sin(t*f.sp*1.3 + f.ph*2)*dt*.7;
+      if (f.x < 0) f.x += 100; if (f.x > 100) f.x -= 100;
+      const a = .3 + .7*Math.max(0, Math.sin(t*2.2 + f.ph*3));
+      glow(X(f.x), Y(f.y), h*.022, 'rgba(255,230,110,1)', a*.7);
+      glow(X(f.x), Y(f.y), h*.005, 'rgba(255,255,220,1)', a);
+    }
+    // feuilles et pétales portés par le vent
+    x.globalCompositeOperation = 'source-over';
+    for (const l of leaves){
+      l.x += (2.2*l.v + Math.sin(t*1.3 + l.ph)*1.5)*dt*(h/w)*3; l.y += (3.2*l.v + Math.cos(t*1.7 + l.ph)*2)*dt; l.r += dt*(1.2 + l.v);
+      if (l.y > 104 || l.x > 104){ l.y = -4 - R()*20; l.x = R()*100 - 10; }
+      const cx = X(l.x), cy = Y(l.y), sz = h*.011*l.s;
+      x.save(); x.translate(cx, cy); x.rotate(l.r); x.scale(1, .45 + .55*Math.abs(Math.sin(l.r*1.3)));
+      x.globalAlpha = .85; x.fillStyle = l.c; x.beginPath(); x.ellipse(0, 0, sz, sz*.5, 0, 0, 7); x.fill();
+      x.globalAlpha = .35; x.fillStyle = '#ffffff'; x.beginPath(); x.ellipse(-sz*.25, -sz*.12, sz*.4, sz*.15, 0, 0, 7); x.fill();
+      x.restore();
+    }
+    x.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
 let worldMove = () => {};
 function drawThumb(c, g){
   const keep = MAP; buildMap(g);
