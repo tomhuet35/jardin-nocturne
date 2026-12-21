@@ -29,6 +29,7 @@ const STYLE = 'Same art style as the reference image: bright cartoon mobile game
   '3/4 top-down view, transparent background, no ground, no shadow, no text, no logo. Square image.';
 const ICON = 'Same art style as the reference image: cute glossy cartoon game icon, thick dark outline, centered, transparent background, no text, no letters, no numbers. Square image.';
 const LOGO = 'Same art style and colors as the reference image. Game title logo, wide landscape layout, centered, transparent background, nothing else around it.';
+const DECO = 'Same art style and colors as the reference image: cartoon game scenery prop, thick dark outline, glossy highlights, seen from slightly above, centered, transparent background. It is a piece of scenery, NOT a character: no face, no eyes, no mouth, no animals, no insects, no fireflies, no text.';
 const SCENE = 'Same art style and colors as the reference image. Wide landscape background illustration for a story scene in a children game. No characters, no animals, no creatures, no faces, no text. Keep the lower third simple and calm so characters can stand there.';
 const TEXTURE = 'Same cartoon art style and colors as the reference image. Seamless tileable texture seen straight from above, ' +
   'fills the whole square, no characters, no text, no border.';
@@ -72,16 +73,16 @@ const ASSETS = [
   ['histoire-5', 'A mystical violet moon garden on a hill at night with silver flowers, stone arches and glowing moonstones; in the dark sky the moon is hidden behind a black eclipse with a thin golden ring.', 'scene'],
   ['histoire-fin', 'A joyful magical night: a huge full moon shines brightly again over all the gardens, sparkles and light rays everywhere, warm glowing colors.', 'scene'],
   // Éléments de décor des parcours (vus de 3/4 dessus, fond transparent)
-  ['deco-arbre', 'A round leafy tree seen from slightly above, dark green rounded canopy with soft highlights, short brown trunk.'],
-  ['deco-pommier', 'A round apple tree seen from slightly above, rounded green canopy with a few small red apples, short brown trunk.'],
-  ['deco-sapin-givre', 'A small round frosty pine tree seen from slightly above, icy blue needles covered with snow and little icicles.'],
-  ['deco-arbre-lune', 'A magical round tree seen from slightly above with silver-violet glowing leaves and tiny sparkles, short dark trunk.'],
-  ['deco-buisson', 'A small round dark green bush seen from slightly above.'],
-  ['deco-rocher', 'A small cluster of two or three grey-violet rounded rocks with a little moss, seen from slightly above.'],
-  ['deco-flaque', 'A small flat water puddle on the ground seen from above, irregular rounded shape, reflecting the night sky and two tiny stars.'],
-  ['deco-mare', 'A small round pond seen from above, dark blue water with soft reflections, two lily pads with a pink lotus flower, a few reeds on one edge.'],
-  ['deco-colline', 'A small rounded grassy hill mound seen from slightly above, soft green grass, gentle shading on its sides, flat top, no objects on it.'],
-  ['deco-tunnel', 'A short stone tunnel seen from slightly above, a rounded arch of grey-violet stones covered with grass and moss on top, both openings dark, one opening facing left and one facing right, the tunnel goes horizontally.'],
+  ['deco-arbre', 'A round leafy tree seen from slightly above, dark green rounded canopy with soft highlights, short brown trunk.', 'deco'],
+  ['deco-pommier', 'A round apple tree seen from slightly above, rounded green canopy with a few small red apples, short brown trunk.', 'deco'],
+  ['deco-sapin-givre', 'A small round frosty pine tree seen from slightly above, icy blue needles covered with snow and little icicles.', 'deco'],
+  ['deco-arbre-lune', 'A magical round tree seen from slightly above with silver-violet glowing leaves and tiny sparkles, short dark trunk.', 'deco'],
+  ['deco-buisson', 'A small round dark green bush seen from slightly above.', 'deco'],
+  ['deco-rocher', 'A small cluster of two or three grey-violet rounded rocks with a little moss, seen from slightly above.', 'deco'],
+  ['deco-flaque', 'A small flat water puddle on the ground seen from above, irregular rounded shape, reflecting the night sky and two tiny stars.', 'deco'],
+  ['deco-mare', 'A small round pond seen from above, dark blue water with soft reflections, two lily pads with a pink lotus flower, a few reeds on one edge.', 'deco'],
+  ['deco-colline', 'A small rounded grassy hill mound seen from slightly above, soft green grass, gentle shading on its sides, flat top, no objects on it.', 'deco'],
+  ['deco-tunnel', 'A short stone tunnel seen from slightly above, a rounded arch of grey-violet stones covered with grass and moss on top, both openings dark, one opening facing left and one facing right, the tunnel goes horizontally.', 'deco'],
   // Logo du jeu
   ['logo', 'The two words "Jardin Nocturne" written exactly like this, on two lines: "Jardin" on top in big bold rounded playful letters in glowing golden yellow, "Nocturne" below in bold rounded lavender-white letters. Thick dark violet outline, glossy highlights, slight 3D depth. A small smiling crescent moon resting on the letter J, two tiny glowing fireflies and a few leaves and pink flowers around the letters. Spelling must be exact: J-a-r-d-i-n N-o-c-t-u-r-n-e.', 'logo'],
   // Décor
@@ -114,7 +115,7 @@ const ASSETS = [
   ['icone-retour', 'Icon: a round glossy violet button with a white arrow pointing left.', 'icon'],
 ];
 
-const SIZE = { texture: 512, icon: 128, default: 256, maison: 320, lumi: 384 };
+const SIZE = { texture: 512, icon: 128, deco: 256, default: 256, maison: 320, lumi: 384 };
 
 // Modèles essayés dans l'ordre : le premier qui existe pour ce compte est gardé.
 const MODELS = [...new Set([MODEL, 'gpt-image-2', 'gpt-image-2.6-sunburst', 'gpt-image-2.5-sunburst', 'gpt-image-1.5', 'gpt-image-1'])];
@@ -165,7 +166,7 @@ async function removeMagenta(buf){
 
 async function generate(name, desc, kind) {
   const transparent = kind !== 'texture' && kind !== 'scene';
-  const base = kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : kind === 'logo' ? `${LOGO} ${desc}` : kind === 'scene' ? `${SCENE} ${desc}` : `${STYLE} ${desc}`;
+  const base = kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : kind === 'logo' ? `${LOGO} ${desc}` : kind === 'scene' ? `${SCENE} ${desc}` : kind === 'deco' ? `${DECO} ${desc}` : `${STYLE} ${desc}`;
   const prompt = () => transparent && noTransparent
     ? base.replace('transparent background', 'solid flat pure magenta #FF00FF background, no magenta anywhere on the subject')
     : base;
