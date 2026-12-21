@@ -251,7 +251,7 @@ function startGameNow(cfg){
   if (cfg.mode === 'campaign'){
     const L = levelDef(cfg.g, cfg.l);
     S = {...base, gold:L.gold, lives:L.lives, maxLives:L.lives, total:L.waves, startN:L.startN, allowed:L.plants,
-      maxLevel:L.maxLevel, pool:L.pool, boss:L.boss, hp:L.hp, cash:L.cash || 1, seed:cfg.g*10 + cfg.l};
+      maxLevel:L.maxLevel, pool:L.pool, boss:L.boss, hp:L.hp, ramp:!!L.ramp, seed:cfg.g*10 + cfg.l};
   } else {
     const D = DIFFS[cfg.diff];
     S = {...base, gold:Math.round(260*D.gold), lives:D.lives, maxLives:D.lives, total:Infinity, startN:1,
@@ -262,7 +262,12 @@ function startGameNow(cfg){
   else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.g*3 + cfg.l + 1}` : `Survie · ${GARDENS[cfg.g].name}`, 2.5);
 }
 
-const waveN = () => S.startN + S.wave - 1;
+// force de la vague ; à partir du niveau 10, les 5 premières vagues montent en douceur
+const RAMP = [.25, .4, .55, .7, .85];
+const waveN = () => {
+  const n = S.startN + S.wave - 1;
+  return S.ramp && S.wave >= 1 && S.wave <= RAMP.length ? Math.max(1, Math.round(1 + (n - 1)*RAMP[S.wave - 1])) : n;
+};
 function startWave(){
   if (!S || S.state !== 'build' || S.over) return;
   S.wave++; S.state = 'wave'; S.waveT = 0; S.queue = []; S.autoT = 0;
@@ -283,7 +288,7 @@ function spawn(type){
   const route = (S.routeN = (S.routeN || 0) + 1) % MAP.routes.length;
   const d0 = MAP.G.inside ? 0 : -extLen(), [sx, sy, si] = posAt(d0, route);
   S.enemies.push({type, hp, max:hp, d:d0, x:sx, y:sy, si, route, speed:d.speed*(1 + Math.min(.5, (n-1)*.01)),
-    reward:Math.round(d.reward*(1 + (n-1)*.03)*(S.cash || 1)), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
+    reward:Math.round(d.reward*(1 + (n-1)*.03)), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
     seed:Math.random()*6.28, dead:false, dimCd:5});
 }
 function damage(e, v){
@@ -408,7 +413,7 @@ function update(dt){
 }
 
 function waveDone(){
-  const n = waveN(), bonus = Math.round((30 + n*4)*(S.cash || 1));
+  const n = waveN(), bonus = 30 + n*4;
   S.gold += bonus; S.state = 'build'; S.shots = []; S.dim = 0;
   stat('waves'); persist();
   if (S.cfg.mode === 'survival'){
