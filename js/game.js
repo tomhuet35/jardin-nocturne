@@ -1039,12 +1039,10 @@ function showCampaign(){
   const bar = () => {
     const n = nodes[worldPick], G = GARDENS[n.g], [im, em] = CAMP_ICO[n.g];
     screen.querySelector('.wbar').innerHTML = `
-      <div class="wtile">${ic(im, em, 'nico')}</div>
-      <div class="wtxt"><b>${n.g + 1}. ${esc(G.name)}</b><small>Niveau ${n.i + 1}${n.i === nodes.length - 1 ? ' · Grande Éclipse' : ''}</small></div>
-      <div class="wtabs"><div class="wtabrow">${GARDENS.map((_, g) => { const [gi, ge] = CAMP_ICO[g];
-        return `<button class="wtab${g === n.g ? ' on' : ''}${gardenOpen(g) ? '' : ' shut'}" data-act="wgarden" data-g="${g}" style="--c:${CAMP_COL[g]}">${ic(gi, ge, 'tico')}<span>${CAMP_SHORT[g]}</span></button>`; }).join('')}</div>
-        <div class="wline">${GARDENS.map((_, g) => `<i style="--c:${CAMP_COL[g]}"></i>`).join('')}</div></div>
+      <span class="wico">${ic(im, em, 'nico')}</span>
+      <b class="wname">${esc(G.name)}</b>
       <span class="wst big">${starTxt(starsOf(n.g, n.l))}</span>
+      <i class="wsep"></i>
       <button class="wplay" data-act="level" data-g="${n.g}" data-l="${n.l}">Jouer</button>`;
     screen.querySelectorAll('.wnode').forEach(b => b.classList.toggle('sel', +b.dataset.i === worldPick));
   };
