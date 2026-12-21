@@ -155,7 +155,7 @@ function dropImgs(){
   for (const i of document.querySelectorAll('.drop')) Object.assign(i.style, {background:'url(assets/img/rosee.png) center/contain no-repeat', transform:'none', borderRadius:'0', width:'18px', height:'18px'});
 }
 
-const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'panneau-cadre', 'case-plante', 'pastille-prix'];
+const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere'];
 const ICONS = ['icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
@@ -790,7 +790,7 @@ function buildShop(){
       const lc = document.createElement('canvas'); lc.width = 96; lc.height = 96; lc.dataset.type = type; icons.push(lc);
       const lk = document.createElement('span'); lk.className = 'lockb'; lk.innerHTML = ic('icone-cadenas', '🔒');
       const tx = document.createElement('span'); tx.className = 'unl'; tx.textContent = U;
-      b.append(lc, lk, tx);
+      b.append(lc, lk);
       b.onclick = () => toast(`${D.name} : se débloque au ${U.toLowerCase()} de la campagne`, 2.4);
       shop.append(b); continue;
     }

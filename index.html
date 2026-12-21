@@ -62,6 +62,31 @@ body.ui-case-plante .card.active{filter:drop-shadow(0 0 10px #ffd23f)}
 .card .unl{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:#3a1a5a;border:2px solid #8a6ad0;border-radius:999px;padding:1px 7px}
 body.ui-pastille-prix .cost{border:0;background:url(assets/img/pastille-prix.png) center/100% 100% no-repeat;padding:2px 12px;bottom:-10px}
 </style>
+<style>
+/* panneau des plantes, fidèle à la maquette : fin liseré doré, cases plates lumineuses, prix dans la case */
+#drawer{background:linear-gradient(180deg,#2c1868,#211050);border-left:3px solid #3a2380;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) 10px;gap:6px}
+#drawer::before{content:"";position:absolute;left:10px;right:max(10px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + clamp(18px,4.5vh,26px));bottom:max(10px,env(safe-area-inset-bottom));border:2px solid #d99a3e;border-radius:22px;background:linear-gradient(180deg,#311b74,#25125a);box-shadow:0 0 14px rgba(255,170,60,.28),inset 0 0 18px rgba(0,0,0,.25);pointer-events:none;display:block}
+#drawer>*{position:relative}
+#drawer>.liane{position:absolute;bottom:calc(max(6px,env(safe-area-inset-bottom)) + 52px);width:15%;max-height:34%;object-fit:contain;object-position:bottom;height:auto;pointer-events:none;z-index:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+#drawer>.liane.l{left:0}
+#drawer>.liane.r{right:max(0px,env(safe-area-inset-right));transform:scaleX(-1)}
+body.ui-banniere .dtitle{width:84%;align-self:center;margin:0;padding:clamp(8px,2.2vh,14px) 16px;font-size:clamp(17px,4.6vh,24px);z-index:4}
+#dyn{margin:2px 10px 0}
+#shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.6vh,14px);align-content:start;padding:clamp(8px,2.4vh,14px) 8px 8px}
+.card{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5% 5% 0;border:2px solid #e0a24a;border-radius:18px;background:radial-gradient(circle at 50% 36%,#43228a,#2a1562 72%);box-shadow:0 0 14px rgba(255,170,60,.35),inset 0 0 12px rgba(255,180,80,.15)}
+.card:active{transform:scale(.96)}
+.card canvas{width:72%;height:auto;margin-top:1%}
+.card .cost{position:absolute;left:9%;right:9%;bottom:7%;transform:none;display:flex;justify-content:center;align-items:center;gap:4px;background:rgba(18,8,46,.88);border:1.5px solid rgba(255,190,110,.5);border-radius:999px;padding:1px 6px;font-size:clamp(12px,3.6vh,16px);font-weight:700;color:#fff}
+.card.active{box-shadow:0 0 0 2px #ffd23f,0 0 18px rgba(255,210,63,.6)}
+.card.poor canvas{filter:grayscale(.7) brightness(.6)}
+.card.locked{border-color:#6a4ab8;box-shadow:none;background:#2a1562}
+.card.locked canvas{opacity:.22;filter:grayscale(1)}
+.card .lockb{left:50%;top:50%;right:auto;width:54%;height:54%;transform:translate(-50%,-50%);font-size:30px}
+.card .unl{display:none}
+.card .lockb img,.card .lockb .ico{width:100%!important;height:100%!important}
+.ptip{z-index:2}
+.ptip{margin:0 14px 12px;padding:8px 10px;border:1.5px solid #8a6ad0;border-radius:16px;background:#2c1870;color:#efe6ff;font-size:clamp(11px,3.2vh,13px)}
+</style>
 </head>
 <body>
 <div id="app">
@@ -171,6 +196,7 @@ body.ui-pastille-prix .cost{border:0;background:url(assets/img/pastille-prix.png
     </div>
   </div>
   <div class="ptip">Fais glisser une plante sur le jardin pour la planter.</div>
+  <img class="liane l" src="assets/img/liane.png" alt="" onerror="this.remove()"><img class="liane r" src="assets/img/liane.png" alt="" onerror="this.remove()">
 </aside>
 </div>
 
