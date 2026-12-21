@@ -62,7 +62,6 @@ function loadImages(){
       IMG[n] = im;
       if (n === 'rosee') dropImgs();
       if (ICONS.includes(n)) staticIcons();
-      if (n === 'lumi' && story) renderStory();
       if (n === 'logo' && curScreen === showMenu) showMenu();
       if ((n.startsWith('icone') || /^(sol|chemin)-/.test(n)) && !screen.hidden && curScreen) curScreen();
       drawShopIcons(); drawHandle();
@@ -118,7 +117,7 @@ function startGame(cfg){
       allowed:['luciole','ronce','lanterne'], maxLevel:3, pool:['brume','furtive','nuee','voilee','colosse'], boss:false, hp:D.hp, seed:cfg.g + 50};
   }
   buildShop(); hideScreen(); resize(); openDrawer();
-  if (cfg.mode === 'campaign' && cfg.g === 0 && cfg.l === 0) toast('Touche la Luciole à droite, puis touche l’herbe pour la planter !', 5);
+  if (cfg.mode === 'campaign' && cfg.g === 0 && cfg.l === 0) toast('Fais glisser la Luciole depuis le panneau jusque sur l’herbe !', 5);
   else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.l+1}` : `Survie · ${GARDENS[cfg.g].name}`, 2.5);
 }
 
@@ -267,7 +266,7 @@ function endGame(win){
       const key = `${c.g}-${c.l}`, first = !save.camp[key];
       save.camp[key] = Math.max(save.camp[key] || 0, st); persist();
       const after = () => showEnd(true, st);
-      if (c.l === 2 && first) showStory(GARDENS[c.g].outro, after); else after();
+      if (c.l === 2 && first) showStory(STORY[`${c.g}-outro`], after); else after();
     } else showEnd(false, 0);
   } else showEnd(false, 0);
 }
@@ -464,7 +463,7 @@ function draw(){
   }
 
   for (const e of S.enemies) drawShadow(ctx, e, t);
-  for (const p of S.plants) drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, 1, p.flash > 0 ? p.flash : 0);
+  for (const p of S.plants) drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, p === S.moving ? .3 : 1, p.flash > 0 ? p.flash : 0);
 
   ctx.globalCompositeOperation = 'lighter';
   for (const s of S.shots){
@@ -488,6 +487,13 @@ function draw(){
     ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x, S.ghost.y, r, 0, 7); ctx.fill(); ctx.stroke();
     drawPlant(ctx, S.placing, S.ghost.x, S.ghost.y, PLANTS[S.placing].base[0], -1, t, .6);
   }
+  if (S.moving && S.ghost){
+    const p = S.moving, ok = !invalid(S.ghost.x, S.ghost.y, p), r = R(p);
+    ctx.fillStyle = ok ? 'rgba(125,240,180,.15)' : 'rgba(255,100,120,.18)'; ctx.strokeStyle = ok ? 'rgba(125,240,180,.8)' : 'rgba(255,100,120,.8)';
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x, S.ghost.y, r, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(S.ghost.x, S.ghost.y); ctx.stroke(); ctx.setLineDash([]);
+    drawPlant(ctx, p.type, S.ghost.x, S.ghost.y, lv(p), p.level, t, .8);
+  }
 
   // barre de vie du boss
   const boss = S.enemies.find(e => SHADOWS[e.type].boss);
@@ -501,75 +507,137 @@ function draw(){
 }
 
 /* ================= Entrées ================= */
-function invalid(x, y){
+function invalid(x, y, ignore){
   if (x < 16 || x > W-16 || y < 16 || y > H-16) return 'Trop près du bord';
   if (MAP.seg.some(s => distSeg(x, y, s) < 27)) return 'On ne peut pas planter sur le chemin';
   if (inPond(x, y, 10)) return 'On ne peut pas planter dans l’eau';
   if (Math.hypot(x-MAP.house.x, y-MAP.house.y) < 32) return 'C’est la maison !';
-  if (S.plants.some(p => Math.hypot(p.x-x, p.y-y) < 28)) return 'Trop près d’une autre plante';
+  if (S.plants.some(p => p !== ignore && Math.hypot(p.x-x, p.y-y) < 28)) return 'Trop près d’une autre plante';
   return '';
 }
 function toLocal(ev){ const r = cv.getBoundingClientRect(); return {x:(ev.clientX - r.left - OX)/scale, y:(ev.clientY - r.top - OY)/scale}; }
+// position sous le doigt : sur écran tactile, la plante apparaît un peu au-dessus pour rester visible
+function dragPos(ev){ const p = toLocal(ev); if (ev.pointerType === 'touch') p.y -= 38/scale; return p; }
+function tryPlace(x, y, fromDrag){
+  const D = PLANTS[S.placing], why = invalid(x, y);
+  if (why || S.gold < D.cost){
+    toast(why || 'Pas assez de rosée');
+    if (fromDrag){ S.placing = null; S.ghost = null; } else S.ghost = {x, y};
+    return;
+  }
+  S.gold -= D.cost;
+  S.plants.push({type:S.placing, x, y, level:0, branch:null, cd:0, spent:D.cost, flash:0});
+  burst(x, y, 10, ['#7df0b4', '#ffd23f', '#ffffff']);
+  S.placing = null; S.ghost = null; S.sel = null;
+}
+let press = null;
 cv.addEventListener('pointerdown', ev => {
   if (!S || S.over || S.paused) return;
   const {x, y} = toLocal(ev);
-  if (S.placing){
-    const D = PLANTS[S.placing], why = invalid(x, y);
-    S.ghost = {x, y};
-    if (why) return toast(why);
-    if (S.gold < D.cost) return toast('Pas assez de rosée');
-    S.gold -= D.cost;
-    S.plants.push({type:S.placing, x, y, level:0, branch:null, cd:0, spent:D.cost, flash:0});
-    burst(x, y, 8, ['#7df0b4', '#ffd23f', '#ffffff']);
-    S.placing = null; S.ghost = null; S.sel = null;
+  if (S.placing) return tryPlace(x, y, false);
+  const p = S.plants.find(q => Math.hypot(q.x-x, q.y-y) < 22);
+  if (!p){ S.sel = null; return; }
+  press = {p, sx:ev.clientX, sy:ev.clientY, moved:false};
+  try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+});
+cv.addEventListener('pointermove', ev => {
+  if (!S) return;
+  if (press){
+    if (!press.moved && Math.hypot(ev.clientX - press.sx, ev.clientY - press.sy) > 10){
+      if (S.state !== 'build'){ toast('Tu peux déplacer tes plantes entre les vagues', 2); press = null; return; }
+      press.moved = true; S.moving = press.p; S.sel = null; closeDrawer();
+    }
+    if (press.moved) S.ghost = dragPos(ev);
     return;
   }
-  S.sel = S.plants.find(p => Math.hypot(p.x-x, p.y-y) < 20) || null;
-  if (S.sel) openDrawer();
+  if (S.placing && ev.pointerType === 'mouse') S.ghost = toLocal(ev);
 });
-cv.addEventListener('pointermove', ev => { if (S && S.placing && ev.pointerType === 'mouse') S.ghost = toLocal(ev); });
+cv.addEventListener('pointerup', () => {
+  if (!press || !S) return;
+  const pr = press; press = null;
+  if (!pr.moved){ S.sel = pr.p; openDrawer(); return; }
+  const g = S.ghost; S.moving = null; S.ghost = null;
+  if (!g) return;
+  const why = invalid(g.x, g.y, pr.p);
+  if (why) return toast(why);
+  pr.p.x = g.x; pr.p.y = g.y;
+  burst(g.x, g.y, 8, ['#7df0b4', '#ffffff']);
+});
+cv.addEventListener('pointercancel', () => { press = null; if (S){ S.moving = null; S.ghost = null; } });
 
 /* ================= Tiroir des plantes ================= */
-const drawer = $('drawer'), handle = $('handle');
-function openDrawer(){ drawer.classList.add('open'); handle.classList.remove('ping'); layout(); }
-function closeDrawer(){ drawer.classList.remove('open'); layout(); }
-handle.onclick = () => drawer.classList.contains('open') ? closeDrawer() : openDrawer();
-function drawHandle(){
-  const c = handle.querySelector('canvas').getContext('2d');
-  c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 38, 38);
-  drawPlant(c, 'luciole', 19, 22, PLANTS.luciole.base[0], -1, 0);
-}
+const drawer = $('drawer');
+// le panneau des plantes reste toujours ouvert, comme une colonne fixe
+function openDrawer(){}
+function closeDrawer(){}
+function drawHandle(){}
 
 /* ================= Panneau latéral ================= */
 const shop = $('shop'), icons = [];
 function drawShopIcons(){
-  for (const ic of icons){ const c = ic.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 40, 40); drawPlant(c, ic.dataset.type, 20, 24, PLANTS[ic.dataset.type].base[0], -1, 0); }
+  for (const ic of icons){ const c = ic.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 48, 48); drawPlant(c, ic.dataset.type, 24, 28, PLANTS[ic.dataset.type].base[0], -1, 0, 1); }
 }
 function buildShop(){
   shop.textContent = ''; icons.length = 0;
-  for (const type of S.allowed){
+  for (const type of Object.keys(PLANTS)){
     const D = PLANTS[type], b = document.createElement('button');
-    b.className = 'card'; b.dataset.type = type;
-    const ic = document.createElement('canvas'); ic.width = 80; ic.height = 80; ic.dataset.type = type; icons.push(ic);
-    const tx = document.createElement('span'); tx.className = 'ctext';
-    const n = document.createElement('b'); n.textContent = D.name;
-    const p = document.createElement('span'); p.className = 'cost'; p.innerHTML = `${D.cost} <i class="drop"></i>`;
-    tx.append(n, p); b.append(ic, tx);
-    b.onclick = () => {
-      if (!S || S.over) return;
-      S.sel = null;
-      if (S.placing === type){ S.placing = null; S.ghost = null; return; }
+    if (!S.allowed.includes(type)){
+      b.className = 'card locked'; b.disabled = true; b.setAttribute('aria-label', D.name + ' (verrouillée)');
+      b.innerHTML = ic('icone-cadenas', '<span class="lk">🔒</span>');
+      shop.append(b); continue;
+    }
+    b.className = 'card'; b.dataset.type = type; b.setAttribute('aria-label', D.name);
+    const ic2 = document.createElement('canvas'); ic2.width = 96; ic2.height = 96; ic2.dataset.type = type; icons.push(ic2);
+    const p = document.createElement('span'); p.className = 'cost'; p.innerHTML = `${D.cost}<i class="drop"></i>`;
+    b.append(ic2, p);
+    // glisser la carte sur la carte du jardin, ou la toucher puis toucher l'herbe
+    b.addEventListener('pointerdown', ev => {
+      if (!S || S.over || S.paused) return;
       if (S.gold < D.cost) return toast('Pas assez de rosée');
-      S.placing = type; S.ghost = null; closeDrawer(); toast('Touche l’herbe pour planter', 1.8);
-    };
+      ev.preventDefault();
+      const drag = {sx:ev.clientX, sy:ev.clientY, moved:false, id:ev.pointerId};
+      S.sel = null;
+      const mv = e => {
+        if (e.pointerId !== drag.id) return;
+        if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 8){ drag.moved = true; S.placing = type; closeDrawer(); }
+        if (drag.moved) S.ghost = dragPos(e);
+      };
+      const up = e => {
+        if (e.pointerId !== drag.id) return;
+        removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+        if (!drag.moved){
+          if (S.placing === type){ S.placing = null; S.ghost = null; return; }
+          S.placing = type; S.ghost = null; closeDrawer(); toast('Fais glisser la plante, ou touche l’herbe', 1.8);
+          return;
+        }
+        if (e.type === 'pointercancel' || !S.ghost){ S.placing = null; S.ghost = null; return; }
+        tryPlace(S.ghost.x, S.ghost.y, true);
+      };
+      addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    });
     shop.append(b);
   }
   drawShopIcons();
   dropImgs();
 }
+// les deux cartes d'amélioration d'une plante : voie A et voie B
+function cardsFor(p){
+  const D = PLANTS[p.type];
+  const closed = L => ({L, state:'closed', note:'Voie fermée'});
+  if (p.level === 0) return [{L:D.base[1], state:'buy', pips:0, n:1}, {L:null, state:'info', note:'Les pouvoirs s’ouvrent au niveau 2'}];
+  if (p.level === 1){
+    if (S.maxLevel < 2) return [{L:D.a[0], state:'closed', note:'Pouvoirs : jardin 2'}, {L:D.b[0], state:'closed', note:'Pouvoirs : jardin 2'}];
+    return [{L:D.a[0], br:'a', state:'buy', pips:0, n:2}, {L:D.b[0], br:'b', state:'buy', pips:0, n:2}];
+  }
+  const own = p.branch === 'a' ? 0 : 1, other = own ? 'a' : 'b';
+  const mine = p.level === 2 ? {L:D[p.branch][1], state:'buy', pips:1, n:2} : {L:D[p.branch][1], state:'max', pips:2, n:2};
+  const cards = [];
+  cards[own] = mine; cards[1-own] = closed(D[other][0]);
+  return cards;
+}
 function upgrade(i){
   const p = S.sel; if (!p) return;
-  const o = nextOpts(p)[i]; if (!o) return;
+  const o = cardsFor(p)[i]; if (!o || o.state !== 'buy') return;
   if (S.gold < o.L.cost) return toast('Pas assez de rosée');
   S.gold -= o.L.cost; p.spent += o.L.cost; p.level++;
   if (o.br) p.branch = o.br;
@@ -589,47 +657,42 @@ function setText(id, v){ if (cache[id] !== v){ cache[id] = v; $(id).textContent 
 function ui(){
   setText('lives', String(Math.max(0, S.lives)));
   setText('gold', String(Math.floor(S.gold)));
-  setText('wave', S.total === Infinity ? `${S.wave}${S.endless ? '' : ' / 100'}` : `${S.wave} / ${S.total}`);
-  { const h = `${ic('icone-vitesse', '', 'bico')}×${S.speed}`; if (cache.speedBtn !== h){ cache.speedBtn = h; $('speedBtn').innerHTML = h; } }
-  { const h = `${ic('icone-auto', '', 'bico')}Auto`; if (cache.autoBtn !== h){ cache.autoBtn = h; $('autoBtn').innerHTML = h; } }
+  setText('wave', 'Vague ' + (S.total === Infinity ? `${S.wave}${S.endless ? '' : ' / 100'}` : `${S.wave} / ${S.total}`));
+  { const h = `${ic('icone-vitesse', '»', 'bico')}<small>×${S.speed}</small>`; if (cache.speedBtn !== h){ cache.speedBtn = h; $('speedBtn').innerHTML = h; } }
+  { const h = `${ic('icone-auto', 'A', 'bico')}`; if (cache.autoBtn !== h){ cache.autoBtn = h; $('autoBtn').innerHTML = h; } }
   const surv = S.cfg.mode === 'survival';
   $('autoBtn').hidden = !surv;
   $('autoBtn').classList.toggle('on', S.auto);
-  { const h = S.state === 'wave' ? `Vague ${S.wave}…` : `${ic('icone-play', '▶', 'bico')} Vague ${S.wave+1}`; if (cache.waveBtn !== h){ cache.waveBtn = h; $('waveBtn').innerHTML = h; } }
+  { const h = `${ic('icone-play', '▶', 'bico')}`; if (cache.waveBtn !== h){ cache.waveBtn = h; $('waveBtn').innerHTML = h; } }
+  $('waveBtn').classList.toggle('run', S.state === 'wave');
   $('waveBtn').disabled = S.state === 'wave' || S.over;
   for (const b of shop.children){
     b.classList.toggle('active', S.placing === b.dataset.type);
-    b.classList.toggle('poor', S.gold < PLANTS[b.dataset.type].cost);
+    if (b.dataset.type) b.classList.toggle('poor', S.gold < PLANTS[b.dataset.type].cost);
   }
   const p = S.sel;
-  shop.classList.toggle('hidden', !!p); $('info').classList.toggle('hidden', !p);
+  shop.classList.toggle('hidden', !!p); $('info').classList.toggle('hidden', !p); drawer.classList.toggle('sel', !!p);
   if (!p) return;
-  const L = lv(p), opts = nextOpts(p);
-  setText('iName', L.name); setText('iLvl', '★'.repeat(p.level+1));
+  const L = lv(p);
+  setText('iName', L.name); setText('iLvl', '★'.repeat(p.level+1) + '☆'.repeat(3 - p.level));
+  { const key = `${p.type}-${p.level}-${p.branch}-${!!IMG[L.img]}`;
+    if (cache.iPort !== key){ cache.iPort = key; const c = $('iPort').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 60, 60); drawPlant(c, p.type, 30, 34, L, -1, 0, 1); } }
   setText('iStats', p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/L.rate).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
     : p.type === 'lanterne' ? `Halo ${L.range} · Force ${L.dmg} sur ${L.max} ombres${L.slow ? ' · ralentit' : ''}${L.stun ? ' · endort' : ''}`
     : `Portée ${L.range} · Ralentit ${Math.round(L.slow*100)} %${L.thorn ? ' · ' + L.thorns + ' épine(s) force ' + L.thorn : ''}${L.freeze ? ' · gèle' : ''}`);
-  ['iUp', 'iUp2'].forEach((id, i) => {
-    const b = $(id), o = opts[i];
-    if (!o){
-      b.style.display = i ? 'none' : '';
-      if (!i){
-        const msg = p.level >= 3 ? 'Niveau max ♛' : 'Pouvoirs : jardin 2';
-        if (cache[id] !== msg){ cache[id] = msg; b.textContent = msg; b.style.background = ''; b.style.color = ''; }
-        b.disabled = true;
-      }
-      return;
-    }
-    b.style.display = '';
-    const h = `${o.L.name} · ${o.L.cost}<small>${o.L.desc}</small>`;
-    if (cache[id] !== h){
-      cache[id] = h; b.innerHTML = h; b.style.background = o.L.col;
-      const n = parseInt(o.L.col.slice(1), 16), lum = (.3*(n>>16) + .59*(n>>8&255) + .11*(n&255))/255;
-      b.style.color = lum < .55 ? '#ffffff' : '';
-    }
-    b.disabled = S.gold < o.L.cost;
+  cardsFor(p).forEach((o, i) => {
+    const b = $(i ? 'iUp2' : 'iUp');
+    const img = o.L && o.L.img && IMG[o.L.img] ? `<img class="ubg" src="assets/img/${o.L.img}.png" alt="">` : '';
+    const pips = o.n ? `<span class="pips">${Array.from({length:o.n}, (_, k) => `<i class="${k < o.pips ? 'on' : ''}"></i>`).join('')}</span>` : '';
+    const poor = o.state === 'buy' && S.gold < o.L.cost;
+    const h = o.state === 'buy' ? `${img}${pips}<b>${esc(o.L.name)}</b><small>${esc(o.L.desc)}</small><span class="uprice">${o.L.cost}<i class="drop"></i></span>`
+      : o.state === 'max' ? `${img}${pips}<b>${esc(o.L.name)}</b><small>Niveau maximum atteint</small><span class="uprice">♛ Max</span>`
+      : `${img}<b>${o.L ? esc(o.L.name) : 'Pouvoirs'}</b><small>${esc(o.note)}</small>`;
+    if (cache[b.id] !== h + poor){ cache[b.id] = h + poor; b.innerHTML = h; dropImgs(); }
+    b.className = `upc ${o.state}${poor ? ' poor' : ''}`;
+    b.disabled = o.state !== 'buy';
   });
-  setText('iSell', `Vendre +${Math.floor(p.spent*.7)}`);
+  setText('iSell', `Vendre pour ${Math.floor(p.spent*.7)}`);
 }
 
 /* ================= Toast ================= */
@@ -710,16 +773,32 @@ function showStory(lines, done){
   story = {lines, i:0, done};
   renderStory();
 }
+let typer = 0;
 function renderStory(){
-  const {lines, i} = story, last = i === lines.length - 1;
-  show(`<div class="story">
-    ${IMG.lumi ? '<img class="lumi" src="assets/img/lumi.png" alt="Lumi">' : '<canvas id="lumi" width="200" height="200"></canvas>'}
-    <div class="bubble"><b>Lumi</b><p>${esc(lines[i])}</p>
+  const {lines, i} = story, sc = lines[i], last = i === lines.length - 1;
+  story.typed = false;
+  const actor = (a, k) => IMG[a.i] ? `<div class="actor e-${a.e || 'fade'}" style="left:${a.x}%;top:${a.y}%;height:${a.h}%;--d:${a.d || 0}s">
+      <img class="l-${a.l || 'bob'}${a.g ? ' grey' : ''}${a.glow ? ' glow' : ''}${a.f ? ' flip' : ''}" src="assets/img/${a.i}.png" alt="" style="--o:${(k*.37) % 1}s"></div>` : '';
+  const ff = Array.from({length:10}, () => { const v = Math.random;
+    return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(v()*70).toFixed(1)}%;--mx:${((v()-.5)*120).toFixed(0)}px;--my:${((v()-.5)*90).toFixed(0)}px;--d:${(5 + v()*6).toFixed(1)}s;--b:${(1.5 + v()*2).toFixed(1)}s"></i>`; }).join('');
+  show(`<div class="scene${sc.dark ? ' dark' : ''}${sc.quake ? ' quake' : ''}" data-act="snext">
+    <div class="sbg" style="background-image:url(assets/img/${sc.bg}.jpg)"></div>
+    <div class="svig"></div>
+    ${ff}
+    <div class="sarea">${sc.a.map(actor).join('')}</div>
+    <div class="sdots">${lines.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('')}</div>
+    <div class="sfoot"><div class="bubble"><b>Lumi</b><p id="stxt"></p>
       <div class="row"><button class="btn ghost" data-act="sskip">Passer</button><button class="btn go" data-act="snext">${last ? 'C’est parti !' : 'Suivant'}</button></div>
-    </div></div>`);
-  if (!$('lumi')) return;
-  const c = $('lumi').getContext('2d'); c.setTransform(4, 0, 0, 4, 0, 0);
-  drawPlant(c, 'luciole', 25, 28, PLANTS.luciole.base[0], -1, 0);
+    </div></div>
+  </div>`, true);
+  // le texte s'écrit lettre par lettre
+  const el = $('stxt'), txt = sc.t; let n = 0;
+  clearInterval(typer);
+  typer = setInterval(() => {
+    n += 2; el.textContent = txt.slice(0, n);
+    if (n >= txt.length){ clearInterval(typer); story.typed = true; }
+  }, 28);
+  story.finish = () => { clearInterval(typer); el.textContent = txt; story.typed = true; };
 }
 function showPause(){
   curScreen = null;
@@ -754,7 +833,7 @@ function showEnd(win, st){
 }
 function playLevel(g, l){
   const go = () => startGame({mode:'campaign', g, l});
-  if (l === 0 && !save.seen[g]){ save.seen[g] = 1; persist(); showStory(GARDENS[g].intro, go); } else go();
+  if (l === 0 && !save.seen[g]){ save.seen[g] = 1; persist(); showStory(STORY[`${g}-intro`], go); } else go();
 }
 const ACT = {
   menu: showMenu,
@@ -764,8 +843,8 @@ const ACT = {
   sg: d => { survPick.g = +d.g; showSurvival(); },
   sd: d => { survPick.diff = d.d; showSurvival(); },
   splay: () => startGame({mode:'survival', g:survPick.g, diff:survPick.diff}),
-  snext: () => { if (story.i < story.lines.length - 1){ story.i++; renderStory(); } else { const f = story.done; story = null; f(); } },
-  sskip: () => { const f = story.done; story = null; f(); },
+  snext: () => { if (!story.typed) return story.finish(); if (story.i < story.lines.length - 1){ story.i++; renderStory(); } else { const f = story.done; story = null; f(); } },
+  sskip: () => { clearInterval(typer); const f = story.done; story = null; f(); },
   resume: () => { S.paused = false; hideScreen(); },
   restart: () => startGame(S.cfg),
   quit: () => (S && S.cfg.mode === 'survival' ? showSurvival() : showCampaign()),

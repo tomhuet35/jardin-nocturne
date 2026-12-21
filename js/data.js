@@ -65,44 +65,16 @@ const UNLOCK = {brume:1, furtive:3, nuee:5, voilee:7, colosse:10};
 /* ---------- Jardins ---------- */
 const GARDENS = [
   { name:'Le Potager de Mamie', color:'#7df0b4', ground:['#1f5a52','#1a4a5c'], path:['#6b4f7a','#9a7aa8'], decor:'potager',
-    pts:[[-24,80],[560,80],[560,200],[160,200],[160,330],[690,330]], ponds:[], pool:['brume','furtive'],
-    intro:[
-      'Bonsoir ! Moi, c’est Lumi, la luciole du jardin.',
-      'Cette nuit, la Grande Éclipse a avalé la lumière de la Lune… et ses petites ombres envahissent nos jardins !',
-      'Les ombres détestent la lumière. Aide-moi à planter des lumières pour protéger la maison de Mamie !'],
-    outro:[
-      'Le potager est sauvé ! Regarde : une ombre a laissé tomber un éclat de lune.',
-      'Il en reste quatre, cachés dans d’autres jardins. En route !'] },
+    pts:[[-24,80],[560,80],[560,200],[160,200],[160,330],[690,330]], ponds:[], pool:['brume','furtive'], },
   { name:'Le Verger des Lucioles', color:'#ffd23f', ground:['#24553a','#1d4a46'], path:['#6a5040','#a8886a'], decor:'verger',
-    pts:[[-24,210],[140,210],[140,70],[330,70],[330,350],[520,350],[520,120],[690,120]], ponds:[], pool:['brume','furtive','nuee'],
-    intro:[
-      'Bienvenue au Verger ! Ici vivent toutes mes cousines lucioles.',
-      'Attention aux Nuées : de toutes petites ombres qui arrivent en groupe.',
-      'Bonne nouvelle : tes plantes peuvent maintenant choisir un pouvoir au niveau 3 !'],
-    outro:['Deuxième éclat de lune ! Les lucioles du Verger brillent de nouveau.'] },
+    pts:[[-24,210],[140,210],[140,70],[330,70],[330,350],[520,350],[520,120],[690,120]], ponds:[], pool:['brume','furtive','nuee'], },
   { name:'Le Jardin d’Eau', color:'#8fd8ff', ground:['#1c4f5e','#16405a'], path:['#4f5f80','#8a9ab8'], decor:'eau',
     pts:[[-24,60],[620,60],[620,170],[100,170],[100,290],[620,290],[620,370],[690,370]],
-    ponds:[[370,230,165,22],[360,115,150,22]], pool:['brume','furtive','nuee','voilee'],
-    intro:[
-      'Chut… Au Jardin d’Eau, on ne peut pas planter dans les mares.',
-      'Et méfie-toi des Voilées : elles sont invisibles dans le noir. Seul le halo d’une Fleur-Lanterne les montre !'],
-    outro:['Troisième éclat ! Les grenouilles chantent pour te remercier.'] },
+    ponds:[[370,230,165,22],[360,115,150,22]], pool:['brume','furtive','nuee','voilee'], },
   { name:'La Serre de Cristal', color:'#c8ecff', ground:['#2a4f6e','#223f66'], path:['#6a7aa8','#a8b8e0'], decor:'cristal',
-    pts:[[60,-24],[60,330],[220,330],[220,90],[380,90],[380,330],[540,330],[540,90],[690,90]], ponds:[], pool:['brume','furtive','nuee','voilee','colosse'],
-    intro:[
-      'Brrr, il fait froid dans la Serre de Cristal !',
-      'On raconte qu’un Colosse se cache ici. Il est lent, mais très costaud : prépare beaucoup de lumière.'],
-    outro:['Quatrième éclat ! Il n’en reste qu’un… et c’est la Grande Éclipse qui l’a.'] },
+    pts:[[60,-24],[60,330],[220,330],[220,90],[380,90],[380,330],[540,330],[540,90],[690,90]], ponds:[], pool:['brume','furtive','nuee','voilee','colosse'], },
   { name:'Le Jardin de la Lune', color:'#b49cff', ground:['#2a2466','#1b1446'], path:['#5a3f98','#9a7ad8'], decor:'lune',
-    pts:[[-24,380],[650,380],[650,50],[80,50],[80,290],[520,290],[520,150],[300,150]], ponds:[], pool:['brume','furtive','nuee','voilee','colosse'],
-    intro:[
-      'Nous y sommes : le Jardin de la Lune.',
-      'La Grande Éclipse va venir en personne. Quand elle approche, tout s’assombrit et tes plantes voient moins loin.',
-      'Tiens bon jusqu’au bout. Je crois en toi !'],
-    outro:[
-      'Tu as réussi ! La Grande Éclipse s’est dissipée et la Lune brille de nouveau !',
-      'Tous les jardins sont sauvés. Merci, petit jardinier de la nuit !',
-      'Si tu veux encore jouer, le mode Survie t’attend…'] },
+    pts:[[-24,380],[650,380],[650,50],[80,50],[80,290],[520,290],[520,150],[300,150]], ponds:[], pool:['brume','furtive','nuee','voilee','colosse'], },
 ];
 
 /* ---------- Niveaux de campagne : 5 jardins × 3 niveaux ---------- */
@@ -151,3 +123,77 @@ function makeWave(n, pool, seed, colosses, gate){
   return groups;
 }
 const hpMult = n => 1 + .08*(n-1) + .0008*(n-1)*(n-1);
+
+/* ---------- Scènes animées de l'histoire ----------
+   Chaque scène : t (texte de Lumi), bg (décor), a (acteurs).
+   Acteur : i image, x/y centre en % de l'écran, h hauteur en % de l'écran,
+   e entrée (left, right, top, pop, rise, fade), l boucle (bob, float, shake, pulse, spin, ghost, grow, jump, sway, fly),
+   d délai en secondes, f retourné, g gris. */
+const L = (x = 18, l = 'bob', d = 0) => ({i:'lumi', x, y:66, h:42, e:'left', l, d});
+const STORY = {
+  '0-intro': [
+    {t:'Bonsoir ! Moi, c’est Lumi, la luciole du jardin.', bg:'histoire-lune',
+      a:[L(30), {i:'icone-etoile', x:70, y:22, h:9, e:'pop', l:'pulse', d:.6}, {i:'icone-etoile', x:86, y:34, h:6, e:'pop', l:'pulse', d:.9}]},
+    {t:'Cette nuit, la Grande Éclipse a avalé la lumière de la Lune… et ses petites ombres envahissent nos jardins !', bg:'histoire-lune', dark:true,
+      a:[{i:'ombre-eclipse', x:52, y:24, h:40, e:'grow', l:'float'}, L(14, 'shake', .2),
+         {i:'ombre-brume', x:40, y:74, h:16, e:'top', l:'bob', d:.8}, {i:'ombre-brume', x:62, y:78, h:14, e:'top', l:'bob', d:1.1}, {i:'ombre-furtive', x:82, y:72, h:16, e:'right', l:'shake', d:1.4}]},
+    {t:'Les ombres détestent la lumière. Aide-moi à planter des lumières pour protéger la maison de Mamie !', bg:'histoire-1',
+      a:[L(16, 'jump'), {i:'luciole-1', x:42, y:70, h:22, e:'pop', l:'float', d:.5}, {i:'ronce-1', x:60, y:76, h:22, e:'pop', l:'sway', d:.8}, {i:'lanterne-1', x:78, y:70, h:26, e:'pop', l:'sway', d:1.1}]},
+  ],
+  '0-outro': [
+    {t:'Le potager est sauvé ! Regarde : une ombre a laissé tomber un éclat de lune.', bg:'histoire-1',
+      a:[L(22, 'jump'), {i:'icone-eclat', x:58, y:50, h:30, e:'top', l:'pulse', d:.4, glow:true}]},
+    {t:'Il en reste quatre, cachés dans d’autres jardins. En route !', bg:'histoire-1',
+      a:[L(14), ...[0, 1, 2, 3, 4].map(k => ({i:'icone-eclat', x:34 + k*14, y:46, h:16, e:'pop', l:k ? 'float' : 'pulse', d:.2 + k*.25, g:k > 0, glow:!k}))]},
+  ],
+  '1-intro': [
+    {t:'Bienvenue au Verger ! Ici vivent toutes mes cousines lucioles.', bg:'histoire-2',
+      a:[L(18), {i:'luciole-2', x:46, y:34, h:18, e:'right', l:'fly', d:.4}, {i:'luciole-etoile', x:66, y:46, h:18, e:'right', l:'fly', d:.7}, {i:'luciole-feu', x:84, y:30, h:18, e:'right', l:'fly', d:1}]},
+    {t:'Attention aux Nuées : de toutes petites ombres qui arrivent en groupe.', bg:'histoire-2', dark:true,
+      a:[L(14, 'shake'), {i:'ombre-nuee', x:48, y:72, h:20, e:'right', l:'bob', d:.3}, {i:'ombre-nuee', x:66, y:62, h:18, e:'right', l:'bob', d:.6}, {i:'ombre-nuee', x:84, y:76, h:20, e:'right', l:'bob', d:.9}]},
+    {t:'Bonne nouvelle : tes plantes peuvent maintenant choisir un pouvoir au niveau 3 !', bg:'histoire-2',
+      a:[L(16, 'jump'), {i:'luciole-comete', x:44, y:62, h:26, e:'pop', l:'float', d:.4, glow:true}, {i:'lanterne-soleil', x:64, y:64, h:30, e:'pop', l:'sway', d:.7, glow:true}, {i:'ronce-glacier', x:84, y:70, h:24, e:'pop', l:'pulse', d:1, glow:true}]},
+  ],
+  '1-outro': [
+    {t:'Deuxième éclat de lune ! Les lucioles du Verger brillent de nouveau.', bg:'histoire-2',
+      a:[L(18, 'jump'), ...[0, 1].map(k => ({i:'icone-eclat', x:52 + k*16, y:46, h:22, e:'top', l:'pulse', d:.3 + k*.3, glow:true})),
+         {i:'luciole-1', x:86, y:26, h:14, e:'right', l:'fly', d:.9}]},
+  ],
+  '2-intro': [
+    {t:'Chut… Au Jardin d’Eau, on ne peut pas planter dans les mares.', bg:'histoire-3',
+      a:[L(18, 'float'), {i:'ronce-1', x:62, y:74, h:20, e:'pop', l:'shake', d:.6}]},
+    {t:'Et méfie-toi des Voilées : elles sont invisibles dans le noir. Seul le halo d’une Fleur-Lanterne les montre !', bg:'histoire-3', dark:true,
+      a:[L(14), {i:'lanterne-2', x:44, y:66, h:30, e:'pop', l:'sway', d:.3, glow:true}, {i:'ombre-voilee', x:66, y:62, h:24, e:'fade', l:'ghost', d:.8}, {i:'ombre-voilee', x:84, y:70, h:20, e:'fade', l:'ghost', d:1.3}]},
+  ],
+  '2-outro': [
+    {t:'Troisième éclat ! Les grenouilles chantent pour te remercier.', bg:'histoire-3',
+      a:[L(18, 'jump'), ...[0, 1, 2].map(k => ({i:'icone-eclat', x:46 + k*15, y:46, h:20, e:'top', l:'pulse', d:.3 + k*.3, glow:true}))]},
+  ],
+  '3-intro': [
+    {t:'Brrr, il fait froid dans la Serre de Cristal !', bg:'histoire-4',
+      a:[L(30, 'shake'), {i:'ronce-givree', x:66, y:72, h:24, e:'pop', l:'sway', d:.5}, {i:'ronce-glacier', x:84, y:66, h:22, e:'pop', l:'pulse', d:.8}]},
+    {t:'On raconte qu’un Colosse se cache ici. Il est lent, mais très costaud : prépare beaucoup de lumière.', bg:'histoire-4', dark:true, quake:true,
+      a:[L(14, 'shake'), {i:'ombre-colosse', x:64, y:62, h:58, e:'right', l:'stomp', d:.3}]},
+  ],
+  '3-outro': [
+    {t:'Quatrième éclat ! Il n’en reste qu’un… et c’est la Grande Éclipse qui l’a.', bg:'histoire-4',
+      a:[L(16), ...[0, 1, 2, 3].map(k => ({i:'icone-eclat', x:34 + k*12, y:56, h:16, e:'top', l:'pulse', d:.2 + k*.25, glow:true})),
+         {i:'ombre-eclipse', x:84, y:30, h:34, e:'fade', l:'float', d:1.4}]},
+  ],
+  '4-intro': [
+    {t:'Nous y sommes : le Jardin de la Lune.', bg:'histoire-5',
+      a:[L(24, 'float'), {i:'icone-lune', x:76, y:26, h:18, e:'fade', l:'pulse', d:.5, g:true}]},
+    {t:'La Grande Éclipse va venir en personne. Quand elle approche, tout s’assombrit et tes plantes voient moins loin.', bg:'histoire-5', dark:true, quake:true,
+      a:[L(12, 'shake'), {i:'ombre-eclipse', x:60, y:46, h:66, e:'grow', l:'float', d:.2}]},
+    {t:'Tiens bon jusqu’au bout. Je crois en toi !', bg:'histoire-5',
+      a:[L(16, 'jump'), {i:'luciole-comete', x:40, y:64, h:24, e:'left', l:'float', d:.3, glow:true}, {i:'lanterne-pleine-lune', x:60, y:62, h:30, e:'rise', l:'sway', d:.6, glow:true}, {i:'ronce-royale', x:80, y:70, h:24, e:'right', l:'pulse', d:.9, glow:true}]},
+  ],
+  '4-outro': [
+    {t:'Tu as réussi ! La Grande Éclipse s’est dissipée et la Lune brille de nouveau !', bg:'histoire-fin',
+      a:[L(18, 'jump'), ...[0, 1, 2, 3, 4].map(k => ({i:'icone-eclat', x:36 + k*12, y:76, h:14, e:'fade', l:'up', d:.2 + k*.2, glow:true}))]},
+    {t:'Tous les jardins sont sauvés. Merci, petit jardinier de la nuit !', bg:'histoire-fin',
+      a:[L(14, 'jump'), {i:'luciole-1', x:34, y:66, h:20, e:'pop', l:'jump', d:.3}, {i:'lanterne-1', x:50, y:66, h:24, e:'pop', l:'jump', d:.45}, {i:'ronce-1', x:66, y:72, h:20, e:'pop', l:'jump', d:.6}, {i:'maison', x:85, y:64, h:32, e:'rise', l:'bob', d:.8}]},
+    {t:'Si tu veux encore jouer, le mode Survie t’attend…', bg:'histoire-fin',
+      a:[L(30, 'bob'), {i:'icone-lune', x:70, y:46, h:26, e:'pop', l:'spin', d:.4, glow:true}]},
+  ],
+};
