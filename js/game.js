@@ -459,7 +459,6 @@ function draw(){
     const gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); gr.addColorStop(0, hexA(col, .16)); gr.addColorStop(1, hexA(col, 0));
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill();
     ctx.globalCompositeOperation = 'source-over';
-    ctx.setLineDash([4, 8]); ctx.strokeStyle = hexA(col, .35); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.stroke(); ctx.setLineDash([]);
   }
 
   for (const e of S.enemies) drawShadow(ctx, e, t);
@@ -478,7 +477,7 @@ function draw(){
   ctx.globalCompositeOperation = 'source-over';
 
   if (S.sel){
-    if (S.sel.type !== 'lanterne'){ ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, R(S.sel), 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    { ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, R(S.sel), 0, 7); ctx.stroke(); ctx.setLineDash([]); }
     ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, 21, 0, 7); ctx.stroke();
   }
   if (S.placing && S.ghost){
