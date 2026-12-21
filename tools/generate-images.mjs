@@ -30,6 +30,7 @@ const STYLE = 'Same art style as the reference image: bright cartoon mobile game
 const ICON = 'Same art style as the reference image: cute glossy cartoon game icon, thick dark outline, centered, transparent background, no text, no letters, no numbers. Square image.';
 const LOGO = 'Same art style and colors as the reference image. Game title logo, wide landscape layout, centered, transparent background, nothing else around it.';
 const DECO = 'Same art style and colors as the reference image: cartoon game scenery prop, thick dark outline, glossy highlights, seen from slightly above, centered, transparent background. It is a piece of scenery, NOT a character: no face, no eyes, no mouth, no animals, no insects, no fireflies, no text.';
+const HOME = 'Same art style and characters as the reference image. Wide title screen background for a children game, landscape. No text, no buttons, no logo.';
 const SCENE = 'Same art style and colors as the reference image. Wide landscape background illustration for a story scene in a children game. No characters, no animals, no creatures, no faces, no text. Keep the lower third simple and calm so characters can stand there.';
 const TEXTURE = 'Same cartoon art style and colors as the reference image. Seamless tileable texture seen straight from above, ' +
   'fills the whole square, no characters, no text, no border.';
@@ -83,6 +84,13 @@ const ASSETS = [
   ['deco-mare', 'A small round pond seen from above, dark blue water with soft reflections, two lily pads with a pink lotus flower, a few reeds on one edge.', 'deco'],
   ['deco-colline', 'A small rounded grassy hill mound seen from slightly above, soft green grass, gentle shading on its sides, flat top, no objects on it.', 'deco'],
   ['deco-tunnel', 'A short stone tunnel seen from slightly above, a rounded arch of grey-violet stones covered with grass and moss on top, both openings dark, one opening facing left and one facing right, the tunnel goes horizontally.', 'deco'],
+  // Accueil
+  ['accueil-fond', 'Magical night garden. LEFT side: a big old tree with a glowing hanging lantern, a wooden fence, the smiling glowing yellow firefly character flying, purple hydrangea flowers, a small lamp post with a glowing lantern at the bottom left. RIGHT side: the cozy stone house with a pink roof and glowing windows at the top right, the smiling pink lantern flower character, a lilac path coming down with three small purple shadow blobs, the smiling round green thorny bush character at the bottom right, a full moon in the top right sky. The CENTER of the image, from top to bottom, must stay an empty calm dark garden background with only soft grass and a few tiny sparkles, so a title and buttons can be placed there.', 'home'],
+  ['icone-carte', 'Icon: a small rolled parchment treasure map with two tiny green trees and a red X mark.', 'icon'],
+  ['icone-infini', 'Icon: a glossy violet gem shaped like a heart with a white infinity symbol on it.', 'icon'],
+  ['icone-reglages', 'Icon: a white cog wheel gear, simple and bold.', 'icon'],
+  ['icone-stats', 'Icon: a golden bar chart with three bars of growing height.', 'icon'],
+  ['icone-trophee', 'Icon: a shiny golden trophy cup with two handles.', 'icon'],
   // Logo du jeu
   ['logo', 'The two words "Jardin Nocturne" written exactly like this, on two lines: "Jardin" on top in big bold rounded playful letters in glowing golden yellow, "Nocturne" below in bold rounded lavender-white letters. Thick dark violet outline, glossy highlights, slight 3D depth. A small smiling crescent moon resting on the letter J, two tiny glowing fireflies and a few leaves and pink flowers around the letters. Spelling must be exact: J-a-r-d-i-n N-o-c-t-u-r-n-e.', 'logo'],
   // Décor
@@ -165,17 +173,17 @@ async function removeMagenta(buf){
 }
 
 async function generate(name, desc, kind) {
-  const transparent = kind !== 'texture' && kind !== 'scene';
-  const base = kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : kind === 'logo' ? `${LOGO} ${desc}` : kind === 'scene' ? `${SCENE} ${desc}` : kind === 'deco' ? `${DECO} ${desc}` : `${STYLE} ${desc}`;
+  const transparent = kind !== 'texture' && kind !== 'scene' && kind !== 'home';
+  const base = kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : kind === 'logo' ? `${LOGO} ${desc}` : kind === 'scene' ? `${SCENE} ${desc}` : kind === 'home' ? `${HOME} ${desc}` : kind === 'deco' ? `${DECO} ${desc}` : `${STYLE} ${desc}`;
   const prompt = () => transparent && noTransparent
     ? base.replace('transparent background', 'solid flat pure magenta #FF00FF background, no magenta anywhere on the subject')
     : base;
-  let buf = await callApi(prompt(), transparent, kind === 'logo' || kind === 'scene' ? '1536x1024' : '1024x1024');
+  let buf = await callApi(prompt(), transparent, kind === 'logo' || kind === 'scene' || kind === 'home' ? '1536x1024' : '1024x1024');
   if (transparent && noTransparent) buf = await removeMagenta(buf);
 
   await fs.writeFile(path.join('assets/originals', `${name}.png`), buf);
-  if (kind === 'scene'){
-    await sharp(buf).resize({ width: 1280 }).jpeg({ quality: 78, mozjpeg: true }).toFile(path.join('assets/img', `${name}.jpg`));
+  if (kind === 'scene' || kind === 'home'){
+    await sharp(buf).resize({ width: kind === 'home' ? 1536 : 1280 }).jpeg({ quality: 78, mozjpeg: true }).toFile(path.join('assets/img', `${name}.jpg`));
     return;
   }
   if (kind === 'logo'){
@@ -206,7 +214,7 @@ let ok = 0, skipped = 0;
 const failed = [], todo = [];
 for (const [name, desc, kind] of ASSETS){
   if (ONLY.length && !ONLY.includes(name)) continue;
-  const exists = await fs.access(path.join('assets/img', `${name}.${kind === 'texture' || kind === 'scene' ? 'jpg' : 'png'}`)).then(() => true, () => false);
+  const exists = await fs.access(path.join('assets/img', `${name}.${['texture', 'scene', 'home'].includes(kind) ? 'jpg' : 'png'}`)).then(() => true, () => false);
   if (exists && !FORCE){ skipped++; continue; }
   todo.push([name, desc, kind]);
 }
