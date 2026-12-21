@@ -56,6 +56,13 @@ function buildMap(g){
   }
   const last = G.pts[G.pts.length-1];
   MAP = {g, G, seg, len, house:{x:last[0], y:last[1]}, ponds:[], deco:[], bridges:[], decor:[], motes:[]};
+  // plusieurs trajets possibles (ex. carte 4 : par le haut ou par le bas de la mare)
+  MAP.routes = (G.routes || [G.pts]).map(pts => {
+    const sg = []; let l = 0;
+    for (let i = 0; i < pts.length-1; i++){ const [x1,y1] = pts[i], [x2,y2] = pts[i+1], d = Math.hypot(x2-x1, y2-y1); sg.push({x1,y1,x2,y2,l:d,start:l,h:y1 === y2}); l += d; }
+    return {seg:sg, len:l};
+  });
+  if (G.routes){ MAP.seg = MAP.routes.flatMap(r => r.seg); MAP.routes[0].seg = seg; }
   // ponts : là où le chemin se croise, le passage le plus tardif passe par-dessus
   for (let i = 0; i < seg.length; i++) for (let j = i + 2; j < seg.length; j++){
     const a = seg[i], b = seg[j];
@@ -119,8 +126,8 @@ function autoDecor(G, seg, house, r){
   place('lampe', 56, 2, c => -Math.abs(c.d - 50) + r()*40);
   place('rocher', 40, 1, () => r()*100);
 }
-function posAt(d){
-  const sg = MAP.seg;
+function posAt(d, r = 0){
+  const sg = MAP.routes ? MAP.routes[r].seg : MAP.seg;
   for (let i = 0; i < sg.length; i++){ const s = sg[i]; if (d <= s.start + s.l){ const t = (d-s.start)/s.l; return [s.x1+(s.x2-s.x1)*t, s.y1+(s.y2-s.y1)*t, i]; } }
   const s = sg[sg.length-1]; return [s.x2, s.y2, sg.length - 1];
 }
@@ -174,8 +181,9 @@ const lv = p => { const D = PLANTS[p.type]; return p.level < 2 ? D.base[p.level]
 const rangeMul = () => S && S.dim > 0 ? .65 : 1;
 const HILL = 1.2;
 const onHill = (x, y) => MAP.deco.some(d => d.k === 'colline' && Math.hypot(d.x - x, d.y - y) < d.s*.42);
-const underBridge = e => MAP.bridges.some(b => e.si === b.lower && Math.abs(e.x - b.x) < 30 && Math.abs(e.y - b.y) < 30);
-const onBridge = e => MAP.bridges.some(b => e.si === b.upper && Math.abs(e.x - b.x) < 46 && Math.abs(e.y - b.y) < 46);
+const prog = e => e.d / (MAP.routes ? MAP.routes[e.route || 0].len : MAP.len);
+const underBridge = e => !e.route && MAP.bridges.some(b => e.si === b.lower && Math.abs(e.x - b.x) < 30 && Math.abs(e.y - b.y) < 30);
+const onBridge = e => !e.route && MAP.bridges.some(b => e.si === b.upper && Math.abs(e.x - b.x) < 46 && Math.abs(e.y - b.y) < 46);
 const inTunnel0 = e => MAP.deco.some(d => d.k === 'tunnel' && Math.abs(e.x - d.x) < d.s*.42 && Math.abs(e.y - d.y) < 24);
 const R = p => lv(p).range * rangeMul() * (p.hill ? HILL : 1);
 const glowR = p => (p.type === 'lanterne' ? lv(p).range*(p.hill ? HILL : 1) : PLANTS[p.type].glow*(1 + p.level*.12)) * rangeMul();
@@ -226,8 +234,9 @@ function spawn(type){
   if (!S.seenTypes.has(type)){ S.seenTypes.add(type); if (NEW_SHADOW[type]) toast(NEW_SHADOW[type], 4.5); }
   const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*.06 : hpMult(n))*S.hp*10)/10);
   const p0 = MAP.G.pts[0];
-  const d0 = MAP.G.inside ? 0 : -extLen(), [sx, sy, si] = posAt(d0);
-  S.enemies.push({type, hp, max:hp, d:d0, x:sx, y:sy, si, speed:d.speed*(1 + Math.min(.5, (n-1)*.01)),
+  const route = (S.routeN = (S.routeN || 0) + 1) % MAP.routes.length;
+  const d0 = MAP.G.inside ? 0 : -extLen(), [sx, sy, si] = posAt(d0, route);
+  S.enemies.push({type, hp, max:hp, d:d0, x:sx, y:sy, si, route, speed:d.speed*(1 + Math.min(.5, (n-1)*.01)),
     reward:Math.round(d.reward*(1 + (n-1)*.03)), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
     seed:Math.random()*6.28, dead:false, dimCd:5});
 }
@@ -263,10 +272,10 @@ function update(dt){
       let f = 1 - slow;
       if (e.stun > 0){ e.stun -= dt; f = 0; }
       e.d += e.speed*f*dt;
-      [e.x, e.y, e.si] = posAt(e.d);
+      [e.x, e.y, e.si] = posAt(e.d, e.route);
       if (e.hit > 0) e.hit -= dt;
       if (e.type === 'eclipse'){ e.dimCd -= dt; if (e.dimCd <= 0){ S.dim = 3; e.dimCd = 8; } }
-      if (e.d >= MAP.len && !e.dead){ e.dead = true; S.lives -= SHADOWS[e.type].lives || 1; burst(MAP.house.x, MAP.house.y, 6, ['#7a6bd8']); }
+      if (e.d >= MAP.routes[e.route || 0].len && !e.dead){ e.dead = true; S.lives -= SHADOWS[e.type].lives || 1; burst(MAP.house.x, MAP.house.y, 6, ['#7a6bd8']); }
     }
 
     const inRange = (p, r, lit) => S.enemies.filter(e => !e.dead && (!lit || targetable(e)) && dist(p, e) <= r + e.r);
@@ -285,13 +294,13 @@ function update(dt){
       }
       if (p.cd > 0) continue;
       if (p.type === 'luciole'){
-        const ts = inRange(p, r, true).sort((a, b) => b.d - a.d);
+        const ts = inRange(p, r, true).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
           for (let i = 0; i < L.shots; i++) S.shots.push({x:p.x, y:p.y-8, t:ts[i % ts.length], dmg:L.dmg, chain:L.chain || 0, hitSet:[], col:L.col});
           p.cd = L.rate; p.flash = .12;
         }
       } else if (p.type === 'lanterne'){
-        const ts = S.enemies.filter(e => !e.dead && !inTunnel(e) && dist(p, e) <= r).sort((a, b) => b.d - a.d).slice(0, L.max);
+        const ts = S.enemies.filter(e => !e.dead && !inTunnel(e) && dist(p, e) <= r).sort((a, b) => prog(b) - prog(a)).slice(0, L.max);
         if (ts.length){
           for (const e of ts){
             damage(e, L.dmg);
@@ -301,13 +310,13 @@ function update(dt){
           S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.col}); p.cd = L.rate; p.flash = .2;
         }
       } else if (p.type === 'lotus'){
-        const ts = inRange(p, r, true).sort((a, b) => b.d - a.d);
+        const ts = inRange(p, r, true).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
           S.shots.push({x:p.x, y:p.y-6, t:ts[0], dmg:L.dmg, chain:0, hitSet:[], col:'#8fd8ff', bubble:true, knock:L.knock, splash:L.splash || 0, slow:L.slow || 0, slowT:L.slowT || 0});
           p.cd = L.rate; p.flash = .12;
         }
       } else if (p.type === 'ronce' && L.thorn){
-        const ts = inRange(p, r, true).sort((a, b) => b.d - a.d);
+        const ts = inRange(p, r, true).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
           for (let i = 0; i < Math.min(L.thorns, ts.length); i++) S.shots.push({x:p.x, y:p.y-4, t:ts[i], dmg:L.thorn, chain:0, hitSet:[], col:L.acc, thorn:true});
           p.cd = L.rate; p.flash = .12;
