@@ -361,7 +361,9 @@ body.ui-banniere .dtitle{width:84%;align-self:center;margin:0;padding:clamp(8px,
 
 /* Campagne : carte du monde */
 .wmap{position:absolute;inset:0;overflow:hidden;background:#101033}
-.wscroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wscroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;cursor:grab;overscroll-behavior:contain}
+.wscroll.drag{cursor:grabbing;user-select:none}
+.wscroll.drag *{pointer-events:none}
 .wscroll::-webkit-scrollbar{display:none}
 .wbox{position:relative;height:100%;aspect-ratio:3;min-width:100%}
 .wbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}

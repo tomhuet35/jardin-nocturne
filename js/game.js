@@ -1013,6 +1013,24 @@ function showCampaign(){
   </div>`, true);
   const sc = screen.querySelector('.wscroll'), lumi = screen.querySelector('.wlumi');
   startWorldFX(sc.firstElementChild);
+  // se promener sur la carte : glisser avec la souris, avec un peu d'élan
+  let drag = null, moved = false, vel = 0, glide = 0;
+  sc.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button) return;
+    cancelAnimationFrame(glide); drag = {x:e.clientX, s:sc.scrollLeft, t:performance.now(), lx:e.clientX}; moved = false; vel = 0;
+  });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) moved = true;
+    if (moved){ sc.classList.add('drag'); sc.scrollLeft = drag.s - dx; const now = performance.now(); vel = (drag.lx - e.clientX)/Math.max(1, now - drag.t)*16; drag.lx = e.clientX; drag.t = now; }
+  });
+  addEventListener('pointerup', () => {
+    if (!drag) return; drag = null; sc.classList.remove('drag');
+    const go = () => { if (Math.abs(vel) < .5 || !sc.isConnected) return; sc.scrollLeft += vel; vel *= .93; glide = requestAnimationFrame(go); };
+    go();
+  });
+  sc.addEventListener('click', e => { if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  sc.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)){ sc.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false});
   const at = i => [nodes[i].x, nodes[i].y];
   const place = ([x, y]) => { lumi.style.left = x + '%'; lumi.style.top = y + '%'; };
   const show_ = (i, smooth) => { const box = sc.firstElementChild, x = nodes[i].x/100*box.offsetWidth - sc.clientWidth*.42; sc.scrollTo({left:Math.max(0, x), behavior:smooth ? 'smooth' : 'auto'}); };
@@ -1074,8 +1092,6 @@ function startWorldFX(box){
   const X = p => p/100*w, Y = p => p/100*h;
   const leaves = Array.from({length:26}, () => ({x:R()*100, y:R()*100, s:.6 + R()*.8, r:R()*6, v:.6 + R()*.8, ph:R()*6, c:['#7fd65a','#a8e26a','#ff9ad6','#c89cff','#f7c96a'][R()*5|0]}));
   const flies = Array.from({length:34}, () => ({x:R()*100, y:20 + R()*60, ph:R()*6, sp:.4 + R()*.6}));
-  const stars = Array.from({length:40}, () => ({x:R()*100, y:R()*13, ph:R()*6, s:.5 + R()}));
-  const sparks = [], rings = [], drops = [];
   let shoot = null, nextShoot = 1.5;
   const glow = (cx, cy, r, col, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = a; x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); };
   let last = t0;
@@ -1085,8 +1101,7 @@ function startWorldFX(box){
     const t = (now - t0)/1000, dt = Math.min(.05, (now - last)/1000); last = now;
     x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
     x.globalCompositeOperation = 'lighter';
-    // étoiles qui scintillent et lune qui respire
-    for (const s of stars){ const a = .25 + .75*Math.max(0, Math.sin(t*1.6*s.s + s.ph)); glow(X(s.x), Y(s.y), h*.012*s.s, 'rgba(255,255,240,1)', a*.8); }
+    // lune qui respire
     glow(X(WFX.moon[0]), Y(WFX.moon[1]), Y(WFX.moon[2])*2.2, 'rgba(200,220,255,.55)', .55 + .2*Math.sin(t*.8));
     // étoile filante
     nextShoot -= dt;
@@ -1109,30 +1124,7 @@ function startWorldFX(box){
       glow(X(lx), Y(ly), Y(r)*1.25*pop, c, on*fl*.75);
       glow(X(lx), Y(ly), Y(r)*.35, 'rgba(255,255,230,1)', on*fl*.55);
     });
-    // eau : reflets qui scintillent et ronds dans l'eau
-    if (R() < dt*14){ const p = WFX.ponds[R()*WFX.ponds.length|0], a = R()*6.28, d = Math.sqrt(R())*.85; sparks.push({x:p[0] + Math.cos(a)*p[2]*d, y:p[1] + Math.sin(a)*p[3]*d, life:0, max:.6 + R()*.8}); }
-    if (R() < dt*1.4){ const p = WFX.ponds[R()*WFX.ponds.length|0], a = R()*6.28, d = Math.sqrt(R())*.6; rings.push({x:p[0] + Math.cos(a)*p[2]*d, y:p[1] + Math.sin(a)*p[3]*d, life:0}); }
-    for (let i = sparks.length - 1; i >= 0; i--){
-      const s = sparks[i]; s.life += dt; const k = s.life/s.max; if (k >= 1){ sparks.splice(i, 1); continue; }
-      const a = Math.sin(k*Math.PI), cx = X(s.x), cy = Y(s.y), r = h*.012*a;
-      x.globalAlpha = a*.9; x.strokeStyle = '#eaffff'; x.lineWidth = Math.max(1, h*.002);
-      x.beginPath(); x.moveTo(cx - r, cy); x.lineTo(cx + r, cy); x.moveTo(cx, cy - r*.7); x.lineTo(cx, cy + r*.7); x.stroke();
-      glow(cx, cy, r*1.4, 'rgba(160,230,255,1)', a*.5);
-    }
-    x.globalCompositeOperation = 'source-over';
-    for (let i = rings.length - 1; i >= 0; i--){
-      const r = rings[i]; r.life += dt; if (r.life > 2){ rings.splice(i, 1); continue; }
-      const k = r.life/2; x.globalAlpha = (1 - k)*.55; x.strokeStyle = '#cfefff'; x.lineWidth = Math.max(1, h*.0025);
-      x.beginPath(); x.ellipse(X(r.x), Y(r.y), h*.05*k + 2, h*.018*k + 1, 0, 0, 7); x.stroke();
-    }
-    // cascades qui coulent
-    for (const [fx, fy, fw, fh] of WFX.falls) if (R() < dt*16) drops.push({x:fx + (R() - .5)*fw, y:fy - fh/2, top:fy - fh/2, len:fh, v:fh*(1.2 + R()*.6), l:2 + R()*3});
     x.globalCompositeOperation = 'lighter';
-    for (let i = drops.length - 1; i >= 0; i--){
-      const d = drops[i]; d.y += d.v*dt; if (d.y > d.top + d.len){ drops.splice(i, 1); continue; }
-      x.globalAlpha = .55; x.strokeStyle = '#e8fbff'; x.lineWidth = Math.max(1, h*.003);
-      x.beginPath(); x.moveTo(X(d.x), Y(d.y)); x.lineTo(X(d.x), Y(d.y + d.l)); x.stroke();
-    }
     // lucioles qui se promènent
     for (const f of flies){
       f.x += Math.cos(t*f.sp + f.ph)*dt*.9; f.y += Math.sin(t*f.sp*1.3 + f.ph*2)*dt*.7;
