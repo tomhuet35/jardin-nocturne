@@ -989,7 +989,7 @@ const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5'];
 const CAMP_ICO = [['icone-fleur', '🌼'], ['luciole-1', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙']];
 const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le Jardin<br>d’Eau', 'La Serre<br>de Cristal', 'Le Jardin<br>de la Lune'];
 // points des niveaux sur la carte du monde, en % de l'illustration (3 par jardin)
-const WORLD = [[5.2,65.5],[10.2,59.2],[15.2,62.2],[21.2,62.8],[24.9,49.4],[30.0,40.8],[45.0,39.3],[47.2,56.3],[52.1,63.1],[67.3,55.5],[71.0,43.1],[77.0,43.1],[82.4,50.8],[88.0,43.8],[92.3,31.4]];
+const WORLD = [[5.2,65.5],[10.2,59.2],[15.2,62.2],[21.2,62.8],[24.9,49.4],[30.0,40.8],[45.0,39.3],[47.2,56.3],[52.1,63.1],[67.3,55.5],[71.0,43.1],[77.0,43.1],[82.4,50.8],[88.0,43.8],[92.45,21.6]];
 let worldPick = null, worldAnim = 0;
 function showCampaign(){
   curScreen = showCampaign;
@@ -1002,6 +1002,7 @@ function showCampaign(){
     <div class="wscroll"><div class="wbox">
       <img class="wbg" src="assets/img/monde.jpg" alt="" onerror="this.onerror=null;this.src='assets/img/carte-monde.jpg'">
       ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l), boss = n.i === nodes.length - 1;
+        if (boss) return `<button class="wnode moon${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%" aria-label="La Grande Éclipse"${o ? '' : ' disabled'}>${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`;
         return `<button class="wnode${o ? '' : ' off'}${boss ? ' boss' : ''}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%;--c:${CAMP_COL[n.g]}"${o ? '' : ' disabled'}>
           <span class="wdome">${o ? (boss ? ic('icone-croissant', '🌙', 'bossico') : `<i>${n.l + 1}</i>`) : ic('icone-cadenas', '🔒', 'lockico')}</span>
           ${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`; }).join('')}
@@ -1012,7 +1013,7 @@ function showCampaign(){
     <div class="wbar"></div>
   </div>`, true);
   const sc = screen.querySelector('.wscroll'), lumi = screen.querySelector('.wlumi');
-  startWorldFX(sc.firstElementChild);
+  startWorldFX(sc.firstElementChild, open(nodes[nodes.length - 1]));
   // se promener sur la carte : glisser avec la souris, avec un peu d'élan
   let drag = null, moved = false, vel = 0, glide = 0;
   sc.addEventListener('pointerdown', e => {
@@ -1083,7 +1084,7 @@ const WFX = {
   falls:[[497,118,14,40],[570,215,14,40],[855,345,12,30],[1382,270,22,70]].map(([x, y, w, h]) => [...P_(x, y), w/15.36, h/5.12]),
   moon:[...P_(920, 30), 34/5.12],
 };
-function startWorldFX(box){
+function startWorldFX(box, moonOpen){
   const cv = document.createElement('canvas'); cv.className = 'wfx'; box.insertBefore(cv, box.querySelector('.wnode'));
   const x = cv.getContext('2d'), R = Math.random, t0 = performance.now();
   let w = 0, h = 0, dpr = 1;
@@ -1117,6 +1118,7 @@ function startWorldFX(box){
     }
     // lumières qui s'allument une par une puis vacillent
     WFX.lights.forEach(([lx, ly, r, c], i) => {
+      if (i === 11 && !moonOpen) return;   // la lune de la porte reste éteinte tant que le dernier niveau est fermé
       const on = Math.min(1, Math.max(0, (t - .25 - i*.12)/.5));
       if (!on) return;
       const fl = .72 + .14*Math.sin(t*7.3 + i*2.1) + .1*Math.sin(t*13.1 + i) ;

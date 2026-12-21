@@ -403,6 +403,14 @@ body.ui-bulle-verte .wnode:not(.off) .wst{bottom:-.6vh}
 body.ui-bulle-verte .wnode:not(.off) .wst .sico{width:4.4vh;height:4.4vh}
 body.ui-bulle-verte .wnode.sel{animation:wglow 1.2s ease-in-out infinite}
 @keyframes wglow{50%{filter:drop-shadow(0 0 1.6vh #fff2a0)}}
+/* dernier niveau : c'est la lune de la porte qu'on touche */
+body .wnode.moon{width:11vh;height:11vh;min-width:40px;min-height:40px;transform:translate(-50%,-50%);border-radius:50%;background:none!important}
+body .wnode.moon::before{display:block;content:'';position:absolute;inset:-25%;height:auto;border-radius:50%;background:radial-gradient(circle,rgba(255,236,140,.55),rgba(255,214,90,0) 65%);box-shadow:none;animation:wmoon 2.4s ease-in-out infinite}
+body .wnode.moon.off{cursor:default}
+body .wnode.moon.off::before{display:block;inset:-12%;background:radial-gradient(circle,rgba(16,8,44,.78) 42%,rgba(16,8,44,0) 72%);animation:none}
+body .wnode.moon .wst{bottom:-3.2vh}
+body .wnode.moon.sel{animation:none}
+@keyframes wmoon{50%{transform:scale(1.18);opacity:.75}}
 /* barre du bas */
 .wbar{position:absolute;z-index:4;left:calc(1.5% + env(safe-area-inset-left));right:calc(1.5% + env(safe-area-inset-right));bottom:max(1.6vh,env(safe-area-inset-bottom));height:16.5vh;min-height:58px;display:flex;align-items:center;gap:1.6vh;padding:0 1.6vh 0 2vh;border-radius:3.4vh;border:.55vh solid #6fe36a;background:linear-gradient(180deg,#3b1f78,#24114f);box-shadow:0 0 2vh rgba(111,227,106,.45),inset 0 .4vh .6vh rgba(255,255,255,.1)}
 .wtile{width:10vh;height:10vh;min-width:36px;min-height:36px;flex:none;border-radius:1.6vh;display:grid;place-items:center;background:radial-gradient(circle,#6b5a8c,#3a2d55);border:.3vh solid #8f7fb0}
