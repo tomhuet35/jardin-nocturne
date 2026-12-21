@@ -65,6 +65,12 @@ function buildMap(g, l = 0){
     return {seg:sg, len:l};
   });
   if (G.routes){ MAP.seg = MAP.routes.flatMap(r => r.seg); MAP.routes[0].seg = seg; }
+  // ponts posés en travers du chemin : les ombres passent dessous, on peut planter dessus
+  MAP.over = (G.over || []).map(([t, kind]) => {
+    const r = MAP.routes[0].len, [x, y] = posAt(t*r), [x2, y2] = posAt(t*r + 8), [x0, y0] = posAt(t*r - 8);
+    const len = (G.pathW || 44)*2.3;
+    return {x, y, a:Math.atan2(y2 - y0, x2 - x0), kind, len, w:len*.42};
+  });
   // ponts : là où le chemin se croise, le passage le plus tardif passe par-dessus
   for (let i = 0; i < seg.length; i++) for (let j = i + 2; j < seg.length; j++){
     const a = seg[i], b = seg[j];
@@ -138,7 +144,7 @@ const dist = (a, b) => Math.hypot(a.x-b.x, a.y-b.y);
 /* ================= Images générées ================= */
 const IMG = {};
 const DECO_IMG = {tunnel:'deco-tunnel', colline:'deco-colline', arbre:'deco-arbre', pommier:'deco-pommier', sapin:'deco-sapin-givre',
-  arbreLune:'deco-arbre-lune', buisson:'deco-buisson', rocher:'deco-rocher', flaque:'deco-flaque', mare:'deco-mare', lampe:'deco-lampe', champi:'deco-champignon'};
+  arbreLune:'deco-arbre-lune', buisson:'deco-buisson', rocher:'deco-rocher', flaque:'deco-flaque', mare:'deco-mare', lampe:'deco-lampe', champi:'deco-champignon', pontBois:'pont-bois', pontPierre:'pont-pierre'};
 const BLOCKERS = ['arbre', 'pommier', 'sapin', 'arbreLune', 'buisson', 'rocher', 'flaque', 'lampe', 'champi'];
 let patGrass = null, patPath = null;
 const mkPat = (im, sc, c = ctx) => { const p = c.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
@@ -255,7 +261,10 @@ function burst(x, y, n, cols){
   }
 }
 const isLit = e => S.plants.some(p => p.type === 'lanterne' && dist(p, e) <= R(p));
-const inTunnel = e => underBridge(e) || inTunnel0(e);
+const overLocal = (b, x, y) => { const dx = x - b.x, dy = y - b.y, c = Math.cos(b.a), s = Math.sin(b.a); return [dx*c + dy*s, -dx*s + dy*c]; };
+const underOver = e => (MAP.over || []).some(b => { const [al, ac] = overLocal(b, e.x, e.y); return Math.abs(al) < b.w/2 + 3 && Math.abs(ac) < b.len/2; });
+const onDeck = (x, y) => (MAP.over || []).some(b => { const [al, ac] = overLocal(b, x, y); return Math.abs(al) < b.w/2 && Math.abs(ac) < b.len/2*.8; });
+const inTunnel = e => underBridge(e) || inTunnel0(e) || underOver(e);
 const targetable = e => !inTunnel(e) && (e.type !== 'voilee' || isLit(e));
 
 function update(dt){
@@ -463,11 +472,6 @@ function drawPlant(c, type, x, y, L, level, t, alpha = 1, flash = 0){
     c.beginPath(); c.moveTo(-8, 4); c.lineTo(-8, -3); c.lineTo(-4, 1); c.lineTo(0, -5); c.lineTo(4, 1); c.lineTo(8, -3); c.lineTo(8, 4); c.closePath(); c.fill();
     c.restore();
   }
-  if (level >= 0){
-    c.save(); c.globalAlpha = alpha; c.fillStyle = '#ffd23f';
-    for (let i = 0; i <= level; i++) star(c, x - level*5.5 + i*11, y + 19, 4);
-    c.restore();
-  }
 }
 function drawShadow(c, e, t){
   const d = SHADOWS[e.type], ratio = Math.max(0, e.hp/e.max);
@@ -653,6 +657,7 @@ function draw(){
   for (const m of MAP.motes) hole(m.x, m.y, 12, .3, .4);
   hole(MAP.house.x, MAP.house.y, 44, .5, .8);
   for (const [lx, ly, lr] of MAP.G.lights || []) hole(lx, ly, lr, .45, .8);
+  for (const b of MAP.over || []) if (b.kind === 'pierre') hole(b.x, b.y, 58, .45, .8);
   for (const d of MAP.deco){
     if (d.k === 'lampe') hole(d.x, d.y - d.s*.35, 78, .45, .75);
     else if (d.k === 'champi') hole(d.x, d.y, 42, .4, .6);
@@ -677,6 +682,13 @@ function draw(){
 
   for (const e of S.enemies) drawShadow(ctx, e, t);
   drawBridges(ctx);
+  for (const b of MAP.over || []){
+    const im = IMG['pont-' + b.kind];
+    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a + Math.PI/2);
+    if (im){ const h = b.len*im.height/im.width; b.w = h*.9; ctx.drawImage(im, -b.len/2, -h/2, b.len, h); }
+    else { ctx.fillStyle = '#8a5a32'; ctx.fillRect(-b.len/2, -b.w/2, b.len, b.w); }
+    ctx.restore();
+  }
   for (const e of S.enemies) if (onBridge(e)) drawShadow(ctx, e, t);
   drawTunnels(ctx);
   for (const p of S.plants) drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, p === S.moving ? .3 : 1, p.flash > 0 ? p.flash : 0);
@@ -727,7 +739,7 @@ function draw(){
 /* ================= Entrées ================= */
 function invalid(x, y, ignore, type){
   if (x < 16 || x > W-16 || y < 16 || y > H-16) return 'Trop près du bord';
-  if (MAP.seg.some(s => distSeg(x, y, s) < (MAP.G.pathW || 52)/2 + 8)) return 'On ne peut pas planter sur le chemin';
+  if (!onDeck(x, y) && MAP.seg.some(s => distSeg(x, y, s) < (MAP.G.pathW || 52)/2 + 8)) return 'On ne peut pas planter sur le chemin';
   if (type === 'lotus'){ if (!inPond(x, y, -8)) return 'Le Lotus ne pousse que dans l’eau'; }
   else if (inPond(x, y, 10)) return 'Seul le Lotus pousse dans l’eau';
   if (Math.hypot(x-MAP.house.x, y-MAP.house.y) < 40) return 'C’est la maison !';
@@ -1381,5 +1393,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGame({mode:'campaign', g, l})};
+window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole')};
 }
