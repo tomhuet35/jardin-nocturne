@@ -117,11 +117,11 @@ const ASSETS = [
   ['case-plante', 'A square game inventory slot with rounded corners: violet inside with a soft inner glow, a thick shiny golden border. The inside is empty.', 'ui'],
   ['pastille-prix', 'A small horizontal pill-shaped price tag: dark violet inside with a shiny golden border. The inside is empty.', 'ui'],
   ['liane', 'A single curly green vine growing upward with fresh bright green leaves, thin stem, vertical, elegant, no flowers.', 'ui'],
-  ['map-1', 'Top-down view of a night garden game map background. TOP STRIP: dark blue night sky with a glowing full moon at the upper middle-right and dark treetops. LEFT EDGE: a big old tree trunk with two glowing hanging lanterns. BOTTOM STRIP: a wooden fence at the bottom left, a glowing pink bell-shaped lantern flower plant in the very bottom-left corner, a small pond with lily pads at the bottom center, a big glowing pink mushroom in the very bottom-right corner, a few purple rocks along the bottom. CENTER: a very large calm area of plain dark green lawn with only a few tiny clovers and tiny pink flowers, NO path, NO road, NO house. IMPORTANT: no firefly, no insect, no bush with a face, no character in the center: the only character allowed is the lantern flower in the bottom-left corner.', 'home'],
+  ['map-1', 'Edit this exact image of a night garden game map. Remove only these things: the score labels at the top left (wave, drops and hearts counters), the three round buttons at the top right (play, fast forward, pause), the small yellow firefly character on the grass, and the four small dark shadow creatures with their yellow health bars on the purple path near the house. Fill those spots with the matching grass, path, sky or tree so it looks untouched. Also extend the scene naturally into the blurry areas on the far left and far right. Keep EVERYTHING else exactly identical: the winding purple path, the house, the pond, the mushroom, the lantern flower, the fence, the lanterns, the hollow tree, the rocks, the flowers, the moon and the colors.', 'mapedit', 'assets/ref-map1.png'],
   // Logo du jeu
   ['logo', 'The two words "Jardin Nocturne" written exactly like this, on two lines: "Jardin" on top in big bold rounded playful letters in glowing golden yellow, "Nocturne" below in bold rounded lavender-white letters. Thick dark violet outline, glossy highlights, slight 3D depth. A small smiling crescent moon resting on the letter J, two tiny glowing fireflies and a few leaves and pink flowers around the letters. Spelling must be exact: J-a-r-d-i-n N-o-c-t-u-r-n-e.', 'logo'],
   // Décor
-  ['maison', 'A cozy little stone cottage with a pink tiled roof seen straight from the front, flat front view like a side view, no perspective from above. Its round wooden front door is wide open with warm golden light inside, two glowing windows, a small lantern by the door, a doorstep. Only the house, nothing around it.'],
+  ['maison', 'This exact cozy stone cottage from the input image, isolated on a transparent background: pink tiled roof, chimney with a little smoke, glowing wall lantern, warm glowing door and window, small wooden barrels. Same style, same colors, nothing else around it.', undefined, 'assets/ref-maison.png'],
   ['lumi', 'Portrait of the smiling yellow firefly from the reference image, waving hello with one little arm, big friendly eyes, a storyteller character.'],
   // Sols des 5 jardins (textures qui se répètent)
   ['sol-1', 'Calm vegetable garden lawn at night: soft dark green grass with gentle shading, almost plain, only a very few tiny clover leaves. No flowers, no stones, no objects, low detail.', 'texture'],
@@ -163,8 +163,8 @@ const MODELS = [...new Set([MODEL, 'gpt-image-2', 'gpt-image-2.6-sunburst', 'gpt
 let modelIdx = 0, noTransparent = false, modelLocked = false;
 const dropped = new Set();
 
-async function callApi(prompt, transparent, size = '1024x1024'){
-  const ref = await fs.readFile('assets/reference.png');
+async function callApi(prompt, transparent, size = '1024x1024', input = 'assets/reference.png'){
+  const ref = await fs.readFile(input);
   const params = {model:MODELS[modelIdx], prompt, size, quality:QUALITY,
     background: transparent && !noTransparent ? 'transparent' : 'opaque', output_format:'png'};
   const form = new FormData();
@@ -177,18 +177,18 @@ async function callApi(prompt, transparent, size = '1024x1024'){
   // modèle inconnu : on passe au suivant
   if (!modelLocked && params.model === MODELS[modelIdx] && /model.*(does not exist|not found|invalid)|unknown model|not supported.*model/i.test(msg) && modelIdx < MODELS.length - 1){
     console.log(`Modèle ${MODELS[modelIdx]} indisponible, essai avec ${MODELS[modelIdx+1]}`);
-    modelIdx++; return callApi(prompt, transparent, size);
+    modelIdx++; return callApi(prompt, transparent, size, input);
   }
   // fond transparent refusé : fond magenta qu'on retire ensuite
   if (/transparen|background/i.test(msg) && !noTransparent){
     console.log('Fond transparent non pris en charge : passage au fond magenta.');
-    noTransparent = true; return callApi(prompt, transparent, size);
+    noTransparent = true; return callApi(prompt, transparent, size, input);
   }
   // paramètre inconnu : on l'enlève
   const unk = msg.match(/(?:unknown|unrecognized|unsupported|invalid)[^']*'([a-z_]+)'/i);
   if (unk && params[unk[1]] !== undefined && unk[1] !== 'prompt' && unk[1] !== 'model' && !dropped.has(unk[1])){
     console.log(`Paramètre ${unk[1]} refusé, on l'enlève.`);
-    dropped.add(unk[1]); return callApi(prompt, transparent, size);
+    dropped.add(unk[1]); return callApi(prompt, transparent, size, input);
   }
   throw new Error(msg);
 }
@@ -205,18 +205,18 @@ async function removeMagenta(buf){
   return sharp(data, { raw: info }).png().toBuffer();
 }
 
-async function generate(name, desc, kind) {
-  const transparent = kind !== 'texture' && kind !== 'scene' && kind !== 'home';
-  const base = kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : kind === 'logo' ? `${LOGO} ${desc}` : kind === 'ui' ? `${UI} ${desc}` : kind === 'scene' ? `${SCENE} ${desc}` : kind === 'home' ? `${HOME} ${desc}` : kind === 'deco' ? `${DECO} ${desc}` : `${STYLE} ${desc}`;
+async function generate(name, desc, kind, input) {
+  const transparent = !['texture', 'scene', 'home', 'mapedit'].includes(kind);
+  const base = kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : kind === 'mapedit' ? desc : kind === 'logo' ? `${LOGO} ${desc}` : kind === 'ui' ? `${UI} ${desc}` : kind === 'scene' ? `${SCENE} ${desc}` : kind === 'home' ? `${HOME} ${desc}` : kind === 'deco' ? `${DECO} ${desc}` : `${STYLE} ${desc}`;
   const prompt = () => transparent && noTransparent
     ? base.replace('transparent background', 'solid flat pure magenta #FF00FF background, no magenta anywhere on the subject')
     : base;
-  let buf = await callApi(prompt(), transparent, UI_SIZE[name] ? UI_SIZE[name][0] : kind === 'logo' || kind === 'scene' || kind === 'home' || kind === 'ui' ? '1536x1024' : '1024x1024');
+  let buf = await callApi(prompt(), transparent, UI_SIZE[name] ? UI_SIZE[name][0] : ['logo', 'scene', 'home', 'ui', 'mapedit'].includes(kind) ? '1536x1024' : '1024x1024', input || 'assets/reference.png');
   if (transparent && noTransparent) buf = await removeMagenta(buf);
 
   await fs.writeFile(path.join('assets/originals', `${name}.png`), buf);
-  if (kind === 'scene' || kind === 'home'){
-    await sharp(buf).resize({ width: kind === 'home' ? 1536 : 1280 }).jpeg({ quality: 78, mozjpeg: true }).toFile(path.join('assets/img', `${name}.jpg`));
+  if (kind === 'scene' || kind === 'home' || kind === 'mapedit'){
+    await sharp(buf).resize({ width: kind === 'home' || kind === 'mapedit' ? 1536 : 1280 }).jpeg({ quality: 78, mozjpeg: true }).toFile(path.join('assets/img', `${name}.jpg`));
     return;
   }
   if (kind === 'ui'){
@@ -237,9 +237,9 @@ await fs.mkdir('assets/img', { recursive: true });
 await fs.mkdir('assets/originals', { recursive: true });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function withRetry(name, desc, kind){
+async function withRetry(name, desc, kind, input){
   for (let a = 1; ; a++){
-    try { return await generate(name, desc, kind); }
+    try { return await generate(name, desc, kind, input); }
     catch (e){
       if (a >= 4 || !/rate|limit|429|5\d\d|timeout|overloaded|fetch failed/i.test(e.message)) throw e;
       console.log(`${name} : nouvel essai dans ${a*20} s (${e.message})`);
@@ -249,22 +249,22 @@ async function withRetry(name, desc, kind){
 }
 let ok = 0, skipped = 0;
 const failed = [], todo = [];
-for (const [name, desc, kind] of ASSETS){
+for (const [name, desc, kind, input] of ASSETS){
   if (ONLY.length && !ONLY.includes(name)) continue;
-  const exists = await fs.access(path.join('assets/img', `${name}.${['texture', 'scene', 'home'].includes(kind) ? 'jpg' : 'png'}`)).then(() => true, () => false);
+  const exists = await fs.access(path.join('assets/img', `${name}.${['texture', 'scene', 'home', 'mapedit'].includes(kind) ? 'jpg' : 'png'}`)).then(() => true, () => false);
   if (exists && !FORCE){ skipped++; continue; }
-  todo.push([name, desc, kind]);
+  todo.push([name, desc, kind, input]);
 }
 console.log(`${todo.length} image(s) à générer…`);
 if (todo.length){
-  const [name, desc, kind] = todo.shift();
-  try { await withRetry(name, desc, kind); ok++; console.log(`${name} : ok (modèle ${MODELS[modelIdx]})`); }
+  const [name, desc, kind, input] = todo.shift();
+  try { await withRetry(name, desc, kind, input); ok++; console.log(`${name} : ok (modèle ${MODELS[modelIdx]})`); }
   catch (e){ failed.push(name); console.log(`${name} : échec (${e.message})`); if (/model/i.test(e.message)) { console.log('Aucun modèle disponible.'); process.exit(1); } }
 }
 await Promise.all([0, 1, 2].map(async () => {
   while (todo.length){
-    const [name, desc, kind] = todo.shift();
-    try { await withRetry(name, desc, kind); ok++; console.log(`${name} : ok`); }
+    const [name, desc, kind, input] = todo.shift();
+    try { await withRetry(name, desc, kind, input); ok++; console.log(`${name} : ok`); }
     catch (e){ failed.push(name); console.log(`${name} : échec (${e.message})`); }
   }
 }));
