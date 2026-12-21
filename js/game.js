@@ -59,7 +59,7 @@ function buildMap(g){
   // ponts : là où le chemin se croise, le passage le plus tardif passe par-dessus
   for (let i = 0; i < seg.length; i++) for (let j = i + 2; j < seg.length; j++){
     const a = seg[i], b = seg[j];
-    if (a.h === b.h) continue;
+    if (a.h === b.h || !(a.x1 === a.x2 || a.h) || !(b.x1 === b.x2 || b.h)) continue;
     const Hs = a.h ? a : b, Vs = a.h ? b : a, x = Vs.x1, y = Hs.y1;
     if (x > Math.min(Hs.x1, Hs.x2) && x < Math.max(Hs.x1, Hs.x2) && y > Math.min(Vs.y1, Vs.y2) && y < Math.max(Vs.y1, Vs.y2))
       MAP.bridges.push({x, y, lower:i, upper:j, h:b.h});
@@ -502,6 +502,7 @@ function drawShadow(c, e, t){
 }
 function drawHouse(c){
   const {x, y} = MAP.house;
+  if (MAP.G.artHouse && IMG[MAP.G.art]) return;
   if (IMG.maison){ c.drawImage(IMG.maison, x-40, y-62, 80, 80); return; }
   c.save(); c.translate(x, y);
   c.fillStyle = 'rgba(255,210,120,.18)'; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill();
@@ -550,6 +551,7 @@ function drawGround(c){
   }
   for (const d of MAP.deco) if (d.k === 'colline' || d.k === 'flaque') drawDeco(c, d);
   c.lineCap = 'round'; c.lineJoin = 'round';
+  if (G.artPath && art) return drawGroundDeco(c);
   c.strokeStyle = 'rgba(0,0,0,.22)'; c.lineWidth = 64; strokePath(c);
   c.strokeStyle = '#3f8a4f'; c.lineWidth = 54; c.lineCap = 'round'; c.setLineDash([2, 6]); strokePath(c); c.setLineDash([]);
   c.strokeStyle = '#2a5e3a'; c.lineWidth = 49; strokePath(c);
@@ -562,6 +564,7 @@ function drawGround(c){
   for (const d of MAP.deco) if (BLOCKERS.includes(d.k) && d.k !== 'flaque') drawDeco(c, d);
 }
 // un élément de décor : image générée, ou dessin simple de secours
+function drawGroundDeco(c){ for (const d of MAP.deco) if (BLOCKERS.includes(d.k) && d.k !== 'flaque') drawDeco(c, d); }
 function drawDeco(c, d){
   const im = IMG[DECO_IMG[d.k]], {x, y, s} = d;
   if (d.k === 'tunnel'){
@@ -704,7 +707,7 @@ function draw(){
 /* ================= Entrées ================= */
 function invalid(x, y, ignore, type){
   if (x < 16 || x > W-16 || y < 16 || y > H-16) return 'Trop près du bord';
-  if (MAP.seg.some(s => distSeg(x, y, s) < 32)) return 'On ne peut pas planter sur le chemin';
+  if (MAP.seg.some(s => distSeg(x, y, s) < (MAP.G.pathW || 52)/2 + 8)) return 'On ne peut pas planter sur le chemin';
   if (type === 'lotus'){ if (!inPond(x, y, -8)) return 'Le Lotus ne pousse que dans l’eau'; }
   else if (inPond(x, y, 10)) return 'Seul le Lotus pousse dans l’eau';
   if (Math.hypot(x-MAP.house.x, y-MAP.house.y) < 40) return 'C’est la maison !';
