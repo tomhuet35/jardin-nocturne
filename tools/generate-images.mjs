@@ -31,6 +31,7 @@ const ICON = 'Same art style as the reference image: cute glossy cartoon game ic
 const LOGO = 'Same art style and colors as the reference image. Game title logo, wide landscape layout, centered, transparent background, nothing else around it.';
 const DECO = 'Same art style and colors as the reference image: cartoon game scenery prop, thick dark outline, glossy highlights, seen from slightly above, centered, transparent background. It is a piece of scenery, NOT a character: no face, no eyes, no mouth, no animals, no insects, no fireflies, no text.';
 const HOME = 'Same art style and characters as the reference image. Wide title screen background for a children game, landscape. No text, no buttons, no logo.';
+const UI = 'Same art style and colors as the reference image: glossy cartoon mobile game user interface element, thick dark outline, bright saturated colors, transparent background, centered. Completely blank: no text, no letters, no icon, no symbol in the middle.';
 const SCENE = 'Same art style and colors as the reference image. Wide landscape background illustration for a story scene in a children game. No characters, no animals, no creatures, no faces, no text. Keep the lower third simple and calm so characters can stand there.';
 const TEXTURE = 'Same cartoon art style and colors as the reference image. Seamless tileable texture seen straight from above, ' +
   'fills the whole square, no characters, no text, no border.';
@@ -91,8 +92,12 @@ const ASSETS = [
   ['icone-carte', 'Icon: a small rolled parchment treasure map with two tiny green trees and a red X mark.', 'icon'],
   ['icone-infini', 'Icon: a glossy violet gem shaped like a heart with a white infinity symbol on it.', 'icon'],
   ['icone-reglages', 'Icon: a white cog wheel gear, simple and bold.', 'icon'],
-  ['icone-stats', 'Icon: a golden bar chart with three bars of growing height.', 'icon'],
-  ['icone-trophee', 'Icon: a shiny golden trophy cup with two handles.', 'icon'],
+  ['icone-stats', 'Icon: a simple bold white bar chart with three rounded bars of growing height, flat, no background.', 'icon'],
+  ['icone-trophee', 'Icon: a simple bold golden trophy cup with two handles, flat shading, no background.', 'icon'],
+  // Fonds de boutons de l'accueil (sans texte)
+  ['bouton-campagne', 'A wide horizontal pill-shaped button, glossy bright golden yellow with a soft orange bottom edge and a thin dark brown outline, shiny highlight on top. A small cluster of fresh green leaves sticks out of the top-left end and another cluster from the bottom-right end. The center of the button is an empty smooth golden surface.', 'ui'],
+  ['bouton-survie', 'A wide horizontal pill-shaped button, glossy bright lavender violet with a deeper purple bottom edge and a thin golden outline, shiny highlight on top. A small cluster of shiny purple crystals sticks out of the left end and a few small crystals from the bottom-right end. The center of the button is an empty smooth lavender surface.', 'ui'],
+  ['bouton-petit', 'A small square button with very rounded corners, glossy deep violet-plum inside with a thick shiny golden border, and a few small green leaves peeking out under its bottom edge. The center is empty.', 'ui'],
   // Logo du jeu
   ['logo', 'The two words "Jardin Nocturne" written exactly like this, on two lines: "Jardin" on top in big bold rounded playful letters in glowing golden yellow, "Nocturne" below in bold rounded lavender-white letters. Thick dark violet outline, glossy highlights, slight 3D depth. A small smiling crescent moon resting on the letter J, two tiny glowing fireflies and a few leaves and pink flowers around the letters. Spelling must be exact: J-a-r-d-i-n N-o-c-t-u-r-n-e.', 'logo'],
   // Décor
@@ -176,16 +181,20 @@ async function removeMagenta(buf){
 
 async function generate(name, desc, kind) {
   const transparent = kind !== 'texture' && kind !== 'scene' && kind !== 'home';
-  const base = kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : kind === 'logo' ? `${LOGO} ${desc}` : kind === 'scene' ? `${SCENE} ${desc}` : kind === 'home' ? `${HOME} ${desc}` : kind === 'deco' ? `${DECO} ${desc}` : `${STYLE} ${desc}`;
+  const base = kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : kind === 'logo' ? `${LOGO} ${desc}` : kind === 'ui' ? `${UI} ${desc}` : kind === 'scene' ? `${SCENE} ${desc}` : kind === 'home' ? `${HOME} ${desc}` : kind === 'deco' ? `${DECO} ${desc}` : `${STYLE} ${desc}`;
   const prompt = () => transparent && noTransparent
     ? base.replace('transparent background', 'solid flat pure magenta #FF00FF background, no magenta anywhere on the subject')
     : base;
-  let buf = await callApi(prompt(), transparent, kind === 'logo' || kind === 'scene' || kind === 'home' ? '1536x1024' : '1024x1024');
+  let buf = await callApi(prompt(), transparent, kind === 'logo' || kind === 'scene' || kind === 'home' || (kind === 'ui' && name !== 'bouton-petit') ? '1536x1024' : '1024x1024');
   if (transparent && noTransparent) buf = await removeMagenta(buf);
 
   await fs.writeFile(path.join('assets/originals', `${name}.png`), buf);
   if (kind === 'scene' || kind === 'home'){
     await sharp(buf).resize({ width: kind === 'home' ? 1536 : 1280 }).jpeg({ quality: 78, mozjpeg: true }).toFile(path.join('assets/img', `${name}.jpg`));
+    return;
+  }
+  if (kind === 'ui'){
+    await sharp(buf).trim().resize({ width: name === 'bouton-petit' ? 240 : 760, withoutEnlargement: true }).png({ compressionLevel: 9, palette: true }).toFile(path.join('assets/img', `${name}.png`));
     return;
   }
   if (kind === 'logo'){
