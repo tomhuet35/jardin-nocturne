@@ -28,6 +28,7 @@ const STYLE = 'Same art style as the reference image: bright cartoon mobile game
   'glossy highlights, soft gradients, cute and friendly, night palette. Single character, centered, full body, ' +
   '3/4 top-down view, transparent background, no ground, no shadow, no text, no logo. Square image.';
 const ICON = 'Same art style as the reference image: cute glossy cartoon game icon, thick dark outline, centered, transparent background, no text, no letters, no numbers. Square image.';
+const LOGO = 'Same art style and colors as the reference image. Game title logo, wide landscape layout, centered, transparent background, nothing else around it.';
 const TEXTURE = 'Same cartoon art style and colors as the reference image. Seamless tileable texture seen straight from above, ' +
   'fills the whole square, no characters, no text, no border.';
 
@@ -61,6 +62,8 @@ const ASSETS = [
   ['ombre-voilee', 'A pale, half-transparent grey-lavender shadow blob like a ghostly veil, glowing eyes, wavy tail.'],
   ['ombre-eclipse', 'A giant round black shadow blob boss with a glowing golden eclipse ring around it, big glowing golden eyes, wavy tail, a bit grumpy but still cute.'],
   ['ombre-colosse', 'A huge round dark indigo shadow blob with sleepy glowing eyes and a big wavy tail, heavy and slow, still cute.'],
+  // Logo du jeu
+  ['logo', 'The two words "Jardin Nocturne" written exactly like this, on two lines: "Jardin" on top in big bold rounded playful letters in glowing golden yellow, "Nocturne" below in bold rounded lavender-white letters. Thick dark violet outline, glossy highlights, slight 3D depth. A small smiling crescent moon resting on the letter J, two tiny glowing fireflies and a few leaves and pink flowers around the letters. Spelling must be exact: J-a-r-d-i-n N-o-c-t-u-r-n-e.', 'logo'],
   // Décor
   ['maison', 'The cozy little stone house with a pink roof and glowing windows from the reference image, seen alone.'],
   ['lumi', 'Portrait of the smiling yellow firefly from the reference image, waving hello with one little arm, big friendly eyes, a storyteller character.'],
@@ -98,9 +101,9 @@ const MODELS = [...new Set([MODEL, 'gpt-image-2', 'gpt-image-2.6-sunburst', 'gpt
 let modelIdx = 0, noTransparent = false;
 const dropped = new Set();
 
-async function callApi(prompt, transparent){
+async function callApi(prompt, transparent, size = '1024x1024'){
   const ref = await fs.readFile('assets/reference.png');
-  const params = {model:MODELS[modelIdx], prompt, size:'1024x1024', quality:QUALITY,
+  const params = {model:MODELS[modelIdx], prompt, size, quality:QUALITY,
     background: transparent && !noTransparent ? 'transparent' : 'opaque', output_format:'png'};
   const form = new FormData();
   form.append('image[]', new Blob([ref], { type: 'image/png' }), 'reference.png');
@@ -112,18 +115,18 @@ async function callApi(prompt, transparent){
   // modèle inconnu : on passe au suivant
   if (/model.*(does not exist|not found|invalid)|unknown model|not supported.*model/i.test(msg) && modelIdx < MODELS.length - 1){
     console.log(`Modèle ${MODELS[modelIdx]} indisponible, essai avec ${MODELS[modelIdx+1]}`);
-    modelIdx++; return callApi(prompt, transparent);
+    modelIdx++; return callApi(prompt, transparent, size);
   }
   // fond transparent refusé : fond magenta qu'on retire ensuite
   if (/transparen|background/i.test(msg) && !noTransparent){
     console.log('Fond transparent non pris en charge : passage au fond magenta.');
-    noTransparent = true; return callApi(prompt, transparent);
+    noTransparent = true; return callApi(prompt, transparent, size);
   }
   // paramètre inconnu : on l'enlève
   const unk = msg.match(/(?:unknown|unrecognized|unsupported|invalid)[^']*'([a-z_]+)'/i);
   if (unk && params[unk[1]] !== undefined && unk[1] !== 'prompt' && unk[1] !== 'model' && !dropped.has(unk[1])){
     console.log(`Paramètre ${unk[1]} refusé, on l'enlève.`);
-    dropped.add(unk[1]); return callApi(prompt, transparent);
+    dropped.add(unk[1]); return callApi(prompt, transparent, size);
   }
   throw new Error(msg);
 }
@@ -142,14 +145,18 @@ async function removeMagenta(buf){
 
 async function generate(name, desc, kind) {
   const transparent = kind !== 'texture';
-  const base = kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : `${STYLE} ${desc}`;
+  const base = kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : kind === 'logo' ? `${LOGO} ${desc}` : `${STYLE} ${desc}`;
   const prompt = () => transparent && noTransparent
     ? base.replace('transparent background', 'solid flat pure magenta #FF00FF background, no magenta anywhere on the subject')
     : base;
-  let buf = await callApi(prompt(), transparent);
+  let buf = await callApi(prompt(), transparent, kind === 'logo' ? '1536x1024' : '1024x1024');
   if (transparent && noTransparent) buf = await removeMagenta(buf);
 
   await fs.writeFile(path.join('assets/originals', `${name}.png`), buf);
+  if (kind === 'logo'){
+    await sharp(buf).trim().resize({ width: 1000, withoutEnlargement: true }).png({ compressionLevel: 9 }).toFile(path.join('assets/img', 'logo.png'));
+    return;
+  }
   const px = kind ? SIZE[kind] : (SIZE[name] || SIZE.default);
   const img = sharp(buf).resize(px, px, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } });
   if (kind === 'texture') await img.jpeg({ quality: 80, mozjpeg: true }).toFile(path.join('assets/img', `${name}.jpg`));
