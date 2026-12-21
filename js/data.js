@@ -112,7 +112,8 @@ function levelDef(g, l){
   return {
     g, l, startN,
     waves: (g === 0 ? 6 + l*2 : 8 + g*2 + l*2) + (E.waves || 0),
-    gold: g >= 3 ? 1000 : Math.round(250 + (startN-1)*40) + (g === 0 ? 60 : 0) + (E.gold || 0),   // à partir du niveau 10 : 1000 de départ
+    gold: g >= 4 ? 1600 : g === 3 ? 1400 : Math.round(250 + (startN-1)*40) + (g === 0 ? 60 : 0) + (E.gold || 0),   // niveaux 10-12 : 1400, 13-15 : 1600
+    cash: g >= 3 ? 1.6 : 1,   // à partir du niveau 10 : ombres et vagues rapportent 60 % de plus
     hp: (g === 0 ? .7 : 1) * (E.hp || 1),
     lives: 20,
     plants: g === 0 && l === 0 ? ['luciole'] : g === 0 && l === 1 ? ['luciole','ronce'] : g < 2 ? ['luciole','ronce','lanterne'] : ['luciole','ronce','lanterne','lotus'],
