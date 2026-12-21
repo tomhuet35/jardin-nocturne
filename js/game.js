@@ -596,7 +596,14 @@ function drawDeco(c, d){
   c.restore();
 }
 function drawBridge(c, b){
-  if (MAP.G.artPath && IMG[MAP.G.art]) return;
+  const art = MAP.G.artPath && IMG[MAP.G.art];
+  if (art){
+    // pont de l'illustration redessiné par-dessus les ombres qui passent dessous
+    const sc = Math.max(W/art.width, H/art.height), ox = (W - art.width*sc)/2, oy = (H - art.height*sc)/2;
+    const hw = b.h ? 44 : 26, hh = b.h ? 26 : 44;
+    c.drawImage(art, (b.x - hw - ox)/sc, (b.y - hh - oy)/sc, 2*hw/sc, 2*hh/sc, b.x - hw, b.y - hh, 2*hw, 2*hh);
+    return;
+  }
   const G = MAP.G, len = 92, w = 50;
   c.save(); c.translate(b.x, b.y); if (!b.h) c.rotate(Math.PI/2);
   c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(-len/2 - 4, -w/2 + 6, len + 8, w + 6);
