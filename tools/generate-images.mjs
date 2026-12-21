@@ -116,6 +116,7 @@ const ASSETS = [
   ['panneau-cadre', 'A tall vertical game side panel: deep violet inside, a thick shiny golden rounded border all around, curly green vines with leaves climbing up the left and right sides of the border, a few small pink flowers. The whole inside is empty plain violet.', 'ui'],
   ['case-plante', 'A square game inventory slot with rounded corners: violet inside with a soft inner glow, a thick shiny golden border. The inside is empty.', 'ui'],
   ['pastille-prix', 'A small horizontal pill-shaped price tag: dark violet inside with a shiny golden border. The inside is empty.', 'ui'],
+  ['liane', 'A single curly green vine growing upward with fresh bright green leaves, thin stem, vertical, elegant, no flowers.', 'ui'],
   ['map-1', 'Top-down view of a night garden game map background. TOP STRIP: dark blue night sky with a glowing full moon at the upper middle-right and dark treetops. LEFT EDGE: a big old tree trunk with two glowing hanging lanterns. BOTTOM STRIP: a wooden fence at the bottom left, a glowing pink bell-shaped lantern flower plant in the very bottom-left corner, a small pond with lily pads at the bottom center, a big glowing pink mushroom in the very bottom-right corner, a few purple rocks along the bottom. CENTER: a very large calm area of plain dark green lawn with only a few tiny clovers and tiny pink flowers, NO path, NO road, NO house. IMPORTANT: no firefly, no insect, no bush with a face, no character in the center: the only character allowed is the lantern flower in the bottom-left corner.', 'home'],
   // Logo du jeu
   ['logo', 'The two words "Jardin Nocturne" written exactly like this, on two lines: "Jardin" on top in big bold rounded playful letters in glowing golden yellow, "Nocturne" below in bold rounded lavender-white letters. Thick dark violet outline, glossy highlights, slight 3D depth. A small smiling crescent moon resting on the letter J, two tiny glowing fireflies and a few leaves and pink flowers around the letters. Spelling must be exact: J-a-r-d-i-n N-o-c-t-u-r-n-e.', 'logo'],
@@ -153,7 +154,7 @@ const ASSETS = [
 const UI_SIZE = {
   'bouton-petit':['1024x1024', 240], 'btn-play':['1024x1024', 200], 'btn-vitesse':['1024x1024', 200], 'btn-pause':['1024x1024', 200], 'btn-auto':['1024x1024', 200],
   'case-plante':['1024x1024', 240], 'panneau-cadre':['1024x1536', 480], 'banniere':['1536x1024', 560], 'pill-large':['1536x1024', 560],
-  'pill':['1536x1024', 400], 'pastille-prix':['1536x1024', 220],
+  'pill':['1536x1024', 400], 'pastille-prix':['1536x1024', 220], 'liane':['1024x1536', 140],
 };
 const SIZE = { texture: 512, icon: 128, deco: 256, default: 256, maison: 320, lumi: 384 };
 
