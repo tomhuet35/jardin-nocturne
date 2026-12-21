@@ -75,7 +75,7 @@ function autoDecor(G, seg, house, r){
   for (let y = 12; y <= H - 12; y += 10) for (let x = 12; x <= W - 12; x += 10) cand.push({x, y, d:pd(x, y)});
   const samples = [];
   for (let d = 0; d < MAP.len; d += 20){ const [x, y] = posAt(d); if (x > 0) samples.push([x, y]); }
-  const clear = (x, y, rad) => MAP.deco.every(o => Math.hypot(o.x - x, o.y - y) > rad + o.s*.42)
+  const clear = (x, y, rad) => MAP.deco.every(o => Math.hypot(o.x - x, o.y - y) > rad + o.s*.6 + 10)
     && MAP.ponds.every(([cx, cy, rx, ry]) => Math.hypot((x - cx)/(rx + rad), (y - cy)/(ry + rad)) > 1)
     && Math.hypot(x - house.x, y - house.y) > rad + 48;
   const edge = c => Math.min(c.x, W - c.x, c.y, H - c.y);
@@ -92,30 +92,31 @@ function autoDecor(G, seg, house, r){
       if (best) MAP.deco.push({k, x:best.x, y:best.y, s});
     }
   };
-  // mares : ellipses dans les grands espaces libres
-  for (let i = 0; i < (G.ponds || 0); i++){
-    const rx = 62 - i*8, ry = 30 - i*3;
+  // mares au bord du chemin, pour que le Lotus y serve
+  for (let i = 0; i < (G.ponds || 0) + 1; i++){
+    const rx = 56, ry = 32;
     let best = null, bs = -1e9;
     for (const c of cand){
-      if (c.x - rx < 8 || c.x + rx > W - 8 || c.y - ry < 8 || c.y + ry > H - 8 || uiZone(c)) continue;
-      if (!clear(c.x, c.y, rx*.5)) continue;
+      if (c.x - rx < 10 || c.x + rx > W - 10 || c.y - ry < 10 || c.y + ry > H - 10 || uiZone(c)) continue;
+      if (!clear(c.x, c.y, rx*.9)) continue;
       let ok = true;
-      for (let k = 0; k < 12 && ok; k++){ const a = k/12*6.283; if (pd(c.x + Math.cos(a)*rx, c.y + Math.sin(a)*ry) < 30) ok = false; }
+      for (let k = 0; k < 16 && ok; k++){ const a = k/16*6.283; if (pd(c.x + Math.cos(a)*(rx + 6), c.y + Math.sin(a)*(ry + 6)) < 28) ok = false; }
       if (!ok) continue;
-      const sc = c.d + r()*20;
+      const sc = -c.d + samples.filter(([x, y]) => Math.hypot(x - c.x, y - c.y) < 110).length*3 + r()*10;
       if (sc > bs){ bs = sc; best = c; }
     }
     if (best) MAP.ponds.push([best.x, best.y, rx, ry]);
   }
-  place('colline', 84, 2, c => uiZone(c) ? -1e6 : samples.filter(([x, y]) => Math.hypot(x - c.x, y - c.y) < 120).length*10 - c.d, 84*.45 + 26);
-  place(G.tree, 104, 4, c => -Math.abs(corner(c) - 70) + c.d*.15);
-  place(G.tree, 82, 3, c => (uiZone(c) ? -200 : 0) + Math.min(c.d, 140) + r()*40);
-  place('buisson', 54, 3, c => -Math.abs(edge(c) - 34) + r()*60);
-  place('buisson', 48, 3, c => -Math.abs(c.d - 64) + r()*50);
-  place('lampe', 56, 3, c => -Math.abs(c.d - 50) + r()*40);
-  place('champi', 40, 2, () => r()*100);
-  place('rocher', 40, 3, () => r()*100);
-  place('flaque', 46, 2, () => r()*100);
+  // peu d'éléments, bien espacés
+  const sp = 1.5;
+  const placeS = (k, s, n, score, need) => place(k, s*sp, n, score, need ?? s*.4 + 26);
+  placeS('colline', 56, 1, c => uiZone(c) ? -1e6 : samples.filter(([x, y]) => Math.hypot(x - c.x, y - c.y) < 120).length*10 - c.d, 84*.45 + 26);
+  for (const d of MAP.deco) d.s = 84;
+  place(G.tree, 104, 2, c => -Math.abs(corner(c) - 60) + c.d*.1);
+  place(G.tree, 80, 1, c => (uiZone(c) ? -200 : 0) + Math.min(c.d, 140) + r()*40);
+  place('buisson', 50, 2, c => -Math.abs(edge(c) - 34) + r()*60);
+  place('lampe', 56, 2, c => -Math.abs(c.d - 50) + r()*40);
+  place('rocher', 40, 1, () => r()*100);
 }
 function posAt(d){
   const sg = MAP.seg;
@@ -197,7 +198,7 @@ function startGame(cfg){
   } else {
     const D = DIFFS[cfg.diff];
     S = {...base, gold:Math.round(260*D.gold), lives:D.lives, maxLives:D.lives, total:Infinity, startN:1,
-      allowed:['luciole','ronce','lanterne'], maxLevel:3, pool:['brume','furtive','nuee','voilee','colosse'], boss:false, hp:D.hp, seed:cfg.g + 50};
+      allowed:['luciole','ronce','lanterne','lotus'], maxLevel:3, pool:['brume','furtive','nuee','voilee','colosse'], boss:false, hp:D.hp, seed:cfg.g + 50};
   }
   buildShop(); hideScreen(); resize(); openDrawer();
   if (cfg.mode === 'campaign' && cfg.g === 0 && cfg.l === 0) toast('Fais glisser la Luciole depuis le panneau jusque sur l’herbe !', 5);
@@ -296,6 +297,12 @@ function update(dt){
           }
           S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.col}); p.cd = L.rate; p.flash = .2;
         }
+      } else if (p.type === 'lotus'){
+        const ts = inRange(p, r, true).sort((a, b) => b.d - a.d);
+        if (ts.length){
+          S.shots.push({x:p.x, y:p.y-6, t:ts[0], dmg:L.dmg, chain:0, hitSet:[], col:'#8fd8ff', bubble:true, knock:L.knock, splash:L.splash || 0, slow:L.slow || 0, slowT:L.slowT || 0});
+          p.cd = L.rate; p.flash = .12;
+        }
       } else if (p.type === 'ronce' && L.thorn){
         const ts = inRange(p, r, true).sort((a, b) => b.d - a.d);
         if (ts.length){
@@ -311,6 +318,15 @@ function update(dt){
     const dx = t.x - s.x, dy = t.y - s.y, dd = Math.hypot(dx, dy), step = 360*dt;
     if (dd <= step + t.r*.5){
       damage(t, s.dmg); s.done = true;
+      if (s.bubble){
+        const push = e => { const f = SHADOWS[e.type].boss ? .15 : e.type === 'colosse' ? .4 : 1; e.d = Math.max(e.d - s.knock*f, -extLen()); if (s.slow){ e.slowAmt = Math.max(e.slowT > 0 ? e.slowAmt : 0, s.slow); e.slowT = s.slowT; } };
+        push(t);
+        if (s.splash){
+          for (const e of S.enemies) if (e !== t && !e.dead && dist(e, t) <= s.splash){ damage(e, s.dmg); push(e); }
+          S.fx.push({x:t.x, y:t.y, r:s.splash, t:0, life:.35, c:'#8fd8ff'});
+        }
+        burst(t.x, t.y, 4, ['#bfe8ff', '#ffffff']);
+      }
       if (s.chain > 0){
         const hs = [...s.hitSet, t];
         const nx = S.enemies.filter(e => !e.dead && !hs.includes(e) && targetable(e) && dist(e, t) < 90).sort((a, b) => dist(a, t) - dist(b, t))[0];
@@ -393,6 +409,14 @@ function drawPlant(c, type, x, y, L, level, t, alpha = 1, flash = 0){
     c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(-3, -3, 4, 0, 7); c.fill();
     c.strokeStyle = '#4a3a20'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-3,-9); c.quadraticCurveTo(-6,-16,-9,-15); c.moveTo(3,-9); c.quadraticCurveTo(6,-16,9,-15); c.stroke();
     face(c, 0, 1, 1);
+  } else if (type === 'lotus'){
+    c.fillStyle = '#3fae6a'; c.beginPath(); c.ellipse(0, 4, 17, 9, 0, .3, 6.0); c.lineTo(0, 4); c.fill();
+    c.translate(0, -2 + bob*.4);
+    c.fillStyle = hexA(col, .3 + flash*2); c.beginPath(); c.arc(0, 0, 15, 0, 7); c.fill();
+    c.fillStyle = col;
+    for (let i = 0; i < 6; i++){ const a = i/6*6.28 - 1.57; c.beginPath(); c.ellipse(Math.cos(a)*7, Math.sin(a)*5 - 2, 7, 4, a, 0, 7); c.fill(); }
+    c.fillStyle = acc; c.beginPath(); c.arc(0, -2, 6.5, 0, 7); c.fill();
+    face(c, 0, -1, .8);
   } else if (type === 'lanterne'){
     c.strokeStyle = '#5fcf7a'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(0, 9); c.quadraticCurveTo(-3, 0, 0, -6); c.stroke();
     c.fillStyle = '#5fcf7a'; c.beginPath(); c.ellipse(-7, 4, 6, 3, -.6, 0, 7); c.fill(); c.beginPath(); c.ellipse(7, 3, 6, 3, .6, 0, 7); c.fill();
@@ -623,7 +647,9 @@ function draw(){
   for (const s of S.shots){
     ctx.fillStyle = hexA(s.col, .5); ctx.beginPath(); ctx.arc(s.x, s.y, s.thorn ? 5 : 6, 0, 7); ctx.fill();
     ctx.fillStyle = s.thorn ? s.col : '#fffbe0';
-    if (s.thorn) star(ctx, s.x, s.y, 4); else { ctx.beginPath(); ctx.arc(s.x, s.y, 2.8, 0, 7); ctx.fill(); }
+    if (s.thorn) star(ctx, s.x, s.y, 4);
+    else if (s.bubble){ ctx.strokeStyle = 'rgba(220,245,255,.9)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(s.x, s.y, 5, 0, 7); ctx.stroke(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(s.x - 1.5, s.y - 1.5, 1.5, 0, 7); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(s.x, s.y, 2.8, 0, 7); ctx.fill(); }
   }
   for (const f of S.fx){ const q = f.t/f.life; ctx.strokeStyle = hexA(f.c, .6*(1-q)); ctx.lineWidth = 5*(1-q) + 1; ctx.beginPath(); ctx.arc(f.x, f.y, f.r*(.3 + .7*q), 0, 7); ctx.stroke(); }
   for (const q of S.parts){ ctx.globalAlpha = Math.max(0, q.life); ctx.fillStyle = q.c; star(ctx, q.x, q.y, q.s); }
@@ -636,13 +662,13 @@ function draw(){
     ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, 21, 0, 7); ctx.stroke();
   }
   if (S.placing && S.ghost){
-    const ok = !invalid(S.ghost.x, S.ghost.y), r = PLANTS[S.placing].base[0].range*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1);
+    const ok = !invalid(S.ghost.x, S.ghost.y, null, S.placing), r = PLANTS[S.placing].base[0].range*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1);
     ctx.fillStyle = ok ? 'rgba(125,240,180,.15)' : 'rgba(255,100,120,.18)'; ctx.strokeStyle = ok ? 'rgba(125,240,180,.8)' : 'rgba(255,100,120,.8)';
     ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x, S.ghost.y, r, 0, 7); ctx.fill(); ctx.stroke();
     drawPlant(ctx, S.placing, S.ghost.x, S.ghost.y, PLANTS[S.placing].base[0], -1, t, .6);
   }
   if (S.moving && S.ghost){
-    const p = S.moving, ok = !invalid(S.ghost.x, S.ghost.y, p), r = lv(p).range*rangeMul()*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1);
+    const p = S.moving, ok = !invalid(S.ghost.x, S.ghost.y, p, p.type), r = lv(p).range*rangeMul()*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1);
     ctx.fillStyle = ok ? 'rgba(125,240,180,.15)' : 'rgba(255,100,120,.18)'; ctx.strokeStyle = ok ? 'rgba(125,240,180,.8)' : 'rgba(255,100,120,.8)';
     ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x, S.ghost.y, r, 0, 7); ctx.fill(); ctx.stroke();
     ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(S.ghost.x, S.ghost.y); ctx.stroke(); ctx.setLineDash([]);
@@ -661,10 +687,11 @@ function draw(){
 }
 
 /* ================= Entrées ================= */
-function invalid(x, y, ignore){
+function invalid(x, y, ignore, type){
   if (x < 16 || x > W-16 || y < 16 || y > H-16) return 'Trop près du bord';
   if (MAP.seg.some(s => distSeg(x, y, s) < 32)) return 'On ne peut pas planter sur le chemin';
-  if (inPond(x, y, 10)) return 'On ne peut pas planter dans l’eau';
+  if (type === 'lotus'){ if (!inPond(x, y, -8)) return 'Le Lotus ne pousse que dans l’eau'; }
+  else if (inPond(x, y, 10)) return 'Seul le Lotus pousse dans l’eau';
   if (Math.hypot(x-MAP.house.x, y-MAP.house.y) < 40) return 'C’est la maison !';
   if (MAP.deco.some(d => BLOCKERS.includes(d.k) && Math.hypot(d.x - x, d.y - y) < d.s*.38)) return 'Il y a déjà quelque chose ici';
   if (S.plants.some(p => p !== ignore && Math.hypot(p.x-x, p.y-y) < 28)) return 'Trop près d’une autre plante';
@@ -674,7 +701,7 @@ function toLocal(ev){ const r = cv.getBoundingClientRect(); return {x:(ev.client
 // position sous le doigt : sur écran tactile, la plante apparaît un peu au-dessus pour rester visible
 function dragPos(ev){ const p = toLocal(ev); if (ev.pointerType === 'touch') p.y -= 38/scale; return p; }
 function tryPlace(x, y, fromDrag){
-  const D = PLANTS[S.placing], why = invalid(x, y);
+  const D = PLANTS[S.placing], why = invalid(x, y, null, S.placing);
   if (why || S.gold < D.cost){
     toast(why || 'Pas assez de rosée');
     if (fromDrag){ S.placing = null; S.ghost = null; } else S.ghost = {x, y};
@@ -716,7 +743,7 @@ cv.addEventListener('pointerup', () => {
   if (!pr.moved){ S.sel = pr.p; openDrawer(); return; }
   const g = S.ghost; S.moving = null; S.ghost = null;
   if (!g) return;
-  const why = invalid(g.x, g.y, pr.p);
+  const why = invalid(g.x, g.y, pr.p, pr.p.type);
   if (why) return toast(why);
   pr.p.x = g.x; pr.p.y = g.y; pr.p.hill = onHill(g.x, g.y);
   if (pr.p.hill) toast('Sur la colline : portée +20 % !', 2);
@@ -838,6 +865,7 @@ function ui(){
   { const key = `${p.type}-${p.level}-${p.branch}-${!!IMG[L.img]}`;
     if (cache.iPort !== key){ cache.iPort = key; const c = $('iPort').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 60, 60); drawPlant(c, p.type, 30, 34, L, -1, 0, 1); } }
   setText('iStats', (p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/L.rate).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
+    : p.type === 'lotus' ? `Portée ${L.range} · Force ${L.dmg} · repousse ${L.knock}${L.splash ? ' · éclaboussures' : ''}${L.slow ? ' · ralentit' : ''}`
     : p.type === 'lanterne' ? `Halo ${L.range} · Force ${L.dmg} sur ${L.max} ombres${L.slow ? ' · ralentit' : ''}${L.stun ? ' · endort' : ''}`
     : `Portée ${L.range} · Ralentit ${Math.round(L.slow*100)} %${L.thorn ? ' · ' + L.thorns + ' épine(s) force ' + L.thorn : ''}${L.freeze ? ' · gèle' : ''}`) + (p.hill ? ' · colline +20 %' : ''));
   cardsFor(p).forEach((o, i) => {
