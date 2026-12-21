@@ -1327,7 +1327,21 @@ ACT.install = async () => {
   home.append(box);
 };
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !inFrame){
-  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(reg => {
+    // vérifie s'il y a une nouvelle version à chaque retour dans l'appli
+    const check = () => reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+    setInterval(check, 5*60*1000);
+  }).catch(() => {}));
+  // une nouvelle version vient de s'installer : on recharge une fois, sans perdre la partie si on joue
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloaded || !navigator.serviceWorker.controller) return;
+    reloaded = true;
+    const go = () => { persist(); location.reload(); };
+    if (screen.hidden && S && !S.over && S.wave > 0) toast('Nouvelle version du jeu : elle s’ouvrira à ton prochain retour au menu', 3.5);
+    else go();
+  });
 }
 
 resize(); loadImages(); drawHandle(); showMenu();
