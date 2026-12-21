@@ -4,7 +4,7 @@
 const $ = id => document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d');
 const dark = document.createElement('canvas'), dctx = dark.getContext('2d');
-let scale = 1, dpr = 1;
+let scale = 1, dpr = 1, OX = 0, OY = 0, CW = 1, CH = 1, tScale = 1, tOX = 0, tOY = 0;
 
 /* ================= Sauvegarde ================= */
 const SAVE_KEY = 'jardin-nocturne-v1';
@@ -64,7 +64,7 @@ function loadImages(){
       if (ICONS.includes(n)) staticIcons();
       if (n === 'lumi' && story) renderStory();
       if ((n.startsWith('icone') || /^(sol|chemin)-/.test(n)) && !screen.hidden && curScreen) curScreen();
-      drawShopIcons();
+      drawShopIcons(); drawHandle();
     };
     im.src = 'assets/img/' + n + (/^(sol|chemin)-/.test(n) ? '.jpg' : '.png');
   }
@@ -116,7 +116,7 @@ function startGame(cfg){
     S = {...base, gold:Math.round(260*D.gold), lives:D.lives, maxLives:D.lives, total:Infinity, startN:1,
       allowed:['luciole','ronce','lanterne'], maxLevel:3, pool:['brume','furtive','nuee','voilee','colosse'], boss:false, hp:D.hp, seed:cfg.g + 50};
   }
-  buildShop(); hideScreen(); resize();
+  buildShop(); hideScreen(); resize(); openDrawer();
   if (cfg.mode === 'campaign' && cfg.g === 0 && cfg.l === 0) toast('Touche la Luciole à droite, puis touche l’herbe pour la planter !', 5);
   else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.l+1}` : `Survie · ${GARDENS[cfg.g].name}`, 2.5);
 }
@@ -139,7 +139,8 @@ function spawn(type){
   if (!S.seenTypes.has(type)){ S.seenTypes.add(type); if (NEW_SHADOW[type]) toast(NEW_SHADOW[type], 4.5); }
   const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*.06 : hpMult(n))*S.hp*10)/10);
   const p0 = MAP.G.pts[0];
-  S.enemies.push({type, hp, max:hp, d:0, x:p0[0], y:p0[1], speed:d.speed*(1 + Math.min(.5, (n-1)*.01)),
+  const d0 = -extLen(), [sx, sy] = posAt(d0);
+  S.enemies.push({type, hp, max:hp, d:d0, x:sx, y:sy, speed:d.speed*(1 + Math.min(.5, (n-1)*.01)),
     reward:Math.round(d.reward*(1 + (n-1)*.03)), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
     seed:Math.random()*6.28, dead:false, dimCd:5});
 }
@@ -271,7 +272,12 @@ function endGame(win){
 }
 
 /* ================= Dessin ================= */
-function strokePath(c){ c.beginPath(); MAP.G.pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); }
+function strokePath(c){
+  c.beginPath();
+  if (c === ctx){ const [x, y] = posAt(-extLen()); c.moveTo(x, y); MAP.G.pts.forEach(([x, y]) => c.lineTo(x, y)); }
+  else MAP.G.pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+  c.stroke();
+}
 function star(c, x, y, r){
   c.beginPath();
   for (let i = 0; i < 10; i++){ const a = i/10*6.28 - 1.57, rr = i % 2 ? r*.45 : r; c.lineTo(x + Math.cos(a)*rr, y + Math.sin(a)*rr); }
@@ -405,12 +411,13 @@ function drawDecor(c, d, kind){
   if (k < .75){ c.fillStyle = d.c; for (let i = 0; i < 5; i++){ const a = i/5*6.28; c.beginPath(); c.arc(x + Math.cos(a)*2.6*s, y + Math.sin(a)*2.6*s, 2*s, 0, 7); c.fill(); } c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(x, y, 1.6*s, 0, 7); c.fill(); return; }
   c.fillStyle = 'rgba(120,140,170,.6)'; c.beginPath(); c.ellipse(x, y, 5*s, 3.5*s, 0, 0, 7); c.fill();
 }
+const view = c => c === ctx ? {x:-OX/scale, y:-OY/scale, w:CW/scale, h:CH/scale} : {x:0, y:0, w:W, h:H};
 function drawGround(c){
-  const G = MAP.G, g = c.createLinearGradient(0, 0, 0, H);
+  const V = view(c), G = MAP.G, g = c.createLinearGradient(0, V.y, 0, V.y + V.h);
   g.addColorStop(0, G.ground[0]); g.addColorStop(1, G.ground[1]);
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = g; c.fillRect(V.x, V.y, V.w, V.h);
   const sol = IMG['sol-' + (MAP.g + 1)] || IMG.herbe;
-  if (sol){ const pat = c === ctx ? (patGrass ||= mkPat(sol, .3)) : mkPat(sol, .3, c); c.fillStyle = pat; c.fillRect(0, 0, W, H); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+  if (sol){ const pat = c === ctx ? (patGrass ||= mkPat(sol, .3)) : mkPat(sol, .3, c); c.fillStyle = pat; c.fillRect(V.x, V.y, V.w, V.h); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(V.x, V.y, V.w, V.h); c.globalAlpha = 1; }
   else for (const d of MAP.decor) drawDecor(c, d, G.decor);
   for (const [cx, cy, rx, ry] of MAP.ponds){
     c.fillStyle = '#123a5c'; c.beginPath(); c.ellipse(cx, cy, rx+5, ry+5, 0, 0, 7); c.fill();
@@ -428,14 +435,15 @@ function drawGround(c){
 
 function draw(){
   const k = scale*dpr, t = S.time;
-  ctx.setTransform(k, 0, 0, k, 0, 0);
+  ctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
   drawGround(ctx);
   drawHouse(ctx);
 
   // la nuit, percée par la lumière des plantes
   dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.clearRect(0, 0, dark.width, dark.height);
-  dctx.setTransform(k, 0, 0, k, 0, 0);
-  dctx.globalCompositeOperation = 'source-over'; dctx.fillStyle = S.dim > 0 ? 'rgba(8,4,30,.82)' : 'rgba(14,8,48,.6)'; dctx.fillRect(0, 0, W, H);
+  dctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
+  const V = view(ctx);
+  dctx.globalCompositeOperation = 'source-over'; dctx.fillStyle = S.dim > 0 ? 'rgba(8,4,30,.82)' : 'rgba(14,8,48,.6)'; dctx.fillRect(V.x, V.y, V.w, V.h);
   dctx.globalCompositeOperation = 'destination-out';
   const hole = (x, y, r, mid, a) => { const gr = dctx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(mid, `rgba(0,0,0,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); dctx.fillStyle = gr; dctx.beginPath(); dctx.arc(x, y, r, 0, 7); dctx.fill(); };
   for (const p of S.plants) p.type === 'lanterne' ? hole(p.x, p.y, glowR(p), .8, .95) : hole(p.x, p.y, glowR(p), .4, .6);
@@ -443,7 +451,7 @@ function draw(){
   for (const m of MAP.motes) hole(m.x, m.y, 12, .3, .4);
   hole(MAP.house.x, MAP.house.y, 44, .5, .8);
   dctx.globalCompositeOperation = 'source-over';
-  ctx.drawImage(dark, 0, 0, W, H);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dark, 0, 0); ctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
 
   for (const p of S.plants) if (p.type === 'lanterne'){
     const r = R(p), col = lv(p).col;
@@ -500,7 +508,7 @@ function invalid(x, y){
   if (S.plants.some(p => Math.hypot(p.x-x, p.y-y) < 28)) return 'Trop près d’une autre plante';
   return '';
 }
-function toLocal(ev){ const r = cv.getBoundingClientRect(); return {x:(ev.clientX-r.left)/r.width*W, y:(ev.clientY-r.top)/r.height*H}; }
+function toLocal(ev){ const r = cv.getBoundingClientRect(); return {x:(ev.clientX - r.left - OX)/scale, y:(ev.clientY - r.top - OY)/scale}; }
 cv.addEventListener('pointerdown', ev => {
   if (!S || S.over || S.paused) return;
   const {x, y} = toLocal(ev);
@@ -516,8 +524,20 @@ cv.addEventListener('pointerdown', ev => {
     return;
   }
   S.sel = S.plants.find(p => Math.hypot(p.x-x, p.y-y) < 20) || null;
+  if (S.sel) openDrawer();
 });
 cv.addEventListener('pointermove', ev => { if (S && S.placing && ev.pointerType === 'mouse') S.ghost = toLocal(ev); });
+
+/* ================= Tiroir des plantes ================= */
+const drawer = $('drawer'), handle = $('handle');
+function openDrawer(){ drawer.classList.add('open'); handle.classList.remove('ping'); layout(); }
+function closeDrawer(){ drawer.classList.remove('open'); layout(); }
+handle.onclick = () => drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+function drawHandle(){
+  const c = handle.querySelector('canvas').getContext('2d');
+  c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 38, 38);
+  drawPlant(c, 'luciole', 19, 22, PLANTS.luciole.base[0], -1, 0);
+}
 
 /* ================= Panneau latéral ================= */
 const shop = $('shop'), icons = [];
@@ -539,7 +559,7 @@ function buildShop(){
       S.sel = null;
       if (S.placing === type){ S.placing = null; S.ghost = null; return; }
       if (S.gold < D.cost) return toast('Pas assez de rosée');
-      S.placing = type; S.ghost = null; toast('Touche l’herbe pour planter', 1.6);
+      S.placing = type; S.ghost = null; closeDrawer(); toast('Touche l’herbe pour planter', 1.8);
     };
     shop.append(b);
   }
@@ -621,22 +641,31 @@ function toast(msg, sec = 2.2){
 /* ================= Écrans ================= */
 const screen = $('screen');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(html){ screen.innerHTML = html; screen.hidden = false; }
+function show(html, full = false){ screen.innerHTML = html; screen.hidden = false; screen.classList.toggle('full', full); }
 function hideScreen(){ curScreen = null; screen.hidden = true; screen.innerHTML = ''; }
 const starTxt = n => IMG['icone-etoile'] ? [0, 1, 2].map(i => `<img class="sico${i < n ? '' : ' off'}" src="assets/img/icone-etoile.png" alt="">`).join('') : '★'.repeat(n) + '☆'.repeat(3-n);
 
 function showMenu(){
   curScreen = showMenu;
   if (S){ S = null; }
-  const done = Object.keys(save.camp).length;
-  show(`<div class="menu">
-    <div class="art"><img src="assets/accueil.jpg" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
-    <div class="mcol">
-      <h1>Jardin Nocturne</h1>
-      <p>Les petites ombres envahissent les jardins. Plante des lumières pour les faire disparaître !</p>
-      <button class="btn go big" data-act="campaign">Campagne <small>${done} / 15 niveaux</small></button>
-      <button class="btn big mint" data-act="survival">Survie <small>objectif : 100 vagues</small></button>
-    </div></div>`);
+  const ff = Array.from({length:18}, (_, k) => {
+    const v = Math.random;
+    return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(v()*100).toFixed(1)}%;--mx:${((v()-.5)*160).toFixed(0)}px;--my:${((v()-.5)*120).toFixed(0)}px;--d:${(6 + v()*8).toFixed(1)}s;--b:${(1.5 + v()*2.5).toFixed(1)}s"></i>`;
+  }).join('');
+  show(`<div class="home">
+    <img class="hbg" src="assets/accueil-hd.jpg" alt="" onerror="this.src='assets/accueil.jpg'">
+    <div class="hshade"></div>
+    ${ff}
+    <div class="hcontent">
+      <h1 class="logo"><span class="l1">Jardin${ic('icone-lune', '', 'moon')}</span><span class="l2">Nocturne</span></h1>
+      <div class="hbtns">
+        <button class="hbtn camp" data-act="campaign">${ic('icone-eclat', '<i></i>')}Campagne</button>
+        <button class="hbtn surv" data-act="survival">${ic('icone-lune', '<i></i>')}Survie</button>
+      </div>
+    </div>
+    ${IMG.lumi ? '<img class="hlumi" src="assets/img/lumi.png" alt="">' : ''}
+    ${canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''}
+  </div>`, true);
 }
 function showCampaign(){
   curScreen = showCampaign;
@@ -749,13 +778,23 @@ screen.addEventListener('click', e => {
 /* ================= Taille et boucle ================= */
 function resize(){
   const r = $('stage').getBoundingClientRect();
-  scale = Math.max(.2, Math.min(r.width/W, r.height/H));
+  CW = Math.max(1, r.width); CH = Math.max(1, r.height);
   dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cv.style.width = W*scale + 'px'; cv.style.height = H*scale + 'px';
-  cv.width = Math.round(W*scale*dpr); cv.height = Math.round(H*scale*dpr);
+  cv.style.width = CW + 'px'; cv.style.height = CH + 'px';
+  cv.width = Math.round(CW*dpr); cv.height = Math.round(CH*dpr);
   dark.width = cv.width; dark.height = cv.height;
-  patGrass = null; patPath = null;
+  layout(true);
 }
+// place la carte dans la place libre (moins le tiroir s'il est ouvert)
+function layout(snap){
+  const dw = S && drawer.classList.contains('open') ? drawer.offsetWidth : 0;
+  const aw = Math.max(200, CW - dw);
+  tScale = Math.max(.2, Math.min(aw/W, CH/H));
+  tOX = (aw - W*tScale)/2; tOY = (CH - H*tScale)/2;
+  if (snap){ scale = tScale; OX = tOX; OY = tOY; }
+}
+// longueur de chemin hors carte, jusqu'au bord de l'écran
+const extLen = () => Math.max(tOX, tOY, 0)/tScale + 30;
 addEventListener('resize', resize);
 new ResizeObserver(resize).observe($('stage'));
 
@@ -764,11 +803,35 @@ function loop(now){
   const raw = Math.min(.05, (now - last)/1000); last = now;
   if (S && MAP){
     if (!S.over && !S.paused && screen.hidden) update(raw*S.speed);
+    const a = Math.min(1, raw*9);
+    scale += (tScale - scale)*a; OX += (tOX - OX)*a; OY += (tOY - OY)*a;
     draw(); ui();
   }
   requestAnimationFrame(loop);
 }
-resize(); loadImages(); showMenu();
+/* ================= Application installable ================= */
+let installEvt = null;
+const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function canInstall(){ return !inFrame && !standalone && (installEvt || isIOS); }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (curScreen === showMenu) showMenu(); });
+addEventListener('appinstalled', () => { installEvt = null; if (curScreen === showMenu) showMenu(); toast('Jardin Nocturne est installé !', 3); });
+ACT.install = async () => {
+  if (installEvt){ installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; showMenu(); return; }
+  const home = screen.querySelector('.home'); if (!home) return;
+  const box = document.createElement('div'); box.className = 'ios-help';
+  box.innerHTML = `<div class="panel"><h2>Installer le jeu</h2>
+    <p class="sub">Dans Safari, touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut), puis <b>« Sur l’écran d’accueil »</b>.</p>
+    <button class="btn go">J’ai compris</button></div>`;
+  box.querySelector('button').onclick = () => box.remove();
+  home.append(box);
+};
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !inFrame){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
