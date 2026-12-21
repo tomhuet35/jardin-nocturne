@@ -2,7 +2,7 @@
    Stratégie : le jeu (pages, scripts) est toujours demandé en ligne d'abord ; la copie
    ne sert que hors connexion. Les images sont servies depuis la copie et rafraîchies
    en arrière-plan. */
-const VERSION = 'jn-v20';
+const VERSION = 'jn-v21';
 const CORE = [
   './', 'index.html', 'js/data.js', 'js/game.js', 'manifest.webmanifest',
   'assets/accueil-hd.jpg', 'assets/img/logo.png', 'assets/icon-192.png', 'assets/icon-512.png',

@@ -941,6 +941,7 @@ function hideScreen(){ curScreen = null; screen.hidden = true; screen.innerHTML 
 const starTxt = n => IMG['icone-etoile'] ? [0, 1, 2].map(i => `<img class="sico${i < n ? '' : ' off'}" src="assets/img/icone-etoile.png" alt="">`).join('') : '★'.repeat(n) + '☆'.repeat(3-n);
 
 function showMenu(){
+  if (pendingUpdate){ pendingUpdate = false; forceUpdate(false); }
   curScreen = showMenu;
   if (S){ S = null; }
   const ff = Array.from({length:16}, () => { const v = Math.random;
@@ -971,7 +972,8 @@ function showSettings(){
     <button class="btn" data-act="replayStory">Revoir l’histoire depuis le début</button>
     ${canInstall() ? '<button class="btn mint" data-act="install">Installer l’appli</button>' : ''}
     <button class="btn danger" data-act="reset" id="resetBtn">Effacer ma progression</button>
-    <p class="sub small">Jardin Nocturne · version 1</p></div>`);
+    <button class="btn" data-act="forceUpdate">Mettre à jour le jeu</button>
+    <p class="sub small">Jardin Nocturne · version ${APP_VERSION}</p></div>`);
 }
 function showStats(){
   curScreen = showStats;
@@ -1249,7 +1251,7 @@ function playLevel(g, l){
   if (l === 0 && !save.seen[g]){ save.seen[g] = 1; persist(); showStory(STORY[`${g}-intro`], go); } else go();
 }
 const ACT = {
-  menu: showMenu, wpick: d => worldMove(+d.i), wgarden: d => worldGarden(+d.g),
+  menu: showMenu, forceUpdate: () => forceUpdate(true), wpick: d => worldMove(+d.i), wgarden: d => worldGarden(+d.g),
   settings: showSettings,
   stats: showStats,
   trophies: showTrophies,
@@ -1333,6 +1335,28 @@ ACT.install = async () => {
   box.querySelector('button').onclick = () => box.remove();
   home.append(box);
 };
+// ——— mise à jour : compare la version de l'appli à celle du site ———
+function forceUpdate(manual){
+  try { persist(); } catch {}
+  if (manual) toast('Mise à jour du jeu…', 2);
+  const clear = 'caches' in window ? caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))) : Promise.resolve();
+  const regs = navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.update().catch(() => {})))) : Promise.resolve();
+  Promise.all([clear, regs]).catch(() => {}).then(() => location.replace(location.pathname + '?maj=' + Date.now()));
+}
+function checkVersion(){
+  if (inFrame || location.protocol !== 'https:') return;
+  fetch('version.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(j => {
+    if (!j || !j.v || j.v === APP_VERSION) return;
+    let tried = ''; try { tried = sessionStorage.getItem('jnMaj') || ''; } catch {}
+    if (tried === j.v) return;                         // déjà essayé pendant cette session : pas de boucle
+    try { sessionStorage.setItem('jnMaj', j.v); } catch {}
+    if (!screen.hidden || !S || S.over) forceUpdate(false);   // à l'écran d'accueil ou entre deux parties
+    else pendingUpdate = true;                          // en pleine partie : on attend le retour au menu
+  }).catch(() => {});
+}
+let pendingUpdate = false;
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
+addEventListener('load', () => setTimeout(checkVersion, 800));
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !inFrame){
   addEventListener('load', () => navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(reg => {
     // vérifie s'il y a une nouvelle version à chaque retour dans l'appli
