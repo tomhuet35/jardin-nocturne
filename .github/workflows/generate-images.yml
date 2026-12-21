@@ -1,0 +1,59 @@
+name: Générer les images
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Noms d'images séparés par des virgules (vide = toutes)"
+        required: false
+        default: ""
+      force:
+        description: "Regénérer même les images déjà présentes"
+        type: boolean
+        default: false
+      quality:
+        description: "Qualité (low, medium, high)"
+        required: false
+        default: "medium"
+      model:
+        description: "Modèle d'image OpenAI"
+        required: false
+        default: "gpt-image-1"
+
+permissions:
+  contents: write
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer sharp (redimensionnement)
+        run: npm install --no-save sharp@0.33.5
+
+      - name: Générer avec OpenAI
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ONLY: ${{ inputs.only }}
+          FORCE: ${{ inputs.force }}
+          QUALITY: ${{ inputs.quality }}
+          IMAGE_MODEL: ${{ inputs.model }}
+        run: node tools/generate-images.mjs
+
+      - name: Enregistrer les images dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/img assets/originals
+          if git diff --cached --quiet; then
+            echo "Aucune nouvelle image."
+          else
+            git commit -m "Images générées par OpenAI"
+            git push
+          fi

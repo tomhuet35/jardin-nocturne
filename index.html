@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Jardin Nocturne</title>
+<meta name="claude:search" content="Jardin Nocturne est un petit jeu de tower defense au style enfantin. Le joueur plante des lucioles, des fleurs-lanternes et des ronces le long d'un chemin pour dissiper de mignonnes ombres qui traversent un jardin la nuit. Il gagne de la rosée pour améliorer ses plantes, sur 10 vagues. Démo jouable sur téléphone, avec des couleurs nocturnes douces.">
+<meta name="theme-color" content="#1b1446">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1b1446;--night2:#2a1f66;--panel:#2f2470;--ink:#fff8e7;--muted:#c9c0ff;--gold:#ffd23f;--pink:#ff8fc7;--mint:#7df0b4;--sky:#8fd8ff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:Fredoka,"Baloo 2","Comic Sans MS",system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{display:flex;flex-direction:column;height:100%;max-width:520px;margin:0 auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+#hud{display:flex;justify-content:space-between;gap:6px;padding:10px 12px 6px}
+.pill{display:flex;align-items:center;gap:6px;background:var(--night2);border:2px solid #4a3c9e;border-radius:999px;padding:4px 12px 4px 6px;font-weight:600;font-size:17px}
+.pill i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:15px}
+#hLives i{background:var(--pink)}#hGold i{background:var(--sky)}#hWave i{background:var(--gold);color:var(--night)}
+</style>
+<div id="hud">
+  <div class="pill" id="hLives"><i>♥</i><b id="lives">25</b></div>
+  <div class="pill" id="hGold"><i>💧</i><b id="gold">260</b></div>
+  <div class="pill" id="hWave"><i>☾</i><b id="wave">0/10</b></div>
+</div>
+
+<style>
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 8px}
+canvas{display:block;touch-action:none;border-radius:22px;box-shadow:0 0 0 4px #3d3090,0 10px 30px rgba(0,0,0,.4)}
+#toast{position:absolute;left:50%;top:12px;transform:translateX(-50%) translateY(-8px);max-width:88%;background:var(--ink);color:var(--night);font-weight:600;font-size:15px;line-height:1.3;text-align:center;padding:9px 16px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div id="wrap"><canvas id="cv"></canvas><div id="toast"></div></div>
+
+<style>
+#panel{padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px}
+.card{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;background:var(--panel);color:var(--ink);border:3px solid #4a3c9e;border-radius:20px;font-size:14px;font-weight:600;transition:transform .1s}
+.card:active{transform:scale(.95)}
+.card canvas{box-shadow:none;border-radius:0;width:44px;height:44px}
+.card .cost{color:var(--sky);font-size:14px}
+.card.active{border-color:var(--gold);background:#43358f}
+.card.poor{opacity:.5}
+#info{background:var(--panel);border:3px solid #4a3c9e;border-radius:20px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+#dyn{display:grid}#dyn>*{grid-area:1/1}
+#info.hidden,#shop.hidden{visibility:hidden;pointer-events:none}
+.ihead{display:flex;align-items:center;gap:8px;font-size:18px}
+.ihead span{color:var(--gold);font-size:15px}
+.ihead button{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:#4a3c9e;color:var(--ink);font-size:18px}
+#iStats{color:var(--muted);font-size:14px;line-height:1.35}
+.btn{flex:1;min-height:48px;border:0;border-radius:18px;font-size:16px;font-weight:600;color:var(--night);background:var(--muted);padding:6px 10px;line-height:1.15;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.btn.up{background:var(--mint)}.btn.sell{background:var(--pink);flex:.55;font-size:14px}
+.btn.go{background:var(--gold);font-size:18px}
+.btn.spd{flex:none;width:70px;background:var(--sky)}
+.btn:disabled{opacity:.45}
+</style>
+<div id="panel">
+  <div id="dyn">
+  <div id="shop" class="row"></div>
+  <div id="info" class="hidden">
+    <div class="ihead"><b id="iName"></b><span id="iLvl"></span><button id="iClose" aria-label="Fermer">✕</button></div>
+    <div id="iStats"></div>
+    <div class="row"><button id="iUp" class="btn up"></button><button id="iUp2" class="btn up"></button><button id="iSell" class="btn sell"></button></div>
+  </div>
+  </div>
+  <div class="row"><button id="waveBtn" class="btn go">▶ Lancer la vague 1</button><button id="speedBtn" class="btn spd">×1</button></div>
+</div>
+</div>
+
+<style>
+#screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 30%,#3a2d8f,#140f38 70%);z-index:10;text-align:center}
+#screen.hidden{display:none}
+.sbox{max-width:360px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sbox h1{margin:0;font-size:46px;line-height:1.05;color:var(--gold);text-shadow:0 4px 0 #6b3fd0}
+.sbox p{margin:0;font-size:17px;line-height:1.45;color:var(--muted)}
+.sbox canvas{width:220px;height:150px}
+.sbox img{width:100%;max-width:360px;border-radius:22px;box-shadow:0 0 0 4px #3d3090}
+.diffs{display:flex;flex-direction:column;gap:10px}
+.sbox .btn{flex:none;width:220px;font-size:21px;min-height:54px}
+.note{font-size:13px!important;opacity:.7}
+</style>
+<div id="screen"><div class="sbox">
+  <img id="sImg" src="assets/accueil.jpg" alt="Le jardin la nuit, avec une luciole, une fleur-lanterne, une ronce et trois petites ombres" onload="document.getElementById('sArt').style.display='none'" onerror="this.remove()">
+  <canvas id="sArt" width="440" height="300"></canvas>
+  <h1 id="sTitle">Jardin Nocturne</h1>
+  <p id="sText">Les petites ombres envahissent le jardin ! Plante des lumières pour les faire disparaître avant qu'elles n'atteignent la maison.</p>
+  <div class="diffs">
+    <button class="btn" data-d="facile" style="background:var(--mint)">Facile</button>
+    <button class="btn go" data-d="normal">Normal</button>
+    <button class="btn" data-d="difficile" style="background:var(--pink)">Difficile</button>
+  </div>
+  <p class="note" id="sNote">Choisis ta difficulté · 10 vagues</p>
+</div></div>
+
+<script>
+{
+const W = 360, H = 560;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const dark = document.createElement('canvas'), dctx = dark.getContext('2d');
+const $ = id => document.getElementById(id);
+let scale = 1, dpr = 1;
+
+/* ---------- Chemin ---------- */
+const PATH = [[-24,62],[296,62],[296,170],[64,170],[64,290],[296,290],[296,410],[112,410],[112,505],[300,505]];
+const SEG = []; let PATH_LEN = 0;
+for (let i = 0; i < PATH.length - 1; i++) {
+  const [x1,y1] = PATH[i], [x2,y2] = PATH[i+1], l = Math.hypot(x2-x1, y2-y1);
+  SEG.push({x1,y1,x2,y2,l,start:PATH_LEN}); PATH_LEN += l;
+}
+const HOUSE = {x:322, y:505};
+function posAt(d){
+  for (const s of SEG) if (d <= s.start + s.l){ const t=(d-s.start)/s.l; return [s.x1+(s.x2-s.x1)*t, s.y1+(s.y2-s.y1)*t]; }
+  const s = SEG[SEG.length-1]; return [s.x2, s.y2];
+}
+function distSeg(px,py,s){
+  const dx=s.x2-s.x1, dy=s.y2-s.y1;
+  let t=((px-s.x1)*dx+(py-s.y1)*dy)/(s.l*s.l); t=Math.max(0,Math.min(1,t));
+  return Math.hypot(px-(s.x1+dx*t), py-(s.y1+dy*t));
+}
+const dist = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+
+/* ---------- Plantes ----------
+   Niveaux 1 et 2 communs, puis au niveau 3 on choisit un pouvoir (a ou b), qui monte au niveau 4. */
+const PLANTS = {
+  luciole: { name:'Luciole', cost:100, glow:42,
+    base:[
+      {name:'Luciole', col:'#ffe066', acc:'#dff0ff', range:95, rate:.7, dmg:1, shots:1},
+      {name:'Luciole Dorée', col:'#ffb347', acc:'#fff2c2', range:105, rate:.5, dmg:2, shots:1, cost:100, desc:'Force 2, tire plus vite'}],
+    a:[
+      {name:'Luciole Étoile', col:'#7fd6ff', acc:'#e6f7ff', range:115, rate:.5, dmg:2, shots:1, chain:2, cost:200, desc:'L’étincelle rebondit sur 2 ombres'},
+      {name:'Comète', col:'#ffffff', acc:'#9fe8ff', range:130, rate:.4, dmg:3, shots:1, chain:4, cost:360, desc:'Rebondit 4 fois, force 3'}],
+    b:[
+      {name:'Luciole de Feu', col:'#ff6b6b', acc:'#ffd0c2', range:105, rate:.32, dmg:2, shots:2, cost:200, desc:'Double tir très rapide'},
+      {name:'Essaim', col:'#ff3d8b', acc:'#ffc2e0', range:115, rate:.2, dmg:2, shots:3, cost:360, desc:'Triple tir en rafale'}]},
+  lanterne: { name:'Fleur-Lanterne', cost:160,
+    base:[
+      {name:'Fleur-Lanterne', col:'#ff7aa8', acc:'#ffc36b', range:80, rate:1.4, dmg:1, max:4},
+      {name:'Fleur Dorée', col:'#ffb347', acc:'#fff0a0', range:94, rate:1.25, dmg:2, max:5, cost:130, desc:'Halo plus grand, force 2'}],
+    a:[
+      {name:'Fleur Soleil', col:'#ffe14d', acc:'#ffffff', range:120, rate:1.2, dmg:2, max:5, cost:220, desc:'Énorme halo qui éclaire loin'},
+      {name:'Aurore', col:'#fff3b0', acc:'#ff9f6b', range:145, rate:1, dmg:3, max:7, cost:390, desc:'Halo géant, force 3'}],
+    b:[
+      {name:'Fleur Lune', col:'#b49cff', acc:'#efe8ff', range:94, rate:1.25, dmg:2, max:6, slow:.4, slowT:1.5, cost:220, desc:'Chaque pulsation ralentit'},
+      {name:'Pleine Lune', col:'#7d5cff', acc:'#ffffff', range:102, rate:1.15, dmg:3, max:7, slow:.5, slowT:1.5, stun:.5, cost:390, desc:'Endort les ombres un instant'}]},
+  ronce: { name:"Ronce d'Aube", cost:120, glow:34,
+    base:[
+      {name:"Ronce d'Aube", col:'#3fae6a', acc:'#7df0b4', range:70, slow:.4},
+      {name:'Ronce Turquoise', col:'#2bb8a8', acc:'#a8f7ea', range:85, slow:.5, cost:90, desc:'Ralentit plus, portée +'}],
+    a:[
+      {name:'Ronce Givrée', col:'#7fc8ff', acc:'#e6f6ff', range:90, slow:.7, cost:190, desc:'Ralentit énormément'},
+      {name:'Glacier', col:'#c8ecff', acc:'#ffffff', range:100, slow:.75, freeze:1, every:4, cost:340, desc:'Gèle les ombres toutes les 4 s'}],
+    b:[
+      {name:'Ronce Épineuse', col:'#c45ab3', acc:'#ffb8ec', range:95, slow:.4, thorn:3, thorns:1, rate:1, cost:190, desc:'Lance des épines (force 3)'},
+      {name:'Ronce Royale', col:'#8a3ccf', acc:'#ffd23f', range:110, slow:.45, thorn:5, thorns:3, rate:.9, cost:340, desc:'3 épines à la fois (force 5)'}]},
+};
+function lv(p){ const D = PLANTS[p.type]; return p.level < 2 ? D.base[p.level] : D[p.branch][p.level-2]; }
+function nextOpts(p){
+  const D = PLANTS[p.type];
+  if (p.level === 0) return [{L:D.base[1]}];
+  if (p.level === 1) return [{L:D.a[0], br:'a'}, {L:D.b[0], br:'b'}];
+  if (p.level === 2) return [{L:D[p.branch][1]}];
+  return [];
+}
+const glowR = p => p.type === 'lanterne' ? lv(p).range : PLANTS[p.type].glow*(1 + p.level*.12);
+const IMGS = {
+  luciole:  {base:['luciole-1','luciole-2'], a:['luciole-etoile','luciole-comete'], b:['luciole-feu','luciole-essaim']},
+  lanterne: {base:['lanterne-1','lanterne-2'], a:['lanterne-soleil','lanterne-aurore'], b:['lanterne-lune','lanterne-pleine-lune']},
+  ronce:    {base:['ronce-1','ronce-2'], a:['ronce-givree','ronce-glacier'], b:['ronce-epineuse','ronce-royale']},
+};
+for (const t in IMGS) for (const k in IMGS[t]) IMGS[t][k].forEach((n, i) => PLANTS[t][k][i].img = n);
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; };
+
+/* ---------- Ombres ---------- */
+const SHADOWS = {
+  brume:   {name:'Brume',   hp:3, speed:40, reward:4,  r:12, eye:'#ffffff', body:'#5b4bb8'},
+  furtive: {name:'Furtive', hp:3, speed:85, reward:5,  r:10, eye:'#8fffe9', body:'#3d7fb8'},
+  nuee:    {name:'Nuée',    hp:1, speed:58, reward:1,  r:7,  eye:'#ffd6f0', body:'#9a4bb8'},
+  voilee:  {name:'Voilée',  hp:7, speed:44, reward:9,  r:13, eye:'#fff3a8', body:'#4b4b7a'},
+  colosse: {name:'Colosse', hp:26, speed:20, reward:30, r:19, eye:'#ffb4b4', body:'#3a2a6a', lives:5},
+};
+
+for (const k in SHADOWS) SHADOWS[k].img = 'ombre-' + k;
+
+/* ---------- Images générées (assets/img) : le jeu garde ses dessins tant qu'elles manquent ---------- */
+const IMG = {};
+let patGrass = null, patPath = null;
+const mkPat = (im, sc) => { const p = ctx.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
+function loadImages(){
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'rosee', 'herbe', 'chemin'];
+  for (const n of names){
+    const im = new Image();
+    im.onload = () => {
+      IMG[n] = im;
+      if (n === 'rosee'){ const i = $('hGold').querySelector('i'); i.style.background = 'none'; i.innerHTML = '<img src="assets/img/rosee.png" alt="" style="width:26px;height:26px">'; }
+      drawShopIcons();
+    };
+    im.src = 'assets/img/' + n + '.png';
+  }
+}
+
+/* ---------- Vagues : [type, nombre, intervalle, départ] ---------- */
+const WAVES = [
+  [['brume',10,.9,0]],
+  [['brume',16,.6,0]],
+  [['brume',12,.65,0],['furtive',8,.9,3]],
+  [['nuee',8,.12,0],['nuee',8,.12,3],['nuee',8,.12,6],['brume',12,.65,1]],
+  [['furtive',12,.6,0],['brume',12,.65,1]],
+  [['brume',14,.6,0],['voilee',6,1.2,2]],
+  [['nuee',8,.12,0],['nuee',8,.12,2.5],['nuee',8,.12,5],['nuee',8,.12,7.5],['furtive',16,.45,1],['voilee',6,1,4]],
+  [['voilee',12,.8,0],['brume',24,.4,1],['colosse',1,1,8]],
+  [['furtive',22,.35,0],['nuee',8,.12,3],['nuee',8,.12,6],['voilee',12,.7,4],['colosse',2,5,6]],
+  [['brume',30,.3,0],['furtive',22,.35,3],['nuee',8,.12,5],['nuee',8,.12,9],['voilee',16,.6,6],['colosse',4,4,4]],
+];
+const HINTS = {
+  0:'Touche une plante en bas, puis touche l’herbe pour la planter !',
+  2:'Touche une plante pour l’améliorer. Au niveau 3, elle choisit un pouvoir !',
+  3:'Les Furtives courent vite : une Ronce d’Aube les ralentit.',
+  4:'Une Nuée arrive ! La Fleur-Lanterne touche plusieurs ombres à la fois.',
+  6:'Les Voilées sont invisibles dans le noir : éclaire le chemin avec une Fleur-Lanterne !',
+  8:'Un Colosse arrive ! Très lent mais très costaud, il vole 5 cœurs.',
+  10:'Dernière vague ! Tiens bon jusqu’au lever du soleil !',
+};
+
+/* ---------- Décor (généré une fois) ---------- */
+let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+const DECOR = [];
+for (let i = 0; i < 120 && DECOR.length < 70; i++) {
+  const x = rnd()*W, y = rnd()*H;
+  if (SEG.some(s => distSeg(x,y,s) < 26)) continue;
+  if (Math.hypot(x-HOUSE.x, y-HOUSE.y) < 34) continue;
+  DECOR.push({x, y, k: rnd() < .55 ? 'grass' : rnd() < .6 ? 'flower' : 'stone', c: ['#ff8fc7','#ffd23f','#8fd8ff','#ffffff'][Math.floor(rnd()*4)], s: .7+rnd()*.6});
+}
+const STARS = Array.from({length:14}, () => ({x:rnd()*W, y:rnd()*H, p:rnd()*6.28, vx:(rnd()-.5)*6, vy:(rnd()-.5)*6}));
+
+/* ---------- État ---------- */
+let S = null;
+const DIFFS = {
+  facile:    {gold:320, lives:30, hp:.75},
+  normal:    {gold:260, lives:25, hp:1},
+  difficile: {gold:220, lives:20, hp:1.3},
+};
+function newGame(diff = 'normal'){
+  const D = DIFFS[diff];
+  S = {diff, gold:D.gold, lives:D.lives, wave:0, state:'build', plants:[], enemies:[], shots:[], fx:[], parts:[], queue:[], waveT:0,
+       placing:null, sel:null, ghost:null, speed:S ? S.speed : 1, time:0, over:false};
+}
+newGame();
+
+/* ---------- Toast ---------- */
+let toastTimer = 0;
+function toast(msg, sec = 2.2){
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), sec*1000);
+}
+
+/* ---------- Logique ---------- */
+function isLit(e){ return S.plants.some(p => p.type === 'lanterne' && dist(p,e) <= lv(p).range); }
+const targetable = e => e.type !== 'voilee' || isLit(e);
+
+function spawn(type){
+  const d = SHADOWS[type], mult = (1 + (S.wave-1)*.2) * DIFFS[S.diff].hp;
+  const hp = Math.max(1, Math.round(d.hp*mult*10)/10);
+  S.enemies.push({type, hp, max:hp, d:0, x:PATH[0][0], y:PATH[0][1], speed:d.speed*(1+(S.wave-1)*.03),
+    reward:d.reward, r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0, seed:Math.random()*6.28, dead:false});
+}
+function damage(e, v){
+  if (e.dead) return;
+  e.hp -= v; e.hit = .12;
+  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; burst(e.x, e.y, 10, ['#fff3a8','#ffd6f0','#c9f7ff']); }
+}
+function burst(x, y, n, cols){
+  for (let i = 0; i < n; i++){
+    const a = Math.random()*6.28, v = 30 + Math.random()*60;
+    S.parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:.6+Math.random()*.4, max:1, c:cols[i%cols.length], s:2+Math.random()*2.5});
+  }
+}
+function startWave(){
+  if (S.state !== 'build' || S.over) return;
+  const def = WAVES[S.wave]; S.wave++; S.state = 'wave'; S.waveT = 0; S.queue = [];
+  for (const [type,count,iv,delay] of def) for (let i = 0; i < count; i++) S.queue.push({t:delay+i*iv, type});
+  S.queue.sort((a,b) => a.t - b.t);
+  if (HINTS[S.wave]) toast(HINTS[S.wave], 4.5);
+}
+
+function update(dt){
+  S.time += dt;
+  if (S.state === 'wave'){
+    S.waveT += dt;
+    while (S.queue.length && S.queue[0].t <= S.waveT) spawn(S.queue.shift().type);
+
+    for (const e of S.enemies){
+      let slow = 0;
+      for (const p of S.plants) if (p.type === 'ronce' && dist(p,e) < lv(p).range + e.r*.5) slow = Math.max(slow, lv(p).slow);
+      if (e.slowT > 0){ e.slowT -= dt; slow = Math.max(slow, e.slowAmt); }
+      let f = 1 - slow;
+      if (e.stun > 0){ e.stun -= dt; f = 0; }
+      e.slow = slow;
+      e.d += e.speed*f*dt;
+      [e.x, e.y] = posAt(e.d);
+      if (e.hit > 0) e.hit -= dt;
+      if (e.d >= PATH_LEN && !e.dead){ e.dead = true; S.lives -= SHADOWS[e.type].lives || 1; burst(HOUSE.x, HOUSE.y, 6, ['#7a6bd8']); }
+    }
+
+    const inRange = (p, r, lit) => S.enemies.filter(e => !e.dead && (!lit || targetable(e)) && dist(p,e) <= r + e.r);
+    const stunFor = (e, t) => { e.stun = Math.max(e.stun, e.type === 'colosse' ? t*.3 : t); };
+    for (const p of S.plants){
+      const L = lv(p);
+      p.cd = Math.max(0, (p.cd||0) - dt);
+      if (p.flash > 0) p.flash -= dt;
+      if (p.type === 'ronce' && L.freeze){
+        p.fcd = (p.fcd ?? L.every) - dt;
+        if (p.fcd <= 0){
+          const ts = inRange(p, L.range);
+          if (ts.length){ ts.forEach(e => stunFor(e, L.freeze)); S.fx.push({x:p.x, y:p.y, r:L.range, t:0, life:.6, c:'#c8ecff'}); p.flash = .3; }
+          p.fcd = L.every;
+        }
+      }
+      if (p.cd > 0) continue;
+      if (p.type === 'luciole'){
+        const ts = inRange(p, L.range, true).sort((a,b) => b.d - a.d);
+        if (ts.length){
+          for (let i = 0; i < L.shots; i++) S.shots.push({x:p.x, y:p.y-8, t:ts[i % ts.length], dmg:L.dmg, chain:L.chain||0, hitSet:[], col:L.col});
+          p.cd = L.rate; p.flash = .12;
+        }
+      } else if (p.type === 'lanterne'){
+        const ts = S.enemies.filter(e => !e.dead && dist(p,e) <= L.range).sort((a,b) => b.d - a.d).slice(0, L.max);
+        if (ts.length){
+          for (const e of ts){
+            damage(e, L.dmg);
+            if (L.slow){ e.slowAmt = Math.max(e.slowT > 0 ? e.slowAmt : 0, L.slow); e.slowT = L.slowT; }
+            if (L.stun) stunFor(e, L.stun);
+          }
+          S.fx.push({x:p.x, y:p.y, r:L.range, t:0, life:.5, c:L.col}); p.cd = L.rate; p.flash = .2;
+        }
+      } else if (p.type === 'ronce' && L.thorn){
+        const ts = inRange(p, L.range, true).sort((a,b) => b.d - a.d);
+        if (ts.length){
+          for (let i = 0; i < Math.min(L.thorns, ts.length); i++) S.shots.push({x:p.x, y:p.y-4, t:ts[i], dmg:L.thorn, chain:0, hitSet:[], col:L.acc, thorn:true});
+          p.cd = L.rate; p.flash = .12;
+        }
+      }
+    }
+  }
+
+  for (const s of S.shots){
+    const t = s.t; if (t.dead){ s.done = true; continue; }
+    const dx = t.x - s.x, dy = t.y - s.y, dd = Math.hypot(dx,dy), step = 340*dt;
+    if (dd <= step + t.r*.5){
+      damage(t, s.dmg); s.done = true;
+      if (s.chain > 0){
+        const hs = [...s.hitSet, t];
+        const nx = S.enemies.filter(e => !e.dead && !hs.includes(e) && targetable(e) && dist(e,t) < 90).sort((a,b) => dist(a,t) - dist(b,t))[0];
+        if (nx) S.shots.push({x:t.x, y:t.y, t:nx, dmg:s.dmg, chain:s.chain-1, hitSet:hs, col:s.col});
+      }
+    } else { s.x += dx/dd*step; s.y += dy/dd*step; }
+  }
+  S.shots = S.shots.filter(s => !s.done);
+  S.enemies = S.enemies.filter(e => !e.dead);
+  for (const f of S.fx) f.t += dt;
+  S.fx = S.fx.filter(f => f.t < f.life);
+  for (const q of S.parts){ q.x += q.vx*dt; q.y += q.vy*dt; q.vx *= .94; q.vy = q.vy*.94 - 12*dt; q.life -= dt; }
+  S.parts = S.parts.filter(q => q.life > 0);
+  for (const m of STARS){ m.x += (m.vx + Math.sin(S.time+m.p)*4)*dt; m.y += (m.vy + Math.cos(S.time*.8+m.p)*4)*dt; if (m.x<0) m.x+=W; if (m.x>W) m.x-=W; if (m.y<0) m.y+=H; if (m.y>H) m.y-=H; }
+
+  if (S.state === 'wave' && !S.queue.length && !S.enemies.length && !S.over){
+    const bonus = 35 + S.wave*6; S.gold += bonus; S.state = 'build'; S.shots = [];
+    if (S.wave >= WAVES.length) return endGame(true);
+    toast(`Vague ${S.wave} repoussée ! +${bonus} 💧`);
+    saveHot();
+  }
+  if (S.lives <= 0 && !S.over) endGame(false);
+}
+
+/* ---------- Dessin ---------- */
+function strokePath(c){ c.beginPath(); PATH.forEach(([x,y],i) => i ? c.lineTo(x,y) : c.moveTo(x,y)); c.stroke(); }
+
+function drawPlant(c, type, x, y, L, level, t, alpha = 1, flash = 0){
+  c.save(); c.globalAlpha = alpha; c.translate(x, y);
+  const bob = Math.sin(t*2.4 + x)*1.5, col = L.col, acc = L.acc;
+  c.fillStyle = '#3c6b3a'; c.beginPath(); c.ellipse(0, 10, 15, 6, 0, 0, 7); c.fill();
+  const spr = L.img && IMG[L.img];
+  if (spr){
+    const sz = level < 0 ? 40 : 50 + level*3;
+    if (flash > 0){ c.fillStyle = hexA(col, Math.min(.6, flash*3)); c.beginPath(); c.arc(0, -6, sz*.45, 0, 7); c.fill(); }
+    c.drawImage(spr, -sz/2, -sz/2 - 6 + bob*.6, sz, sz);
+  } else if (type === 'luciole'){
+    c.translate(0, -4 + bob);
+    c.fillStyle = hexA(col, .28 + flash*3); c.beginPath(); c.arc(0, 0, 17 + level*1.5 + Math.sin(t*5)*2, 0, 7); c.fill();
+    c.fillStyle = hexA(acc, .9);
+    c.beginPath(); c.ellipse(-9, -7, 7, 4.5, -.5, 0, 7); c.fill();
+    c.beginPath(); c.ellipse(9, -7, 7, 4.5, .5, 0, 7); c.fill();
+    if (level >= 2){ c.beginPath(); c.ellipse(-8, -1, 5, 3, -.2, 0, 7); c.fill(); c.beginPath(); c.ellipse(8, -1, 5, 3, .2, 0, 7); c.fill(); }
+    c.fillStyle = col; c.beginPath(); c.arc(0, 0, 10, 0, 7); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(-3, -3, 4, 0, 7); c.fill();
+    c.strokeStyle = '#4a3a20'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-3,-9); c.quadraticCurveTo(-6,-16,-9,-15); c.moveTo(3,-9); c.quadraticCurveTo(6,-16,9,-15); c.stroke();
+    face(c, 0, 1, 1);
+  } else if (type === 'lanterne'){
+    c.strokeStyle = '#5fcf7a'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(0, 9); c.quadraticCurveTo(-3, 0, 0, -6); c.stroke();
+    c.fillStyle = '#5fcf7a'; c.beginPath(); c.ellipse(-7, 4, 6, 3, -.6, 0, 7); c.fill(); c.beginPath(); c.ellipse(7, 3, 6, 3, .6, 0, 7); c.fill();
+    c.translate(0, -12 + bob*.5);
+    c.fillStyle = hexA(col, .3 + flash*2); c.beginPath(); c.arc(0, 0, 18 + level*1.5, 0, 7); c.fill();
+    const n = level >= 2 ? 8 : 5;
+    c.fillStyle = col;
+    for (let i = 0; i < n; i++){ const a = i/n*6.28 - 1.57 + (level >= 2 ? t*.4 : 0); c.beginPath(); c.ellipse(Math.cos(a)*8.5, Math.sin(a)*8.5, 6.5, 4.5, a, 0, 7); c.fill(); }
+    c.fillStyle = acc; c.beginPath(); c.arc(0, 0, 8.5, 0, 7); c.fill();
+    face(c, 0, 1, .9);
+  } else {
+    c.translate(0, -2);
+    const n = level >= 2 ? 10 : 8, len = 16 + level*1.5;
+    for (let i = 0; i < n; i++){
+      const a = i/n*6.28 + Math.sin(t)*.05;
+      c.fillStyle = col; c.beginPath(); c.moveTo(Math.cos(a-.33)*9, Math.sin(a-.33)*9); c.lineTo(Math.cos(a)*len, Math.sin(a)*len); c.lineTo(Math.cos(a+.33)*9, Math.sin(a+.33)*9); c.fill();
+      c.fillStyle = acc; c.beginPath(); c.arc(Math.cos(a)*(len-.5), Math.sin(a)*(len-.5), 1.8, 0, 7); c.fill();
+    }
+    c.fillStyle = acc; c.beginPath(); c.arc(0, 0, 10, 0, 7); c.fill();
+    face(c, 0, 1, 1);
+  }
+  c.restore();
+  if (level >= 2){
+    c.save(); c.globalAlpha = alpha; c.fillStyle = acc;
+    for (let i = 0; i < 3; i++){ const a = t*1.6 + i*2.09; star(c, x + Math.cos(a)*20, y - 4 + Math.sin(a)*12, 2.6); }
+    c.restore();
+  }
+  if (level >= 3 && !(L.img && IMG[L.img])){
+    c.save(); c.globalAlpha = alpha; c.fillStyle = '#ffd23f'; c.translate(x, y - 30 + bob);
+    c.beginPath(); c.moveTo(-8, 4); c.lineTo(-8, -3); c.lineTo(-4, 1); c.lineTo(0, -5); c.lineTo(4, 1); c.lineTo(8, -3); c.lineTo(8, 4); c.closePath(); c.fill();
+    c.restore();
+  }
+  if (level >= 0){
+    c.save(); c.globalAlpha = alpha; c.fillStyle = '#ffd23f';
+    for (let i = 0; i <= level; i++) star(c, x - level*5.5 + i*11, y + 19, 4);
+    c.restore();
+  }
+}
+function face(c, x, y, s){
+  c.fillStyle = '#2a1f4a';
+  c.beginPath(); c.arc(x-3.5*s, y-1*s, 1.7*s, 0, 7); c.arc(x+3.5*s, y-1*s, 1.7*s, 0, 7); c.fill();
+  c.strokeStyle = '#2a1f4a'; c.lineWidth = 1.3*s; c.beginPath(); c.arc(x, y+1.5*s, 2.6*s, .25, 2.9); c.stroke();
+  c.fillStyle = 'rgba(255,120,160,.55)'; c.beginPath(); c.arc(x-6.5*s, y+2*s, 1.8*s, 0, 7); c.arc(x+6.5*s, y+2*s, 1.8*s, 0, 7); c.fill();
+}
+function star(c, x, y, r){
+  c.beginPath();
+  for (let i = 0; i < 10; i++){ const a = i/10*6.28 - 1.57, rr = i%2 ? r*.45 : r; c.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); }
+  c.fill();
+}
+function drawGhost(c, e, t){
+  const d = SHADOWS[e.type], ratio = Math.max(0, e.hp/e.max);
+  let a = .55 + .45*ratio;
+  if (e.type === 'furtive') a *= .8;
+  if (e.type === 'voilee' && !isLit(e)) a = .12;
+  const r = e.r*(.75 + .25*ratio), wob = Math.sin(t*6 + e.seed);
+  c.save(); c.globalAlpha = a; c.translate(e.x, e.y + wob*1.5);
+  // halo doux
+  c.fillStyle = 'rgba(190,160,255,.22)'; c.beginPath(); c.arc(0, 0, r+5, 0, 7); c.fill();
+  const spr = IMG[d.img];
+  if (spr){
+    const sz = r*3.2;
+    c.drawImage(spr, -sz/2, -sz/2, sz, sz);
+    const tint = e.hit > 0 ? 'rgba(255,255,255,.5)' : e.stun > 0 ? 'rgba(160,220,255,.5)' : e.slowT > 0 ? 'rgba(150,110,255,.35)' : '';
+    if (tint){ c.fillStyle = tint; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); }
+  } else {
+  // petite boule de brume avec une queue qui ondule
+  c.fillStyle = e.hit > 0 ? '#ffffff' : e.stun > 0 ? '#9fd8ff' : e.slowT > 0 ? '#8a6fe0' : d.body;
+  c.beginPath();
+  c.moveTo(-r*.55, r*.75);
+  c.bezierCurveTo(-r*1.2, r*1.1 + wob*2, -r*1.9, r*.9, -r*2.1, r*.2 + wob*2);
+  c.bezierCurveTo(-r*1.5, r*.55, -r*1.1, r*.2, -r*.9, -r*.1);
+  c.fill();
+  c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.arc(r*.3, -r*.45, r*.3, 0, 7); c.fill();
+  c.fillStyle = '#1b1446'; c.beginPath(); c.ellipse(0, r*.42, r*.13, r*.16, 0, 0, 7); c.fill();
+  // gros yeux
+  c.fillStyle = d.eye;
+  c.beginPath(); c.ellipse(-r*.35, -r*.2, r*.24, r*.3, 0, 0, 7); c.ellipse(r*.35, -r*.2, r*.24, r*.3, 0, 0, 7); c.fill();
+  c.fillStyle = '#1b1446';
+  c.beginPath(); c.arc(-r*.3, -r*.12, r*.12, 0, 7); c.arc(r*.4, -r*.12, r*.12, 0, 7); c.fill();
+  if (e.type === 'furtive'){ c.strokeStyle = 'rgba(143,255,233,.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-r-4, -2); c.lineTo(-r-12, -2); c.moveTo(-r-4, 4); c.lineTo(-r-9, 4); c.stroke(); }
+  }
+  c.restore();
+  if (e.hp < e.max && a > .2){
+    c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(e.x-10, e.y-e.r-9, 20, 3.5);
+    c.fillStyle = '#ffd23f'; c.fillRect(e.x-10, e.y-e.r-9, 20*ratio, 3.5);
+  }
+}
+function drawHouse(c, t){
+  const {x, y} = HOUSE;
+  if (IMG.maison){ c.drawImage(IMG.maison, x-30, y-38, 60, 60); return; }
+  c.save(); c.translate(x, y);
+  c.fillStyle = 'rgba(255,210,120,.18)'; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill();
+  c.fillStyle = '#ffb46b'; c.fillRect(-15, -8, 30, 24);
+  c.fillStyle = '#e8577a'; c.beginPath(); c.moveTo(-20, -6); c.lineTo(0, -24); c.lineTo(20, -6); c.fill();
+  c.fillStyle = '#ffe9a0'; c.fillRect(-9, -2, 8, 8);
+  c.fillStyle = '#7a4a3a'; c.fillRect(3, 2, 8, 14);
+  c.restore();
+}
+
+function draw(){
+  const k = scale*dpr, t = S.time;
+  ctx.setTransform(k,0,0,k,0,0);
+  // herbe de nuit
+  const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1f5a52'); g.addColorStop(1,'#1a4a5c');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  if (IMG.herbe){ patGrass ||= mkPat(IMG.herbe, .3); ctx.fillStyle = patGrass; ctx.fillRect(0,0,W,H); }
+  if (!IMG.herbe) for (const d of DECOR){
+    if (d.k === 'grass'){ ctx.strokeStyle = '#2f7a62'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(d.x-3*d.s, d.y); ctx.lineTo(d.x-4*d.s, d.y-6*d.s); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x, d.y-8*d.s); ctx.moveTo(d.x+3*d.s, d.y); ctx.lineTo(d.x+4*d.s, d.y-6*d.s); ctx.stroke(); }
+    else if (d.k === 'flower'){ ctx.fillStyle = d.c; for (let i=0;i<5;i++){ const a=i/5*6.28; ctx.beginPath(); ctx.arc(d.x+Math.cos(a)*2.6*d.s, d.y+Math.sin(a)*2.6*d.s, 2*d.s, 0, 7); ctx.fill(); } ctx.fillStyle='#ffd23f'; ctx.beginPath(); ctx.arc(d.x,d.y,1.6*d.s,0,7); ctx.fill(); }
+    else { ctx.fillStyle = '#4f6f80'; ctx.beginPath(); ctx.ellipse(d.x, d.y, 5*d.s, 3.5*d.s, 0, 0, 7); ctx.fill(); }
+  }
+  // chemin de terre
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#6b4f7a'; ctx.lineWidth = 38; strokePath(ctx);
+  ctx.strokeStyle = IMG.chemin ? (patPath ||= mkPat(IMG.chemin, .2)) : '#9a7aa8'; ctx.lineWidth = 30; strokePath(ctx);
+  ctx.setLineDash([3,14]); ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 4; strokePath(ctx); ctx.setLineDash([]);
+  drawHouse(ctx, t);
+
+  // nuit : on "perce" l'obscurité avec la lumière des plantes
+  dctx.setTransform(1,0,0,1,0,0); dctx.clearRect(0,0,dark.width,dark.height);
+  dctx.setTransform(k,0,0,k,0,0);
+  dctx.globalCompositeOperation = 'source-over'; dctx.fillStyle = 'rgba(14,8,48,.62)'; dctx.fillRect(0,0,W,H);
+  dctx.globalCompositeOperation = 'destination-out';
+  const hole = (x, y, r, mid, a) => { const gr = dctx.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(mid,'rgba(0,0,0,'+a+')'); gr.addColorStop(1,'rgba(0,0,0,0)'); dctx.fillStyle = gr; dctx.beginPath(); dctx.arc(x,y,r,0,7); dctx.fill(); };
+  for (const p of S.plants) p.type === 'lanterne' ? hole(p.x, p.y, glowR(p), .8, .95) : hole(p.x, p.y, glowR(p), .4, .6);
+  for (const s of S.shots) hole(s.x, s.y, 16, .3, .6);
+  for (const m of STARS) hole(m.x, m.y, 12, .3, .4);
+  hole(HOUSE.x, HOUSE.y, 40, .5, .8);
+  dctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(dark, 0, 0, W, H);
+
+  // halo chaud + bord du halo des lanternes
+  for (const p of S.plants) if (p.type === 'lanterne'){
+    const r = lv(p).range;
+    ctx.globalCompositeOperation = 'lighter';
+    const gr = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r); gr.addColorStop(0,hexA(lv(p).col,.16)); gr.addColorStop(1,hexA(lv(p).col,0));
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x,p.y,r,0,7); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.setLineDash([4,8]); ctx.strokeStyle = hexA(lv(p).col,.35); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x,p.y,r,0,7); ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  for (const e of S.enemies) drawGhost(ctx, e, t);
+  for (const p of S.plants) drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, 1, p.flash > 0 ? p.flash : 0);
+
+  ctx.globalCompositeOperation = 'lighter';
+  for (const s of S.shots){ ctx.fillStyle = hexA(s.col,.5); ctx.beginPath(); ctx.arc(s.x,s.y,s.thorn?5:6,0,7); ctx.fill(); ctx.fillStyle = s.thorn ? s.col : '#fffbe0'; s.thorn ? star(ctx, s.x, s.y, 4) : (ctx.beginPath(), ctx.arc(s.x,s.y,2.8,0,7), ctx.fill()); }
+  for (const f of S.fx){ const q = f.t/f.life; ctx.strokeStyle = hexA(f.c, .6*(1-q)); ctx.lineWidth = 5*(1-q)+1; ctx.beginPath(); ctx.arc(f.x,f.y,f.r*(.3+.7*q),0,7); ctx.stroke(); }
+  for (const q of S.parts){ ctx.globalAlpha = Math.max(0, q.life); ctx.fillStyle = q.c; star(ctx, q.x, q.y, q.s); }
+  ctx.globalAlpha = 1;
+  for (const m of STARS){ ctx.fillStyle = `rgba(255,240,150,${.35+.35*Math.sin(t*3+m.p)})`; ctx.beginPath(); ctx.arc(m.x,m.y,1.8,0,7); ctx.fill(); }
+  ctx.globalCompositeOperation = 'source-over';
+
+  // sélection / aperçu
+  if (S.sel){ const r = S.sel.type === 'lanterne' ? 0 : lv(S.sel).range; if (r){ ctx.setLineDash([6,6]); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.sel.x,S.sel.y,r,0,7); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, 21, 0, 7); ctx.stroke(); }
+  if (S.placing && S.ghost){
+    const ok = !invalid(S.ghost.x, S.ghost.y), r = PLANTS[S.placing].base[0].range;
+    ctx.fillStyle = ok ? 'rgba(125,240,180,.15)' : 'rgba(255,100,120,.18)'; ctx.strokeStyle = ok ? 'rgba(125,240,180,.8)' : 'rgba(255,100,120,.8)';
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x,S.ghost.y,r,0,7); ctx.fill(); ctx.stroke();
+    drawPlant(ctx, S.placing, S.ghost.x, S.ghost.y, PLANTS[S.placing].base[0], -1, t, .6);
+  }
+}
+
+/* ---------- Entrées ---------- */
+function invalid(x, y){
+  if (x < 16 || x > W-16 || y < 16 || y > H-16) return 'Trop près du bord';
+  if (SEG.some(s => distSeg(x,y,s) < 27)) return 'On ne peut pas planter sur le chemin';
+  if (Math.hypot(x-HOUSE.x, y-HOUSE.y) < 30) return 'C’est la maison !';
+  if (S.plants.some(p => Math.hypot(p.x-x, p.y-y) < 28)) return 'Trop près d’une autre plante';
+  return '';
+}
+function toLocal(ev){ const r = cv.getBoundingClientRect(); return {x:(ev.clientX-r.left)/r.width*W, y:(ev.clientY-r.top)/r.height*H}; }
+cv.addEventListener('pointerdown', ev => {
+  if (S.over) return;
+  const {x, y} = toLocal(ev);
+  if (S.placing){
+    const D = PLANTS[S.placing], why = invalid(x, y);
+    S.ghost = {x, y};
+    if (why) return toast(why);
+    if (S.gold < D.cost) return toast('Pas assez de rosée 💧');
+    S.gold -= D.cost;
+    S.plants.push({type:S.placing, x, y, level:0, branch:null, cd:0, spent:D.cost, flash:0});
+    burst(x, y, 8, ['#7df0b4','#ffd23f','#ffffff']);
+    S.placing = null; S.ghost = null; S.sel = null; saveHot();
+    return;
+  }
+  S.sel = S.plants.find(p => Math.hypot(p.x-x, p.y-y) < 20) || null;
+});
+cv.addEventListener('pointermove', ev => { if (S.placing && ev.pointerType === 'mouse') S.ghost = toLocal(ev); });
+
+/* ---------- Interface ---------- */
+const shop = $('shop'), icons = [];
+function drawShopIcons(){
+  for (const ic of icons){ const c = ic.getContext('2d'); c.setTransform(2,0,0,2,0,0); c.clearRect(0,0,44,44); drawPlant(c, ic.dataset.type, 22, 26, PLANTS[ic.dataset.type].base[0], -1, 0); }
+}
+for (const type of Object.keys(PLANTS)){
+  const b = document.createElement('button'); b.className = 'card'; b.dataset.type = type;
+  const ic = document.createElement('canvas'); ic.width = 88; ic.height = 88;
+  ic.dataset.type = type; icons.push(ic);
+  const n = document.createElement('span'); n.textContent = PLANTS[type].name;
+  const p = document.createElement('span'); p.className = 'cost'; p.textContent = PLANTS[type].cost + ' 💧';
+  b.append(ic, n, p);
+  b.onclick = () => {
+    if (S.over) return;
+    S.sel = null;
+    if (S.placing === type){ S.placing = null; S.ghost = null; return; }
+    if (S.gold < PLANTS[type].cost) return toast('Pas assez de rosée 💧');
+    S.placing = type; S.ghost = null; toast('Touche l’herbe pour planter', 1.6);
+  };
+  shop.append(b);
+}
+$('iClose').onclick = () => { S.sel = null; };
+function upgrade(i){
+  const p = S.sel; if (!p) return;
+  const o = nextOpts(p)[i]; if (!o) return;
+  if (S.gold < o.L.cost) return toast('Pas assez de rosée 💧');
+  S.gold -= o.L.cost; p.spent += o.L.cost; p.level++;
+  if (o.br) p.branch = o.br;
+  burst(p.x, p.y, 16, [o.L.col, o.L.acc, '#ffd23f']); toast(o.L.name + ' !', 1.5); saveHot();
+}
+$('iUp').onclick = () => upgrade(0);
+$('iUp2').onclick = () => upgrade(1);
+$('iSell').onclick = () => {
+  const p = S.sel; if (!p) return;
+  S.gold += Math.floor(p.spent*.7); S.plants = S.plants.filter(q => q !== p); S.sel = null; saveHot();
+};
+$('waveBtn').onclick = startWave;
+$('speedBtn').onclick = () => { S.speed = S.speed === 1 ? 2 : 1; };
+
+const cache = {};
+function setText(id, v){ if (cache[id] !== v){ cache[id] = v; $(id).textContent = v; } }
+function ui(){
+  setText('lives', String(Math.max(0, S.lives)));
+  setText('gold', String(Math.floor(S.gold)));
+  setText('wave', `${S.wave}/${WAVES.length}`);
+  setText('speedBtn', '×' + S.speed);
+  setText('waveBtn', S.state === 'wave' ? `Vague ${S.wave} en cours…` : `▶ Lancer la vague ${S.wave+1}`);
+  $('waveBtn').disabled = S.state === 'wave' || S.over;
+  for (const b of shop.children){
+    b.classList.toggle('active', S.placing === b.dataset.type);
+    b.classList.toggle('poor', S.gold < PLANTS[b.dataset.type].cost);
+  }
+  const p = S.sel;
+  shop.classList.toggle('hidden', !!p); $('info').classList.toggle('hidden', !p);
+  if (!p) return;
+  const L = lv(p), opts = nextOpts(p);
+  setText('iName', L.name); setText('iLvl', '★'.repeat(p.level+1));
+  setText('iStats', p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/L.rate).toFixed(1)} tirs/s${L.shots>1?' · '+L.shots+' étincelles':''}${L.chain?' · rebondit '+L.chain+' fois':''}`
+    : p.type === 'lanterne' ? `Halo ${L.range} · Force ${L.dmg} sur ${L.max} ombres${L.slow?' · ralentit':''}${L.stun?' · endort':''} · révèle les Voilées`
+    : `Portée ${L.range} · Ralentit de ${Math.round(L.slow*100)} %${L.thorn?' · '+L.thorns+' épine(s) force '+L.thorn:''}${L.freeze?' · gèle toutes les '+L.every+' s':''}`);
+  ['iUp','iUp2'].forEach((id, i) => {
+    const b = $(id), o = opts[i];
+    if (!o){ b.style.display = i ? 'none' : ''; if (!i){ if (cache[id] !== 'max'){ cache[id] = 'max'; b.textContent = 'Niveau max ♛'; b.style.background = ''; b.style.color = ''; } b.disabled = true; } return; }
+    b.style.display = '';
+    const h = `${o.L.name} · ${o.L.cost} 💧<small>${o.L.desc}</small>`;
+    if (cache[id] !== h){
+      cache[id] = h; b.innerHTML = h; b.style.background = o.L.col;
+      const n = parseInt(o.L.col.slice(1), 16), lum = (.3*(n>>16) + .59*(n>>8&255) + .11*(n&255))/255;
+      b.style.color = lum < .55 ? '#ffffff' : '';
+    }
+    b.disabled = S.gold < o.L.cost;
+  });
+  setText('iSell', `Vendre +${Math.floor(p.spent*.7)}`);
+}
+
+/* ---------- Écrans ---------- */
+function drawArt(){
+  const c = $('sArt').getContext('2d'); c.clearRect(0,0,440,300);
+  c.save(); c.scale(2,2);
+  const fake = (type, x, y) => ({type, x, y, hp:1, max:1, r:SHADOWS[type].r*1.6, hit:0, seed:x});
+  drawPlant(c, 'lanterne', 110, 90, PLANTS.lanterne.b[1], 3, 0);
+  drawPlant(c, 'luciole', 60, 105, PLANTS.luciole.a[0], 2, 0);
+  drawPlant(c, 'ronce', 160, 108, PLANTS.ronce.base[1], 1, 0);
+  const saved = S.plants; S.plants = [];
+  drawGhost(c, fake('brume', 40, 35), 0); drawGhost(c, fake('nuee', 185, 30), 1); drawGhost(c, fake('furtive', 150, 45), 2);
+  S.plants = saved; c.restore();
+}
+function showScreen(title, text, note){
+  setText('sTitle', title); setText('sText', text); setText('sNote', note);
+  $('screen').classList.remove('hidden');
+}
+function endGame(win){
+  S.over = true; S.state = 'build';
+  showScreen(win ? 'Le soleil se lève !' : 'Oh non…',
+    win ? 'Bravo ! Toutes les petites ombres ont disparu et le jardin est sauvé.' : `Les ombres sont entrées dans la maison à la vague ${S.wave}. Essaie de placer tes plantes autrement !`,
+    win ? `Il te restait ${S.lives} cœurs` : 'Astuce : les Fleurs-Lanternes révèlent les Voilées');
+  saveHot(true);
+}
+document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+  newGame(b.dataset.d);
+  $('screen').classList.add('hidden');
+  toast(HINTS[0], 4);
+});
+
+/* ---------- Taille ---------- */
+function resize(){
+  const r = $('wrap').getBoundingClientRect();
+  scale = Math.max(.3, Math.min((r.width-16)/W, (r.height-8)/H));
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.style.width = W*scale + 'px'; cv.style.height = H*scale + 'px';
+  cv.width = Math.round(W*scale*dpr); cv.height = Math.round(H*scale*dpr);
+  dark.width = cv.width; dark.height = cv.height;
+}
+addEventListener('resize', resize);
+const wrapObs = new ResizeObserver(() => resize()); wrapObs.observe($('wrap'));
+
+/* ---------- Sauvegarde entre deux versions de la page ---------- */
+function saveHot(clear){
+  const h = window.claude?.hot; if (!h) return;
+  try { h.snapshot(() => clear || S.over ? {} : {diff:S.diff, gold:S.gold, lives:S.lives, wave:S.wave, speed:S.speed,
+    plants:S.plants.map(p => ({type:p.type, x:p.x, y:p.y, level:p.level, branch:p.branch, spent:p.spent}))}); } catch(e){}
+}
+function start(data){
+  if (data && data.plants){
+    Object.assign(S, {diff:DIFFS[data.diff] ? data.diff : 'normal', gold:data.gold, lives:data.lives, wave:data.wave, speed:data.speed||1,
+      plants:data.plants.filter(p => p.level < 2 || p.branch).map(p => ({...p, cd:0, flash:0}))});
+    $('screen').classList.add('hidden');
+  }
+  resize(); drawArt(); drawShopIcons(); loadImages();
+  let last = performance.now();
+  function loop(now){
+    const raw = Math.min(.05, (now-last)/1000); last = now;
+    const dt = raw*S.speed;
+    if (!S.over && $('screen').classList.contains('hidden')) update(dt);
+    else S.time += raw;
+    draw(); ui();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

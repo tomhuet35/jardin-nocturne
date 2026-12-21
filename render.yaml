@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: jardin-nocturne
+    runtime: static
+    buildCommand: echo "Pas de build"
+    staticPublishPath: .
