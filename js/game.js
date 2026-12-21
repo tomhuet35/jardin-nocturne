@@ -73,8 +73,8 @@ const dist = (a, b) => Math.hypot(a.x-b.x, a.y-b.y);
 /* ================= Images générées ================= */
 const IMG = {};
 const DECO_IMG = {tunnel:'deco-tunnel', colline:'deco-colline', arbre:'deco-arbre', pommier:'deco-pommier', sapin:'deco-sapin-givre',
-  arbreLune:'deco-arbre-lune', buisson:'deco-buisson', rocher:'deco-rocher', flaque:'deco-flaque', mare:'deco-mare'};
-const BLOCKERS = ['arbre', 'pommier', 'sapin', 'arbreLune', 'buisson', 'rocher', 'flaque'];
+  arbreLune:'deco-arbre-lune', buisson:'deco-buisson', rocher:'deco-rocher', flaque:'deco-flaque', mare:'deco-mare', lampe:'deco-lampe', champi:'deco-champignon'};
+const BLOCKERS = ['arbre', 'pommier', 'sapin', 'arbreLune', 'buisson', 'rocher', 'flaque', 'lampe', 'champi'];
 let patGrass = null, patPath = null;
 const mkPat = (im, sc, c = ctx) => { const p = c.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
 function loadImages(){
@@ -455,8 +455,10 @@ function drawGround(c){
   }
   for (const d of MAP.G.deco || []) if (d.k === 'colline' || d.k === 'flaque') drawDeco(c, d);
   c.lineCap = 'round'; c.lineJoin = 'round';
-  c.strokeStyle = G.path[0]; c.lineWidth = 38; strokePath(c);
-  c.strokeStyle = G.path[1]; c.lineWidth = 30; strokePath(c);
+  c.strokeStyle = 'rgba(8,24,16,.85)'; c.lineWidth = 50; strokePath(c);
+  c.strokeStyle = '#2f6b3f'; c.lineWidth = 43; strokePath(c);
+  c.strokeStyle = G.path[0]; c.lineWidth = 36; strokePath(c);
+  c.strokeStyle = G.path[1]; c.lineWidth = 32; strokePath(c);
   const ch = IMG['chemin-' + (MAP.g + 1)] || IMG.chemin;
   if (ch){ const pat = c === ctx ? (patPath ||= mkPat(ch, .2)) : mkPat(ch, .2, c); c.globalAlpha = .7; c.strokeStyle = pat; strokePath(c); c.globalAlpha = 1; }
   else { c.setLineDash([3, 14]); c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 4; strokePath(c); c.setLineDash([]); }
@@ -487,6 +489,8 @@ function drawDeco(c, d){
   if (d.k === 'colline'){ const gr = c.createRadialGradient(-s*.1, -s*.15, 2, 0, 0, s*.5); gr.addColorStop(0, '#5fbf7a'); gr.addColorStop(1, '#2a6b4a'); c.fillStyle = gr; c.beginPath(); c.ellipse(0, 0, s*.5, s*.38, 0, 0, 7); c.fill(); }
   else if (d.k === 'flaque'){ c.fillStyle = 'rgba(80,150,220,.7)'; c.beginPath(); c.ellipse(0, 0, s*.45, s*.28, 0, 0, 7); c.fill(); }
   else if (d.k === 'tunnel'){ c.fillStyle = '#5a5480'; c.fillRect(-s*.42, -26, s*.84, 52); c.fillStyle = '#3f8a55'; c.fillRect(-s*.42, -30, s*.84, 14); }
+  else if (d.k === 'lampe'){ c.fillStyle = '#6a4a2a'; c.fillRect(-3, -s*.35, 6, s*.6); c.fillStyle = '#ffd27a'; c.beginPath(); c.arc(0, -s*.38, 8, 0, 7); c.fill(); }
+  else if (d.k === 'champi'){ c.fillStyle = '#ff8fd6'; c.beginPath(); c.arc(0, -4, s*.3, Math.PI, 0); c.fill(); c.fillStyle = '#f4e6ff'; c.fillRect(-3, -4, 6, 10); }
   else if (d.k === 'rocher'){ c.fillStyle = '#7a7898'; c.beginPath(); c.arc(-s*.12, 0, s*.25, 0, 7); c.arc(s*.15, s*.05, s*.2, 0, 7); c.fill(); }
   else { c.fillStyle = d.k === 'sapin' ? '#7fc8ff' : d.k === 'arbreLune' ? '#9a7ad8' : '#2f7a4a'; c.beginPath(); c.arc(0, -s*.1, s*.42, 0, 7); c.fill(); }
   c.restore();
@@ -510,9 +514,20 @@ function draw(){
   for (const s of S.shots) hole(s.x, s.y, 16, .3, .6);
   for (const m of MAP.motes) hole(m.x, m.y, 12, .3, .4);
   hole(MAP.house.x, MAP.house.y, 44, .5, .8);
+  for (const d of MAP.G.deco || []){
+    if (d.k === 'lampe') hole(d.x, d.y - d.s*.35, 78, .45, .75);
+    else if (d.k === 'champi') hole(d.x, d.y, 42, .4, .6);
+  }
   dctx.globalCompositeOperation = 'source-over';
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dark, 0, 0); ctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
 
+  ctx.globalCompositeOperation = 'lighter';
+  for (const d of MAP.G.deco || []) if (d.k === 'lampe' || d.k === 'champi'){
+    const ly = d.k === 'lampe' ? d.y - d.s*.35 : d.y, lr = d.k === 'lampe' ? 64 : 34, col = d.k === 'lampe' ? '255,200,100' : '255,120,220';
+    const gr = ctx.createRadialGradient(d.x, ly, 0, d.x, ly, lr); gr.addColorStop(0, `rgba(${col},${.22 + .05*Math.sin(t*2 + d.x)})`); gr.addColorStop(1, `rgba(${col},0)`);
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(d.x, ly, lr, 0, 7); ctx.fill();
+  }
+  ctx.globalCompositeOperation = 'source-over';
   for (const p of S.plants) if (p.type === 'lanterne'){
     const r = R(p), col = lv(p).col;
     ctx.globalCompositeOperation = 'lighter';
@@ -787,12 +802,11 @@ function showMenu(){
     <div class="hcenter">
       ${IMG.logo ? '<h1 class="hlogo"><img src="assets/img/logo.png" alt="Jardin Nocturne"></h1>'
         : `<h1 class="logo"><span class="l1">Jardin</span><span class="l2">Nocturne</span></h1>`}
-      <button class="hbtn camp" data-act="campaign">${ic('icone-carte', '<i></i>')}<span>Campagne</span></button>
-      <button class="hbtn surv" data-act="survival">${ic('icone-infini', '<i></i>')}<span>Survie</span></button>
+      <button class="hbtn camp" data-act="campaign"><img class="bbg" src="assets/img/bouton-campagne.png" alt="" onerror="this.parentNode.classList.add('plain');this.remove()"><span class="bin">${ic('icone-carte', '<i></i>')}<b>Campagne</b></span></button>
+      <button class="hbtn surv" data-act="survival"><img class="bbg" src="assets/img/bouton-survie.png" alt="" onerror="this.parentNode.classList.add('plain');this.remove()"><span class="bin">${ic('icone-infini', '<i></i>')}<b>Survie</b></span></button>
       <div class="hsmall">
-        <button data-act="settings" aria-label="Réglages">${ic('icone-reglages', '⚙')}</button>
-        <button data-act="stats" aria-label="Statistiques">${ic('icone-stats', '▮')}</button>
-        <button data-act="trophies" aria-label="Trophées">${ic('icone-trophee', '★')}</button>
+        ${[['settings', 'Réglages', 'icone-reglages', '⚙'], ['stats', 'Statistiques', 'icone-stats', '▮'], ['trophies', 'Trophées', 'icone-trophee', '★']].map(([a, l, n, f]) =>
+          `<button data-act="${a}" aria-label="${l}"><img class="bbg" src="assets/img/bouton-petit.png" alt="" onerror="this.parentNode.classList.add('plain');this.remove()"><span class="bin">${ic(n, f)}</span></button>`).join('')}
       </div>
     </div>
     ${canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''}
@@ -1023,5 +1037,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {get S(){ return S; }, save};
+window.JN = {get S(){ return S; }, save, play:(g, l) => startGame({mode:'campaign', g, l})};
 }

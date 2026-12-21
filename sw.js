@@ -1,7 +1,7 @@
 /* Service worker : le jeu marche hors ligne une fois installé.
    Stratégie : on sert la copie en cache tout de suite et on la met à jour en arrière-plan.
    Change VERSION pour forcer le rechargement complet après une grosse mise à jour. */
-const VERSION = 'jn-v4';
+const VERSION = 'jn-v5';
 const CORE = [
   './', 'index.html', 'js/data.js', 'js/game.js', 'manifest.webmanifest',
   'assets/accueil-hd.jpg', 'assets/img/logo.png', 'assets/icon-192.png', 'assets/icon-512.png',
