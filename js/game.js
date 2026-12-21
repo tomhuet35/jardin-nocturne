@@ -156,8 +156,8 @@ function dropImgs(){
   for (const i of document.querySelectorAll('.drop')) Object.assign(i.style, {background:'url(assets/img/rosee.png) center/contain no-repeat', transform:'none', borderRadius:'0', width:'18px', height:'18px'});
 }
 
-const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere'];
-const ICONS = ['icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour'];
+const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre'];
+const ICONS = ['icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
@@ -985,19 +985,97 @@ function showTrophies(){
     <div class="trophs">${TROPHIES.map(t => `<div class="troph${save.trophies[t.id] ? ' got' : ''}">${ic('icone-trophee', '★', 'tico')}<div><b>${esc(t.name)}</b><span>${esc(t.desc)}</span></div></div>`).join('')}</div>
   </div>`);
 }
+const CAMP_COL = ['#5fd98a', '#ffc83d', '#86c5ff', '#9fe7f5', '#c3a6ff'];
+const CAMP_ICO = [['icone-fleur', '🌼'], ['luciole-1', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙']];
+// points des niveaux sur la carte du monde, en % de l'illustration (3 par jardin, de gauche à droite)
+const WORLD = [[7,64],[13,47],[19,60], [26,44],[32,58],[38,40], [45,54],[51,37],[57,52], [64,63],[70,46],[76,58], [83,42],[89,56],[94,38]];
+let worldPick = null, worldAnim = 0;
 function showCampaign(){
   curScreen = showCampaign;
-  show(`<div class="panel wide">
-    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Campagne</h2></div>
-    <div class="gardens">${GARDENS.map((G, g) => `
-      <div class="gcard${gardenOpen(g) ? '' : ' locked'}" style="--c:${G.color}">
-        <canvas class="thumb" data-g="${g}" width="288" height="168"></canvas>
-        <b>${g+1}. ${esc(G.name)}${starsOf(g, 2) ? ' ' + ic('icone-eclat', '✦', 'eico') : ''}</b>
-        <div class="lvls">${[0, 1, 2].map(l => levelOpen(g, l)
-          ? `<button class="lvl" data-act="level" data-g="${g}" data-l="${l}">${l+1}<span>${starTxt(starsOf(g, l))}</span></button>`
-          : `<button class="lvl" disabled>${ic('icone-cadenas', '🔒')}</button>`).join('')}</div>
-      </div>`).join('')}</div></div>`);
-  for (const c of screen.querySelectorAll('.thumb')) drawThumb(c, +c.dataset.g);
+  const nodes = WORLD.map(([x, y], i) => ({x, y, g:Math.floor(i/3), l:i%3, i}));
+  const open = n => levelOpen(n.g, n.l);
+  let last = 0; nodes.forEach(n => { if (open(n)) last = n.i; });
+  if (worldPick == null || !open(nodes[worldPick])) worldPick = last;
+  const total = nodes.reduce((a, n) => a + starsOf(n.g, n.l), 0);
+  show(`<div class="wmap">
+    <div class="wbox">
+      <img class="wbg" src="assets/img/carte-monde.jpg" alt="" onerror="this.remove()">
+      <canvas class="wtrail"></canvas>
+      ${GARDENS.map((G, g) => gardenOpen(g) ? '' : `<div class="wfog" style="left:${g*20 - 2}%;width:${g === 4 ? 26 : 24}%"></div>`).join('')}
+      ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l), boss = n.i === nodes.length - 1;
+        return `<button class="wnode${o ? '' : ' off'}${st === 3 ? ' gold' : ''}${boss ? ' boss' : ''}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%;--c:${CAMP_COL[n.g]}"${o ? '' : ' disabled'}>
+          ${o ? `<i>${boss ? ic('icone-croissant', '🌙', 'bossico') : n.l + 1}</i>` : ic('icone-cadenas', '🔒', 'lockico')}
+          ${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`; }).join('')}
+      <img class="wlumi" src="assets/img/lumi.png" alt="">
+    </div>
+    <div class="chead"><button class="cback" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2 class="ctitle">Campagne</h2></div>
+    <div class="wstars">${ic('icone-etoile', '★', 'ico')} ${total} / ${nodes.length*3}</div>
+    <div class="wbar"></div>
+  </div>`, true);
+  const box = screen.querySelector('.wbox'), cv = screen.querySelector('.wtrail'), lumi = screen.querySelector('.wlumi');
+  // l'illustration couvre l'écran, les points suivent
+  const fit = () => {
+    if (!box.isConnected) return removeEventListener('resize', fit);
+    const sw = screen.clientWidth, sh = screen.clientHeight, r = 1.5;
+    let w = sw, h = sw/r; if (h < sh){ h = sh; w = sh*r; }
+    Object.assign(box.style, {width:w + 'px', height:h + 'px', left:(sw - w)/2 + 'px', top:(sh - h)/2 + 'px'});
+    const dpr = Math.min(2, devicePixelRatio || 1); cv.width = w*dpr; cv.height = h*dpr;
+    drawTrail(cv.getContext('2d'), w, h, dpr, nodes, last);
+  };
+  fit(); addEventListener('resize', fit);
+  const at = i => [nodes[i].x, nodes[i].y];
+  const place = ([x, y]) => { lumi.style.left = x + '%'; lumi.style.top = y + '%'; };
+  place(at(worldPick));
+  const bar = () => {
+    const n = nodes[worldPick], G = GARDENS[n.g], [im, em] = CAMP_ICO[n.g];
+    screen.querySelector('.wbar').innerHTML = `<div class="wcard" style="--c:${CAMP_COL[n.g]}">${ic(im, em, 'nico')}
+      <div class="wtxt"><b>${n.g + 1}. ${esc(G.name)}</b><small>Niveau ${n.l + 1}${n.i === nodes.length - 1 ? ' · La Grande Éclipse' : ''}</small></div>
+      <span class="wst big">${starTxt(starsOf(n.g, n.l))}</span>
+      <button class="wplay" data-act="level" data-g="${n.g}" data-l="${n.l}">Jouer</button></div>`;
+    screen.querySelectorAll('.wnode').forEach(b => b.classList.toggle('sel', +b.dataset.i === worldPick));
+  };
+  bar();
+  // la luciole suit le sentier d'un point à l'autre
+  worldMove = i => {
+    if (i === worldPick){ playLevel(nodes[i].g, nodes[i].l); return; }
+    const from = worldPick, dir = Math.sign(i - from), path = [];
+    for (let k = from; k !== i; k += dir){ const a = at(k), b = at(k + dir); for (let t = 0; t < 1; t += .1) path.push([a[0] + (b[0] - a[0])*t, a[1] + (b[1] - a[1])*t]); }
+    path.push(at(i));
+    worldPick = i; bar();
+    const id = ++worldAnim, dur = Math.min(1600, 260*Math.abs(i - from)), t0 = performance.now();
+    lumi.classList.toggle('flip', dir < 0);
+    const step = now => {
+      if (id !== worldAnim || !lumi.isConnected) return;
+      const p = Math.min(1, (now - t0)/dur), e = p < .5 ? 2*p*p : 1 - (-2*p + 2)**2/2;
+      place(path[Math.min(path.length - 1, Math.round(e*(path.length - 1)))]);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+}
+let worldMove = () => {};
+function drawTrail(x, w, h, dpr, nodes, last){
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+  const P = nodes.map(n => [n.x/100*w, n.y/100*h]);
+  // points du sentier le long d'une courbe douce
+  const pts = [];
+  for (let i = 0; i < P.length - 1; i++){
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    for (let t = 0; t < 1; t += .02){
+      const t2 = t*t, t3 = t2*t, f = (a, b, c, d) => .5*(2*b + (-a + c)*t + (2*a - 5*b + 4*c - d)*t2 + (-a + 3*b - 3*c + d)*t3);
+      pts.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1]), i]);
+    }
+  }
+  const gap = Math.max(9, h*.022); let acc = gap;
+  for (let k = 1; k < pts.length; k++){
+    const [ax, ay] = pts[k - 1], [bx, by, seg] = pts[k]; acc += Math.hypot(bx - ax, by - ay);
+    if (acc < gap) continue; acc = 0;
+    const lit = seg < last, r = h*.0085;
+    x.beginPath(); x.arc(bx, by, r*1.9, 0, 7); x.fillStyle = 'rgba(20,10,50,.55)'; x.fill();
+    x.beginPath(); x.arc(bx, by, r, 0, 7);
+    if (lit){ x.shadowColor = '#ffd76a'; x.shadowBlur = r*3; x.fillStyle = '#ffe08a'; } else { x.shadowBlur = 0; x.fillStyle = '#8a76c8'; }
+    x.fill(); x.shadowBlur = 0;
+  }
 }
 function drawThumb(c, g){
   const keep = MAP; buildMap(g);
@@ -1089,7 +1167,7 @@ function playLevel(g, l){
   if (l === 0 && !save.seen[g]){ save.seen[g] = 1; persist(); showStory(STORY[`${g}-intro`], go); } else go();
 }
 const ACT = {
-  menu: showMenu,
+  menu: showMenu, wpick: d => worldMove(+d.i),
   settings: showSettings,
   stats: showStats,
   trophies: showTrophies,

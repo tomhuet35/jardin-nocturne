@@ -358,6 +358,44 @@ body.ui-banniere .dtitle{width:84%;align-self:center;margin:0;padding:clamp(8px,
 #rotate .ph{width:60px;height:96px;border:4px solid var(--gold);border-radius:12px;animation:turn 2s ease-in-out infinite}
 @keyframes turn{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait) and (max-width:900px){#rotate{display:flex}}
+
+/* Campagne : carte du monde */
+.chead{position:absolute;z-index:4;top:max(3vh,env(safe-area-inset-top));left:calc(3% + env(safe-area-inset-left));display:flex;align-items:center;gap:1.6vh}
+.cback{width:11vh;height:11vh;min-width:42px;min-height:42px;border-radius:50%;padding:0;display:grid;place-items:center;border:.55vh solid #f3b53f;background:radial-gradient(circle at 40% 30%,#9c62f2,#6a2fcf 60%,#4b1e9e);box-shadow:0 .6vh 0 #2b1060,0 0 1.6vh rgba(243,181,63,.5),inset 0 .5vh .6vh rgba(255,255,255,.35);color:#fff;font-size:5vh;font-weight:900}
+.cback .bico{width:62%;height:62%;margin:0}
+.ctitle{margin:0;height:10vh;min-height:40px;display:flex;align-items:center;justify-content:center;padding:0 5vh;font-size:clamp(20px,6.4vh,36px);font-weight:900;color:#ffe9b8;text-shadow:0 .4vh 0 #2a1150;border-radius:99px;border:.45vh solid #e0a645;background:linear-gradient(#3a1f6e,#25124f);box-shadow:inset 0 .4vh .6vh rgba(255,255,255,.15),0 .5vh 1.2vh rgba(0,0,0,.4)}
+.wmap{position:absolute;inset:0;overflow:hidden;background:#141034}
+.wbox{position:absolute}
+.wbg,.wtrail{position:absolute;inset:0;width:100%;height:100%}
+.wbg{object-fit:cover}
+.wfog{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,rgba(14,8,40,0),rgba(14,8,40,.62) 12%,rgba(14,8,40,.62) 88%,rgba(14,8,40,0));pointer-events:none}
+.wnode{position:absolute;transform:translate(-50%,-50%);width:10.5vh;height:10.5vh;min-width:38px;min-height:38px;border-radius:50%;padding:0;border:.6vh solid #f3c04f;background:radial-gradient(circle at 38% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 .8vh 0 rgba(30,12,70,.85),0 0 1.6vh color-mix(in srgb,var(--c) 70%,transparent);display:grid;place-items:center;z-index:2}
+.wnode i{font-style:normal;font-size:clamp(16px,5.6vh,30px);font-weight:900;color:#2a1650;text-shadow:0 .25vh 0 rgba(255,255,255,.5);line-height:1}
+.wnode.gold{border-color:#fff3b0;box-shadow:0 .8vh 0 rgba(30,12,70,.85),0 0 2.6vh #ffd23f}
+.wnode.boss{width:13vh;height:13vh;min-width:46px;min-height:46px}
+.wnode .bossico{width:8vh;height:8vh}
+.wnode.off{background:radial-gradient(circle at 38% 30%,#5b3fa3,#3a2275 70%);border-color:#7d64c4;box-shadow:0 .8vh 0 rgba(20,8,50,.85)}
+.wnode .lockico{width:5.4vh;height:5.4vh;margin:0}
+.wnode.sel{animation:wpulse 1.2s ease-in-out infinite}
+@keyframes wpulse{50%{box-shadow:0 .8vh 0 rgba(30,12,70,.85),0 0 0 1vh rgba(255,230,140,.35),0 0 3vh #ffe08a}}
+.wst{position:absolute;top:100%;left:50%;transform:translate(-50%,-.6vh);display:flex;gap:0;line-height:0;filter:drop-shadow(0 .3vh .2vh rgba(0,0,0,.6))}
+.wst .sico{width:3.4vh;height:3.4vh;min-width:12px;min-height:12px;margin:0}
+.wst .sico.off{filter:grayscale(1) brightness(.5)}
+.wst.big{position:static;transform:none}
+.wst.big .sico{width:4.6vh;height:4.6vh}
+.wlumi{position:absolute;width:12vh;min-width:42px;transform:translate(-50%,-128%);z-index:3;pointer-events:none;filter:drop-shadow(0 0 1.5vh rgba(255,224,120,.8));animation:wbob 1.4s ease-in-out infinite}
+.wlumi.flip{scale:-1 1}
+@keyframes wbob{50%{margin-top:-1.6vh}}
+.wmap .chead{z-index:4}
+.wstars{position:absolute;z-index:4;top:max(4vh,env(safe-area-inset-top));right:calc(3% + env(safe-area-inset-right));display:flex;align-items:center;gap:1vh;padding:1vh 2.6vh;border-radius:99px;border:.45vh solid #e0a645;background:linear-gradient(#3a1f6e,#25124f);color:#ffe9b8;font-weight:900;font-size:clamp(14px,4.6vh,24px)}
+.wstars .ico{width:4.6vh;height:4.6vh}
+.wbar{position:absolute;z-index:4;left:50%;bottom:max(2.5vh,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92%,130vh)}
+.wcard{display:flex;align-items:center;gap:2vh;padding:1.4vh 1.4vh 1.4vh 2.4vh;border-radius:99px;border:.45vh solid var(--c);background:linear-gradient(#3a1f6e,#24124f);box-shadow:0 0 2vh color-mix(in srgb,var(--c) 50%,transparent),0 1vh 2vh rgba(0,0,0,.5)}
+.wcard .nico{width:6.4vh;height:6.4vh;margin:0}
+.wtxt{flex:1;display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.wtxt b{color:#ffe9c8;font-size:clamp(13px,4.4vh,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtxt small{color:#cbb8ff;font-size:clamp(11px,3.4vh,16px);font-weight:700}
+.wplay{border:0;border-radius:99px;padding:1.6vh 4.4vh;font-size:clamp(15px,5vh,26px);font-weight:900;color:#5a2a00;background:linear-gradient(#ffe27a,#f3a72f);box-shadow:0 .7vh 0 #a85d10,inset 0 .4vh .3vh rgba(255,255,255,.6)}
 </style>
 <div id="rotate"><img src="assets/img/logo.png" alt="Jardin Nocturne" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
 
