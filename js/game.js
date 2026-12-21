@@ -8,12 +8,33 @@ let scale = 1, dpr = 1, OX = 0, OY = 0, CW = 1, CH = 1, tScale = 1, tOX = 0, tOY
 
 /* ================= Sauvegarde ================= */
 const SAVE_KEY = 'jardin-nocturne-v1';
-let save = {camp:{}, best:{}, seen:{}};
+let save = {camp:{}, best:{}, seen:{}, stats:{}, trophies:{}, opts:{}};
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}};
+  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}};
 } catch (e) {}
-function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+function persist(){ checkTrophies(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+const stat = (k, n = 1) => { save.stats[k] = (save.stats[k] || 0) + n; };
+addEventListener('visibilitychange', () => { if (document.hidden) persist(); });
+const maxBest = () => Math.max(0, ...Object.values(save.best));
+const TROPHIES = [
+  {id:'jardin1', name:'Premier jardin', desc:'Gagne ton premier niveau de campagne', ok:() => Object.keys(save.camp).length > 0},
+  {id:'etoiles', name:'Jardinier étoilé', desc:'Obtiens 3 étoiles sur les 3 niveaux d’un jardin', ok:() => GARDENS.some((_, g) => [0, 1, 2].every(l => (save.camp[`${g}-${l}`] || 0) === 3))},
+  {id:'eclats', name:'Gardien de la Lune', desc:'Retrouve les 5 éclats de lune', ok:() => (save.camp['4-2'] || 0) > 0},
+  {id:'ombres100', name:'Chasseur d’ombres', desc:'Dissipe 100 ombres', ok:() => (save.stats.kills || 0) >= 100},
+  {id:'ombres1000', name:'Lumière éternelle', desc:'Dissipe 1 000 ombres', ok:() => (save.stats.kills || 0) >= 1000},
+  {id:'max', name:'Pleine puissance', desc:'Amène une plante au niveau 4', ok:() => (save.stats.max || 0) > 0},
+  {id:'colline', name:'Vue d’en haut', desc:'Plante sur une colline', ok:() => (save.stats.hills || 0) > 0},
+  {id:'eclipse', name:'Plus fort que l’Éclipse', desc:'Vaincs une Grande Éclipse', ok:() => (save.stats.bosses || 0) > 0},
+  {id:'survie25', name:'Tenace', desc:'Tiens 25 vagues en Survie', ok:() => maxBest() >= 25},
+  {id:'survie100', name:'Légende du jardin', desc:'Tiens 100 vagues en Survie', ok:() => maxBest() >= 100},
+];
+function checkTrophies(){
+  for (const t of TROPHIES) if (!save.trophies[t.id] && t.ok()){
+    save.trophies[t.id] = Date.now();
+    setTimeout(() => toast('Trophée gagné : ' + t.name + ' !', 3.5), 300);
+  }
+}
 const starsOf = (g, l) => save.camp[`${g}-${l}`] || 0;
 const levelOpen = (g, l) => (g === 0 && l === 0) || (l > 0 ? starsOf(g, l-1) > 0 : starsOf(g-1, 2) > 0);
 const gardenOpen = g => levelOpen(g, 0);
@@ -51,10 +72,13 @@ const dist = (a, b) => Math.hypot(a.x-b.x, a.y-b.y);
 
 /* ================= Images générées ================= */
 const IMG = {};
+const DECO_IMG = {tunnel:'deco-tunnel', colline:'deco-colline', arbre:'deco-arbre', pommier:'deco-pommier', sapin:'deco-sapin-givre',
+  arbreLune:'deco-arbre-lune', buisson:'deco-buisson', rocher:'deco-rocher', flaque:'deco-flaque', mare:'deco-mare'};
+const BLOCKERS = ['arbre', 'pommier', 'sapin', 'arbreLune', 'buisson', 'rocher', 'flaque'];
 let patGrass = null, patPath = null;
 const mkPat = (im, sc, c = ctx) => { const p = c.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'logo', 'herbe', 'chemin',
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'logo', 'herbe', 'chemin', ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   for (const n of names){
     const im = new Image();
@@ -75,7 +99,7 @@ function dropImgs(){
   for (const i of document.querySelectorAll('.drop')) Object.assign(i.style, {background:'url(assets/img/rosee.png) center/contain no-repeat', transform:'none', borderRadius:'0', width:'18px', height:'18px'});
 }
 
-const ICONS = ['rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour'];
+const ICONS = ['icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
@@ -90,8 +114,11 @@ let curScreen = null;
 let S = null;
 const lv = p => { const D = PLANTS[p.type]; return p.level < 2 ? D.base[p.level] : D[p.branch][p.level-2]; };
 const rangeMul = () => S && S.dim > 0 ? .65 : 1;
-const R = p => lv(p).range * rangeMul();
-const glowR = p => (p.type === 'lanterne' ? lv(p).range : PLANTS[p.type].glow*(1 + p.level*.12)) * rangeMul();
+const HILL = 1.2;
+const onHill = (x, y) => (MAP.G.deco || []).some(d => d.k === 'colline' && Math.hypot(d.x - x, d.y - y) < d.s*.42);
+const inTunnel = e => (MAP.G.deco || []).some(d => d.k === 'tunnel' && Math.abs(e.x - d.x) < d.s*.42 && Math.abs(e.y - d.y) < 24);
+const R = p => lv(p).range * rangeMul() * (p.hill ? HILL : 1);
+const glowR = p => (p.type === 'lanterne' ? lv(p).range*(p.hill ? HILL : 1) : PLANTS[p.type].glow*(1 + p.level*.12)) * rangeMul();
 const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; };
 function nextOpts(p){
   if (p.level >= S.maxLevel) return [];
@@ -147,7 +174,7 @@ function spawn(type){
 function damage(e, v){
   if (e.dead) return;
   e.hp -= v; e.hit = .1;
-  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; burst(e.x, e.y, e.r > 20 ? 30 : 10, ['#fff3a8','#ffd6f0','#c9f7ff']); }
+  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; stat('kills'); if (SHADOWS[e.type].boss){ stat('bosses'); persist(); } burst(e.x, e.y, e.r > 20 ? 30 : 10, ['#fff3a8','#ffd6f0','#c9f7ff']); }
 }
 function burst(x, y, n, cols){
   if (S.parts.length > 400) return;
@@ -157,7 +184,7 @@ function burst(x, y, n, cols){
   }
 }
 const isLit = e => S.plants.some(p => p.type === 'lanterne' && dist(p, e) <= R(p));
-const targetable = e => e.type !== 'voilee' || isLit(e);
+const targetable = e => !inTunnel(e) && (e.type !== 'voilee' || isLit(e));
 
 function update(dt){
   S.time += dt;
@@ -203,7 +230,7 @@ function update(dt){
           p.cd = L.rate; p.flash = .12;
         }
       } else if (p.type === 'lanterne'){
-        const ts = S.enemies.filter(e => !e.dead && dist(p, e) <= r).sort((a, b) => b.d - a.d).slice(0, L.max);
+        const ts = S.enemies.filter(e => !e.dead && !inTunnel(e) && dist(p, e) <= r).sort((a, b) => b.d - a.d).slice(0, L.max);
         if (ts.length){
           for (const e of ts){
             damage(e, L.dmg);
@@ -249,6 +276,7 @@ function update(dt){
 function waveDone(){
   const n = waveN(), bonus = 30 + n*4;
   S.gold += bonus; S.state = 'build'; S.shots = []; S.dim = 0;
+  stat('waves'); persist();
   if (S.cfg.mode === 'survival'){
     const key = `${S.cfg.g}-${S.cfg.diff}`;
     if (S.wave > (save.best[key] || 0)){ save.best[key] = S.wave; persist(); }
@@ -264,7 +292,7 @@ function endGame(win){
     if (win){
       const st = S.lives >= S.maxLives*.9 ? 3 : S.lives >= S.maxLives*.5 ? 2 : 1;
       const key = `${c.g}-${c.l}`, first = !save.camp[key];
-      save.camp[key] = Math.max(save.camp[key] || 0, st); persist();
+      save.camp[key] = Math.max(save.camp[key] || 0, st); stat('wins'); persist();
       const after = () => showEnd(true, st);
       if (c.l === 2 && first) showStory(STORY[`${c.g}-outro`], after); else after();
     } else showEnd(false, 0);
@@ -384,14 +412,14 @@ function drawShadow(c, e, t){
     if (e.type === 'furtive'){ c.strokeStyle = 'rgba(143,255,233,.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-r-4, -2); c.lineTo(-r-12, -2); c.moveTo(-r-4, 4); c.lineTo(-r-9, 4); c.stroke(); }
   }
   c.restore();
-  if (e.hp < e.max && a > .2 && !d.boss){
+  if (e.hp < e.max && a > .2 && !d.boss && !inTunnel(e)){
     c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(e.x-10, e.y-e.r-9, 20, 3.5);
     c.fillStyle = '#ffd23f'; c.fillRect(e.x-10, e.y-e.r-9, 20*ratio, 3.5);
   }
 }
 function drawHouse(c){
   const {x, y} = MAP.house;
-  if (IMG.maison){ c.drawImage(IMG.maison, x-32, y-40, 64, 64); return; }
+  if (IMG.maison){ c.drawImage(IMG.maison, x-40, y-62, 80, 80); return; }
   c.save(); c.translate(x, y);
   c.fillStyle = 'rgba(255,210,120,.18)'; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill();
   c.fillStyle = '#ffb46b'; c.fillRect(-15, -8, 30, 24);
@@ -420,18 +448,50 @@ function drawGround(c){
   if (sol){ const pat = c === ctx ? (patGrass ||= mkPat(sol, .3)) : mkPat(sol, .3, c); c.fillStyle = pat; c.fillRect(V.x, V.y, V.w, V.h); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(V.x, V.y, V.w, V.h); c.globalAlpha = 1; }
   else for (const d of MAP.decor) drawDecor(c, d, G.decor);
   for (const [cx, cy, rx, ry] of MAP.ponds){
+    if (IMG['deco-mare']){ c.drawImage(IMG['deco-mare'], cx - rx*1.25, cy - ry*1.9, rx*2.5, ry*3.8); continue; }
     c.fillStyle = '#123a5c'; c.beginPath(); c.ellipse(cx, cy, rx+5, ry+5, 0, 0, 7); c.fill();
     c.fillStyle = '#2a6fa8'; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.fill();
     c.fillStyle = 'rgba(200,236,255,.35)'; c.beginPath(); c.ellipse(cx - rx*.3, cy - ry*.3, rx*.3, ry*.2, 0, 0, 7); c.fill();
-    c.fillStyle = '#3fae6a'; c.beginPath(); c.arc(cx + rx*.5, cy, 6, .4, 6); c.lineTo(cx + rx*.5, cy); c.fill();
   }
+  for (const d of MAP.G.deco || []) if (d.k === 'colline' || d.k === 'flaque') drawDeco(c, d);
   c.lineCap = 'round'; c.lineJoin = 'round';
   c.strokeStyle = G.path[0]; c.lineWidth = 38; strokePath(c);
   c.strokeStyle = G.path[1]; c.lineWidth = 30; strokePath(c);
   const ch = IMG['chemin-' + (MAP.g + 1)] || IMG.chemin;
   if (ch){ const pat = c === ctx ? (patPath ||= mkPat(ch, .2)) : mkPat(ch, .2, c); c.globalAlpha = .7; c.strokeStyle = pat; strokePath(c); c.globalAlpha = 1; }
   else { c.setLineDash([3, 14]); c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 4; strokePath(c); c.setLineDash([]); }
+  for (const d of MAP.G.deco || []) if (BLOCKERS.includes(d.k) && d.k !== 'flaque') drawDeco(c, d);
 }
+// un élément de décor : image générée, ou dessin simple de secours
+function drawDeco(c, d){
+  const im = IMG[DECO_IMG[d.k]], {x, y, s} = d;
+  if (d.k === 'tunnel'){
+    // deux entrées de pierre, puis une butte d'herbe par-dessus le chemin
+    for (const side of [-1, 1]){
+      c.fillStyle = '#6a6490'; c.beginPath(); c.ellipse(x + side*s*.38, y, 14, 23, 0, 0, 7); c.fill();
+      c.fillStyle = '#4a4470'; c.beginPath(); c.ellipse(x + side*s*.38, y + 1, 11, 19, 0, 0, 7); c.fill();
+      c.fillStyle = '#0d0822'; c.beginPath(); c.ellipse(x + side*s*.38, y + 3, 8, 15, 0, 0, 7); c.fill();
+    }
+    const hill = IMG['deco-colline'];
+    if (hill) c.drawImage(hill, x - s*.42, y - s*.42, s*.84, s*.72);
+    else { const gr = c.createRadialGradient(x - s*.1, y - s*.15, 2, x, y, s*.45); gr.addColorStop(0, '#5fbf7a'); gr.addColorStop(1, '#2a6b4a'); c.fillStyle = gr; c.beginPath(); c.ellipse(x, y - 4, s*.4, 30, 0, 0, 7); c.fill(); }
+    return;
+  }
+  if (im){
+    if (d.k === 'colline') c.drawImage(im, x - s*.6, y - s*.55, s*1.2, s*1.1);
+    else if (d.k === 'flaque') c.drawImage(im, x - s/2, y - s*.4, s, s*.8);
+    else { const z = BLOCKERS.includes(d.k) && d.k !== 'rocher' && d.k !== 'flaque' ? s*1.3 : s; c.drawImage(im, x - z/2, y - z*.66, z, z); }
+    return;
+  }
+  c.save(); c.translate(x, y);
+  if (d.k === 'colline'){ const gr = c.createRadialGradient(-s*.1, -s*.15, 2, 0, 0, s*.5); gr.addColorStop(0, '#5fbf7a'); gr.addColorStop(1, '#2a6b4a'); c.fillStyle = gr; c.beginPath(); c.ellipse(0, 0, s*.5, s*.38, 0, 0, 7); c.fill(); }
+  else if (d.k === 'flaque'){ c.fillStyle = 'rgba(80,150,220,.7)'; c.beginPath(); c.ellipse(0, 0, s*.45, s*.28, 0, 0, 7); c.fill(); }
+  else if (d.k === 'tunnel'){ c.fillStyle = '#5a5480'; c.fillRect(-s*.42, -26, s*.84, 52); c.fillStyle = '#3f8a55'; c.fillRect(-s*.42, -30, s*.84, 14); }
+  else if (d.k === 'rocher'){ c.fillStyle = '#7a7898'; c.beginPath(); c.arc(-s*.12, 0, s*.25, 0, 7); c.arc(s*.15, s*.05, s*.2, 0, 7); c.fill(); }
+  else { c.fillStyle = d.k === 'sapin' ? '#7fc8ff' : d.k === 'arbreLune' ? '#9a7ad8' : '#2f7a4a'; c.beginPath(); c.arc(0, -s*.1, s*.42, 0, 7); c.fill(); }
+  c.restore();
+}
+const drawTunnels = c => { for (const d of MAP.G.deco || []) if (d.k === 'tunnel') drawDeco(c, d); };
 
 function draw(){
   const k = scale*dpr, t = S.time;
@@ -462,6 +522,7 @@ function draw(){
   }
 
   for (const e of S.enemies) drawShadow(ctx, e, t);
+  drawTunnels(ctx);
   for (const p of S.plants) drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, p === S.moving ? .3 : 1, p.flash > 0 ? p.flash : 0);
 
   ctx.globalCompositeOperation = 'lighter';
@@ -481,13 +542,13 @@ function draw(){
     ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, 21, 0, 7); ctx.stroke();
   }
   if (S.placing && S.ghost){
-    const ok = !invalid(S.ghost.x, S.ghost.y), r = PLANTS[S.placing].base[0].range;
+    const ok = !invalid(S.ghost.x, S.ghost.y), r = PLANTS[S.placing].base[0].range*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1);
     ctx.fillStyle = ok ? 'rgba(125,240,180,.15)' : 'rgba(255,100,120,.18)'; ctx.strokeStyle = ok ? 'rgba(125,240,180,.8)' : 'rgba(255,100,120,.8)';
     ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x, S.ghost.y, r, 0, 7); ctx.fill(); ctx.stroke();
     drawPlant(ctx, S.placing, S.ghost.x, S.ghost.y, PLANTS[S.placing].base[0], -1, t, .6);
   }
   if (S.moving && S.ghost){
-    const p = S.moving, ok = !invalid(S.ghost.x, S.ghost.y, p), r = R(p);
+    const p = S.moving, ok = !invalid(S.ghost.x, S.ghost.y, p), r = lv(p).range*rangeMul()*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1);
     ctx.fillStyle = ok ? 'rgba(125,240,180,.15)' : 'rgba(255,100,120,.18)'; ctx.strokeStyle = ok ? 'rgba(125,240,180,.8)' : 'rgba(255,100,120,.8)';
     ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x, S.ghost.y, r, 0, 7); ctx.fill(); ctx.stroke();
     ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(S.ghost.x, S.ghost.y); ctx.stroke(); ctx.setLineDash([]);
@@ -510,7 +571,8 @@ function invalid(x, y, ignore){
   if (x < 16 || x > W-16 || y < 16 || y > H-16) return 'Trop près du bord';
   if (MAP.seg.some(s => distSeg(x, y, s) < 27)) return 'On ne peut pas planter sur le chemin';
   if (inPond(x, y, 10)) return 'On ne peut pas planter dans l’eau';
-  if (Math.hypot(x-MAP.house.x, y-MAP.house.y) < 32) return 'C’est la maison !';
+  if (Math.hypot(x-MAP.house.x, y-MAP.house.y) < 40) return 'C’est la maison !';
+  if ((MAP.G.deco || []).some(d => BLOCKERS.includes(d.k) && Math.hypot(d.x - x, d.y - y) < d.s*.38)) return 'Il y a déjà quelque chose ici';
   if (S.plants.some(p => p !== ignore && Math.hypot(p.x-x, p.y-y) < 28)) return 'Trop près d’une autre plante';
   return '';
 }
@@ -525,7 +587,10 @@ function tryPlace(x, y, fromDrag){
     return;
   }
   S.gold -= D.cost;
-  S.plants.push({type:S.placing, x, y, level:0, branch:null, cd:0, spent:D.cost, flash:0});
+  const hill = onHill(x, y);
+  S.plants.push({type:S.placing, x, y, hill, level:0, branch:null, cd:0, spent:D.cost, flash:0});
+  if (hill) toast('Sur la colline : portée +20 % !', 2);
+  stat('plants'); if (hill) stat('hills');
   burst(x, y, 10, ['#7df0b4', '#ffd23f', '#ffffff']);
   S.placing = null; S.ghost = null; S.sel = null;
 }
@@ -559,7 +624,8 @@ cv.addEventListener('pointerup', () => {
   if (!g) return;
   const why = invalid(g.x, g.y, pr.p);
   if (why) return toast(why);
-  pr.p.x = g.x; pr.p.y = g.y;
+  pr.p.x = g.x; pr.p.y = g.y; pr.p.hill = onHill(g.x, g.y);
+  if (pr.p.hill) toast('Sur la colline : portée +20 % !', 2);
   burst(g.x, g.y, 8, ['#7df0b4', '#ffffff']);
 });
 cv.addEventListener('pointercancel', () => { press = null; if (S){ S.moving = null; S.ghost = null; } });
@@ -639,6 +705,7 @@ function upgrade(i){
   const o = cardsFor(p)[i]; if (!o || o.state !== 'buy') return;
   if (S.gold < o.L.cost) return toast('Pas assez de rosée');
   S.gold -= o.L.cost; p.spent += o.L.cost; p.level++;
+  stat('upgrades'); if (p.level === 3) stat('max'); persist();
   if (o.br) p.branch = o.br;
   burst(p.x, p.y, 16, [o.L.col, o.L.acc, '#ffd23f']); toast(o.L.name + ' !', 1.5);
 }
@@ -676,9 +743,9 @@ function ui(){
   setText('iName', L.name); setText('iLvl', '★'.repeat(p.level+1) + '☆'.repeat(3 - p.level));
   { const key = `${p.type}-${p.level}-${p.branch}-${!!IMG[L.img]}`;
     if (cache.iPort !== key){ cache.iPort = key; const c = $('iPort').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 60, 60); drawPlant(c, p.type, 30, 34, L, -1, 0, 1); } }
-  setText('iStats', p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/L.rate).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
+  setText('iStats', (p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/L.rate).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
     : p.type === 'lanterne' ? `Halo ${L.range} · Force ${L.dmg} sur ${L.max} ombres${L.slow ? ' · ralentit' : ''}${L.stun ? ' · endort' : ''}`
-    : `Portée ${L.range} · Ralentit ${Math.round(L.slow*100)} %${L.thorn ? ' · ' + L.thorns + ' épine(s) force ' + L.thorn : ''}${L.freeze ? ' · gèle' : ''}`);
+    : `Portée ${L.range} · Ralentit ${Math.round(L.slow*100)} %${L.thorn ? ' · ' + L.thorns + ' épine(s) force ' + L.thorn : ''}${L.freeze ? ' · gèle' : ''}`) + (p.hill ? ' · colline +20 %' : ''));
   cardsFor(p).forEach((o, i) => {
     const b = $(i ? 'iUp2' : 'iUp');
     const img = o.L && o.L.img && IMG[o.L.img] ? `<img class="ubg" src="assets/img/${o.L.img}.png" alt="">` : '';
@@ -711,25 +778,57 @@ const starTxt = n => IMG['icone-etoile'] ? [0, 1, 2].map(i => `<img class="sico$
 function showMenu(){
   curScreen = showMenu;
   if (S){ S = null; }
-  const ff = Array.from({length:18}, (_, k) => {
-    const v = Math.random;
-    return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(v()*100).toFixed(1)}%;--mx:${((v()-.5)*160).toFixed(0)}px;--my:${((v()-.5)*120).toFixed(0)}px;--d:${(6 + v()*8).toFixed(1)}s;--b:${(1.5 + v()*2.5).toFixed(1)}s"></i>`;
-  }).join('');
+  const ff = Array.from({length:16}, () => { const v = Math.random;
+    return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(v()*100).toFixed(1)}%;--mx:${((v()-.5)*160).toFixed(0)}px;--my:${((v()-.5)*120).toFixed(0)}px;--d:${(6 + v()*8).toFixed(1)}s;--b:${(1.5 + v()*2.5).toFixed(1)}s"></i>`; }).join('');
   show(`<div class="home">
-    <img class="hbg" src="assets/accueil-hd.jpg" alt="" onerror="this.src='assets/accueil.jpg'">
+    <img class="hbg" src="assets/img/accueil-fond.jpg" alt="" onerror="this.onerror=null;this.src='assets/accueil-hd.jpg'">
     <div class="hshade"></div>
     ${ff}
-    <div class="hcontent">
+    <div class="hcenter">
       ${IMG.logo ? '<h1 class="hlogo"><img src="assets/img/logo.png" alt="Jardin Nocturne"></h1>'
-        : `<h1 class="logo"><span class="l1">Jardin${ic('icone-lune', '', 'moon')}</span><span class="l2">Nocturne</span></h1>`}
-      <div class="hbtns">
-        <button class="hbtn camp" data-act="campaign">${ic('icone-eclat', '<i></i>')}Campagne</button>
-        <button class="hbtn surv" data-act="survival">${ic('icone-lune', '<i></i>')}Survie</button>
+        : `<h1 class="logo"><span class="l1">Jardin</span><span class="l2">Nocturne</span></h1>`}
+      <button class="hbtn camp" data-act="campaign">${ic('icone-carte', '<i></i>')}<span>Campagne</span></button>
+      <button class="hbtn surv" data-act="survival">${ic('icone-infini', '<i></i>')}<span>Survie</span></button>
+      <div class="hsmall">
+        <button data-act="settings" aria-label="Réglages">${ic('icone-reglages', '⚙')}</button>
+        <button data-act="stats" aria-label="Statistiques">${ic('icone-stats', '▮')}</button>
+        <button data-act="trophies" aria-label="Trophées">${ic('icone-trophee', '★')}</button>
       </div>
     </div>
-    ${IMG.lumi ? '<img class="hlumi" src="assets/img/lumi.png" alt="">' : ''}
     ${canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''}
   </div>`, true);
+}
+let resetArmed = false;
+function showSettings(){
+  curScreen = showSettings; resetArmed = false;
+  show(`<div class="panel">
+    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Réglages</h2></div>
+    <button class="btn opt${save.opts.shake !== false ? ' on' : ''}" data-act="optShake">Tremblements de l’écran : ${save.opts.shake !== false ? 'oui' : 'non'}</button>
+    <button class="btn" data-act="replayStory">Revoir l’histoire depuis le début</button>
+    ${canInstall() ? '<button class="btn mint" data-act="install">Installer l’appli</button>' : ''}
+    <button class="btn danger" data-act="reset" id="resetBtn">Effacer ma progression</button>
+    <p class="sub small">Jardin Nocturne · version 1</p></div>`);
+}
+function showStats(){
+  curScreen = showStats;
+  const st = save.stats, stars = Object.values(save.camp).reduce((a, b) => a + b, 0);
+  const tiles = [['Ombres dissipées', st.kills], ['Plantes plantées', st.plants], ['Améliorations', st.upgrades], ['Vagues repoussées', st.waves],
+    ['Niveaux gagnés', st.wins], ['Étoiles', `${stars} / 45`], ['Éclipses vaincues', st.bosses], ['Record Survie', maxBest()]];
+  show(`<div class="panel wide">
+    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Statistiques</h2></div>
+    <div class="tiles">${tiles.map(([k, v]) => `<div class="tile"><b>${(v || 0).toLocaleString('fr-FR')}</b><span>${k}</span></div>`).join('')}</div>
+    <h3>Records de Survie</h3>
+    <div class="scroll"><table class="rec"><thead><tr><th>Jardin</th>${Object.values(DIFFS).map(D => `<th>${D.name}</th>`).join('')}</tr></thead>
+    <tbody>${GARDENS.map((G, g) => `<tr><td>${esc(G.name)}</td>${Object.keys(DIFFS).map(d => `<td>${save.best[`${g}-${d}`] || '–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  </div>`);
+}
+function showTrophies(){
+  curScreen = showTrophies;
+  const n = TROPHIES.filter(t => save.trophies[t.id]).length;
+  show(`<div class="panel wide">
+    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Trophées</h2><span class="tcount">${n} / ${TROPHIES.length}</span></div>
+    <div class="trophs">${TROPHIES.map(t => `<div class="troph${save.trophies[t.id] ? ' got' : ''}">${ic('icone-trophee', '★', 'tico')}<div><b>${esc(t.name)}</b><span>${esc(t.desc)}</span></div></div>`).join('')}</div>
+  </div>`);
 }
 function showCampaign(){
   curScreen = showCampaign;
@@ -748,7 +847,7 @@ function showCampaign(){
 function drawThumb(c, g){
   const keep = MAP; buildMap(g);
   const x = c.getContext('2d'); x.setTransform(c.width/W, 0, 0, c.height/H, 0, 0);
-  drawGround(x); drawHouse(x);
+  drawGround(x); drawTunnels(x); drawHouse(x);
   MAP = keep;
 }
 let survPick = {g:0, diff:'normal'};
@@ -780,7 +879,7 @@ function renderStory(){
       <img class="l-${a.l || 'bob'}${a.g ? ' grey' : ''}${a.glow ? ' glow' : ''}${a.f ? ' flip' : ''}" src="assets/img/${a.i}.png" alt="" style="--o:${(k*.37) % 1}s"></div>` : '';
   const ff = Array.from({length:10}, () => { const v = Math.random;
     return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(v()*70).toFixed(1)}%;--mx:${((v()-.5)*120).toFixed(0)}px;--my:${((v()-.5)*90).toFixed(0)}px;--d:${(5 + v()*6).toFixed(1)}s;--b:${(1.5 + v()*2).toFixed(1)}s"></i>`; }).join('');
-  show(`<div class="scene${sc.dark ? ' dark' : ''}${sc.quake ? ' quake' : ''}" data-act="snext">
+  show(`<div class="scene${sc.dark ? ' dark' : ''}${sc.quake && save.opts.shake !== false ? ' quake' : ''}" data-act="snext">
     <div class="sbg" style="background-image:url(assets/img/${sc.bg}.jpg)"></div>
     <div class="svig"></div>
     ${ff}
@@ -836,6 +935,15 @@ function playLevel(g, l){
 }
 const ACT = {
   menu: showMenu,
+  settings: showSettings,
+  stats: showStats,
+  trophies: showTrophies,
+  optShake: () => { save.opts.shake = save.opts.shake === false; persist(); showSettings(); },
+  replayStory: () => { save.seen = {}; persist(); toast('L’histoire sera racontée de nouveau', 2.5); },
+  reset: () => {
+    if (!resetArmed){ resetArmed = true; const b = $('resetBtn'); b.textContent = 'Touche encore pour tout effacer'; return; }
+    save.camp = {}; save.best = {}; save.seen = {}; save.stats = {}; save.trophies = {}; persist(); toast('Progression effacée', 2.5); showSettings();
+  },
   campaign: showCampaign,
   survival: showSurvival,
   level: d => playLevel(+d.g, +d.l),
