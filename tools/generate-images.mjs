@@ -27,6 +27,7 @@ if (!KEY) {
 const STYLE = 'Same art style as the reference image: bright cartoon mobile game art, clean shapes, thick dark outlines, ' +
   'glossy highlights, soft gradients, cute and friendly, night palette. Single character, centered, full body, ' +
   '3/4 top-down view, transparent background, no ground, no shadow, no text, no logo. Square image.';
+const ICON = 'Same art style as the reference image: cute glossy cartoon game icon, thick dark outline, centered, transparent background, no text, no letters, no numbers. Square image.';
 const TEXTURE = 'Same cartoon art style and colors as the reference image. Seamless tileable texture seen straight from above, ' +
   'fills the whole square, no characters, no text, no border.';
 
@@ -62,19 +63,42 @@ const ASSETS = [
   ['ombre-colosse', 'A huge round dark indigo shadow blob with sleepy glowing eyes and a big wavy tail, heavy and slow, still cute.'],
   // Décor
   ['maison', 'The cozy little stone house with a pink roof and glowing windows from the reference image, seen alone.'],
-  ['rosee', 'A small shiny blue dew drop icon with a sparkle.'],
-  ['herbe', 'Night garden lawn: dark green and blue grass with a few tiny pink flowers and small pebbles.', 'texture'],
-  ['chemin', 'Lilac dirt path ground with small flat grey-violet stones.', 'texture'],
+  ['lumi', 'Portrait of the smiling yellow firefly from the reference image, waving hello with one little arm, big friendly eyes, a storyteller character.'],
+  // Sols des 5 jardins (textures qui se répètent)
+  ['sol-1', 'Vegetable garden ground at night: dark green grass with a few small cabbages, carrot tops and lettuce leaves scattered.', 'texture'],
+  ['sol-2', 'Orchard ground at night: dark green grass with fallen leaves, a few small red apples and tiny mushrooms.', 'texture'],
+  ['sol-3', 'Water garden ground at night: damp blue-green grass with clover, tiny reeds and small water drops.', 'texture'],
+  ['sol-4', 'Crystal greenhouse ground at night: frosted blue grass with small ice crystals and snow sparkles.', 'texture'],
+  ['sol-5', 'Moon garden ground at night: deep violet moss with tiny glowing star-shaped flowers and silver pebbles.', 'texture'],
+  // Chemins des 5 jardins
+  ['chemin-1', 'Lilac dirt path with small flat grey-violet stones.', 'texture'],
+  ['chemin-2', 'Warm brown earth path with small round wooden stepping logs and pebbles.', 'texture'],
+  ['chemin-3', 'Wet grey-blue cobblestone path with tiny puddles reflecting the moon.', 'texture'],
+  ['chemin-4', 'Path of pale icy crystal tiles with frost.', 'texture'],
+  ['chemin-5', 'Path of glowing violet moonstone tiles with little star dust.', 'texture'],
+  // Ressources et icônes (fond transparent, sans texte)
+  ['rosee', 'Icon: a small shiny blue dew drop with a sparkle.', 'icon'],
+  ['icone-coeur', 'Icon: a cute glossy pink heart.', 'icon'],
+  ['icone-lune', 'Icon: a cute glossy golden crescent moon.', 'icon'],
+  ['icone-etoile', 'Icon: a cute glossy golden star.', 'icon'],
+  ['icone-eclat', 'Icon: a glowing pale blue moon crystal shard.', 'icon'],
+  ['icone-cadenas', 'Icon: a cute small purple padlock, closed.', 'icon'],
+  // Icônes de boutons (fond transparent, sans texte)
+  ['icone-play', 'Icon: a round glossy yellow play button with a white triangle.', 'icon'],
+  ['icone-pause', 'Icon: a round glossy violet pause button with two white bars.', 'icon'],
+  ['icone-vitesse', 'Icon: a round glossy sky blue button with a white double arrow meaning fast forward.', 'icon'],
+  ['icone-auto', 'Icon: a round glossy golden button with a white circular arrow meaning repeat.', 'icon'],
+  ['icone-retour', 'Icon: a round glossy violet button with a white arrow pointing left.', 'icon'],
 ];
 
-const SIZE = { texture: 512, default: 256, maison: 320 };
+const SIZE = { texture: 512, icon: 128, default: 256, maison: 320, lumi: 384 };
 
 async function generate(name, desc, kind) {
   const ref = await fs.readFile('assets/reference.png');
   const form = new FormData();
   form.append('model', MODEL);
   form.append('image[]', new Blob([ref], { type: 'image/png' }), 'reference.png');
-  form.append('prompt', kind === 'texture' ? `${TEXTURE} ${desc}` : `${STYLE} ${desc}`);
+  form.append('prompt', kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : `${STYLE} ${desc}`);
   form.append('size', '1024x1024');
   form.append('quality', QUALITY);
   form.append('background', kind === 'texture' ? 'opaque' : 'transparent');
@@ -90,7 +114,7 @@ async function generate(name, desc, kind) {
   const buf = Buffer.from(json.data[0].b64_json, 'base64');
 
   await fs.writeFile(path.join('assets/originals', `${name}.png`), buf);
-  const px = kind === 'texture' ? SIZE.texture : (SIZE[name] || SIZE.default);
+  const px = kind ? SIZE[kind] : (SIZE[name] || SIZE.default);
   await sharp(buf).resize(px, px, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png({ compressionLevel: 9, palette: kind !== 'texture' })
     .toFile(path.join('assets/img', `${name}.png`));
@@ -99,19 +123,33 @@ async function generate(name, desc, kind) {
 await fs.mkdir('assets/img', { recursive: true });
 await fs.mkdir('assets/originals', { recursive: true });
 
-let ok = 0, skipped = 0, failed = [];
-for (const [name, desc, kind] of ASSETS) {
-  if (ONLY.length && !ONLY.includes(name)) continue;
-  const exists = await fs.access(path.join('assets/img', `${name}.png`)).then(() => true, () => false);
-  if (exists && !FORCE) { skipped++; continue; }
-  process.stdout.write(`${name}… `);
-  try {
-    await generate(name, desc, kind);
-    ok++; console.log('ok');
-  } catch (e) {
-    failed.push(name); console.log(`échec : ${e.message}`);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function withRetry(name, desc, kind){
+  for (let a = 1; ; a++){
+    try { return await generate(name, desc, kind); }
+    catch (e){
+      if (a >= 4 || !/rate|limit|429|5\d\d|timeout|overloaded|fetch failed/i.test(e.message)) throw e;
+      console.log(`${name} : nouvel essai dans ${a*20} s (${e.message})`);
+      await sleep(a*20000);
+    }
   }
 }
+let ok = 0, skipped = 0;
+const failed = [], todo = [];
+for (const [name, desc, kind] of ASSETS){
+  if (ONLY.length && !ONLY.includes(name)) continue;
+  const exists = await fs.access(path.join('assets/img', `${name}.png`)).then(() => true, () => false);
+  if (exists && !FORCE){ skipped++; continue; }
+  todo.push([name, desc, kind]);
+}
+console.log(`${todo.length} image(s) à générer…`);
+await Promise.all([0, 1, 2].map(async () => {
+  while (todo.length){
+    const [name, desc, kind] = todo.shift();
+    try { await withRetry(name, desc, kind); ok++; console.log(`${name} : ok`); }
+    catch (e){ failed.push(name); console.log(`${name} : échec (${e.message})`); }
+  }
+}));
 console.log(`\n${ok} image(s) générée(s), ${skipped} déjà présente(s), ${failed.length} en échec.`);
 if (failed.length) console.log('En échec : ' + failed.join(', '));
 if (failed.length && !ok) process.exit(1);

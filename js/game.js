@@ -27,6 +27,7 @@ function distSeg(px, py, s){
 }
 const inPond = (x, y, m) => MAP.ponds.some(([cx,cy,rx,ry]) => ((x-cx)/(rx+m))**2 + ((y-cy)/(ry+m))**2 < 1);
 function buildMap(g){
+  patGrass = null; patPath = null;
   const G = GARDENS[g], seg = []; let len = 0;
   for (let i = 0; i < G.pts.length-1; i++){
     const [x1,y1] = G.pts[i], [x2,y2] = G.pts[i+1], l = Math.hypot(x2-x1, y2-y1);
@@ -53,12 +54,16 @@ const IMG = {};
 let patGrass = null, patPath = null;
 const mkPat = (im, sc) => { const p = ctx.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'rosee', 'herbe', 'chemin'];
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'herbe', 'chemin',
+    ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   for (const n of names){
     const im = new Image();
     im.onload = () => {
       IMG[n] = im;
       if (n === 'rosee') dropImgs();
+      if (ICONS.includes(n)) staticIcons();
+      if (n === 'lumi' && story) renderStory();
+      if (n.startsWith('icone') && !screen.hidden && curScreen) curScreen();
       drawShopIcons();
     };
     im.src = 'assets/img/' + n + '.png';
@@ -69,6 +74,17 @@ function dropImgs(){
   if (!IMG.rosee) return;
   for (const i of document.querySelectorAll('.drop')) Object.assign(i.style, {background:'url(assets/img/rosee.png) center/contain no-repeat', transform:'none', borderRadius:'0', width:'18px', height:'18px'});
 }
+
+const ICONS = ['rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour'];
+// une icône générée si elle existe, sinon le texte de secours
+const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
+function staticIcons(){
+  const sw = (pill, n) => { const i = $(pill).querySelector('i'); if (IMG[n] && i) i.outerHTML = ic(n, '', 'hico'); };
+  sw('hLives', 'icone-coeur'); sw('hWave', 'icone-lune');
+  if (IMG['icone-pause']) $('pauseBtn').innerHTML = ic('icone-pause', 'II', 'bico');
+  cache.waveBtn = null;
+}
+let curScreen = null;
 
 /* ================= État de partie ================= */
 let S = null;
@@ -390,7 +406,8 @@ function drawGround(c){
   const G = MAP.G, g = c.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, G.ground[0]); g.addColorStop(1, G.ground[1]);
   c.fillStyle = g; c.fillRect(0, 0, W, H);
-  if (IMG.herbe && c === ctx){ patGrass ||= mkPat(IMG.herbe, .3); c.fillStyle = patGrass; c.fillRect(0, 0, W, H); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+  const sol = IMG['sol-' + (MAP.g + 1)] || IMG.herbe;
+  if (sol && c === ctx){ patGrass ||= mkPat(sol, .3); c.fillStyle = patGrass; c.fillRect(0, 0, W, H); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
   else for (const d of MAP.decor) drawDecor(c, d, G.decor);
   for (const [cx, cy, rx, ry] of MAP.ponds){
     c.fillStyle = '#123a5c'; c.beginPath(); c.ellipse(cx, cy, rx+5, ry+5, 0, 0, 7); c.fill();
@@ -401,7 +418,8 @@ function drawGround(c){
   c.lineCap = 'round'; c.lineJoin = 'round';
   c.strokeStyle = G.path[0]; c.lineWidth = 38; strokePath(c);
   c.strokeStyle = G.path[1]; c.lineWidth = 30; strokePath(c);
-  if (IMG.chemin && c === ctx){ patPath ||= mkPat(IMG.chemin, .2); c.globalAlpha = .7; c.strokeStyle = patPath; strokePath(c); c.globalAlpha = 1; }
+  const ch = IMG['chemin-' + (MAP.g + 1)] || IMG.chemin;
+  if (ch && c === ctx){ patPath ||= mkPat(ch, .2); c.globalAlpha = .7; c.strokeStyle = patPath; strokePath(c); c.globalAlpha = 1; }
   else { c.setLineDash([3, 14]); c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 4; strokePath(c); c.setLineDash([]); }
 }
 
@@ -548,11 +566,12 @@ function ui(){
   setText('lives', String(Math.max(0, S.lives)));
   setText('gold', String(Math.floor(S.gold)));
   setText('wave', S.total === Infinity ? `${S.wave}${S.endless ? '' : ' / 100'}` : `${S.wave} / ${S.total}`);
-  setText('speedBtn', '×' + S.speed);
+  { const h = `${ic('icone-vitesse', '', 'bico')}×${S.speed}`; if (cache.speedBtn !== h){ cache.speedBtn = h; $('speedBtn').innerHTML = h; } }
+  { const h = `${ic('icone-auto', '', 'bico')}Auto`; if (cache.autoBtn !== h){ cache.autoBtn = h; $('autoBtn').innerHTML = h; } }
   const surv = S.cfg.mode === 'survival';
   $('autoBtn').hidden = !surv;
   $('autoBtn').classList.toggle('on', S.auto);
-  setText('waveBtn', S.state === 'wave' ? `Vague ${S.wave}…` : `▶ Vague ${S.wave+1}`);
+  { const h = S.state === 'wave' ? `Vague ${S.wave}…` : `${ic('icone-play', '▶', 'bico')} Vague ${S.wave+1}`; if (cache.waveBtn !== h){ cache.waveBtn = h; $('waveBtn').innerHTML = h; } }
   $('waveBtn').disabled = S.state === 'wave' || S.over;
   for (const b of shop.children){
     b.classList.toggle('active', S.placing === b.dataset.type);
@@ -600,10 +619,11 @@ function toast(msg, sec = 2.2){
 const screen = $('screen');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function show(html){ screen.innerHTML = html; screen.hidden = false; }
-function hideScreen(){ screen.hidden = true; screen.innerHTML = ''; }
-const starTxt = n => '★'.repeat(n) + '☆'.repeat(3-n);
+function hideScreen(){ curScreen = null; screen.hidden = true; screen.innerHTML = ''; }
+const starTxt = n => IMG['icone-etoile'] ? [0, 1, 2].map(i => `<img class="sico${i < n ? '' : ' off'}" src="assets/img/icone-etoile.png" alt="">`).join('') : '★'.repeat(n) + '☆'.repeat(3-n);
 
 function showMenu(){
+  curScreen = showMenu;
   if (S){ S = null; }
   const done = Object.keys(save.camp).length;
   show(`<div class="menu">
@@ -616,15 +636,16 @@ function showMenu(){
     </div></div>`);
 }
 function showCampaign(){
+  curScreen = showCampaign;
   show(`<div class="panel wide">
-    <div class="top"><button class="back" data-act="menu" aria-label="Retour">←</button><h2>Campagne</h2></div>
+    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Campagne</h2></div>
     <div class="gardens">${GARDENS.map((G, g) => `
       <div class="gcard${gardenOpen(g) ? '' : ' locked'}" style="--c:${G.color}">
         <canvas class="thumb" data-g="${g}" width="288" height="168"></canvas>
-        <b>${g+1}. ${esc(G.name)}</b>
+        <b>${g+1}. ${esc(G.name)}${starsOf(g, 2) ? ' ' + ic('icone-eclat', '✦', 'eico') : ''}</b>
         <div class="lvls">${[0, 1, 2].map(l => levelOpen(g, l)
           ? `<button class="lvl" data-act="level" data-g="${g}" data-l="${l}">${l+1}<span>${starTxt(starsOf(g, l))}</span></button>`
-          : `<button class="lvl" disabled>🔒</button>`).join('')}</div>
+          : `<button class="lvl" disabled>${ic('icone-cadenas', '🔒')}</button>`).join('')}</div>
       </div>`).join('')}</div></div>`);
   for (const c of screen.querySelectorAll('.thumb')) drawThumb(c, +c.dataset.g);
 }
@@ -636,13 +657,14 @@ function drawThumb(c, g){
 }
 let survPick = {g:0, diff:'normal'};
 function showSurvival(){
+  curScreen = showSurvival;
   const key = `${survPick.g}-${survPick.diff}`, best = save.best[key] || 0;
   show(`<div class="panel wide">
-    <div class="top"><button class="back" data-act="menu" aria-label="Retour">←</button><h2>Survie</h2></div>
+    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Survie</h2></div>
     <p class="sub">Tiens 100 vagues… puis continue aussi longtemps que tu peux. Une Grande Éclipse arrive toutes les 25 vagues.</p>
     <div class="gardens small">${GARDENS.map((G, g) => gardenOpen(g)
       ? `<button class="gpick${survPick.g === g ? ' on' : ''}" data-act="sg" data-g="${g}" style="--c:${G.color}"><canvas class="thumb" data-g="${g}" width="240" height="140"></canvas>${esc(G.name)}</button>`
-      : `<button class="gpick locked" disabled><span>🔒</span>Jardin ${g+1}</button>`).join('')}</div>
+      : `<button class="gpick locked" disabled><span>${ic('icone-cadenas', '🔒')}</span>Jardin ${g+1}</button>`).join('')}</div>
     <div class="row diffs">${Object.entries(DIFFS).map(([k, D]) => `<button class="btn${survPick.diff === k ? ' on' : ''}" data-act="sd" data-d="${k}">${D.name}</button>`).join('')}</div>
     <div class="row"><span class="best">Record : ${best} vague${best > 1 ? 's' : ''}</span><button class="btn go" data-act="splay">Jouer</button></div>
   </div>`);
@@ -650,20 +672,23 @@ function showSurvival(){
 }
 let story = null;
 function showStory(lines, done){
+  curScreen = null;
   story = {lines, i:0, done};
   renderStory();
 }
 function renderStory(){
   const {lines, i} = story, last = i === lines.length - 1;
   show(`<div class="story">
-    <canvas id="lumi" width="200" height="200"></canvas>
+    ${IMG.lumi ? '<img class="lumi" src="assets/img/lumi.png" alt="Lumi">' : '<canvas id="lumi" width="200" height="200"></canvas>'}
     <div class="bubble"><b>Lumi</b><p>${esc(lines[i])}</p>
       <div class="row"><button class="btn ghost" data-act="sskip">Passer</button><button class="btn go" data-act="snext">${last ? 'C’est parti !' : 'Suivant'}</button></div>
     </div></div>`);
+  if (!$('lumi')) return;
   const c = $('lumi').getContext('2d'); c.setTransform(4, 0, 0, 4, 0, 0);
   drawPlant(c, 'luciole', 25, 28, PLANTS.luciole.base[0], -1, 0);
 }
 function showPause(){
+  curScreen = null;
   show(`<div class="panel">
     <h2>Pause</h2>
     <button class="btn go" data-act="resume">Reprendre</button>
@@ -671,6 +696,7 @@ function showPause(){
     <button class="btn ghost" data-act="quit">Quitter</button></div>`);
 }
 function show100(){
+  curScreen = null;
   show(`<div class="panel">
     <h2>100 vagues !</h2>
     <p class="sub">Incroyable, tu as tenu 100 vagues. Tu veux continuer en mode infini pour battre ton record ?</p>
@@ -678,6 +704,7 @@ function show100(){
     <button class="btn ghost" data-act="quit">Terminer</button></div>`);
 }
 function showEnd(win, st){
+  curScreen = null;
   const c = S.cfg, surv = c.mode === 'survival';
   const hasNext = !surv && !(c.g === 4 && c.l === 2);
   const best = surv ? save.best[`${c.g}-${c.diff}`] || 0 : 0;

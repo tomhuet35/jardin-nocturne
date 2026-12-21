@@ -1,6 +1,9 @@
 name: Générer les images
 
 on:
+  push:
+    branches: [main]
+    paths: ['tools/generate-images.mjs']
   workflow_dispatch:
     inputs:
       only:
@@ -22,6 +25,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: images
+  cancel-in-progress: false
 
 jobs:
   images:
