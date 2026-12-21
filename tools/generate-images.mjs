@@ -84,6 +84,8 @@ const ASSETS = [
   ['deco-mare', 'A small round pond seen from above, dark blue water with soft reflections, two lily pads with a pink lotus flower, a few reeds on one edge.', 'deco'],
   ['deco-colline', 'A small rounded grassy hill mound seen from slightly above, soft green grass, gentle shading on its sides, flat top, no objects on it.', 'deco'],
   ['deco-tunnel', 'A short stone tunnel seen from slightly above, a rounded arch of grey-violet stones covered with grass and moss on top, both openings dark, one opening facing left and one facing right, the tunnel goes horizontally.', 'deco'],
+  ['deco-lampe', 'A small wooden lamp post with a glowing warm yellow lantern hanging from it, a bit of ivy on the post.', 'deco'],
+  ['deco-champignon', 'A small cluster of two glowing pink and violet mushrooms with light spots, softly glowing.', 'deco'],
   // Accueil
   ['accueil-fond', 'Magical night garden. LEFT side: a big old tree with a glowing hanging lantern, a wooden fence, the smiling glowing yellow firefly character flying, purple hydrangea flowers, a small lamp post with a glowing lantern at the bottom left. RIGHT side: the cozy stone house with a pink roof and glowing windows at the top right, the smiling pink lantern flower character, a lilac path coming down with three small purple shadow blobs, the smiling round green thorny bush character at the bottom right, a full moon in the top right sky. The CENTER of the image, from top to bottom, must stay an empty calm dark garden background with only soft grass and a few tiny sparkles, so a title and buttons can be placed there.', 'home'],
   ['icone-carte', 'Icon: a small rolled parchment treasure map with two tiny green trees and a red X mark.', 'icon'],
