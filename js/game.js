@@ -181,7 +181,7 @@ function needImages(names, from = 0, to = 1){
 function loadImages(){
   const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'logo', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
-  const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
+  const maps = typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : GARDENS.filter(G => G.art).map(G => G.art);
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
   const home = new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = 'assets/img/accueil-fond.jpg'; });
   Promise.race([Promise.all([needImages(names, 0, .95), fonts, home]), new Promise(r => setTimeout(r, 20000))]).then(() => {
