@@ -4,7 +4,7 @@
 //
 // Variables d'environnement :
 //   OPENAI_API_KEY  (obligatoire)
-//   IMAGE_MODEL     modèle d'image, par défaut gpt-image-1
+//   IMAGE_MODEL     modèle d'image préféré (sinon essais automatiques)
 //   QUALITY         low | medium | high (par défaut medium)
 //   ONLY            liste de noms séparés par des virgules, pour ne générer que ceux-là
 //   FORCE           "true" pour regénérer même les images déjà présentes
@@ -14,7 +14,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const KEY = process.env.OPENAI_API_KEY;
-const MODEL = process.env.IMAGE_MODEL || 'gpt-image-1';
+const MODEL = process.env.IMAGE_MODEL || 'gpt-image-2';
 const QUALITY = process.env.QUALITY || 'medium';
 const ONLY = (process.env.ONLY || '').split(',').map(s => s.trim()).filter(Boolean);
 const FORCE = process.env.FORCE === 'true';
@@ -93,25 +93,61 @@ const ASSETS = [
 
 const SIZE = { texture: 512, icon: 128, default: 256, maison: 320, lumi: 384 };
 
-async function generate(name, desc, kind) {
-  const ref = await fs.readFile('assets/reference.png');
-  const form = new FormData();
-  form.append('model', MODEL);
-  form.append('image[]', new Blob([ref], { type: 'image/png' }), 'reference.png');
-  form.append('prompt', kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : `${STYLE} ${desc}`);
-  form.append('size', '1024x1024');
-  form.append('quality', QUALITY);
-  form.append('background', kind === 'texture' ? 'opaque' : 'transparent');
-  form.append('output_format', 'png');
+// Modèles essayés dans l'ordre : le premier qui existe pour ce compte est gardé.
+const MODELS = [...new Set([MODEL, 'gpt-image-2', 'gpt-image-2.6-sunburst', 'gpt-image-2.5-sunburst', 'gpt-image-1.5', 'gpt-image-1'])];
+let modelIdx = 0, noTransparent = false;
+const dropped = new Set();
 
-  const res = await fetch('https://api.openai.com/v1/images/edits', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${KEY}` },
-    body: form,
-  });
-  const json = await res.json();
-  if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
-  const buf = Buffer.from(json.data[0].b64_json, 'base64');
+async function callApi(prompt, transparent){
+  const ref = await fs.readFile('assets/reference.png');
+  const params = {model:MODELS[modelIdx], prompt, size:'1024x1024', quality:QUALITY,
+    background: transparent && !noTransparent ? 'transparent' : 'opaque', output_format:'png'};
+  const form = new FormData();
+  form.append('image[]', new Blob([ref], { type: 'image/png' }), 'reference.png');
+  for (const [k, v] of Object.entries(params)) if (!dropped.has(k)) form.append(k, v);
+  const res = await fetch('https://api.openai.com/v1/images/edits', { method:'POST', headers:{ Authorization:`Bearer ${KEY}` }, body:form });
+  const json = await res.json().catch(() => ({}));
+  if (res.ok) return Buffer.from(json.data[0].b64_json, 'base64');
+  const msg = json?.error?.message || `HTTP ${res.status}`;
+  // modèle inconnu : on passe au suivant
+  if (/model.*(does not exist|not found|invalid)|unknown model|not supported.*model/i.test(msg) && modelIdx < MODELS.length - 1){
+    console.log(`Modèle ${MODELS[modelIdx]} indisponible, essai avec ${MODELS[modelIdx+1]}`);
+    modelIdx++; return callApi(prompt, transparent);
+  }
+  // fond transparent refusé : fond magenta qu'on retire ensuite
+  if (/transparen|background/i.test(msg) && !noTransparent){
+    console.log('Fond transparent non pris en charge : passage au fond magenta.');
+    noTransparent = true; return callApi(prompt, transparent);
+  }
+  // paramètre inconnu : on l'enlève
+  const unk = msg.match(/(?:unknown|unrecognized|unsupported|invalid)[^']*'([a-z_]+)'/i);
+  if (unk && params[unk[1]] !== undefined && unk[1] !== 'prompt' && unk[1] !== 'model' && !dropped.has(unk[1])){
+    console.log(`Paramètre ${unk[1]} refusé, on l'enlève.`);
+    dropped.add(unk[1]); return callApi(prompt, transparent);
+  }
+  throw new Error(msg);
+}
+
+// Enlève un fond magenta uni (#FF00FF) et ses bords.
+async function removeMagenta(buf){
+  const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += 4){
+    const r = data[i], g = data[i+1], b = data[i+2];
+    const m = Math.min(r, b) - g;           // « magenta-ité »
+    if (m > 90 && r > 150 && b > 150) data[i+3] = 0;
+    else if (m > 40 && r > 120 && b > 120){ data[i+3] = Math.round(data[i+3] * (1 - (m - 40)/50)); data[i] = data[i+2] = g; }
+  }
+  return sharp(data, { raw: info }).png().toBuffer();
+}
+
+async function generate(name, desc, kind) {
+  const transparent = kind !== 'texture';
+  const base = kind === 'texture' ? `${TEXTURE} ${desc}` : kind === 'icon' ? `${ICON} ${desc}` : `${STYLE} ${desc}`;
+  const prompt = () => transparent && noTransparent
+    ? base.replace('transparent background', 'solid flat pure magenta #FF00FF background, no magenta anywhere on the subject')
+    : base;
+  let buf = await callApi(prompt(), transparent);
+  if (transparent && noTransparent) buf = await removeMagenta(buf);
 
   await fs.writeFile(path.join('assets/originals', `${name}.png`), buf);
   const px = kind ? SIZE[kind] : (SIZE[name] || SIZE.default);
@@ -143,6 +179,11 @@ for (const [name, desc, kind] of ASSETS){
   todo.push([name, desc, kind]);
 }
 console.log(`${todo.length} image(s) à générer…`);
+if (todo.length){
+  const [name, desc, kind] = todo.shift();
+  try { await withRetry(name, desc, kind); ok++; console.log(`${name} : ok (modèle ${MODELS[modelIdx]})`); }
+  catch (e){ failed.push(name); console.log(`${name} : échec (${e.message})`); if (/model/i.test(e.message)) { console.log('Aucun modèle disponible.'); process.exit(1); } }
+}
 await Promise.all([0, 1, 2].map(async () => {
   while (todo.length){
     const [name, desc, kind] = todo.shift();
