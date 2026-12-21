@@ -99,13 +99,15 @@ const GARDENS = [
 ];
 
 /* ---------- Niveaux de campagne : 5 jardins × 3 niveaux ---------- */
+// réglages à la main pour les niveaux jugés trop durs (clé : jardin-niveau)
+const EASE = { '2-2': {waves:-2, hp:.85, gold:120} };   // niveau 9
 function levelDef(g, l){
-  const startN = 1 + g*3 + l*2;
+  const startN = 1 + g*3 + l*2, E = EASE[`${g}-${l}`] || {};
   return {
     g, l, startN,
-    waves: g === 0 ? 6 + l*2 : 8 + g*2 + l*2,
-    gold: Math.round(250 + (startN-1)*40) + (g === 0 ? 60 : 0),
-    hp: g === 0 ? .7 : 1,
+    waves: (g === 0 ? 6 + l*2 : 8 + g*2 + l*2) + (E.waves || 0),
+    gold: Math.round(250 + (startN-1)*40) + (g === 0 ? 60 : 0) + (E.gold || 0),
+    hp: (g === 0 ? .7 : 1) * (E.hp || 1),
     lives: 20,
     plants: g === 0 && l === 0 ? ['luciole'] : g === 0 && l === 1 ? ['luciole','ronce'] : g < 2 ? ['luciole','ronce','lanterne'] : ['luciole','ronce','lanterne','lotus'],
     maxLevel: g === 0 ? 1 : 3,
