@@ -59,6 +59,13 @@ const ASSETS = [
   ['ronce-glacier', 'The same happy round bush made of shiny ice crystals, with snowflakes around it, wearing a tiny gold crown.'],
   ['ronce-epineuse', 'The same happy round thorny bush in magenta pink, with longer sharp thorns.'],
   ['ronce-royale', 'The same happy round bush in royal purple with golden thorns, wearing a tiny gold crown.'],
+  // Lotus (plante d'eau)
+  ['lotus-1', 'A cute smiling pink lotus flower character with a happy face, sitting on a round green lily pad floating on a little water, glowing softly.'],
+  ['lotus-2', 'The same smiling lotus character in bright magenta with a golden glow, on a bigger lily pad.'],
+  ['lotus-geant', 'The same smiling lotus character with very big white and pink petals, water splash droplets jumping around it.'],
+  ['lotus-royal', 'The same smiling lotus character in glowing golden-white petals with a tiny gold crown, a sparkling ring of water around the lily pad.'],
+  ['lotus-tourbillon', 'The same smiling lotus character in turquoise blue petals, a small swirling water whirl around its lily pad.'],
+  ['lotus-maelstrom', 'The same smiling lotus character in deep blue-violet petals with a tiny gold crown, a strong spiral water vortex around it.'],
   // Ombres
   ['ombre-brume', 'The small round purple shadow blob with glowing eyes and a wavy flame tail from the reference image.'],
   ['ombre-furtive', 'A slimmer blue shadow blob leaning forward as if running fast, glowing eyes, wavy tail, speed lines.'],
