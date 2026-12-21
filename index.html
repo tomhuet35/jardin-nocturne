@@ -174,6 +174,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .logo .l2{font-size:clamp(36px,7vw,76px);color:#efe6ff;text-shadow:0 5px 0 #3d2a90,0 10px 24px rgba(0,0,0,.5),0 0 34px rgba(180,156,255,.6);margin-left:.6em}
 .logo .moon{display:inline-block;width:.62em;height:.62em;vertical-align:.35em;margin-left:.12em;animation:bob 4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+.hlogo{margin:0 0 0 -2%;width:min(100%,430px)}
+.hlogo img{width:auto;max-width:100%;max-height:44vh;height:auto;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(255,210,63,.25));animation:bob 5s ease-in-out infinite;transform-origin:50% 60%}
 .hbtns{display:flex;flex-direction:column;gap:12px;width:min(100%,330px)}
 .hbtn{position:relative;display:flex;align-items:center;gap:12px;min-height:clamp(56px,14vh,70px);padding:6px 22px 6px 10px;border:0;border-radius:999px;font-size:clamp(20px,3.2vw,26px);font-weight:700;color:var(--night);text-align:left;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.35),0 0 0 4px rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.4);transition:transform .12s}
 .hbtn:active{transform:translateY(3px) scale(.98)}
@@ -197,7 +199,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @keyframes turn{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait) and (max-width:900px){#rotate{display:flex}}
 </style>
-<div id="rotate"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
+<div id="rotate"><img src="assets/img/logo.png" alt="Jardin Nocturne" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
 
 <script src="js/data.js"></script>
 <script src="js/game.js"></script>

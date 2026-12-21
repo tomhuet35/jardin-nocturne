@@ -54,7 +54,7 @@ const IMG = {};
 let patGrass = null, patPath = null;
 const mkPat = (im, sc, c = ctx) => { const p = c.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'herbe', 'chemin',
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'logo', 'herbe', 'chemin',
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   for (const n of names){
     const im = new Image();
@@ -63,6 +63,7 @@ function loadImages(){
       if (n === 'rosee') dropImgs();
       if (ICONS.includes(n)) staticIcons();
       if (n === 'lumi' && story) renderStory();
+      if (n === 'logo' && curScreen === showMenu) showMenu();
       if ((n.startsWith('icone') || /^(sol|chemin)-/.test(n)) && !screen.hidden && curScreen) curScreen();
       drawShopIcons(); drawHandle();
     };
@@ -657,7 +658,8 @@ function showMenu(){
     <div class="hshade"></div>
     ${ff}
     <div class="hcontent">
-      <h1 class="logo"><span class="l1">Jardin${ic('icone-lune', '', 'moon')}</span><span class="l2">Nocturne</span></h1>
+      ${IMG.logo ? '<h1 class="hlogo"><img src="assets/img/logo.png" alt="Jardin Nocturne"></h1>'
+        : `<h1 class="logo"><span class="l1">Jardin${ic('icone-lune', '', 'moon')}</span><span class="l2">Nocturne</span></h1>`}
       <div class="hbtns">
         <button class="hbtn camp" data-act="campaign">${ic('icone-eclat', '<i></i>')}Campagne</button>
         <button class="hbtn surv" data-act="survival">${ic('icone-lune', '<i></i>')}Survie</button>
