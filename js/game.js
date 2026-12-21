@@ -148,22 +148,48 @@ const DECO_IMG = {tunnel:'deco-tunnel', colline:'deco-colline', arbre:'deco-arbr
 const BLOCKERS = ['arbre', 'pommier', 'sapin', 'arbreLune', 'buisson', 'rocher', 'flaque', 'lampe', 'champi'];
 let patGrass = null, patPath = null;
 const mkPat = (im, sc, c = ctx) => { const p = c.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
-function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'logo', 'herbe', 'chemin', ...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : []), ...UIIMG, ...Object.values(DECO_IMG),
-    ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
-  for (const n of names){
+// ——— chargement des images, avec écran de chargement ———
+const IMGP = {};
+function onImg(n, im){
+  IMG[n] = im;
+  if (n === 'rosee') dropImgs();
+  if (ICONS.includes(n) || UIIMG.includes(n)){ staticIcons(); if (UIIMG.includes(n)) document.body.classList.add('ui-' + n); }
+  if (n === 'logo' && curScreen === showMenu) showMenu();
+  if (MAP && n === MAP.G.art) layout(true);
+  if ((n.startsWith('icone') || /^(sol|chemin)-/.test(n)) && !screen.hidden && curScreen) curScreen();
+  drawShopIcons(); drawHandle();
+}
+function loadOne(n){
+  if (!n) return Promise.resolve(false);
+  return IMGP[n] ||= new Promise(res => {
     const im = new Image();
-    im.onload = () => {
-      IMG[n] = im;
-      if (n === 'rosee') dropImgs();
-      if (ICONS.includes(n) || UIIMG.includes(n)){ staticIcons(); if (UIIMG.includes(n)) document.body.classList.add('ui-' + n); }
-      if (n === 'logo' && curScreen === showMenu) showMenu();
-      if (MAP && n === MAP.G.art) layout(true);
-      if ((n.startsWith('icone') || /^(sol|chemin)-/.test(n)) && !screen.hidden && curScreen) curScreen();
-      drawShopIcons(); drawHandle();
-    };
+    im.onload = () => { onImg(n, im); (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(true)); };
+    im.onerror = () => res(false);
     im.src = 'assets/img/' + n + (/^(sol|chemin|map)-/.test(n) ? '.jpg' : '.png');
-  }
+  });
+}
+const loader = $('loader');
+function setLoader(k, txt){ if (!loader) return; if (txt) $('ldtxt').textContent = txt; $('ldfill').style.width = Math.round(Math.max(0, Math.min(1, k))*100) + '%'; }
+function showLoader(txt){ if (!loader) return; setLoader(0, txt); loader.classList.remove('hide'); loader.hidden = false; }
+function hideLoader(){ if (!loader) return; loader.classList.add('hide'); setTimeout(() => { if (loader.classList.contains('hide')) loader.hidden = true; }, 450); }
+// attend une liste d'images en faisant avancer la barre
+function needImages(names, from = 0, to = 1){
+  names = [...new Set(names.filter(Boolean))]; let done = 0;
+  if (!names.length){ setLoader(to); return Promise.resolve(); }
+  return Promise.all(names.map(n => loadOne(n).then(() => { done++; setLoader(from + (to - from)*done/names.length); })));
+}
+function loadImages(){
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'logo', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
+    ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
+  const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
+  const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+  const home = new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = 'assets/img/accueil-fond.jpg'; });
+  Promise.race([Promise.all([needImages(names, 0, .95), fonts, home]), new Promise(r => setTimeout(r, 20000))]).then(() => {
+    setLoader(1, 'C’est prêt !');
+    setTimeout(hideLoader, Math.max(250, 900 - (performance.now() - t0)));
+    // les grandes cartes se chargent ensuite, une par une, sans gêner
+    maps.reduce((p, n) => p.then(() => loadOne(n)), Promise.resolve());
+  });
 }
 
 function dropImgs(){
@@ -205,7 +231,19 @@ function nextOpts(p){
   return [];
 }
 
+const LOAD_TIPS = ['Le jardin se prépare…', 'Les lucioles s’allument…', 'Les ombres approchent…', 'On arrose les fleurs…'];
 function startGame(cfg){
+  const l = cfg.mode === 'campaign' ? cfg.l : 0, LM = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${cfg.g}-${l}`];
+  const G = LM ? {...GARDENS[cfg.g], ...LM} : GARDENS[cfg.g];
+  const names = [G.art, ...((G.over || []).map(([, k]) => 'pont-' + k))];
+  showLoader(LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)]);
+  const t0 = performance.now();
+  Promise.race([needImages(names, .1, .95), new Promise(r => setTimeout(r, 15000))]).then(() => {
+    setLoader(1);
+    setTimeout(() => { startGameNow(cfg); requestAnimationFrame(() => requestAnimationFrame(hideLoader)); }, Math.max(150, 700 - (performance.now() - t0)));
+  });
+}
+function startGameNow(cfg){
   buildMap(cfg.g, cfg.mode === 'campaign' ? cfg.l : 0);
   const base = {wave:0, state:'build', plants:[], enemies:[], shots:[], fx:[], parts:[], queue:[], waveT:0,
     placing:null, sel:null, ghost:null, speed:S ? S.speed : 1, time:0, over:false, paused:false, dim:0,
@@ -1393,5 +1431,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole')};
+window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole')};
 }

@@ -421,11 +421,26 @@ body .wnode.moon.sel{animation:none}
 .wst.big .sico.off{filter:grayscale(1) brightness(.45)}
 .wsep{flex:none;width:.3vh;height:60%;border-radius:2px;background:rgba(255,233,200,.25)}
 .wplay{flex:none;border:0;border-radius:99px;padding:2vh 7vh;font-size:clamp(15px,5.6vh,28px);font-weight:900;color:#3a1a00;background:linear-gradient(#ffe46a,#f3a72f);box-shadow:0 .7vh 0 #a85d10,inset 0 .4vh .3vh rgba(255,255,255,.6)}
+/* écran de chargement */
+#loader{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.2vh;background:radial-gradient(circle at 50% 38%,#3a2a8f,#1a1046 58%,#0e0a2a);transition:opacity .4s ease}
+#loader.hide{opacity:0;pointer-events:none}
+.ldglow{position:absolute;width:60vh;height:60vh;border-radius:50%;background:radial-gradient(circle,rgba(255,220,120,.22),rgba(255,220,120,0) 65%);top:6%;animation:ldpulse 2.4s ease-in-out infinite}
+.ldlogo{position:relative;height:38vh;max-width:70vw;object-fit:contain;filter:drop-shadow(0 1vh 2.4vh rgba(0,0,0,.5));animation:ldfloat 3s ease-in-out infinite}
+.ldbar{position:relative;width:min(60vw,62vh);height:3.4vh;min-height:12px;border-radius:99px;border:.45vh solid #e0a645;background:#24124f;overflow:hidden;box-shadow:0 0 2vh rgba(224,166,69,.35)}
+#ldfill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffe27a,#f3a72f);box-shadow:0 0 1.6vh #ffd76a;transition:width .25s ease}
+#ldtxt{position:relative;margin:0;color:#ffe9b8;font-weight:800;font-size:clamp(14px,4.4vh,22px);text-shadow:0 .3vh 0 rgba(0,0,0,.4)}
+.ldfly{position:absolute;width:1.4vh;height:1.4vh;border-radius:50%;background:#fff3a0;box-shadow:0 0 2vh 1vh rgba(255,220,110,.6);left:20%;top:30%;animation:ldfly 6s ease-in-out infinite}
+.ldfly.b{left:75%;top:60%;animation-duration:7.5s;animation-delay:-2s}
+.ldfly.c{left:55%;top:20%;animation-duration:5.2s;animation-delay:-4s}
+@keyframes ldpulse{50%{transform:scale(1.12);opacity:.7}}
+@keyframes ldfloat{50%{transform:translateY(-1.4vh)}}
+@keyframes ldfly{0%,100%{transform:translate(0,0);opacity:.3}25%{transform:translate(6vw,-5vh);opacity:1}50%{transform:translate(-3vw,-9vh);opacity:.6}75%{transform:translate(-7vw,-2vh);opacity:1}}
 </style>
 <div id="rotate"><img src="assets/img/logo.png" alt="Jardin Nocturne" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
 
-<script src="js/version.js?v=20261221-183537"></script>
-<script src="js/data.js?v=20261221-183537"></script>
-<script src="js/game.js?v=20261221-183537"></script>
+<div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo.png" alt="Jardin Nocturne" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
+<script src="js/version.js?v=20261221-191724"></script>
+<script src="js/data.js?v=20261221-191724"></script>
+<script src="js/game.js?v=20261221-191724"></script>
 </body>
 </html>
