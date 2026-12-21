@@ -76,7 +76,9 @@ const UNLOCK = {brume:1, furtive:3, nuee:5, voilee:7, colosse:10};
 /* ---------- Jardins ---------- */
 const GARDENS = [
   { name:'Le Potager de Mamie', color:'#7df0b4', ground:['#1f5a52','#1a4a5c'], path:['#6b4f7a','#9a7aa8'], decor:'potager',
-    pts:[[-24,300],[200,300],[200,80],[430,80],[430,200],[90,200],[90,380],[560,380],[560,300],[690,300]], tree:'arbre', ponds:1, pool:['brume','furtive'], },
+    pts:[[175,108],[580,108],[580,205],[180,205],[180,305],[600,305]], tree:'arbre', ponds:0, art:'map-1', inside:true,
+    lights:[[104,92,72],[178,48,62],[88,300,58],[648,355,70]],
+    block:[[40,130,70],[88,320,48],[648,372,56],[340,412,42],[410,414,42],[480,412,42],[640,90,40],[672,140,40],[675,265,42],[20,250,36]], pool:['brume','furtive'], },
   { name:'Le Verger des Lucioles', color:'#ffd23f', ground:['#24553a','#1d4a46'], path:['#6a5040','#a8886a'], decor:'verger',
     pts:[[-24,110],[150,110],[150,330],[330,330],[330,60],[480,60],[480,250],[240,250],[240,400],[640,400],[640,300],[690,300]], tree:'pommier', ponds:1, pool:['brume','furtive','nuee'], },
   { name:'Le Jardin d’Eau', color:'#8fd8ff', ground:['#1c4f5e','#16405a'], path:['#4f5f80','#8a9ab8'], decor:'eau',
@@ -92,8 +94,9 @@ function levelDef(g, l){
   const startN = 1 + g*3 + l*2;
   return {
     g, l, startN,
-    waves: 8 + g*2 + l*2,
-    gold: Math.round(250 + (startN-1)*40),
+    waves: g === 0 ? 6 + l*2 : 8 + g*2 + l*2,
+    gold: Math.round(250 + (startN-1)*40) + (g === 0 ? 60 : 0),
+    hp: g === 0 ? .7 : 1,
     lives: 20,
     plants: g === 0 && l === 0 ? ['luciole'] : g === 0 && l === 1 ? ['luciole','ronce'] : g < 2 ? ['luciole','ronce','lanterne'] : ['luciole','ronce','lanterne','lotus'],
     maxLevel: g === 0 ? 1 : 3,

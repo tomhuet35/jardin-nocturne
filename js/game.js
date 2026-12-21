@@ -64,7 +64,7 @@ function buildMap(g){
     if (x > Math.min(Hs.x1, Hs.x2) && x < Math.max(Hs.x1, Hs.x2) && y > Math.min(Vs.y1, Vs.y2) && y < Math.max(Vs.y1, Vs.y2))
       MAP.bridges.push({x, y, lower:i, upper:j, h:b.h});
   }
-  autoDecor(G, seg, MAP.house, rng(g*977 + 5));
+  if (!G.art) autoDecor(G, seg, MAP.house, rng(g*977 + 5));
   const r = rng(g*31 + 7);
   for (let i = 0; i < 18; i++) MAP.motes.push({x:r()*W, y:r()*H, p:r()*6.28, vx:(r()-.5)*6, vy:(r()-.5)*6});
 }
@@ -133,19 +133,19 @@ const BLOCKERS = ['arbre', 'pommier', 'sapin', 'arbreLune', 'buisson', 'rocher',
 let patGrass = null, patPath = null;
 const mkPat = (im, sc, c = ctx) => { const p = c.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'logo', 'herbe', 'chemin', ...Object.values(DECO_IMG),
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'logo', 'herbe', 'chemin', ...GARDENS.filter(G => G.art).map(G => G.art), ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   for (const n of names){
     const im = new Image();
     im.onload = () => {
       IMG[n] = im;
       if (n === 'rosee') dropImgs();
-      if (ICONS.includes(n)) staticIcons();
+      if (ICONS.includes(n) || UIIMG.includes(n)){ staticIcons(); if (UIIMG.includes(n)) document.body.classList.add('ui-' + n); }
       if (n === 'logo' && curScreen === showMenu) showMenu();
       if ((n.startsWith('icone') || /^(sol|chemin)-/.test(n)) && !screen.hidden && curScreen) curScreen();
       drawShopIcons(); drawHandle();
     };
-    im.src = 'assets/img/' + n + (/^(sol|chemin)-/.test(n) ? '.jpg' : '.png');
+    im.src = 'assets/img/' + n + (/^(sol|chemin|map)-/.test(n) ? '.jpg' : '.png');
   }
 }
 
@@ -154,13 +154,14 @@ function dropImgs(){
   for (const i of document.querySelectorAll('.drop')) Object.assign(i.style, {background:'url(assets/img/rosee.png) center/contain no-repeat', transform:'none', borderRadius:'0', width:'18px', height:'18px'});
 }
 
+const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'panneau-cadre', 'case-plante', 'pastille-prix'];
 const ICONS = ['icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
   const sw = (pill, n) => { const i = $(pill).querySelector('i'); if (IMG[n] && i) i.outerHTML = ic(n, '', 'hico'); };
   sw('hLives', 'icone-coeur'); sw('hWave', 'icone-lune');
-  if (IMG['icone-pause']) $('pauseBtn').innerHTML = ic('icone-pause', 'II', 'bico');
+  if (IMG['btn-pause']) $('pauseBtn').innerHTML = ''; else if (IMG['icone-pause']) $('pauseBtn').innerHTML = ic('icone-pause', 'II', 'bico');
   cache.waveBtn = null;
 }
 let curScreen = null;
@@ -194,7 +195,7 @@ function startGame(cfg){
   if (cfg.mode === 'campaign'){
     const L = levelDef(cfg.g, cfg.l);
     S = {...base, gold:L.gold, lives:L.lives, maxLives:L.lives, total:L.waves, startN:L.startN, allowed:L.plants,
-      maxLevel:L.maxLevel, pool:L.pool, boss:L.boss, hp:1, seed:cfg.g*10 + cfg.l};
+      maxLevel:L.maxLevel, pool:L.pool, boss:L.boss, hp:L.hp, seed:cfg.g*10 + cfg.l};
   } else {
     const D = DIFFS[cfg.diff];
     S = {...base, gold:Math.round(260*D.gold), lives:D.lives, maxLives:D.lives, total:Infinity, startN:1,
@@ -223,7 +224,7 @@ function spawn(type){
   if (!S.seenTypes.has(type)){ S.seenTypes.add(type); if (NEW_SHADOW[type]) toast(NEW_SHADOW[type], 4.5); }
   const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*.06 : hpMult(n))*S.hp*10)/10);
   const p0 = MAP.G.pts[0];
-  const d0 = -extLen(), [sx, sy, si] = posAt(d0);
+  const d0 = MAP.G.inside ? 0 : -extLen(), [sx, sy, si] = posAt(d0);
   S.enemies.push({type, hp, max:hp, d:d0, x:sx, y:sy, si, speed:d.speed*(1 + Math.min(.5, (n-1)*.01)),
     reward:Math.round(d.reward*(1 + (n-1)*.03)), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
     seed:Math.random()*6.28, dead:false, dimCd:5});
@@ -375,7 +376,7 @@ function endGame(win){
 /* ================= Dessin ================= */
 function strokePath(c){
   c.beginPath();
-  if (c === ctx){ const [x, y] = posAt(-extLen()); c.moveTo(x, y); MAP.G.pts.forEach(([x, y]) => c.lineTo(x, y)); }
+  if (c === ctx && !MAP.G.inside){ const [x, y] = posAt(-extLen()); c.moveTo(x, y); MAP.G.pts.forEach(([x, y]) => c.lineTo(x, y)); }
   else MAP.G.pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
   c.stroke();
 }
@@ -457,7 +458,7 @@ function drawPlant(c, type, x, y, L, level, t, alpha = 1, flash = 0){
 }
 function drawShadow(c, e, t){
   const d = SHADOWS[e.type], ratio = Math.max(0, e.hp/e.max);
-  let a = d.boss ? 1 : .55 + .45*ratio;
+  let a = (d.boss ? 1 : .55 + .45*ratio) * (MAP.G.inside ? Math.min(1, Math.max(0, e.d/40)) : 1);
   if (e.type === 'furtive') a *= .8;
   if (e.type === 'voilee' && !isLit(e)) a = .12;
   const r = d.boss ? e.r : e.r*(.75 + .25*ratio), wob = Math.sin(t*6 + e.seed);
@@ -525,9 +526,14 @@ function drawGround(c){
   const V = view(c), G = MAP.G, g = c.createLinearGradient(0, V.y, 0, V.y + V.h);
   g.addColorStop(0, G.ground[0]); g.addColorStop(1, G.ground[1]);
   c.fillStyle = g; c.fillRect(V.x, V.y, V.w, V.h);
-  const sol = IMG['sol-' + (MAP.g + 1)] || IMG.herbe;
+  const art = G.art && IMG[G.art];
+  if (art){
+    const sc = Math.max(W/art.width, H/art.height), aw = art.width*sc, ah = art.height*sc;
+    c.drawImage(art, (W - aw)/2, (H - ah)/2, aw, ah);
+  }
+  const sol = !art && (IMG['sol-' + (MAP.g + 1)] || IMG.herbe);
   if (sol){ const pat = c === ctx ? (patGrass ||= mkPat(sol, .3)) : mkPat(sol, .3, c); c.fillStyle = pat; c.fillRect(V.x, V.y, V.w, V.h); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(V.x, V.y, V.w, V.h); c.globalAlpha = 1; }
-  else for (const d of MAP.decor) drawDecor(c, d, G.decor);
+  else if (!art) for (const d of MAP.decor) drawDecor(c, d, G.decor);
   for (const [cx, cy, rx, ry] of MAP.ponds){
     if (IMG['deco-mare']){ c.drawImage(IMG['deco-mare'], cx - rx*1.25, cy - ry*1.9, rx*2.5, ry*3.8); continue; }
     c.fillStyle = '#123a5c'; c.beginPath(); c.ellipse(cx, cy, rx+5, ry+5, 0, 0, 7); c.fill();
@@ -608,13 +614,14 @@ function draw(){
   dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.clearRect(0, 0, dark.width, dark.height);
   dctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
   const V = view(ctx);
-  dctx.globalCompositeOperation = 'source-over'; dctx.fillStyle = S.dim > 0 ? 'rgba(8,4,30,.75)' : 'rgba(14,8,48,.4)'; dctx.fillRect(V.x, V.y, V.w, V.h);
+  dctx.globalCompositeOperation = 'source-over'; dctx.fillStyle = S.dim > 0 ? 'rgba(8,4,30,.75)' : MAP.G.art && IMG[MAP.G.art] ? 'rgba(14,8,48,.14)' : 'rgba(14,8,48,.4)'; dctx.fillRect(V.x, V.y, V.w, V.h);
   dctx.globalCompositeOperation = 'destination-out';
   const hole = (x, y, r, mid, a) => { const gr = dctx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(mid, `rgba(0,0,0,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); dctx.fillStyle = gr; dctx.beginPath(); dctx.arc(x, y, r, 0, 7); dctx.fill(); };
   for (const p of S.plants) p.type === 'lanterne' ? hole(p.x, p.y, glowR(p), .8, .95) : hole(p.x, p.y, glowR(p), .4, .6);
   for (const s of S.shots) hole(s.x, s.y, 16, .3, .6);
   for (const m of MAP.motes) hole(m.x, m.y, 12, .3, .4);
   hole(MAP.house.x, MAP.house.y, 44, .5, .8);
+  for (const [lx, ly, lr] of MAP.G.lights || []) hole(lx, ly, lr, .45, .8);
   for (const d of MAP.deco){
     if (d.k === 'lampe') hole(d.x, d.y - d.s*.35, 78, .45, .75);
     else if (d.k === 'champi') hole(d.x, d.y, 42, .4, .6);
@@ -693,7 +700,7 @@ function invalid(x, y, ignore, type){
   if (type === 'lotus'){ if (!inPond(x, y, -8)) return 'Le Lotus ne pousse que dans l’eau'; }
   else if (inPond(x, y, 10)) return 'Seul le Lotus pousse dans l’eau';
   if (Math.hypot(x-MAP.house.x, y-MAP.house.y) < 40) return 'C’est la maison !';
-  if (MAP.deco.some(d => BLOCKERS.includes(d.k) && Math.hypot(d.x - x, d.y - y) < d.s*.38)) return 'Il y a déjà quelque chose ici';
+  if (MAP.deco.some(d => BLOCKERS.includes(d.k) && Math.hypot(d.x - x, d.y - y) < d.s*.38) || (MAP.G.block || []).some(([bx, by, br]) => Math.hypot(bx - x, by - y) < br)) return 'Il y a déjà quelque chose ici';
   if (S.plants.some(p => p !== ignore && Math.hypot(p.x-x, p.y-y) < 28)) return 'Trop près d’une autre plante';
   return '';
 }
@@ -845,12 +852,12 @@ function ui(){
   setText('lives', String(Math.max(0, S.lives)));
   setText('gold', String(Math.floor(S.gold)));
   setText('wave', 'Vague ' + (S.total === Infinity ? `${S.wave}${S.endless ? '' : ' / 100'}` : `${S.wave} / ${S.total}`));
-  { const h = `${ic('icone-vitesse', '»', 'bico')}<small>×${S.speed}</small>`; if (cache.speedBtn !== h){ cache.speedBtn = h; $('speedBtn').innerHTML = h; } }
-  { const h = `${ic('icone-auto', 'A', 'bico')}`; if (cache.autoBtn !== h){ cache.autoBtn = h; $('autoBtn').innerHTML = h; } }
+  { const h = (IMG['btn-vitesse'] ? '' : ic('icone-vitesse', '»', 'bico')) + `<small>×${S.speed}</small>`; if (cache.speedBtn !== h){ cache.speedBtn = h; $('speedBtn').innerHTML = h; } }
+  { const h = IMG['btn-auto'] ? '' : `${ic('icone-auto', 'A', 'bico')}`; if (cache.autoBtn !== h){ cache.autoBtn = h; $('autoBtn').innerHTML = h; } }
   const surv = S.cfg.mode === 'survival';
   $('autoBtn').hidden = !surv;
   $('autoBtn').classList.toggle('on', S.auto);
-  { const h = `${ic('icone-play', '▶', 'bico')}`; if (cache.waveBtn !== h){ cache.waveBtn = h; $('waveBtn').innerHTML = h; } }
+  { const h = IMG['btn-play'] ? '' : `${ic('icone-play', '▶', 'bico')}`; if (cache.waveBtn !== h){ cache.waveBtn = h; $('waveBtn').innerHTML = h; } }
   $('waveBtn').classList.toggle('run', S.state === 'wave');
   $('waveBtn').disabled = S.state === 'wave' || S.over;
   for (const b of shop.children){

@@ -34,11 +34,36 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ico{width:22px;height:22px;vertical-align:middle}.bico{width:24px;height:24px;vertical-align:middle;margin-right:4px}.hico{width:24px;height:24px;flex:none}
 .sico{width:1em;height:1em;vertical-align:-2px}.sico.off{filter:grayscale(1) brightness(.6);opacity:.6}.eico{width:18px;height:18px;vertical-align:-3px}
 </style>
+<style>
+/* éléments illustrés de l'écran de jeu (actifs dès que leur image est chargée) */
+body.ui-btn-play #waveBtn,body.ui-btn-vitesse #speedBtn,body.ui-btn-pause #pauseBtn,body.ui-btn-auto #autoBtn{border:0;box-shadow:none;background:center/contain no-repeat;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+body.ui-btn-play #waveBtn{background-image:url(assets/img/btn-play.png);width:clamp(62px,12vh,82px);height:clamp(62px,12vh,82px)}
+body.ui-btn-vitesse #speedBtn{background-image:url(assets/img/btn-vitesse.png)}
+body.ui-btn-pause #pauseBtn{background-image:url(assets/img/btn-pause.png)}
+body.ui-btn-auto #autoBtn{background-image:url(assets/img/btn-auto.png)}
+body.ui-btn-play #waveBtn.run{animation:none;opacity:.6}
+body.ui-btn-auto #autoBtn.on{filter:drop-shadow(0 0 10px #ffd23f) drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+.rb{width:clamp(52px,10vh,68px);height:clamp(52px,10vh,68px)}
+body.ui-pill .stat{border:0;box-shadow:none;background:url(assets/img/pill.png) center/100% 100% no-repeat;padding:6px 22px 6px 8px;min-width:clamp(110px,18vw,150px)}
+body.ui-pill-large #hWave{background-image:url(assets/img/pill-large.png);min-width:clamp(170px,28vw,240px);padding-left:12px}
+body.ui-panneau-cadre #drawer{background:#1d1048 url(assets/img/panneau-cadre.png) center/100% 100% no-repeat;border-left:0}
+body.ui-panneau-cadre #drawer::before{display:none}
+body.ui-panneau-cadre #dyn{margin:0 12px}
+#shop{gap:12px}
+.card .lk,.card.locked .ico{width:62%!important;height:62%!important}
+body.ui-panneau-cadre .ptip{margin:0 14px 16px}
+body.ui-banniere .dtitle{border:0;box-shadow:none;background:url(assets/img/banniere.png) center/100% 100% no-repeat;margin:4px -6px 2px;padding:clamp(10px,2.4vh,16px) 20px;color:#3a1660;text-shadow:0 2px 0 rgba(255,255,255,.4)}
+body.ui-banniere .dtitle::before,body.ui-banniere .dtitle::after{display:none}
+body.ui-case-plante .card{border:0;box-shadow:none;background:url(assets/img/case-plante.png) center/100% 100% no-repeat}
+body.ui-case-plante .card.active{filter:drop-shadow(0 0 10px #ffd23f)}
+body.ui-case-plante .card.locked{filter:brightness(.7) saturate(.7)}
+body.ui-pastille-prix .cost{border:0;background:url(assets/img/pastille-prix.png) center/100% 100% no-repeat;padding:2px 12px;bottom:-10px}
+</style>
 </head>
 <body>
 <div id="app">
 <style>
-#app{position:fixed;inset:0;--pw:calc(clamp(150px,21vw,224px) + env(safe-area-inset-right))}
+#app{position:fixed;inset:0;--pw:calc(clamp(170px,27vw,270px) + env(safe-area-inset-right))}
 #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#120d33}
 #cv{display:block;touch-action:none}
 /* compteurs empilés en haut à gauche */
