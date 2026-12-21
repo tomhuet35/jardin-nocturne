@@ -105,6 +105,18 @@ const ASSETS = [
   ['bouton-campagne', 'A wide horizontal pill-shaped button, glossy bright golden yellow with a soft orange bottom edge and a thin dark brown outline, shiny highlight on top. A small cluster of fresh green leaves sticks out of the top-left end and another cluster from the bottom-right end. The center of the button is an empty smooth golden surface.', 'ui'],
   ['bouton-survie', 'A wide horizontal pill-shaped button, glossy bright lavender violet with a deeper purple bottom edge and a thin golden outline, shiny highlight on top. A small cluster of shiny purple crystals sticks out of the left end and a few small crystals from the bottom-right end. The center of the button is an empty smooth lavender surface.', 'ui'],
   ['bouton-petit', 'A small square button with very rounded corners, glossy deep violet-plum inside with a thick shiny golden border, and a few small green leaves peeking out under its bottom edge. The center is empty.', 'ui'],
+  // Écran de jeu, comme la maquette (fonds sans texte)
+  ['btn-play', 'A round glossy game button: bright golden yellow disc with a thick shiny golden rim, a big white-yellow play triangle in the center, a few green leaves and a tiny pink flower on its top-left edge.', 'ui'],
+  ['btn-vitesse', 'A round glossy game button: bright sky blue disc with a thick shiny golden rim, a white double arrow fast-forward symbol in the center.', 'ui'],
+  ['btn-pause', 'A round glossy game button: deep violet disc with a thick shiny golden rim, two white rounded pause bars in the center.', 'ui'],
+  ['btn-auto', 'A round glossy game button: bright mint green disc with a thick shiny golden rim, a white circular repeat arrow in the center.', 'ui'],
+  ['pill-large', 'A wide horizontal pill-shaped label frame, deep violet inside with a thick shiny golden border, a few green leaves on its left end. The inside is empty.', 'ui'],
+  ['pill', 'A horizontal pill-shaped label frame, deep violet inside with a thick shiny golden border. The inside is empty.', 'ui'],
+  ['banniere', 'A wide horizontal glossy golden yellow pill banner with a thick orange-brown outline, clusters of green leaves and two pink five-petal flowers on its left and right ends. The center is empty.', 'ui'],
+  ['panneau-cadre', 'A tall vertical game side panel: deep violet inside, a thick shiny golden rounded border all around, curly green vines with leaves climbing up the left and right sides of the border, a few small pink flowers. The whole inside is empty plain violet.', 'ui'],
+  ['case-plante', 'A square game inventory slot with rounded corners: violet inside with a soft inner glow, a thick shiny golden border. The inside is empty.', 'ui'],
+  ['pastille-prix', 'A small horizontal pill-shaped price tag: dark violet inside with a shiny golden border. The inside is empty.', 'ui'],
+  ['map-1', 'Top-down view of a night garden game map background. TOP STRIP: dark blue night sky with a glowing full moon at the upper middle-right and dark treetops. LEFT EDGE: a big old tree trunk with two glowing hanging lanterns. BOTTOM STRIP: a wooden fence at the bottom left, the smiling glowing pink lantern flower at the bottom left corner, a small pond with lily pads at the bottom center, a big glowing pink mushroom at the bottom right, a few purple rocks. CENTER: a large calm area of plain dark green lawn with only a few tiny clovers, pink flowers and small purple rocks, NO path, NO road, NO house, so a path can be drawn on it later.', 'home'],
   // Logo du jeu
   ['logo', 'The two words "Jardin Nocturne" written exactly like this, on two lines: "Jardin" on top in big bold rounded playful letters in glowing golden yellow, "Nocturne" below in bold rounded lavender-white letters. Thick dark violet outline, glossy highlights, slight 3D depth. A small smiling crescent moon resting on the letter J, two tiny glowing fireflies and a few leaves and pink flowers around the letters. Spelling must be exact: J-a-r-d-i-n N-o-c-t-u-r-n-e.', 'logo'],
   // Décor
@@ -137,6 +149,12 @@ const ASSETS = [
   ['icone-retour', 'Icon: a round glossy violet button with a white arrow pointing left.', 'icon'],
 ];
 
+// taille demandée à OpenAI et largeur finale des éléments d'interface
+const UI_SIZE = {
+  'bouton-petit':['1024x1024', 240], 'btn-play':['1024x1024', 200], 'btn-vitesse':['1024x1024', 200], 'btn-pause':['1024x1024', 200], 'btn-auto':['1024x1024', 200],
+  'case-plante':['1024x1024', 240], 'panneau-cadre':['1024x1536', 480], 'banniere':['1536x1024', 560], 'pill-large':['1536x1024', 560],
+  'pill':['1536x1024', 400], 'pastille-prix':['1536x1024', 220],
+};
 const SIZE = { texture: 512, icon: 128, deco: 256, default: 256, maison: 320, lumi: 384 };
 
 // Modèles essayés dans l'ordre : le premier qui existe pour ce compte est gardé.
@@ -192,7 +210,7 @@ async function generate(name, desc, kind) {
   const prompt = () => transparent && noTransparent
     ? base.replace('transparent background', 'solid flat pure magenta #FF00FF background, no magenta anywhere on the subject')
     : base;
-  let buf = await callApi(prompt(), transparent, kind === 'logo' || kind === 'scene' || kind === 'home' || (kind === 'ui' && name !== 'bouton-petit') ? '1536x1024' : '1024x1024');
+  let buf = await callApi(prompt(), transparent, UI_SIZE[name] ? UI_SIZE[name][0] : kind === 'logo' || kind === 'scene' || kind === 'home' || kind === 'ui' ? '1536x1024' : '1024x1024');
   if (transparent && noTransparent) buf = await removeMagenta(buf);
 
   await fs.writeFile(path.join('assets/originals', `${name}.png`), buf);
@@ -201,7 +219,7 @@ async function generate(name, desc, kind) {
     return;
   }
   if (kind === 'ui'){
-    await sharp(buf).trim().resize({ width: name === 'bouton-petit' ? 240 : 760, withoutEnlargement: true }).png({ compressionLevel: 9, palette: true }).toFile(path.join('assets/img', `${name}.png`));
+    await sharp(buf).trim().resize({ width: UI_SIZE[name] ? UI_SIZE[name][1] : 760, withoutEnlargement: true }).png({ compressionLevel: 9, palette: true }).toFile(path.join('assets/img', `${name}.png`));
     return;
   }
   if (kind === 'logo'){
