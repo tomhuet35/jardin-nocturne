@@ -127,7 +127,7 @@ const SIZE = { texture: 512, icon: 128, deco: 256, default: 256, maison: 320, lu
 
 // Modèles essayés dans l'ordre : le premier qui existe pour ce compte est gardé.
 const MODELS = [...new Set([MODEL, 'gpt-image-2', 'gpt-image-2.6-sunburst', 'gpt-image-2.5-sunburst', 'gpt-image-1.5', 'gpt-image-1'])];
-let modelIdx = 0, noTransparent = false;
+let modelIdx = 0, noTransparent = false, modelLocked = false;
 const dropped = new Set();
 
 async function callApi(prompt, transparent, size = '1024x1024'){
@@ -139,10 +139,10 @@ async function callApi(prompt, transparent, size = '1024x1024'){
   for (const [k, v] of Object.entries(params)) if (!dropped.has(k)) form.append(k, v);
   const res = await fetch('https://api.openai.com/v1/images/edits', { method:'POST', headers:{ Authorization:`Bearer ${KEY}` }, body:form });
   const json = await res.json().catch(() => ({}));
-  if (res.ok) return Buffer.from(json.data[0].b64_json, 'base64');
+  if (res.ok){ modelLocked = true; return Buffer.from(json.data[0].b64_json, 'base64'); }
   const msg = json?.error?.message || `HTTP ${res.status}`;
   // modèle inconnu : on passe au suivant
-  if (/model.*(does not exist|not found|invalid)|unknown model|not supported.*model/i.test(msg) && modelIdx < MODELS.length - 1){
+  if (!modelLocked && params.model === MODELS[modelIdx] && /model.*(does not exist|not found|invalid)|unknown model|not supported.*model/i.test(msg) && modelIdx < MODELS.length - 1){
     console.log(`Modèle ${MODELS[modelIdx]} indisponible, essai avec ${MODELS[modelIdx+1]}`);
     modelIdx++; return callApi(prompt, transparent, size);
   }
