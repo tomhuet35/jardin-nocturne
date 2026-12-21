@@ -205,7 +205,7 @@ function startGame(cfg){
   }
   buildShop(); hideScreen(); resize(); openDrawer();
   if (cfg.mode === 'campaign' && cfg.g === 0 && cfg.l === 0) toast('Fais glisser la Luciole depuis le panneau jusque sur l’herbe !', 5);
-  else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.l+1}` : `Survie · ${GARDENS[cfg.g].name}`, 2.5);
+  else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.g*3 + cfg.l + 1}` : `Survie · ${GARDENS[cfg.g].name}`, 2.5);
 }
 
 const waveN = () => S.startN + S.wave - 1;
@@ -787,7 +787,7 @@ function drawHandle(){}
 
 /* ================= Panneau latéral ================= */
 const shop = $('shop'), icons = [];
-const UNLOCK_AT = {ronce:'Niveau 2', lanterne:'Niveau 3', lotus:'Jardin 3'};
+const UNLOCK_AT = {ronce:'Niveau 2', lanterne:'Niveau 3', lotus:'Niveau 7'};
 function drawShopIcons(){
   for (const ic of icons){ const c = ic.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 48, 48); drawPlant(c, ic.dataset.type, 24, 28, PLANTS[ic.dataset.type].base[0], -1, 0, 1); }
 }
@@ -1004,7 +1004,7 @@ function showCampaign(){
       ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l), boss = n.i === nodes.length - 1;
         if (boss) return `<button class="wnode moon${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%" aria-label="La Grande Éclipse"${o ? '' : ' disabled'}>${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`;
         return `<button class="wnode${o ? '' : ' off'}${boss ? ' boss' : ''}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%;--c:${CAMP_COL[n.g]}"${o ? '' : ' disabled'}>
-          <span class="wdome">${o ? (boss ? ic('icone-croissant', '🌙', 'bossico') : `<i>${n.l + 1}</i>`) : ic('icone-cadenas', '🔒', 'lockico')}</span>
+          <span class="wdome">${o ? (boss ? ic('icone-croissant', '🌙', 'bossico') : `<i>${n.i + 1}</i>`) : ic('icone-cadenas', '🔒', 'lockico')}</span>
           ${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`; }).join('')}
       <img class="wlumi" src="assets/img/lumi.png" alt="">
     </div></div>
@@ -1040,7 +1040,7 @@ function showCampaign(){
     const n = nodes[worldPick], G = GARDENS[n.g], [im, em] = CAMP_ICO[n.g];
     screen.querySelector('.wbar').innerHTML = `
       <div class="wtile">${ic(im, em, 'nico')}</div>
-      <div class="wtxt"><b>${n.g + 1}. ${esc(G.name)}</b><small>Niveau ${n.l + 1}${n.i === nodes.length - 1 ? ' · Grande Éclipse' : ''}</small></div>
+      <div class="wtxt"><b>${n.g + 1}. ${esc(G.name)}</b><small>Niveau ${n.i + 1}${n.i === nodes.length - 1 ? ' · Grande Éclipse' : ''}</small></div>
       <div class="wtabs"><div class="wtabrow">${GARDENS.map((_, g) => { const [gi, ge] = CAMP_ICO[g];
         return `<button class="wtab${g === n.g ? ' on' : ''}${gardenOpen(g) ? '' : ' shut'}" data-act="wgarden" data-g="${g}" style="--c:${CAMP_COL[g]}">${ic(gi, ge, 'tico')}<span>${CAMP_SHORT[g]}</span></button>`; }).join('')}</div>
         <div class="wline">${GARDENS.map((_, g) => `<i style="--c:${CAMP_COL[g]}"></i>`).join('')}</div></div>
