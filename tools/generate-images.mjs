@@ -1,3 +1,4 @@
+// Campagne refondue : 15 cartes map-c01..map-c15
 // Génère les images du jeu avec l'API d'OpenAI, dans le style de assets/reference.png.
 // Lancé par l'action GitHub « Générer les images » (.github/workflows/generate-images.yml).
 // La clé vient du secret GitHub OPENAI_API_KEY : elle n'est jamais écrite dans le dépôt.

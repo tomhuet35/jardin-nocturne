@@ -62,5 +62,5 @@ jobs:
             echo "Aucune nouvelle image."
           else
             git commit -m "Images générées par OpenAI"
-            git push
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
           fi
