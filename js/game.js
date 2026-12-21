@@ -142,6 +142,7 @@ function loadImages(){
       if (n === 'rosee') dropImgs();
       if (ICONS.includes(n) || UIIMG.includes(n)){ staticIcons(); if (UIIMG.includes(n)) document.body.classList.add('ui-' + n); }
       if (n === 'logo' && curScreen === showMenu) showMenu();
+      if (MAP && n === MAP.G.art) layout(true);
       if ((n.startsWith('icone') || /^(sol|chemin)-/.test(n)) && !screen.hidden && curScreen) curScreen();
       drawShopIcons(); drawHandle();
     };
@@ -529,6 +530,13 @@ function drawGround(c){
   const art = G.art && IMG[G.art];
   if (art){
     const sc = Math.max(W/art.width, H/art.height), aw = art.width*sc, ah = art.height*sc;
+    if (c === ctx && (V.x < -1 || V.y < (H - ah)/2 - 1 || V.x + V.w > W + 1 || V.y + V.h > (H + ah)/2 + 1)){
+      // bords : version floutée de l'illustration plutôt que des bandes vides
+      const bs = Math.max(V.w/art.width, V.h/art.height);
+      c.save(); c.filter = 'blur(10px) brightness(.85)';
+      c.drawImage(art, V.x + (V.w - art.width*bs)/2, V.y + (V.h - art.height*bs)/2, art.width*bs, art.height*bs);
+      c.restore();
+    }
     c.drawImage(art, (W - aw)/2, (H - ah)/2, aw, ah);
   }
   const sol = !art && (IMG['sol-' + (MAP.g + 1)] || IMG.herbe);
@@ -767,6 +775,7 @@ function drawHandle(){}
 
 /* ================= Panneau latéral ================= */
 const shop = $('shop'), icons = [];
+const UNLOCK_AT = {ronce:'Niveau 2', lanterne:'Niveau 3', lotus:'Jardin 3'};
 function drawShopIcons(){
   for (const ic of icons){ const c = ic.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 48, 48); drawPlant(c, ic.dataset.type, 24, 28, PLANTS[ic.dataset.type].base[0], -1, 0, 1); }
 }
@@ -775,8 +784,14 @@ function buildShop(){
   for (const type of Object.keys(PLANTS)){
     const D = PLANTS[type], b = document.createElement('button');
     if (!S.allowed.includes(type)){
-      b.className = 'card locked'; b.disabled = true; b.setAttribute('aria-label', D.name + ' (verrouillée)');
-      b.innerHTML = ic('icone-cadenas', '<span class="lk">🔒</span>');
+      // plante encore verrouillée : on la montre quand même, assombrie, pour donner envie
+      const U = UNLOCK_AT[type] || 'Plus tard';
+      b.className = 'card locked'; b.setAttribute('aria-label', `${D.name}, se débloque : ${U}`);
+      const lc = document.createElement('canvas'); lc.width = 96; lc.height = 96; lc.dataset.type = type; icons.push(lc);
+      const lk = document.createElement('span'); lk.className = 'lockb'; lk.innerHTML = ic('icone-cadenas', '🔒');
+      const tx = document.createElement('span'); tx.className = 'unl'; tx.textContent = U;
+      b.append(lc, lk, tx);
+      b.onclick = () => toast(`${D.name} : se débloque au ${U.toLowerCase()} de la campagne`, 2.4);
       shop.append(b); continue;
     }
     b.className = 'card'; b.dataset.type = type; b.setAttribute('aria-label', D.name);
@@ -1106,6 +1121,9 @@ function layout(snap){
   const dw = S && drawer.classList.contains('open') ? drawer.offsetWidth : 0;
   const aw = Math.max(200, CW - dw);
   tScale = Math.max(.2, Math.min(aw/W, CH/H));
+  // carte illustrée : l'image (plus haute que la carte) remplit l'écran, le chemin reste visible
+  const art = MAP && MAP.G.art && IMG[MAP.G.art];
+  if (art){ const ah = W*art.height/art.width; tScale = Math.max(.2, Math.min(Math.max(aw/W, CH/ah), aw/W, CH/H)); }
   tOX = (aw - W*tScale)/2; tOY = (CH - H*tScale)/2;
   if (snap){ scale = tScale; OX = tOX; OY = tOY; }
 }

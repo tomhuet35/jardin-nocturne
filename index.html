@@ -44,8 +44,8 @@ body.ui-btn-auto #autoBtn{background-image:url(assets/img/btn-auto.png)}
 body.ui-btn-play #waveBtn.run{animation:none;opacity:.6}
 body.ui-btn-auto #autoBtn.on{filter:drop-shadow(0 0 10px #ffd23f) drop-shadow(0 5px 6px rgba(0,0,0,.45))}
 .rb{width:clamp(52px,10vh,68px);height:clamp(52px,10vh,68px)}
-body.ui-pill .stat{border:0;box-shadow:none;background:url(assets/img/pill.png) center/100% 100% no-repeat;padding:6px 22px 6px 8px;min-width:clamp(110px,18vw,150px)}
-body.ui-pill-large #hWave{background-image:url(assets/img/pill-large.png);min-width:clamp(170px,28vw,240px);padding-left:12px}
+body.ui-pill .stat{border:0;box-shadow:none;background:url(assets/img/pill.png) center/100% 100% no-repeat;padding:3px 14px 3px 6px;min-width:clamp(72px,10vw,98px)}
+body.ui-pill-large #hWave{background-image:url(assets/img/pill-large.png);min-width:clamp(110px,16vw,150px);padding-left:8px}
 body.ui-panneau-cadre #drawer{background:#1d1048 url(assets/img/panneau-cadre.png) center/100% 100% no-repeat;border-left:0}
 body.ui-panneau-cadre #drawer::before{display:none}
 body.ui-panneau-cadre #dyn{margin:0 12px}
@@ -56,7 +56,10 @@ body.ui-banniere .dtitle{border:0;box-shadow:none;background:url(assets/img/bann
 body.ui-banniere .dtitle::before,body.ui-banniere .dtitle::after{display:none}
 body.ui-case-plante .card{border:0;box-shadow:none;background:url(assets/img/case-plante.png) center/100% 100% no-repeat}
 body.ui-case-plante .card.active{filter:drop-shadow(0 0 10px #ffd23f)}
-body.ui-case-plante .card.locked{filter:brightness(.7) saturate(.7)}
+.card.locked canvas{filter:grayscale(.85) brightness(.45)}
+.card .lockb{position:absolute;right:2%;top:2%;width:46%;height:46%;display:grid;place-items:center;font-size:20px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.card .lockb img{width:100%;height:100%;object-fit:contain}
+.card .unl{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:#3a1a5a;border:2px solid #8a6ad0;border-radius:999px;padding:1px 7px}
 body.ui-pastille-prix .cost{border:0;background:url(assets/img/pastille-prix.png) center/100% 100% no-repeat;padding:2px 12px;bottom:-10px}
 </style>
 </head>
@@ -67,10 +70,10 @@ body.ui-pastille-prix .cost{border:0;background:url(assets/img/pastille-prix.png
 #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#120d33}
 #cv{display:block;touch-action:none}
 /* compteurs empilés en haut à gauche */
-#hud{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none}
-.stat{display:flex;align-items:center;gap:8px;min-width:clamp(96px,16vw,130px);padding:2px 16px 2px 4px;border-radius:999px;background:linear-gradient(180deg,#3a2580,#21134f);border:3px solid #f0b43a;box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 3px 0 rgba(0,0,0,.35);font-weight:700;font-size:clamp(16px,2.6vw,22px);line-height:1.15;color:#fff;-webkit-text-stroke:4px #1b0f40;paint-order:stroke fill}
-#hWave{min-width:clamp(150px,25vw,210px)}#hWave b{flex:1;text-align:center}
-.stat i,.stat .hico{width:clamp(24px,4vw,32px);height:clamp(24px,4vw,32px);flex:none;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:14px;color:var(--night);-webkit-text-stroke:0}
+#hud{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:column;align-items:flex-start;gap:2px;pointer-events:none}
+.stat{display:flex;align-items:center;gap:4px;min-width:clamp(70px,10vw,96px);padding:2px 10px 2px 3px;border-radius:999px;background:linear-gradient(180deg,#3a2580,#21134f);border:3px solid #f0b43a;box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 3px 0 rgba(0,0,0,.35);font-weight:700;font-size:clamp(12px,3.6vh,16px);line-height:1.15;color:#fff;-webkit-text-stroke:3px #1b0f40;paint-order:stroke fill}
+#hWave{min-width:clamp(104px,15vw,140px)}#hWave b{flex:1;text-align:center}
+.stat i,.stat .hico{width:clamp(16px,5vh,22px);height:clamp(16px,5vh,22px);flex:none;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:14px;color:var(--night);-webkit-text-stroke:0}
 #hLives i{background:var(--pink)}#hWave i{background:var(--gold)}
 #hGold i.drop{width:16px;height:16px;border-radius:50% 0 50% 50%;margin:0 6px}
 #hWave b{color:#fff}
