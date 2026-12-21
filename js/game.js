@@ -64,6 +64,7 @@ function buildMap(g){
     if (x > Math.min(Hs.x1, Hs.x2) && x < Math.max(Hs.x1, Hs.x2) && y > Math.min(Vs.y1, Vs.y2) && y < Math.max(Vs.y1, Vs.y2))
       MAP.bridges.push({x, y, lower:i, upper:j, h:b.h});
   }
+  if (G.artPonds) MAP.ponds = G.artPonds.map(p => p.slice());
   if (!G.art) autoDecor(G, seg, MAP.house, rng(g*977 + 5));
   const r = rng(g*31 + 7);
   for (let i = 0; i < 18; i++) MAP.motes.push({x:r()*W, y:r()*H, p:r()*6.28, vx:(r()-.5)*6, vy:(r()-.5)*6});
@@ -543,7 +544,7 @@ function drawGround(c){
   const sol = !art && (IMG['sol-' + (MAP.g + 1)] || IMG.herbe);
   if (sol){ const pat = c === ctx ? (patGrass ||= mkPat(sol, .3)) : mkPat(sol, .3, c); c.fillStyle = pat; c.fillRect(V.x, V.y, V.w, V.h); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(V.x, V.y, V.w, V.h); c.globalAlpha = 1; }
   else if (!art) for (const d of MAP.decor) drawDecor(c, d, G.decor);
-  for (const [cx, cy, rx, ry] of MAP.ponds){
+  for (const [cx, cy, rx, ry] of (art ? [] : MAP.ponds)){
     if (IMG['deco-mare']){ c.drawImage(IMG['deco-mare'], cx - rx*1.25, cy - ry*1.9, rx*2.5, ry*3.8); continue; }
     c.fillStyle = '#123a5c'; c.beginPath(); c.ellipse(cx, cy, rx+5, ry+5, 0, 0, 7); c.fill();
     c.fillStyle = '#2a6fa8'; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.fill();
@@ -600,7 +601,7 @@ function drawBridge(c, b){
   if (art){
     // pont de l'illustration redessiné par-dessus les ombres qui passent dessous
     const sc = Math.max(W/art.width, H/art.height), ox = (W - art.width*sc)/2, oy = (H - art.height*sc)/2;
-    const hw = b.h ? 44 : 26, hh = b.h ? 26 : 44;
+    const [bl, bs] = MAP.G.bridgeBox || [44, 26], hw = b.h ? bl : bs, hh = b.h ? bs : bl;
     c.drawImage(art, (b.x - hw - ox)/sc, (b.y - hh - oy)/sc, 2*hw/sc, 2*hh/sc, b.x - hw, b.y - hh, 2*hw, 2*hh);
     return;
   }
