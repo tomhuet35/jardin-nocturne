@@ -1,0 +1,746 @@
+'use strict';
+/* Moteur du jeu : carte, logique, dessin, interface, écrans. */
+{
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const dark = document.createElement('canvas'), dctx = dark.getContext('2d');
+let scale = 1, dpr = 1;
+
+/* ================= Sauvegarde ================= */
+const SAVE_KEY = 'jardin-nocturne-v1';
+let save = {camp:{}, best:{}, seen:{}};
+try {
+  const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}};
+} catch (e) {}
+function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+const starsOf = (g, l) => save.camp[`${g}-${l}`] || 0;
+const levelOpen = (g, l) => (g === 0 && l === 0) || (l > 0 ? starsOf(g, l-1) > 0 : starsOf(g-1, 2) > 0);
+const gardenOpen = g => levelOpen(g, 0);
+
+/* ================= Carte ================= */
+let MAP = null;
+function distSeg(px, py, s){
+  const dx = s.x2-s.x1, dy = s.y2-s.y1;
+  let t = ((px-s.x1)*dx + (py-s.y1)*dy)/(s.l*s.l); t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px-(s.x1+dx*t), py-(s.y1+dy*t));
+}
+const inPond = (x, y, m) => MAP.ponds.some(([cx,cy,rx,ry]) => ((x-cx)/(rx+m))**2 + ((y-cy)/(ry+m))**2 < 1);
+function buildMap(g){
+  const G = GARDENS[g], seg = []; let len = 0;
+  for (let i = 0; i < G.pts.length-1; i++){
+    const [x1,y1] = G.pts[i], [x2,y2] = G.pts[i+1], l = Math.hypot(x2-x1, y2-y1);
+    seg.push({x1,y1,x2,y2,l,start:len}); len += l;
+  }
+  const last = G.pts[G.pts.length-1];
+  MAP = {g, G, seg, len, house:{x:last[0], y:last[1]}, ponds:G.ponds, decor:[], motes:[]};
+  const r = rng(g*31 + 7);
+  for (let i = 0; i < 260 && MAP.decor.length < 110; i++){
+    const x = r()*W, y = r()*H;
+    if (seg.some(s => distSeg(x,y,s) < 28) || inPond(x, y, 6) || Math.hypot(x-last[0], y-last[1]) < 40) continue;
+    MAP.decor.push({x, y, k:r(), c:['#ff8fc7','#ffd23f','#8fd8ff','#ffffff'][Math.floor(r()*4)], s:.7 + r()*.6});
+  }
+  for (let i = 0; i < 18; i++) MAP.motes.push({x:r()*W, y:r()*H, p:r()*6.28, vx:(r()-.5)*6, vy:(r()-.5)*6});
+}
+function posAt(d){
+  for (const s of MAP.seg) if (d <= s.start + s.l){ const t = (d-s.start)/s.l; return [s.x1+(s.x2-s.x1)*t, s.y1+(s.y2-s.y1)*t]; }
+  const s = MAP.seg[MAP.seg.length-1]; return [s.x2, s.y2];
+}
+const dist = (a, b) => Math.hypot(a.x-b.x, a.y-b.y);
+
+/* ================= Images générées ================= */
+const IMG = {};
+let patGrass = null, patPath = null;
+const mkPat = (im, sc) => { const p = ctx.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(sc)); return p; };
+function loadImages(){
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'rosee', 'herbe', 'chemin'];
+  for (const n of names){
+    const im = new Image();
+    im.onload = () => {
+      IMG[n] = im;
+      if (n === 'rosee') dropImgs();
+      drawShopIcons();
+    };
+    im.src = 'assets/img/' + n + '.png';
+  }
+}
+
+function dropImgs(){
+  if (!IMG.rosee) return;
+  for (const i of document.querySelectorAll('.drop')) Object.assign(i.style, {background:'url(assets/img/rosee.png) center/contain no-repeat', transform:'none', borderRadius:'0', width:'18px', height:'18px'});
+}
+
+/* ================= État de partie ================= */
+let S = null;
+const lv = p => { const D = PLANTS[p.type]; return p.level < 2 ? D.base[p.level] : D[p.branch][p.level-2]; };
+const rangeMul = () => S && S.dim > 0 ? .65 : 1;
+const R = p => lv(p).range * rangeMul();
+const glowR = p => (p.type === 'lanterne' ? lv(p).range : PLANTS[p.type].glow*(1 + p.level*.12)) * rangeMul();
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; };
+function nextOpts(p){
+  if (p.level >= S.maxLevel) return [];
+  const D = PLANTS[p.type];
+  if (p.level === 0) return [{L:D.base[1]}];
+  if (p.level === 1) return [{L:D.a[0], br:'a'}, {L:D.b[0], br:'b'}];
+  if (p.level === 2) return [{L:D[p.branch][1]}];
+  return [];
+}
+
+function startGame(cfg){
+  buildMap(cfg.g);
+  const base = {wave:0, state:'build', plants:[], enemies:[], shots:[], fx:[], parts:[], queue:[], waveT:0,
+    placing:null, sel:null, ghost:null, speed:S ? S.speed : 1, time:0, over:false, paused:false, dim:0,
+    auto:false, autoT:0, endless:false, seenTypes:new Set(['brume']), cfg};
+  if (cfg.mode === 'campaign'){
+    const L = levelDef(cfg.g, cfg.l);
+    S = {...base, gold:L.gold, lives:L.lives, maxLives:L.lives, total:L.waves, startN:L.startN, allowed:L.plants,
+      maxLevel:L.maxLevel, pool:L.pool, boss:L.boss, hp:1, seed:cfg.g*10 + cfg.l};
+  } else {
+    const D = DIFFS[cfg.diff];
+    S = {...base, gold:Math.round(260*D.gold), lives:D.lives, maxLives:D.lives, total:Infinity, startN:1,
+      allowed:['luciole','ronce','lanterne'], maxLevel:3, pool:['brume','furtive','nuee','voilee','colosse'], boss:false, hp:D.hp, seed:cfg.g + 50};
+  }
+  buildShop(); hideScreen(); resize();
+  if (cfg.mode === 'campaign' && cfg.g === 0 && cfg.l === 0) toast('Touche la Luciole à droite, puis touche l’herbe pour la planter !', 5);
+  else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.l+1}` : `Survie · ${GARDENS[cfg.g].name}`, 2.5);
+}
+
+const waveN = () => S.startN + S.wave - 1;
+function startWave(){
+  if (!S || S.state !== 'build' || S.over) return;
+  S.wave++; S.state = 'wave'; S.waveT = 0; S.queue = []; S.autoT = 0;
+  const n = waveN(), surv = S.cfg.mode === 'survival';
+  const colosses = surv ? (n >= 10 && n % 5 === 0 ? 1 + Math.floor((n-10)/20) : 0)
+                        : (S.pool.includes('colosse') && S.wave % 3 === 0 ? 1 + Math.floor(S.cfg.l/2) : 0);
+  const groups = makeWave(n, S.pool, S.seed, colosses, surv);
+  if ((surv && n % 25 === 0) || (S.boss && S.wave === S.total)) groups.push(['eclipse', 1, 1, 6]);
+  for (const [type, count, gap, delay] of groups) for (let i = 0; i < count; i++) S.queue.push({t:delay + i*gap, type});
+  S.queue.sort((a, b) => a.t - b.t);
+}
+
+function spawn(type){
+  const d = SHADOWS[type], n = waveN();
+  if (!S.seenTypes.has(type)){ S.seenTypes.add(type); if (NEW_SHADOW[type]) toast(NEW_SHADOW[type], 4.5); }
+  const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*.06 : hpMult(n))*S.hp*10)/10);
+  const p0 = MAP.G.pts[0];
+  S.enemies.push({type, hp, max:hp, d:0, x:p0[0], y:p0[1], speed:d.speed*(1 + Math.min(.5, (n-1)*.01)),
+    reward:Math.round(d.reward*(1 + (n-1)*.03)), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
+    seed:Math.random()*6.28, dead:false, dimCd:5});
+}
+function damage(e, v){
+  if (e.dead) return;
+  e.hp -= v; e.hit = .1;
+  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; burst(e.x, e.y, e.r > 20 ? 30 : 10, ['#fff3a8','#ffd6f0','#c9f7ff']); }
+}
+function burst(x, y, n, cols){
+  if (S.parts.length > 400) return;
+  for (let i = 0; i < n; i++){
+    const a = Math.random()*6.28, v = 30 + Math.random()*60;
+    S.parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:.6 + Math.random()*.4, c:cols[i % cols.length], s:2 + Math.random()*2.5});
+  }
+}
+const isLit = e => S.plants.some(p => p.type === 'lanterne' && dist(p, e) <= R(p));
+const targetable = e => e.type !== 'voilee' || isLit(e);
+
+function update(dt){
+  S.time += dt;
+  if (S.dim > 0) S.dim -= dt;
+  if (S.state === 'build' && S.auto && !S.over){ S.autoT += dt; if (S.autoT > 1.5) startWave(); }
+  if (S.state === 'wave'){
+    S.waveT += dt;
+    while (S.queue.length && S.queue[0].t <= S.waveT) spawn(S.queue.shift().type);
+
+    for (const e of S.enemies){
+      let slow = 0;
+      for (const p of S.plants) if (p.type === 'ronce' && dist(p, e) < R(p) + e.r*.5) slow = Math.max(slow, lv(p).slow);
+      if (e.slowT > 0){ e.slowT -= dt; slow = Math.max(slow, e.slowAmt); }
+      if (SHADOWS[e.type].boss) slow *= .5;
+      let f = 1 - slow;
+      if (e.stun > 0){ e.stun -= dt; f = 0; }
+      e.d += e.speed*f*dt;
+      [e.x, e.y] = posAt(e.d);
+      if (e.hit > 0) e.hit -= dt;
+      if (e.type === 'eclipse'){ e.dimCd -= dt; if (e.dimCd <= 0){ S.dim = 3; e.dimCd = 8; } }
+      if (e.d >= MAP.len && !e.dead){ e.dead = true; S.lives -= SHADOWS[e.type].lives || 1; burst(MAP.house.x, MAP.house.y, 6, ['#7a6bd8']); }
+    }
+
+    const inRange = (p, r, lit) => S.enemies.filter(e => !e.dead && (!lit || targetable(e)) && dist(p, e) <= r + e.r);
+    const stunFor = (e, t) => { e.stun = Math.max(e.stun, SHADOWS[e.type].boss ? t*.15 : e.type === 'colosse' ? t*.3 : t); };
+    for (const p of S.plants){
+      const L = lv(p), r = R(p);
+      p.cd = Math.max(0, (p.cd || 0) - dt);
+      if (p.flash > 0) p.flash -= dt;
+      if (p.type === 'ronce' && L.freeze){
+        p.fcd = (p.fcd ?? L.every) - dt;
+        if (p.fcd <= 0){
+          const ts = inRange(p, r);
+          if (ts.length){ ts.forEach(e => stunFor(e, L.freeze)); S.fx.push({x:p.x, y:p.y, r, t:0, life:.6, c:'#c8ecff'}); p.flash = .3; }
+          p.fcd = L.every;
+        }
+      }
+      if (p.cd > 0) continue;
+      if (p.type === 'luciole'){
+        const ts = inRange(p, r, true).sort((a, b) => b.d - a.d);
+        if (ts.length){
+          for (let i = 0; i < L.shots; i++) S.shots.push({x:p.x, y:p.y-8, t:ts[i % ts.length], dmg:L.dmg, chain:L.chain || 0, hitSet:[], col:L.col});
+          p.cd = L.rate; p.flash = .12;
+        }
+      } else if (p.type === 'lanterne'){
+        const ts = S.enemies.filter(e => !e.dead && dist(p, e) <= r).sort((a, b) => b.d - a.d).slice(0, L.max);
+        if (ts.length){
+          for (const e of ts){
+            damage(e, L.dmg);
+            if (L.slow){ e.slowAmt = Math.max(e.slowT > 0 ? e.slowAmt : 0, L.slow); e.slowT = L.slowT; }
+            if (L.stun) stunFor(e, L.stun);
+          }
+          S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.col}); p.cd = L.rate; p.flash = .2;
+        }
+      } else if (p.type === 'ronce' && L.thorn){
+        const ts = inRange(p, r, true).sort((a, b) => b.d - a.d);
+        if (ts.length){
+          for (let i = 0; i < Math.min(L.thorns, ts.length); i++) S.shots.push({x:p.x, y:p.y-4, t:ts[i], dmg:L.thorn, chain:0, hitSet:[], col:L.acc, thorn:true});
+          p.cd = L.rate; p.flash = .12;
+        }
+      }
+    }
+  }
+
+  for (const s of S.shots){
+    const t = s.t; if (t.dead){ s.done = true; continue; }
+    const dx = t.x - s.x, dy = t.y - s.y, dd = Math.hypot(dx, dy), step = 360*dt;
+    if (dd <= step + t.r*.5){
+      damage(t, s.dmg); s.done = true;
+      if (s.chain > 0){
+        const hs = [...s.hitSet, t];
+        const nx = S.enemies.filter(e => !e.dead && !hs.includes(e) && targetable(e) && dist(e, t) < 90).sort((a, b) => dist(a, t) - dist(b, t))[0];
+        if (nx) S.shots.push({x:t.x, y:t.y, t:nx, dmg:s.dmg, chain:s.chain-1, hitSet:hs, col:s.col});
+      }
+    } else { s.x += dx/dd*step; s.y += dy/dd*step; }
+  }
+  S.shots = S.shots.filter(s => !s.done);
+  S.enemies = S.enemies.filter(e => !e.dead);
+  for (const f of S.fx) f.t += dt;
+  S.fx = S.fx.filter(f => f.t < f.life);
+  for (const q of S.parts){ q.x += q.vx*dt; q.y += q.vy*dt; q.vx *= .94; q.vy = q.vy*.94 - 12*dt; q.life -= dt; }
+  S.parts = S.parts.filter(q => q.life > 0);
+  for (const m of MAP.motes){ m.x = (m.x + (m.vx + Math.sin(S.time + m.p)*4)*dt + W) % W; m.y = (m.y + (m.vy + Math.cos(S.time*.8 + m.p)*4)*dt + H) % H; }
+
+  if (S.lives <= 0 && !S.over) return endGame(false);
+  if (S.state === 'wave' && !S.queue.length && !S.enemies.length && !S.over) waveDone();
+}
+
+function waveDone(){
+  const n = waveN(), bonus = 30 + n*4;
+  S.gold += bonus; S.state = 'build'; S.shots = []; S.dim = 0;
+  if (S.cfg.mode === 'survival'){
+    const key = `${S.cfg.g}-${S.cfg.diff}`;
+    if (S.wave > (save.best[key] || 0)){ save.best[key] = S.wave; persist(); }
+    if (S.wave === 100 && !S.endless){ S.paused = true; return show100(); }
+  } else if (S.wave >= S.total) return endGame(true);
+  toast(`Vague ${S.wave} repoussée ! +${bonus}`, 1.8);
+}
+
+function endGame(win){
+  S.over = true; S.state = 'build';
+  const c = S.cfg;
+  if (c.mode === 'campaign'){
+    if (win){
+      const st = S.lives >= S.maxLives*.9 ? 3 : S.lives >= S.maxLives*.5 ? 2 : 1;
+      const key = `${c.g}-${c.l}`, first = !save.camp[key];
+      save.camp[key] = Math.max(save.camp[key] || 0, st); persist();
+      const after = () => showEnd(true, st);
+      if (c.l === 2 && first) showStory(GARDENS[c.g].outro, after); else after();
+    } else showEnd(false, 0);
+  } else showEnd(false, 0);
+}
+
+/* ================= Dessin ================= */
+function strokePath(c){ c.beginPath(); MAP.G.pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); }
+function star(c, x, y, r){
+  c.beginPath();
+  for (let i = 0; i < 10; i++){ const a = i/10*6.28 - 1.57, rr = i % 2 ? r*.45 : r; c.lineTo(x + Math.cos(a)*rr, y + Math.sin(a)*rr); }
+  c.fill();
+}
+function face(c, x, y, s){
+  c.fillStyle = '#2a1f4a';
+  c.beginPath(); c.arc(x-3.5*s, y-1*s, 1.7*s, 0, 7); c.arc(x+3.5*s, y-1*s, 1.7*s, 0, 7); c.fill();
+  c.strokeStyle = '#2a1f4a'; c.lineWidth = 1.3*s; c.beginPath(); c.arc(x, y+1.5*s, 2.6*s, .25, 2.9); c.stroke();
+  c.fillStyle = 'rgba(255,120,160,.55)'; c.beginPath(); c.arc(x-6.5*s, y+2*s, 1.8*s, 0, 7); c.arc(x+6.5*s, y+2*s, 1.8*s, 0, 7); c.fill();
+}
+function drawPlant(c, type, x, y, L, level, t, alpha = 1, flash = 0){
+  c.save(); c.globalAlpha = alpha; c.translate(x, y);
+  const bob = Math.sin(t*2.4 + x)*1.5, col = L.col, acc = L.acc, spr = L.img && IMG[L.img];
+  c.fillStyle = 'rgba(10,30,25,.45)'; c.beginPath(); c.ellipse(0, 10, 15, 5.5, 0, 0, 7); c.fill();
+  if (spr){
+    const sz = level < 0 ? 40 : 50 + level*3;
+    if (flash > 0){ c.fillStyle = hexA(col, Math.min(.6, flash*3)); c.beginPath(); c.arc(0, -6, sz*.45, 0, 7); c.fill(); }
+    c.drawImage(spr, -sz/2, -sz/2 - 6 + bob*.6, sz, sz);
+  } else if (type === 'luciole'){
+    c.translate(0, -4 + bob);
+    c.fillStyle = hexA(col, .28 + flash*3); c.beginPath(); c.arc(0, 0, 17 + Math.max(0, level)*1.5 + Math.sin(t*5)*2, 0, 7); c.fill();
+    c.fillStyle = hexA(acc, .9);
+    c.beginPath(); c.ellipse(-9, -7, 7, 4.5, -.5, 0, 7); c.fill();
+    c.beginPath(); c.ellipse(9, -7, 7, 4.5, .5, 0, 7); c.fill();
+    if (level >= 2){ c.beginPath(); c.ellipse(-8, -1, 5, 3, -.2, 0, 7); c.fill(); c.beginPath(); c.ellipse(8, -1, 5, 3, .2, 0, 7); c.fill(); }
+    c.fillStyle = col; c.beginPath(); c.arc(0, 0, 10, 0, 7); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(-3, -3, 4, 0, 7); c.fill();
+    c.strokeStyle = '#4a3a20'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-3,-9); c.quadraticCurveTo(-6,-16,-9,-15); c.moveTo(3,-9); c.quadraticCurveTo(6,-16,9,-15); c.stroke();
+    face(c, 0, 1, 1);
+  } else if (type === 'lanterne'){
+    c.strokeStyle = '#5fcf7a'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(0, 9); c.quadraticCurveTo(-3, 0, 0, -6); c.stroke();
+    c.fillStyle = '#5fcf7a'; c.beginPath(); c.ellipse(-7, 4, 6, 3, -.6, 0, 7); c.fill(); c.beginPath(); c.ellipse(7, 3, 6, 3, .6, 0, 7); c.fill();
+    c.translate(0, -12 + bob*.5);
+    c.fillStyle = hexA(col, .3 + flash*2); c.beginPath(); c.arc(0, 0, 18 + Math.max(0, level)*1.5, 0, 7); c.fill();
+    const n = level >= 2 ? 8 : 5;
+    c.fillStyle = col;
+    for (let i = 0; i < n; i++){ const a = i/n*6.28 - 1.57 + (level >= 2 ? t*.4 : 0); c.beginPath(); c.ellipse(Math.cos(a)*8.5, Math.sin(a)*8.5, 6.5, 4.5, a, 0, 7); c.fill(); }
+    c.fillStyle = acc; c.beginPath(); c.arc(0, 0, 8.5, 0, 7); c.fill();
+    face(c, 0, 1, .9);
+  } else {
+    c.translate(0, -2);
+    const n = level >= 2 ? 10 : 8, len = 16 + Math.max(0, level)*1.5;
+    for (let i = 0; i < n; i++){
+      const a = i/n*6.28 + Math.sin(t)*.05;
+      c.fillStyle = col; c.beginPath(); c.moveTo(Math.cos(a-.33)*9, Math.sin(a-.33)*9); c.lineTo(Math.cos(a)*len, Math.sin(a)*len); c.lineTo(Math.cos(a+.33)*9, Math.sin(a+.33)*9); c.fill();
+      c.fillStyle = acc; c.beginPath(); c.arc(Math.cos(a)*(len-.5), Math.sin(a)*(len-.5), 1.8, 0, 7); c.fill();
+    }
+    c.fillStyle = acc; c.beginPath(); c.arc(0, 0, 10, 0, 7); c.fill();
+    face(c, 0, 1, 1);
+  }
+  c.restore();
+  if (level >= 2){
+    c.save(); c.globalAlpha = alpha; c.fillStyle = acc;
+    for (let i = 0; i < 3; i++){ const a = t*1.6 + i*2.09; star(c, x + Math.cos(a)*20, y - 4 + Math.sin(a)*12, 2.6); }
+    c.restore();
+  }
+  if (level >= 3 && !spr){
+    c.save(); c.globalAlpha = alpha; c.fillStyle = '#ffd23f'; c.translate(x, y - 30 + bob);
+    c.beginPath(); c.moveTo(-8, 4); c.lineTo(-8, -3); c.lineTo(-4, 1); c.lineTo(0, -5); c.lineTo(4, 1); c.lineTo(8, -3); c.lineTo(8, 4); c.closePath(); c.fill();
+    c.restore();
+  }
+  if (level >= 0){
+    c.save(); c.globalAlpha = alpha; c.fillStyle = '#ffd23f';
+    for (let i = 0; i <= level; i++) star(c, x - level*5.5 + i*11, y + 19, 4);
+    c.restore();
+  }
+}
+function drawShadow(c, e, t){
+  const d = SHADOWS[e.type], ratio = Math.max(0, e.hp/e.max);
+  let a = d.boss ? 1 : .55 + .45*ratio;
+  if (e.type === 'furtive') a *= .8;
+  if (e.type === 'voilee' && !isLit(e)) a = .12;
+  const r = d.boss ? e.r : e.r*(.75 + .25*ratio), wob = Math.sin(t*6 + e.seed);
+  c.save(); c.globalAlpha = a; c.translate(e.x, e.y + wob*1.5);
+  if (d.boss){
+    c.fillStyle = 'rgba(255,210,63,.35)'; c.beginPath(); c.arc(0, 0, r + 9 + Math.sin(t*3)*2, 0, 7); c.fill();
+    c.strokeStyle = '#ffd23f'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, r + 3, 0, 7); c.stroke();
+  }
+  c.fillStyle = 'rgba(190,160,255,.22)'; c.beginPath(); c.arc(0, 0, r+5, 0, 7); c.fill();
+  const spr = IMG[d.img];
+  if (spr){
+    const sz = r*3.2;
+    c.drawImage(spr, -sz/2, -sz/2, sz, sz);
+    const tint = d.boss ? '' : e.hit > 0 ? 'rgba(255,255,255,.5)' : e.stun > 0 ? 'rgba(160,220,255,.5)' : e.slowT > 0 ? 'rgba(150,110,255,.35)' : '';
+    if (tint){ c.fillStyle = tint; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); }
+  } else {
+    c.fillStyle = d.boss ? d.body : e.hit > 0 ? '#ffffff' : e.stun > 0 ? '#9fd8ff' : e.slowT > 0 ? '#8a6fe0' : d.body;
+    c.beginPath();
+    c.moveTo(-r*.55, r*.75);
+    c.bezierCurveTo(-r*1.2, r*1.1 + wob*2, -r*1.9, r*.9, -r*2.1, r*.2 + wob*2);
+    c.bezierCurveTo(-r*1.5, r*.55, -r*1.1, r*.2, -r*.9, -r*.1);
+    c.fill();
+    c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.arc(r*.3, -r*.45, r*.3, 0, 7); c.fill();
+    c.fillStyle = '#1b1446'; c.beginPath(); c.ellipse(0, r*.42, r*.13, r*.16, 0, 0, 7); c.fill();
+    c.fillStyle = d.eye;
+    c.beginPath(); c.ellipse(-r*.35, -r*.2, r*.24, r*.3, 0, 0, 7); c.ellipse(r*.35, -r*.2, r*.24, r*.3, 0, 0, 7); c.fill();
+    c.fillStyle = '#1b1446';
+    c.beginPath(); c.arc(-r*.3, -r*.12, r*.12, 0, 7); c.arc(r*.4, -r*.12, r*.12, 0, 7); c.fill();
+    if (e.type === 'furtive'){ c.strokeStyle = 'rgba(143,255,233,.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-r-4, -2); c.lineTo(-r-12, -2); c.moveTo(-r-4, 4); c.lineTo(-r-9, 4); c.stroke(); }
+  }
+  c.restore();
+  if (e.hp < e.max && a > .2 && !d.boss){
+    c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(e.x-10, e.y-e.r-9, 20, 3.5);
+    c.fillStyle = '#ffd23f'; c.fillRect(e.x-10, e.y-e.r-9, 20*ratio, 3.5);
+  }
+}
+function drawHouse(c){
+  const {x, y} = MAP.house;
+  if (IMG.maison){ c.drawImage(IMG.maison, x-32, y-40, 64, 64); return; }
+  c.save(); c.translate(x, y);
+  c.fillStyle = 'rgba(255,210,120,.18)'; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill();
+  c.fillStyle = '#ffb46b'; c.fillRect(-15, -8, 30, 24);
+  c.fillStyle = '#e8577a'; c.beginPath(); c.moveTo(-20, -6); c.lineTo(0, -24); c.lineTo(20, -6); c.fill();
+  c.fillStyle = '#ffe9a0'; c.fillRect(-9, -2, 8, 8);
+  c.fillStyle = '#7a4a3a'; c.fillRect(3, 2, 8, 14);
+  c.restore();
+}
+function drawDecor(c, d, kind){
+  const {x, y, s, k} = d;
+  if (k < .45){ c.strokeStyle = 'rgba(80,170,130,.7)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x-3*s, y); c.lineTo(x-4*s, y-6*s); c.moveTo(x, y); c.lineTo(x, y-8*s); c.moveTo(x+3*s, y); c.lineTo(x+4*s, y-6*s); c.stroke(); return; }
+  if (kind === 'potager' && k > .8){ c.fillStyle = '#5fbf6a'; c.beginPath(); c.arc(x, y, 6*s, 0, 7); c.fill(); c.fillStyle = '#8fe08f'; c.beginPath(); c.arc(x, y, 3*s, 0, 7); c.fill(); return; }
+  if (kind === 'verger' && k > .85){ c.fillStyle = '#1f6b45'; c.beginPath(); c.arc(x, y, 11*s, 0, 7); c.fill(); c.fillStyle = '#ff8f6b'; c.beginPath(); c.arc(x-4*s, y-2*s, 2*s, 0, 7); c.arc(x+4*s, y+3*s, 2*s, 0, 7); c.fill(); return; }
+  if (kind === 'eau' && k > .8){ c.fillStyle = '#3fae6a'; c.beginPath(); c.ellipse(x, y, 7*s, 4*s, 0, .3, 6.1); c.lineTo(x, y); c.fill(); return; }
+  if (kind === 'cristal' && k > .75){ c.fillStyle = 'rgba(200,236,255,.75)'; c.beginPath(); c.moveTo(x, y-9*s); c.lineTo(x+4*s, y); c.lineTo(x, y+4*s); c.lineTo(x-4*s, y); c.fill(); return; }
+  if (kind === 'lune' && k > .75){ c.fillStyle = 'rgba(255,240,180,.8)'; star(c, x, y, 3*s); return; }
+  if (k < .75){ c.fillStyle = d.c; for (let i = 0; i < 5; i++){ const a = i/5*6.28; c.beginPath(); c.arc(x + Math.cos(a)*2.6*s, y + Math.sin(a)*2.6*s, 2*s, 0, 7); c.fill(); } c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(x, y, 1.6*s, 0, 7); c.fill(); return; }
+  c.fillStyle = 'rgba(120,140,170,.6)'; c.beginPath(); c.ellipse(x, y, 5*s, 3.5*s, 0, 0, 7); c.fill();
+}
+function drawGround(c){
+  const G = MAP.G, g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, G.ground[0]); g.addColorStop(1, G.ground[1]);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  if (IMG.herbe && c === ctx){ patGrass ||= mkPat(IMG.herbe, .3); c.fillStyle = patGrass; c.fillRect(0, 0, W, H); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+  else for (const d of MAP.decor) drawDecor(c, d, G.decor);
+  for (const [cx, cy, rx, ry] of MAP.ponds){
+    c.fillStyle = '#123a5c'; c.beginPath(); c.ellipse(cx, cy, rx+5, ry+5, 0, 0, 7); c.fill();
+    c.fillStyle = '#2a6fa8'; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.fill();
+    c.fillStyle = 'rgba(200,236,255,.35)'; c.beginPath(); c.ellipse(cx - rx*.3, cy - ry*.3, rx*.3, ry*.2, 0, 0, 7); c.fill();
+    c.fillStyle = '#3fae6a'; c.beginPath(); c.arc(cx + rx*.5, cy, 6, .4, 6); c.lineTo(cx + rx*.5, cy); c.fill();
+  }
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  c.strokeStyle = G.path[0]; c.lineWidth = 38; strokePath(c);
+  c.strokeStyle = G.path[1]; c.lineWidth = 30; strokePath(c);
+  if (IMG.chemin && c === ctx){ patPath ||= mkPat(IMG.chemin, .2); c.globalAlpha = .7; c.strokeStyle = patPath; strokePath(c); c.globalAlpha = 1; }
+  else { c.setLineDash([3, 14]); c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 4; strokePath(c); c.setLineDash([]); }
+}
+
+function draw(){
+  const k = scale*dpr, t = S.time;
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+  drawGround(ctx);
+  drawHouse(ctx);
+
+  // la nuit, percée par la lumière des plantes
+  dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.clearRect(0, 0, dark.width, dark.height);
+  dctx.setTransform(k, 0, 0, k, 0, 0);
+  dctx.globalCompositeOperation = 'source-over'; dctx.fillStyle = S.dim > 0 ? 'rgba(8,4,30,.82)' : 'rgba(14,8,48,.6)'; dctx.fillRect(0, 0, W, H);
+  dctx.globalCompositeOperation = 'destination-out';
+  const hole = (x, y, r, mid, a) => { const gr = dctx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(mid, `rgba(0,0,0,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); dctx.fillStyle = gr; dctx.beginPath(); dctx.arc(x, y, r, 0, 7); dctx.fill(); };
+  for (const p of S.plants) p.type === 'lanterne' ? hole(p.x, p.y, glowR(p), .8, .95) : hole(p.x, p.y, glowR(p), .4, .6);
+  for (const s of S.shots) hole(s.x, s.y, 16, .3, .6);
+  for (const m of MAP.motes) hole(m.x, m.y, 12, .3, .4);
+  hole(MAP.house.x, MAP.house.y, 44, .5, .8);
+  dctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(dark, 0, 0, W, H);
+
+  for (const p of S.plants) if (p.type === 'lanterne'){
+    const r = R(p), col = lv(p).col;
+    ctx.globalCompositeOperation = 'lighter';
+    const gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); gr.addColorStop(0, hexA(col, .16)); gr.addColorStop(1, hexA(col, 0));
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.setLineDash([4, 8]); ctx.strokeStyle = hexA(col, .35); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  for (const e of S.enemies) drawShadow(ctx, e, t);
+  for (const p of S.plants) drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, 1, p.flash > 0 ? p.flash : 0);
+
+  ctx.globalCompositeOperation = 'lighter';
+  for (const s of S.shots){
+    ctx.fillStyle = hexA(s.col, .5); ctx.beginPath(); ctx.arc(s.x, s.y, s.thorn ? 5 : 6, 0, 7); ctx.fill();
+    ctx.fillStyle = s.thorn ? s.col : '#fffbe0';
+    if (s.thorn) star(ctx, s.x, s.y, 4); else { ctx.beginPath(); ctx.arc(s.x, s.y, 2.8, 0, 7); ctx.fill(); }
+  }
+  for (const f of S.fx){ const q = f.t/f.life; ctx.strokeStyle = hexA(f.c, .6*(1-q)); ctx.lineWidth = 5*(1-q) + 1; ctx.beginPath(); ctx.arc(f.x, f.y, f.r*(.3 + .7*q), 0, 7); ctx.stroke(); }
+  for (const q of S.parts){ ctx.globalAlpha = Math.max(0, q.life); ctx.fillStyle = q.c; star(ctx, q.x, q.y, q.s); }
+  ctx.globalAlpha = 1;
+  for (const m of MAP.motes){ ctx.fillStyle = `rgba(255,240,150,${.35 + .35*Math.sin(t*3 + m.p)})`; ctx.beginPath(); ctx.arc(m.x, m.y, 1.8, 0, 7); ctx.fill(); }
+  ctx.globalCompositeOperation = 'source-over';
+
+  if (S.sel){
+    if (S.sel.type !== 'lanterne'){ ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, R(S.sel), 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, 21, 0, 7); ctx.stroke();
+  }
+  if (S.placing && S.ghost){
+    const ok = !invalid(S.ghost.x, S.ghost.y), r = PLANTS[S.placing].base[0].range;
+    ctx.fillStyle = ok ? 'rgba(125,240,180,.15)' : 'rgba(255,100,120,.18)'; ctx.strokeStyle = ok ? 'rgba(125,240,180,.8)' : 'rgba(255,100,120,.8)';
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x, S.ghost.y, r, 0, 7); ctx.fill(); ctx.stroke();
+    drawPlant(ctx, S.placing, S.ghost.x, S.ghost.y, PLANTS[S.placing].base[0], -1, t, .6);
+  }
+
+  // barre de vie du boss
+  const boss = S.enemies.find(e => SHADOWS[e.type].boss);
+  if (boss){
+    const bw = 260, bx = (W - bw)/2, by = H - 24;
+    ctx.fillStyle = 'rgba(10,6,30,.75)'; ctx.fillRect(bx-4, by-4, bw+8, 22);
+    ctx.fillStyle = '#3a2a6a'; ctx.fillRect(bx, by, bw, 14);
+    ctx.fillStyle = '#ffd23f'; ctx.fillRect(bx, by, bw*Math.max(0, boss.hp/boss.max), 14);
+    ctx.fillStyle = '#fff8e7'; ctx.font = '600 11px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Grande Éclipse', W/2, by + 11);
+  }
+}
+
+/* ================= Entrées ================= */
+function invalid(x, y){
+  if (x < 16 || x > W-16 || y < 16 || y > H-16) return 'Trop près du bord';
+  if (MAP.seg.some(s => distSeg(x, y, s) < 27)) return 'On ne peut pas planter sur le chemin';
+  if (inPond(x, y, 10)) return 'On ne peut pas planter dans l’eau';
+  if (Math.hypot(x-MAP.house.x, y-MAP.house.y) < 32) return 'C’est la maison !';
+  if (S.plants.some(p => Math.hypot(p.x-x, p.y-y) < 28)) return 'Trop près d’une autre plante';
+  return '';
+}
+function toLocal(ev){ const r = cv.getBoundingClientRect(); return {x:(ev.clientX-r.left)/r.width*W, y:(ev.clientY-r.top)/r.height*H}; }
+cv.addEventListener('pointerdown', ev => {
+  if (!S || S.over || S.paused) return;
+  const {x, y} = toLocal(ev);
+  if (S.placing){
+    const D = PLANTS[S.placing], why = invalid(x, y);
+    S.ghost = {x, y};
+    if (why) return toast(why);
+    if (S.gold < D.cost) return toast('Pas assez de rosée');
+    S.gold -= D.cost;
+    S.plants.push({type:S.placing, x, y, level:0, branch:null, cd:0, spent:D.cost, flash:0});
+    burst(x, y, 8, ['#7df0b4', '#ffd23f', '#ffffff']);
+    S.placing = null; S.ghost = null; S.sel = null;
+    return;
+  }
+  S.sel = S.plants.find(p => Math.hypot(p.x-x, p.y-y) < 20) || null;
+});
+cv.addEventListener('pointermove', ev => { if (S && S.placing && ev.pointerType === 'mouse') S.ghost = toLocal(ev); });
+
+/* ================= Panneau latéral ================= */
+const shop = $('shop'), icons = [];
+function drawShopIcons(){
+  for (const ic of icons){ const c = ic.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 40, 40); drawPlant(c, ic.dataset.type, 20, 24, PLANTS[ic.dataset.type].base[0], -1, 0); }
+}
+function buildShop(){
+  shop.textContent = ''; icons.length = 0;
+  for (const type of S.allowed){
+    const D = PLANTS[type], b = document.createElement('button');
+    b.className = 'card'; b.dataset.type = type;
+    const ic = document.createElement('canvas'); ic.width = 80; ic.height = 80; ic.dataset.type = type; icons.push(ic);
+    const tx = document.createElement('span'); tx.className = 'ctext';
+    const n = document.createElement('b'); n.textContent = D.name;
+    const p = document.createElement('span'); p.className = 'cost'; p.innerHTML = `${D.cost} <i class="drop"></i>`;
+    tx.append(n, p); b.append(ic, tx);
+    b.onclick = () => {
+      if (!S || S.over) return;
+      S.sel = null;
+      if (S.placing === type){ S.placing = null; S.ghost = null; return; }
+      if (S.gold < D.cost) return toast('Pas assez de rosée');
+      S.placing = type; S.ghost = null; toast('Touche l’herbe pour planter', 1.6);
+    };
+    shop.append(b);
+  }
+  drawShopIcons();
+  dropImgs();
+}
+function upgrade(i){
+  const p = S.sel; if (!p) return;
+  const o = nextOpts(p)[i]; if (!o) return;
+  if (S.gold < o.L.cost) return toast('Pas assez de rosée');
+  S.gold -= o.L.cost; p.spent += o.L.cost; p.level++;
+  if (o.br) p.branch = o.br;
+  burst(p.x, p.y, 16, [o.L.col, o.L.acc, '#ffd23f']); toast(o.L.name + ' !', 1.5);
+}
+$('iUp').onclick = () => upgrade(0);
+$('iUp2').onclick = () => upgrade(1);
+$('iSell').onclick = () => { const p = S.sel; if (!p) return; S.gold += Math.floor(p.spent*.7); S.plants = S.plants.filter(q => q !== p); S.sel = null; };
+$('iClose').onclick = () => { S.sel = null; };
+$('waveBtn').onclick = startWave;
+$('speedBtn').onclick = () => { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 3 : 1; };
+$('autoBtn').onclick = () => { S.auto = !S.auto; S.autoT = 0; };
+$('pauseBtn').onclick = () => { if (S && !S.over){ S.paused = true; showPause(); } };
+
+const cache = {};
+function setText(id, v){ if (cache[id] !== v){ cache[id] = v; $(id).textContent = v; } }
+function ui(){
+  setText('lives', String(Math.max(0, S.lives)));
+  setText('gold', String(Math.floor(S.gold)));
+  setText('wave', S.total === Infinity ? `${S.wave}${S.endless ? '' : ' / 100'}` : `${S.wave} / ${S.total}`);
+  setText('speedBtn', '×' + S.speed);
+  const surv = S.cfg.mode === 'survival';
+  $('autoBtn').hidden = !surv;
+  $('autoBtn').classList.toggle('on', S.auto);
+  setText('waveBtn', S.state === 'wave' ? `Vague ${S.wave}…` : `▶ Vague ${S.wave+1}`);
+  $('waveBtn').disabled = S.state === 'wave' || S.over;
+  for (const b of shop.children){
+    b.classList.toggle('active', S.placing === b.dataset.type);
+    b.classList.toggle('poor', S.gold < PLANTS[b.dataset.type].cost);
+  }
+  const p = S.sel;
+  shop.classList.toggle('hidden', !!p); $('info').classList.toggle('hidden', !p);
+  if (!p) return;
+  const L = lv(p), opts = nextOpts(p);
+  setText('iName', L.name); setText('iLvl', '★'.repeat(p.level+1));
+  setText('iStats', p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/L.rate).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
+    : p.type === 'lanterne' ? `Halo ${L.range} · Force ${L.dmg} sur ${L.max} ombres${L.slow ? ' · ralentit' : ''}${L.stun ? ' · endort' : ''}`
+    : `Portée ${L.range} · Ralentit ${Math.round(L.slow*100)} %${L.thorn ? ' · ' + L.thorns + ' épine(s) force ' + L.thorn : ''}${L.freeze ? ' · gèle' : ''}`);
+  ['iUp', 'iUp2'].forEach((id, i) => {
+    const b = $(id), o = opts[i];
+    if (!o){
+      b.style.display = i ? 'none' : '';
+      if (!i){
+        const msg = p.level >= 3 ? 'Niveau max ♛' : 'Pouvoirs : jardin 2';
+        if (cache[id] !== msg){ cache[id] = msg; b.textContent = msg; b.style.background = ''; b.style.color = ''; }
+        b.disabled = true;
+      }
+      return;
+    }
+    b.style.display = '';
+    const h = `${o.L.name} · ${o.L.cost}<small>${o.L.desc}</small>`;
+    if (cache[id] !== h){
+      cache[id] = h; b.innerHTML = h; b.style.background = o.L.col;
+      const n = parseInt(o.L.col.slice(1), 16), lum = (.3*(n>>16) + .59*(n>>8&255) + .11*(n&255))/255;
+      b.style.color = lum < .55 ? '#ffffff' : '';
+    }
+    b.disabled = S.gold < o.L.cost;
+  });
+  setText('iSell', `Vendre +${Math.floor(p.spent*.7)}`);
+}
+
+/* ================= Toast ================= */
+let toastTimer = 0;
+function toast(msg, sec = 2.2){
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), sec*1000);
+}
+
+/* ================= Écrans ================= */
+const screen = $('screen');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(html){ screen.innerHTML = html; screen.hidden = false; }
+function hideScreen(){ screen.hidden = true; screen.innerHTML = ''; }
+const starTxt = n => '★'.repeat(n) + '☆'.repeat(3-n);
+
+function showMenu(){
+  if (S){ S = null; }
+  const done = Object.keys(save.camp).length;
+  show(`<div class="menu">
+    <div class="art"><img src="assets/accueil.jpg" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+    <div class="mcol">
+      <h1>Jardin Nocturne</h1>
+      <p>Les petites ombres envahissent les jardins. Plante des lumières pour les faire disparaître !</p>
+      <button class="btn go big" data-act="campaign">Campagne <small>${done} / 15 niveaux</small></button>
+      <button class="btn big mint" data-act="survival">Survie <small>objectif : 100 vagues</small></button>
+    </div></div>`);
+}
+function showCampaign(){
+  show(`<div class="panel wide">
+    <div class="top"><button class="back" data-act="menu" aria-label="Retour">←</button><h2>Campagne</h2></div>
+    <div class="gardens">${GARDENS.map((G, g) => `
+      <div class="gcard${gardenOpen(g) ? '' : ' locked'}" style="--c:${G.color}">
+        <canvas class="thumb" data-g="${g}" width="288" height="168"></canvas>
+        <b>${g+1}. ${esc(G.name)}</b>
+        <div class="lvls">${[0, 1, 2].map(l => levelOpen(g, l)
+          ? `<button class="lvl" data-act="level" data-g="${g}" data-l="${l}">${l+1}<span>${starTxt(starsOf(g, l))}</span></button>`
+          : `<button class="lvl" disabled>🔒</button>`).join('')}</div>
+      </div>`).join('')}</div></div>`);
+  for (const c of screen.querySelectorAll('.thumb')) drawThumb(c, +c.dataset.g);
+}
+function drawThumb(c, g){
+  const keep = MAP; buildMap(g);
+  const x = c.getContext('2d'); x.setTransform(c.width/W, 0, 0, c.height/H, 0, 0);
+  drawGround(x); drawHouse(x);
+  MAP = keep;
+}
+let survPick = {g:0, diff:'normal'};
+function showSurvival(){
+  const key = `${survPick.g}-${survPick.diff}`, best = save.best[key] || 0;
+  show(`<div class="panel wide">
+    <div class="top"><button class="back" data-act="menu" aria-label="Retour">←</button><h2>Survie</h2></div>
+    <p class="sub">Tiens 100 vagues… puis continue aussi longtemps que tu peux. Une Grande Éclipse arrive toutes les 25 vagues.</p>
+    <div class="gardens small">${GARDENS.map((G, g) => gardenOpen(g)
+      ? `<button class="gpick${survPick.g === g ? ' on' : ''}" data-act="sg" data-g="${g}" style="--c:${G.color}"><canvas class="thumb" data-g="${g}" width="240" height="140"></canvas>${esc(G.name)}</button>`
+      : `<button class="gpick locked" disabled><span>🔒</span>Jardin ${g+1}</button>`).join('')}</div>
+    <div class="row diffs">${Object.entries(DIFFS).map(([k, D]) => `<button class="btn${survPick.diff === k ? ' on' : ''}" data-act="sd" data-d="${k}">${D.name}</button>`).join('')}</div>
+    <div class="row"><span class="best">Record : ${best} vague${best > 1 ? 's' : ''}</span><button class="btn go" data-act="splay">Jouer</button></div>
+  </div>`);
+  for (const c of screen.querySelectorAll('.thumb')) drawThumb(c, +c.dataset.g);
+}
+let story = null;
+function showStory(lines, done){
+  story = {lines, i:0, done};
+  renderStory();
+}
+function renderStory(){
+  const {lines, i} = story, last = i === lines.length - 1;
+  show(`<div class="story">
+    <canvas id="lumi" width="200" height="200"></canvas>
+    <div class="bubble"><b>Lumi</b><p>${esc(lines[i])}</p>
+      <div class="row"><button class="btn ghost" data-act="sskip">Passer</button><button class="btn go" data-act="snext">${last ? 'C’est parti !' : 'Suivant'}</button></div>
+    </div></div>`);
+  const c = $('lumi').getContext('2d'); c.setTransform(4, 0, 0, 4, 0, 0);
+  drawPlant(c, 'luciole', 25, 28, PLANTS.luciole.base[0], -1, 0);
+}
+function showPause(){
+  show(`<div class="panel">
+    <h2>Pause</h2>
+    <button class="btn go" data-act="resume">Reprendre</button>
+    <button class="btn" data-act="restart">Recommencer</button>
+    <button class="btn ghost" data-act="quit">Quitter</button></div>`);
+}
+function show100(){
+  show(`<div class="panel">
+    <h2>100 vagues !</h2>
+    <p class="sub">Incroyable, tu as tenu 100 vagues. Tu veux continuer en mode infini pour battre ton record ?</p>
+    <button class="btn go" data-act="endless">Continuer</button>
+    <button class="btn ghost" data-act="quit">Terminer</button></div>`);
+}
+function showEnd(win, st){
+  const c = S.cfg, surv = c.mode === 'survival';
+  const hasNext = !surv && !(c.g === 4 && c.l === 2);
+  const best = surv ? save.best[`${c.g}-${c.diff}`] || 0 : 0;
+  show(`<div class="panel">
+    <h2>${win ? 'Jardin sauvé !' : surv ? 'Fin de la partie' : 'Oh non…'}</h2>
+    ${win ? `<div class="bigstars">${starTxt(st)}</div>` : ''}
+    <p class="sub">${surv ? `Tu as tenu ${Math.max(0, S.wave - 1)} vague${S.wave > 2 ? 's' : ''}. Record : ${best}.`
+      : win ? (st < 3 ? 'Garde plus de cœurs pour gagner 3 étoiles !' : 'Parfait, aucune ombre n’est passée !')
+      : 'Les ombres sont entrées dans la maison. Essaie de placer tes plantes autrement !'}</p>
+    ${win && hasNext ? '<button class="btn go" data-act="next">Niveau suivant</button>' : ''}
+    <button class="btn${win && hasNext ? '' : ' go'}" data-act="restart">Rejouer</button>
+    <button class="btn ghost" data-act="${surv ? 'survival' : 'campaign'}">${surv ? 'Survie' : 'Carte des jardins'}</button></div>`);
+}
+function playLevel(g, l){
+  const go = () => startGame({mode:'campaign', g, l});
+  if (l === 0 && !save.seen[g]){ save.seen[g] = 1; persist(); showStory(GARDENS[g].intro, go); } else go();
+}
+const ACT = {
+  menu: showMenu,
+  campaign: showCampaign,
+  survival: showSurvival,
+  level: d => playLevel(+d.g, +d.l),
+  sg: d => { survPick.g = +d.g; showSurvival(); },
+  sd: d => { survPick.diff = d.d; showSurvival(); },
+  splay: () => startGame({mode:'survival', g:survPick.g, diff:survPick.diff}),
+  snext: () => { if (story.i < story.lines.length - 1){ story.i++; renderStory(); } else { const f = story.done; story = null; f(); } },
+  sskip: () => { const f = story.done; story = null; f(); },
+  resume: () => { S.paused = false; hideScreen(); },
+  restart: () => startGame(S.cfg),
+  quit: () => (S && S.cfg.mode === 'survival' ? showSurvival() : showCampaign()),
+  next: () => { const c = S.cfg; playLevel(c.l === 2 ? c.g + 1 : c.g, c.l === 2 ? 0 : c.l + 1); },
+  endless: () => { S.endless = true; S.paused = false; hideScreen(); toast('Mode infini ! Jusqu’où iras-tu ?', 3); },
+};
+screen.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b && !b.disabled && ACT[b.dataset.act]) ACT[b.dataset.act](b.dataset);
+});
+
+/* ================= Taille et boucle ================= */
+function resize(){
+  const r = $('stage').getBoundingClientRect();
+  scale = Math.max(.2, Math.min(r.width/W, r.height/H));
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.style.width = W*scale + 'px'; cv.style.height = H*scale + 'px';
+  cv.width = Math.round(W*scale*dpr); cv.height = Math.round(H*scale*dpr);
+  dark.width = cv.width; dark.height = cv.height;
+  patGrass = null; patPath = null;
+}
+addEventListener('resize', resize);
+new ResizeObserver(resize).observe($('stage'));
+
+let last = performance.now();
+function loop(now){
+  const raw = Math.min(.05, (now - last)/1000); last = now;
+  if (S && MAP){
+    if (!S.over && !S.paused && screen.hidden) update(raw*S.speed);
+    draw(); ui();
+  }
+  requestAnimationFrame(loop);
+}
+resize(); loadImages(); showMenu();
+requestAnimationFrame(loop);
+
+// accès pour les tests automatiques
+window.JN = {get S(){ return S; }, save};
+}

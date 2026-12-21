@@ -58,6 +58,7 @@ const ASSETS = [
   ['ombre-furtive', 'A slimmer blue shadow blob leaning forward as if running fast, glowing eyes, wavy tail, speed lines.'],
   ['ombre-nuee', 'A cluster of three tiny pink shadow blobs with glowing eyes and small wavy tails.'],
   ['ombre-voilee', 'A pale, half-transparent grey-lavender shadow blob like a ghostly veil, glowing eyes, wavy tail.'],
+  ['ombre-eclipse', 'A giant round black shadow blob boss with a glowing golden eclipse ring around it, big glowing golden eyes, wavy tail, a bit grumpy but still cute.'],
   ['ombre-colosse', 'A huge round dark indigo shadow blob with sleepy glowing eyes and a big wavy tail, heavy and slow, still cute.'],
   // Décor
   ['maison', 'The cozy little stone house with a pink roof and glowing windows from the reference image, seen alone.'],
