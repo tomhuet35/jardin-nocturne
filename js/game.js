@@ -424,6 +424,17 @@ function splitOf(e){
   for (let i = 0; i < k; i++) spawn(type, e.n, e.tier || 1, {d:Math.max(0, e.d - 6 - i*9), route});
   burst(e.x, e.y, 12, ['#ffc2e8', '#c9a8ff', '#ffffff']);
 }
+// l'ombre la plus avancée qu'une plante peut toucher (pour se tourner vers elle)
+function faceTarget(p, L, r){
+  const far = p.type === 'sniper', R2 = (r || 150)*1.15; let best = null, bp = -1;
+  for (const e of S.enemies){
+    if (e.dead || e.under) continue;
+    const dd = dist(p, e);
+    if (far ? dd - e.r < (L.minR || 0) : dd > R2 + e.r) continue;
+    const pr = prog(e); if (pr > bp){ bp = pr; best = e; }
+  }
+  return best;
+}
 function burst(x, y, n, cols){
   if (S.parts.length > 400) return;
   for (let i = 0; i < n; i++){
@@ -477,13 +488,16 @@ function update(dt){
       const L = lv(p), r = R(p);
       if (p.frozen > 0){ p.frozen -= dt; if (p.frozen <= 0) p.thaw = 1.5; continue; }   // gelée par une Givrée : elle ne tire plus
       if (p.thaw > 0) p.thaw -= dt;   // vient de dégeler : protégée un instant
+      // elle se tourne vers l'ombre qu'elle vise, avec un petit demi-tour
+      if ((p.ft = (p.ft || 0) - dt) <= 0){ p.ft = .12; const fe = faceTarget(p, L, r); if (fe && Math.abs(fe.x - p.x) > 3) p.face = fe.x < p.x ? -1 : 1; }
+      { const f = p.face || 1; p.fs = (p.fs ?? f) + (f - (p.fs ?? f))*Math.min(1, dt*16); }
       p.cd = Math.max(0, (p.cd || 0) - dt);
       if (p.flash > 0) p.flash -= dt;
       if (p.type === 'ronce' && L.freeze){
         p.fcd = (p.fcd ?? L.every) - dt;
         if (p.fcd <= 0){
           const ts = inRange(p, r);
-          if (ts.length){ ts.forEach(e => stunFor(e, L.freeze)); S.fx.push({x:p.x, y:p.y, r, t:0, life:.6, c:'#c8ecff'}); p.flash = .3; }
+          if (ts.length){ ts.forEach(e => stunFor(e, L.freeze)); S.fx.push({x:p.x, y:p.y, r, t:0, life:.6, c:'#c8ecff', k:'frost'}); p.flash = .3; }
           p.fcd = L.every;
         }
       }
@@ -502,7 +516,7 @@ function update(dt){
             if (L.slow){ e.slowAmt = Math.max(e.slowT > 0 ? e.slowAmt : 0, L.slow); e.slowT = L.slowT; }
             if (L.stun) stunFor(e, L.stun);
           }
-          S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.col}); p.cd = L.rate; p.flash = .2;
+          S.fx.push({x:p.x, y:p.y, r, t:0, life:.55, c:L.col, k:'light'}); p.cd = L.rate; p.flash = .2;
         }
       } else if (p.type === 'lotus'){
         const ts = inRange(p, r, true).sort((a, b) => prog(b) - prog(a));
@@ -516,16 +530,16 @@ function update(dt){
           const ts = S.enemies.filter(e => !e.dead && !inTunnel(e) && !SHADOWS[e.type].fly && dist(p, e) <= r + e.r);
           if (ts.length){
             for (const e of ts){ if (L.root) stunFor(e, L.root); if (L.dmg) damage(e, L.dmg); }
-            S.fx.push({x:p.x, y:p.y, r, t:0, life:.45, c:L.root ? '#8a6440' : L.acc}); p.cd = L.rate; p.flash = .12;
+            S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.root ? '#8a6440' : L.acc, k:'roots'}); p.cd = L.rate; p.flash = .12;
           }
         }
       } else if (p.type === 'sniper'){
         // Iris Chasseur : tire n'importe où sur la carte, sauf tout près de lui
         const ts = S.enemies.filter(e => !e.dead && targetable(e) && dist(p, e) - e.r >= L.minR).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
-          const e = ts[0]; damage(e, L.dmg); if (L.stun && !e.dead) stunFor(e, L.stun);
-          S.beams.push({x1:p.x, y1:p.y - 22, x2:e.x, y2:e.y, c:L.acc, rb:false, t:0, life:.16});
-          burst(e.x, e.y, 6, [L.acc, '#ffffff']); p.cd = L.rate; p.flash = .1;
+          const e = ts[0], sz = (50 + p.level*3)*(PLANTS.sniper.sz || 1); p.face = e.x < p.x ? -1 : 1;
+          S.shots.push({x:p.x + p.face*sz*.42, y:p.y - 6 - sz*.08, t:e, dmg:L.dmg, chain:0, hitSet:[], col:L.acc, seed:true, spd:900, stun:L.stun || 0});
+          p.cd = L.rate; p.flash = .1;
         }
       } else if (p.type === 'nuage'){
         // Fleur-Nuage : un coup de vent qui repousse les ombres en arrière sur le chemin
@@ -537,7 +551,7 @@ function update(dt){
             if (L.stun && !e.dead) stunFor(e, L.stun);
             if (L.slowA){ e.slowT = Math.max(e.slowT, L.slowT); e.slowAmt = Math.max(e.slowAmt, L.slowA); }
           }
-          S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.dmg ? '#ffe14d' : '#e6f4ff'}); p.cd = L.rate; p.flash = .15;
+          S.fx.push({x:p.x, y:p.y, r, t:0, life:.55, c:L.dmg ? '#ffe14d' : '#e6f4ff', k:'wind'}); p.cd = L.rate; p.flash = .15;
         }
       } else if (p.type === 'prisme'){
         // rayon perçant : il touche toutes les ombres sur sa ligne
@@ -547,7 +561,7 @@ function update(dt){
           const ox = p.x, oy = p.y - 14, a0 = Math.atan2(ts[0].y - oy, ts[0].x - ox), hit = new Set();
           for (const a of L.beams > 1 ? [a0 - .3, a0, a0 + .3] : [a0]){
             const b = {x1:ox, y1:oy, x2:ox + Math.cos(a)*r, y2:oy + Math.sin(a)*r, l:r};
-            for (const e of S.enemies) if (!hit.has(e) && see(e) && distSeg(e.x, e.y, b) <= e.r + 5){ hit.add(e); damage(e, L.dmg); }
+            for (const e of S.enemies) if (!hit.has(e) && see(e) && distSeg(e.x, e.y, b) <= e.r + 5){ hit.add(e); damage(e, L.dmg); if (hit.size <= 3) burst(e.x, e.y, 2, [L.col, '#ffffff']); }
             S.beams.push({...b, c:L.col, rb:!!L.rainbow, t:0, life:.24});
           }
           p.cd = L.rate; p.flash = .12;
@@ -575,6 +589,8 @@ function update(dt){
     const dx = t.x - s.x, dy = t.y - s.y, dd = Math.hypot(dx, dy), step = (s.spd || 360)*dt;
     if (dd <= step + t.r*.5){
       damage(t, s.dmg); s.done = true;
+      if (s.seed){ if (s.stun && !t.dead) stunFor(t, s.stun); burst(t.x, t.y, 6, [s.col, '#ffffff']); }
+      else if (!s.star && !s.bubble) burst(t.x, t.y, 3, [s.col || '#fff3a8', '#ffffff']);
       if (s.star){
         burst(t.x, t.y, s.splash ? 16 : 8, [s.col, s.acc, '#ffffff']);
         if (s.stun && !t.dead) stunFor(t, s.stun);
@@ -597,7 +613,7 @@ function update(dt){
         const nx = S.enemies.filter(e => !e.dead && !hs.includes(e) && targetable(e) && dist(e, t) < 90).sort((a, b) => dist(a, t) - dist(b, t))[0];
         if (nx) S.shots.push({x:t.x, y:t.y, t:nx, dmg:s.dmg, chain:s.chain-1, hitSet:hs, col:s.col});
       }
-    } else { s.vx = dx/dd; s.vy = dy/dd; s.x += s.vx*step; s.y += s.vy*step; }
+    } else { (s.tr ||= []).push(s.x, s.y); if (s.tr.length > 10) s.tr.splice(0, 2); s.vx = dx/dd; s.vy = dy/dd; s.x += s.vx*step; s.y += s.vy*step; }
   }
   S.shots = S.shots.filter(s => !s.done);
   S.enemies = S.enemies.filter(e => !e.dead);
@@ -668,8 +684,8 @@ function face(c, x, y, s){
   c.fillStyle = 'rgba(255,120,160,.55)'; c.beginPath(); c.arc(x-6.5*s, y+2*s, 1.8*s, 0, 7); c.arc(x+6.5*s, y+2*s, 1.8*s, 0, 7); c.fill();
 }
 const RAINBOW = ['#ff5f6d', '#ffc371', '#fff36b', '#7df0b4', '#5fb8ff', '#b98cf5'];
-function drawPlant(c, type, x, y, L, level, t, alpha = 1, flash = 0){
-  c.save(); c.globalAlpha = alpha; c.translate(x, y);
+function drawPlant(c, type, x, y, L, level, t, alpha = 1, flash = 0, sx = 1){
+  c.save(); c.globalAlpha = alpha; c.translate(x, y); if (sx !== 1) c.scale(sx, 1);
   const bob = Math.sin(t*2.4 + x)*1.5, col = L.col, acc = L.acc, spr = L.img && IMG[L.img];
   c.fillStyle = 'rgba(10,30,25,.45)'; c.beginPath(); c.ellipse(0, 10, 15, 5.5, 0, 0, 7); c.fill();
   if (spr){
@@ -978,7 +994,7 @@ function draw(){
   for (const e of S.enemies) if (onBridge(e)) drawShadow(ctx, e, t);
   drawTunnels(ctx);
   for (const p of S.plants){
-    drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, p === S.moving ? .3 : 1, p.flash > 0 ? p.flash : 0);
+    drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, p === S.moving ? .3 : 1, p.flash > 0 ? p.flash : 0, p.fs ?? p.face ?? 1);
     if (p.frozen > 0){   // plante gelée : un bloc de glace par-dessus
       ctx.save(); ctx.globalAlpha = Math.min(1, p.frozen*2)*.75;
       ctx.fillStyle = 'rgba(190,235,255,.55)'; ctx.strokeStyle = '#e6f7ff'; ctx.lineWidth = 2;
@@ -989,30 +1005,83 @@ function draw(){
   }
 
   ctx.globalCompositeOperation = 'lighter';
+  // Prisme : un rayon de lumière qui s'affine et s'efface au bout
   for (const b of S.beams){
-    const k = 1 - b.t/b.life;
-    let st = b.c;
-    if (b.rb){ st = ctx.createLinearGradient(b.x1, b.y1, b.x2, b.y2); RAINBOW.forEach((c, i) => st.addColorStop(i/(RAINBOW.length - 1), c)); }
-    ctx.globalAlpha = k; ctx.lineCap = 'round';
-    ctx.strokeStyle = st; ctx.lineWidth = 8*k + 2; ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke();
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.4*k + .6; ctx.stroke();
+    const q = b.t/b.life, k = q < .2 ? q/.2 : 1 - (q - .2)/.8;
+    const len = Math.hypot(b.x2 - b.x1, b.y2 - b.y1) || 1, nx = -(b.y2 - b.y1)/len, ny = (b.x2 - b.x1)/len, w0 = 4.5*k + 1, w1 = .5;
+    const gr = ctx.createLinearGradient(b.x1, b.y1, b.x2, b.y2);
+    if (b.rb) RAINBOW.forEach((c, n) => gr.addColorStop(n/(RAINBOW.length - 1), hexA(c, .5*k*(1 - .8*n/(RAINBOW.length - 1)))));
+    else { gr.addColorStop(0, hexA(b.c, .55*k)); gr.addColorStop(1, hexA(b.c, 0)); }
+    ctx.fillStyle = gr; ctx.beginPath();
+    ctx.moveTo(b.x1 + nx*w0, b.y1 + ny*w0); ctx.lineTo(b.x2 + nx*w1, b.y2 + ny*w1); ctx.lineTo(b.x2 - nx*w1, b.y2 - ny*w1); ctx.lineTo(b.x1 - nx*w0, b.y1 - ny*w0); ctx.closePath(); ctx.fill();
+    const g2 = ctx.createLinearGradient(b.x1, b.y1, b.x2, b.y2); g2.addColorStop(0, `rgba(255,255,255,${.6*k})`); g2.addColorStop(.45, 'rgba(255,255,255,0)');
+    ctx.strokeStyle = g2; ctx.lineWidth = 1.2*k + .3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+    ctx.fillStyle = `rgba(255,255,255,${.9*k})`;
+    for (let n = 1; n <= 4; n++){ const u = (n/5 + q*.35) % 1; star(ctx, b.x1 + (b.x2 - b.x1)*u, b.y1 + (b.y2 - b.y1)*u, (2.6 - u*1.4)*k + .4); }
   }
   ctx.globalAlpha = 1;
   for (const s of S.shots){
-    if (s.star){
+    const tr = s.tr || [];
+    if (s.star){   // Fleur d'Étoile : une étoile et sa poussière
       const sz = 6.5*s.big + (s.splash ? 2 : 0);
-      if (s.vx != null){ ctx.strokeStyle = hexA(s.col, .45); ctx.lineCap = 'round'; ctx.lineWidth = sz*.9; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx*sz*4, s.y - s.vy*sz*4); ctx.stroke(); }
-      ctx.fillStyle = hexA(s.col, .4); ctx.beginPath(); ctx.arc(s.x, s.y, sz*1.5, 0, 7); ctx.fill();
+      for (let n = 0; n < tr.length; n += 2){ const k = (n + 2)/(tr.length + 2); ctx.globalAlpha = k*.6; ctx.fillStyle = s.acc; star(ctx, tr[n], tr[n + 1], sz*.5*k); }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = hexA(s.col, .35); ctx.beginPath(); ctx.arc(s.x, s.y, sz*1.4, 0, 7); ctx.fill();
       ctx.fillStyle = s.acc; star(ctx, s.x, s.y, sz);
       continue;
     }
-    ctx.fillStyle = hexA(s.col, .5); ctx.beginPath(); ctx.arc(s.x, s.y, s.thorn ? 5 : 6, 0, 7); ctx.fill();
-    ctx.fillStyle = s.thorn ? s.col : '#fffbe0';
-    if (s.thorn) star(ctx, s.x, s.y, 4);
-    else if (s.bubble){ ctx.strokeStyle = 'rgba(220,245,255,.9)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(s.x, s.y, 5, 0, 7); ctx.stroke(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(s.x - 1.5, s.y - 1.5, 1.5, 0, 7); ctx.fill(); }
-    else { ctx.beginPath(); ctx.arc(s.x, s.y, 2.8, 0, 7); ctx.fill(); }
+    if (s.seed){   // Iris : une petite graine lumineuse
+      for (let n = 0; n < tr.length; n += 2){ const k = (n + 2)/(tr.length + 2); ctx.fillStyle = hexA(s.col, .4*k); ctx.beginPath(); ctx.arc(tr[n], tr[n + 1], 3.4*k, 0, 7); ctx.fill(); }
+      const gr = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 8); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, hexA(s.col, .95)); gr.addColorStop(1, hexA(s.col, 0));
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(s.x, s.y, 8, 0, 7); ctx.fill();
+      continue;
+    }
+    if (s.thorn){   // Ronce : une épine, pointe en avant
+      ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.translate(s.x, s.y); ctx.rotate(s.vx != null ? Math.atan2(s.vy, s.vx) : 0);
+      ctx.fillStyle = s.col; ctx.strokeStyle = 'rgba(25,35,20,.85)'; ctx.lineWidth = 1; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-6, -4.2); ctx.lineTo(-3, 0); ctx.lineTo(-6, 4.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+      continue;
+    }
+    if (s.bubble){   // Lotus : une bulle qui ondule
+      const rr = 5.5*(1 + Math.sin(S.time*14 + s.x*.1)*.08);
+      ctx.fillStyle = 'rgba(150,215,255,.22)'; ctx.beginPath(); ctx.arc(s.x, s.y, rr, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(220,245,255,.85)'; ctx.lineWidth = 1.3; ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(s.x - rr*.35, s.y - rr*.35, 1.4, 0, 7); ctx.fill();
+      continue;
+    }
+    // Luciole : une boule de lumière et sa petite traînée
+    for (let n = 0; n < tr.length; n += 2){ const k = (n + 2)/(tr.length + 2); ctx.fillStyle = hexA(s.col || '#fff3a8', .35*k); ctx.beginPath(); ctx.arc(tr[n], tr[n + 1], 2.6*k, 0, 7); ctx.fill(); }
+    const gr = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 6.5); gr.addColorStop(0, 'rgba(255,255,240,1)'); gr.addColorStop(.4, hexA(s.col || '#fff3a8', .8)); gr.addColorStop(1, hexA(s.col || '#fff3a8', 0));
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(s.x, s.y, 6.5, 0, 7); ctx.fill();
   }
-  for (const f of S.fx){ const q = f.t/f.life; ctx.strokeStyle = hexA(f.c, .6*(1-q)); ctx.lineWidth = 5*(1-q) + 1; ctx.beginPath(); ctx.arc(f.x, f.y, f.r*(.3 + .7*q), 0, 7); ctx.stroke(); }
+  for (const f of S.fx){
+    const q = f.t/f.life, Rr = f.r*(.3 + .7*q), a = 1 - q;
+    if (f.k === 'light'){   // Lanterne : une vague de lumière douce
+      const gr = ctx.createRadialGradient(f.x, f.y, Rr*.5, f.x, f.y, Rr); gr.addColorStop(0, hexA(f.c, 0)); gr.addColorStop(.78, hexA(f.c, .3*a)); gr.addColorStop(1, hexA(f.c, 0));
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(f.x, f.y, Rr, 0, 7); ctx.fill();
+    } else if (f.k === 'roots'){   // Gland : des racines qui sortent du sol tout autour
+      ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = hexA(f.c, .9*a); ctx.lineCap = 'round';
+      for (let n = 0; n < 8; n++){
+        const an = n/8*6.283 + f.x*.013, r0 = f.r*.2, r1 = f.r*(.3 + .55*Math.min(1, q*2.4)), rm = (r0 + r1)/2;
+        const tx = f.x + Math.cos(an)*r1, ty = f.y + Math.sin(an)*r1;
+        const path = () => { ctx.beginPath(); ctx.moveTo(f.x + Math.cos(an)*r0, f.y + Math.sin(an)*r0); ctx.quadraticCurveTo(f.x + Math.cos(an + .4)*rm, f.y + Math.sin(an + .4)*rm, tx, ty); };
+        ctx.strokeStyle = `rgba(40,24,10,${.75*a})`; ctx.lineWidth = 6*a + 2.5; path(); ctx.stroke();
+        ctx.strokeStyle = hexA(f.c, .95*a); ctx.lineWidth = 3.4*a + 1.2; path(); ctx.stroke();
+        ctx.fillStyle = `rgba(120,200,90,${.9*a})`; ctx.beginPath(); ctx.ellipse(tx, ty, 3.6, 1.8, an + .8, 0, 7); ctx.fill();
+      }
+      ctx.restore();
+    } else if (f.k === 'wind'){   // Fleur-Nuage : des rafales qui tournent vers l'extérieur
+      ctx.strokeStyle = hexA(f.c, .6*a); ctx.lineCap = 'round'; ctx.lineWidth = 3*a + 1;
+      for (let n = 0; n < 3; n++){ const a0 = n*2.094 + q*2.6; ctx.beginPath(); ctx.arc(f.x, f.y, Rr, a0, a0 + 1.15); ctx.stroke(); ctx.beginPath(); ctx.arc(f.x, f.y, Rr*.72, a0 + .6, a0 + 1.4); ctx.stroke(); }
+    } else if (f.k === 'frost'){   // Ronce givrée : un cercle de givre et ses cristaux
+      ctx.strokeStyle = hexA(f.c, .5*a); ctx.lineWidth = 2*a + .6; ctx.beginPath(); ctx.arc(f.x, f.y, Rr, 0, 7); ctx.stroke();
+      ctx.fillStyle = `rgba(255,255,255,${.85*a})`; for (let n = 0; n < 8; n++){ const an = n/8*6.283; star(ctx, f.x + Math.cos(an)*Rr, f.y + Math.sin(an)*Rr, 3.4*a + 1); }
+    } else {   // éclaboussure (étoile, bulle) : un anneau doux
+      const gr = ctx.createRadialGradient(f.x, f.y, Rr*.55, f.x, f.y, Rr); gr.addColorStop(0, hexA(f.c, 0)); gr.addColorStop(.85, hexA(f.c, .35*a)); gr.addColorStop(1, hexA(f.c, 0));
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(f.x, f.y, Rr, 0, 7); ctx.fill();
+    }
+  }
   for (const q of S.parts){ ctx.globalAlpha = Math.max(0, q.life); ctx.fillStyle = q.c; star(ctx, q.x, q.y, q.s); }
   ctx.globalAlpha = 1;
   for (const m of MAP.motes){ ctx.fillStyle = `rgba(255,240,150,${.35 + .35*Math.sin(t*3 + m.p)})`; ctx.beginPath(); ctx.arc(m.x, m.y, 1.8, 0, 7); ctx.fill(); }
@@ -1086,7 +1155,7 @@ function tryPlace(x, y, fromDrag){
   }
   S.gold -= D.cost;
   const hill = onHill(x, y);
-  S.plants.push({type:S.placing, x, y, hill, level:0, branch:null, cd:0, spent:D.cost, flash:0});
+  S.plants.push({type:S.placing, x, y, hill, level:0, branch:null, cd:0, spent:D.cost, flash:0, face:posAt(60)[0] < x ? -1 : 1});
   if (hill) toast('Sur la colline : portée +20 % !', 2);
   stat('plants'); if (hill) stat('hills');
   burst(x, y, 10, ['#7df0b4', '#ffd23f', '#ffffff']);
