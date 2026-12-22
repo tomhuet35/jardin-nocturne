@@ -8,8 +8,11 @@ try: out = json.load(open(J))
 except Exception: out = {}
 sheet = []
 # guides grossiers (coordonnées de l'image réduite 768 x 512), quand les murets ne suffisent pas à trouver le bon couloir
-ART = {9: 'map-m2-9-v3'}   # carte corrigée
-WATER = {4: [('l', [(389, 75), (369, 150), (379, 225), (374, 326), (379, 401)], 26)],
+ART = {9: 'map-m2-9-v3'}
+OBST = {1: 40, 2: 40}   # prairies très claires : seuls les vrais objets bloquent   # carte corrigée
+WATER = {1: [('l', [(463, 195), (440, 235), (410, 280), (398, 330)], 24), ('e', 372, 400, 92, 42)],
+         2: [('l', [(493, 185), (470, 225), (445, 262), (418, 305), (402, 350)], 24), ('e', 392, 418, 92, 46)],
+         4: [('l', [(389, 75), (369, 150), (379, 225), (374, 326), (379, 401)], 26)],
          5: [('l', [(388, 70), (388, 250), (388, 423)], 26)],
          6: [('l', [(428, 75), (478, 100), (498, 151), (508, 211), (513, 261), (488, 301), (458, 351), (468, 402), (488, 452), (483, 467)], 30), ('e', 480, 470, 45, 14)],
          7: [('l', [(349, 92), (359, 130), (399, 160), (439, 191), (414, 226), (379, 281), (359, 321), (389, 361), (359, 401), (319, 441), (309, 512)], 32), ('e', 212, 313, 54, 27), ('e', 591, 140, 52, 25)],
@@ -18,7 +21,9 @@ WATER = {4: [('l', [(389, 75), (369, 150), (379, 225), (374, 326), (379, 401)], 
          10: [('e', 265, 298, 118, 46), ('l', [(255, 330), (250, 420), (255, 512)], 52)],
          11: [('l', [(490, 0), (500, 80), (520, 150), (530, 240), (525, 300)], 28), ('e', 527, 378, 92, 52)],
          12: [('e', 357, 245, 112, 38), ('l', [(367, 330), (367, 420), (369, 512)], 44)]}
-GUIDES = {4: [(0, 250), (125, 235), (155, 200), (175, 165), (215, 155), (264, 165), (289, 190), (319, 220), (384, 230), (429, 215), (424, 165), (439, 135), (474, 130), (509, 145), (529, 185), (559, 210), (649, 215), (699, 250), (724, 286), (768, 311)],
+GUIDES = {1: [(132, 232), (165, 252), (220, 285), (300, 292), (352, 270), (398, 225), (445, 188), (495, 168), (565, 190), (645, 225), (720, 240), (768, 240)],
+          2: [(0, 213), (90, 215), (115, 232), (150, 278), (220, 310), (300, 303), (345, 268), (345, 208), (322, 168), (322, 138), (352, 123), (400, 128), (430, 158), (428, 205), (425, 250), (462, 258), (505, 240), (600, 223), (700, 218), (768, 214)],
+          4: [(0, 250), (125, 235), (155, 200), (175, 165), (215, 155), (264, 165), (289, 190), (319, 220), (384, 230), (429, 215), (424, 165), (439, 135), (474, 130), (509, 145), (529, 185), (559, 210), (649, 215), (699, 250), (724, 286), (768, 311)],
           5: [(0, 292), (99, 282), (149, 221), (164, 166), (199, 141), (239, 146), (278, 181), (318, 221), (388, 241), (447, 241), (522, 272), (596, 282), (696, 277), (768, 280)],
           6: [(0, 243), (30, 246), (100, 261), (139, 311), (184, 351), (234, 341), (249, 301), (234, 211), (244, 146), (279, 105), (339, 93), (398, 105), (433, 151), (443, 201), (468, 236), (518, 241), (573, 241), (647, 261), (707, 251), (768, 216)],
           7: [(0, 246), (100, 241), (135, 191), (145, 130), (175, 108), (234, 110), (264, 140), (269, 191), (299, 221), (349, 236), (404, 231), (459, 236), (574, 251), (618, 291), (628, 341), (673, 361), (768, 361)],
@@ -60,7 +65,8 @@ for lv in map(int, sys.argv[1:]):
         for _ in range(24): A[1:-1] = (A[:-2] + 2*A[1:-1] + A[2:])/4
         A = cv2.approxPolyDP(A.reshape(-1, 1, 2), 1.4, False).reshape(-1, 2)
         pts = [[round(float(Lg(X, Y)[0]), 1), round(float(Lg(X, Y)[1]), 1)] for X, Y in A]
-        pts.insert(0, [-30, pts[0][1]])
+        inside = bool(gp[0][0] > 40)   # le chemin commence dans la carte (la porte de la maison au niveau 1)
+        if not inside: pts.insert(0, [-30, pts[0][1]])
         if gp[-1][0] >= W - 40: pts.append([752, pts[-1][1]])
         wid = 2*np.percentile([dt[int(Y), int(X)] for X, Y in A if 0 <= X < W and 0 <= Y < H], 60)/K
         ROUTES.append(pts); Aall.append(A)
@@ -90,7 +96,7 @@ for lv in map(int, sys.argv[1:]):
     bg = cv2.resize(cv2.medianBlur(small, 41), (W, H), interpolation=cv2.INTER_LINEAR)
     L1 = cv2.cvtColor(cv2.GaussianBlur(im, (0, 0), 2), cv2.COLOR_BGR2LAB).astype(np.float32); L2 = cv2.cvtColor(bg, cv2.COLOR_BGR2LAB).astype(np.float32)
     q = L1 - L2; dl = np.sqrt((.5*q[..., 0])**2 + q[..., 1]**2 + q[..., 2]**2)
-    obst = (dl > 24).astype(np.uint8); obst[pmw > 0] = 0; obst[water > 0] = 0
+    obst = (dl > OBST.get(lv, 24)).astype(np.uint8); obst[pmw > 0] = 0; obst[water > 0] = 0
     obst = cv2.morphologyEx(obst, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)); obst = cv2.morphologyEx(obst, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
     cnts, _ = cv2.findContours(obst, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE); full = np.zeros_like(obst)
     for c in cnts:
@@ -101,6 +107,7 @@ for lv in map(int, sys.argv[1:]):
     obst = cv2.dilate(full, np.ones((9, 9), np.uint8)); obst[rimm > 0] = 1
     # feuillages des arbres (vert clair, bien plus lumineux que l'herbe) : tout le houppier
     leaf = ((h >= 28) & (h <= 75) & (s > 90) & (v > 120)).astype(np.uint8); leaf[pmw > 0] = 0
+    if lv in OBST: leaf[:] = 0   # prairie claire : l'herbe n'est pas un feuillage
     leaf = cv2.morphologyEx(leaf, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(leaf)
     for i in range(1, n):
@@ -125,7 +132,7 @@ for lv in map(int, sys.argv[1:]):
     for i in range(1, n):
         if st[i, 4] > 150:
             x, y = Lg(*cen[i]); lights.append([round(float(x)), round(float(y)), 72 if st[i, 4] > 900 else 55])
-    out[str(lv)] = {'art': art, 'routes': ROUTES if len(ROUTES) > 1 else None, 'lights': lights, 'pts': pts, 'off': off, 'w': round(float(wid), 1), 'ponds': ponds}
+    out[str(lv)] = {'inside': inside, 'art': art, 'routes': ROUTES if len(ROUTES) > 1 else None, 'lights': lights, 'pts': pts, 'off': off, 'w': round(float(wid), 1), 'ponds': ponds}
     vis = im.copy(); o = cv2.resize(m, (W, H), interpolation=cv2.INTER_NEAREST)
     vis[o[..., 2] > 0] = (vis[o[..., 2] > 0]*.4 + np.array((255, 200, 0))*.6).astype(np.uint8)
     vis[o[..., 1] > 0] = (vis[o[..., 1] > 0]*.45 + np.array((40, 40, 255))*.55).astype(np.uint8)
