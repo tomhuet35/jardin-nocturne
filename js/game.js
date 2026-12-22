@@ -318,7 +318,7 @@ function startWave(){
                         : (S.pool.includes('colosse') && S.wave % 3 === 0 ? 1 + Math.floor(S.cfg.l/2) : 0);
   const groups = makeWave(n, S.pool, S.seed, colosses, surv);
   if (surv){ const r = rng(n*389 + S.seed*7 + 3); for (const gr of groups) gr[4] = pickTier(n, r); }
-  if ((surv && n % 25 === 0) || (S.boss && S.wave === S.total)) groups.push(['eclipse', 1, 1, 6]);
+  if ((surv && n % 25 === 0) || (S.boss && S.wave === S.total)) groups.push([S.boss === true ? 'eclipse' : S.boss, 1, 1, 6]);
   for (const [type, count, gap, delay, k] of groups) for (let i = 0; i < count; i++) S.queue.push({t:off + delay + i*gap, type, k});
   S.queue.sort((a, b) => a.t - b.t);
 }
@@ -379,7 +379,7 @@ function update(dt){
     for (const e of S.enemies){
       const D = SHADOWS[e.type];
       let slow = 0;
-      if (!D.fly) for (const p of S.plants) if (p.type === 'ronce' && !(p.frozen > 0) && dist(p, e) < R(p) + e.r*.5) slow = Math.max(slow, lv(p).slow);
+      if (!D.fly) for (const p of S.plants) if ((p.type === 'ronce' || p.type === 'gland') && !(p.frozen > 0) && dist(p, e) < R(p) + e.r*.5) slow = Math.max(slow, lv(p).slow);
       if (D.dig){ e.digT += dt; e.under = e.digT % 3.2 > 2.1; }
       if (D.freeze && !e.dead && e.d > 20){
         e.frzT -= dt;
@@ -397,7 +397,7 @@ function update(dt){
       e.d += e.speed*f*dt*paceNow();
       [e.x, e.y, e.si] = posAt(e.d, e.route);
       if (e.hit > 0) e.hit -= dt;
-      if (e.type === 'eclipse'){ e.dimCd -= dt; if (e.dimCd <= 0){ S.dim = 3; e.dimCd = 8; } }
+      if (D.dim){ e.dimCd -= dt; if (e.dimCd <= 0){ S.dim = 3; e.dimCd = 8; } }
       if (e.d >= MAP.routes[e.route || 0].len && !e.dead){ e.dead = true; if (!S.sandbox) S.lives -= (SHADOWS[e.type].lives || 1) + TIERS[(e.tier || 1) - 1].lives; burst(MAP.house.x, MAP.house.y, 6, ['#7a6bd8']); }
     }
 
@@ -437,6 +437,35 @@ function update(dt){
         if (ts.length){
           S.shots.push({x:p.x, y:p.y-6, t:ts[0], dmg:L.dmg, chain:0, hitSet:[], col:'#8fd8ff', bubble:true, knock:L.knock, splash:L.splash || 0, slow:L.slow || 0, slowT:L.slowT || 0});
           p.cd = L.rate; p.flash = .12;
+        }
+      } else if (p.type === 'gland'){
+        // Gland-Gardien : ses racines bloquent (voie A) ou il pique tout autour (voie B)
+        if (L.root || L.dmg){
+          const ts = S.enemies.filter(e => !e.dead && !inTunnel(e) && !SHADOWS[e.type].fly && dist(p, e) <= r + e.r);
+          if (ts.length){
+            for (const e of ts){ if (L.root) stunFor(e, L.root); if (L.dmg) damage(e, L.dmg); }
+            S.fx.push({x:p.x, y:p.y, r, t:0, life:.45, c:L.root ? '#8a6440' : L.acc}); p.cd = L.rate; p.flash = .12;
+          }
+        }
+      } else if (p.type === 'sniper'){
+        // Iris Chasseur : tire n'importe où sur la carte, sauf tout près de lui
+        const ts = S.enemies.filter(e => !e.dead && targetable(e) && dist(p, e) - e.r >= L.minR).sort((a, b) => prog(b) - prog(a));
+        if (ts.length){
+          const e = ts[0]; damage(e, L.dmg); if (L.stun && !e.dead) stunFor(e, L.stun);
+          S.beams.push({x1:p.x, y1:p.y - 22, x2:e.x, y2:e.y, c:L.acc, rb:false, t:0, life:.16});
+          burst(e.x, e.y, 6, [L.acc, '#ffffff']); p.cd = L.rate; p.flash = .1;
+        }
+      } else if (p.type === 'nuage'){
+        // Fleur-Nuage : un coup de vent qui repousse les ombres en arrière sur le chemin
+        const ts = S.enemies.filter(e => !e.dead && !e.under && dist(p, e) <= r + e.r);
+        if (ts.length){
+          for (const e of ts){
+            e.d = Math.max(0, e.d - L.push*(SHADOWS[e.type].boss ? .25 : 1));
+            if (L.dmg) damage(e, L.dmg);
+            if (L.stun && !e.dead) stunFor(e, L.stun);
+            if (L.slowA){ e.slowT = Math.max(e.slowT, L.slowT); e.slowAmt = Math.max(e.slowAmt, L.slowA); }
+          }
+          S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.dmg ? '#ffe14d' : '#e6f4ff'}); p.cd = L.rate; p.flash = .15;
         }
       } else if (p.type === 'prisme'){
         // rayon perçant : il touche toutes les ombres sur sa ligne
@@ -543,7 +572,7 @@ function endGame(win){
       const key = `${c.g}-${c.l}`, first = !save.camp[key];
       save.camp[key] = Math.max(save.camp[key] || 0, st); stat('wins'); persist();
       const after = () => showEnd(true, st);
-      if (c.l === 2 && first) showStory(STORY[`${c.g}-outro`], after); else after();
+      if (c.l === 2 && first && STORY[`${c.g}-outro`]) showStory(STORY[`${c.g}-outro`], after); else after();
     } else showEnd(false, 0);
   } else showEnd(false, 0);
 }
@@ -924,17 +953,18 @@ function draw(){
   ctx.globalAlpha = 1;
 
   if (S.sel){
-    if (R(S.sel) > 0){ ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, R(S.sel), 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    if (lv(S.sel).minR){ ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(255,120,140,.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, lv(S.sel).minR, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    else if (R(S.sel) > 0){ ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, R(S.sel), 0, 7); ctx.stroke(); ctx.setLineDash([]); }
     ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, 21, 0, 7); ctx.stroke();
   }
   if (S.placing && S.ghost){
-    const ok = !invalid(S.ghost.x, S.ghost.y, null, S.placing), r = PLANTS[S.placing].base[0].range*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1) || 22;
+    const ok = !invalid(S.ghost.x, S.ghost.y, null, S.placing), r = PLANTS[S.placing].base[0].minR || PLANTS[S.placing].base[0].range*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1) || 22;
     ctx.fillStyle = ok ? 'rgba(125,240,180,.15)' : 'rgba(255,100,120,.18)'; ctx.strokeStyle = ok ? 'rgba(125,240,180,.8)' : 'rgba(255,100,120,.8)';
     ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x, S.ghost.y, r, 0, 7); ctx.fill(); ctx.stroke();
     drawPlant(ctx, S.placing, S.ghost.x, S.ghost.y, PLANTS[S.placing].base[0], -1, t, .6);
   }
   if (S.moving && S.ghost){
-    const p = S.moving, ok = !invalid(S.ghost.x, S.ghost.y, p, p.type), r = lv(p).range*rangeMul()*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1) || 22;
+    const p = S.moving, ok = !invalid(S.ghost.x, S.ghost.y, p, p.type), r = lv(p).minR || lv(p).range*rangeMul()*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1) || 22;
     ctx.fillStyle = ok ? 'rgba(125,240,180,.15)' : 'rgba(255,100,120,.18)'; ctx.strokeStyle = ok ? 'rgba(125,240,180,.8)' : 'rgba(255,100,120,.8)';
     ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x, S.ghost.y, r, 0, 7); ctx.fill(); ctx.stroke();
     ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(S.ghost.x, S.ghost.y); ctx.stroke(); ctx.setLineDash([]);
@@ -1154,6 +1184,9 @@ function ui(){
     if (cache.iPort !== key){ cache.iPort = key; const c = $('iPort').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 60, 60); drawPlant(c, p.type, 30, 34, L, -1, 0, 1); } }
   setText('iStats', (p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/L.rate).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
     : p.type === 'lotus' ? `Portée ${L.range} · Force ${L.dmg} · repousse ${L.knock}${L.splash ? ' · éclaboussures' : ''}${L.slow ? ' · ralentit' : ''}`
+    : p.type === 'gland' ? `Ralentit de ${Math.round(L.slow*100)} % autour de lui${L.root ? ' · ses racines bloquent les ombres' : ''}${L.dmg ? ' · force ' + L.dmg + ' sur toutes les ombres autour' : ''}`
+    : p.type === 'sniper' ? `Tire n’importe où sur la carte, sauf tout près · Force ${L.dmg}${L.stun ? ' · étourdit' : ''}`
+    : p.type === 'nuage' ? `Repousse les ombres de ${L.push}${L.dmg ? ' · force ' + L.dmg : ''}${L.stun ? ' · étourdit' : ''}${L.slowA ? ' · ralentit' : ''}`
     : p.type === 'tournesol' ? `Récolte ${L.dew} rosée après chaque vague${L.heal ? ' · soigne ' + L.heal + ' cœur' + (L.heal > 1 ? 's' : '') : ''}`
     : p.type === 'prisme' ? `Portée ${L.range} · Force ${L.dmg} · rayon qui traverse${L.beams > 1 ? ' · ' + L.beams + ' rayons' : ''}${L.see ? ' · voit les Voilées' : ''}${L.reveal ? ' et les montre' : ''}`
     : p.type === 'etoile' ? `Portée ${L.range} · Force ${L.dmg} · vise l’ombre la plus forte${L.stars > 1 ? ' · ' + L.stars + ' étoiles' : ''}${L.splash ? ' · explose' : ''}${L.stun ? ' · étourdit' : ''}`
@@ -1244,7 +1277,7 @@ function showTrophies(){
     <div class="trophs">${TROPHIES.map(t => `<div class="troph${save.trophies[t.id] ? ' got' : ''}">${ic('icone-trophee', '★', 'tico')}<div><b>${esc(t.name)}</b><span>${esc(t.desc)}</span></div></div>`).join('')}</div>
   </div>`);
 }
-const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5'];
+const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5', '#c8a26a', '#9fe3ff', '#5fd8a8', '#ff9ad6', '#d040ff'];
 const CAMP_ICO = [['icone-fleur', '🌼'], ['luciole-1', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙']];
 const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le Jardin<br>d’Eau', 'La Serre<br>de Cristal', 'Le Jardin<br>de la Lune'];
 // points des niveaux sur la carte du monde, en % de l'illustration (3 par jardin)
