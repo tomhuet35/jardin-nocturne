@@ -278,7 +278,7 @@ function needImages(names, from = 0, to = 1){
   return Promise.all(names.map(n => loadOne(n).then(() => { done++; setLoader(from + (to - from)*done/names.length); })));
 }
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'maison-v2', 'fleche-entree', 'lumi', 'logo', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-nue', 'maison-v2', 'fleche-entree', 'lumi', 'logo', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
@@ -408,16 +408,30 @@ function spawn(type, force, tier = 1, at = null){
   const route = at ? at.route : d.fly ? MAP.airI : (S.routeN = (S.routeN || 0) + 1) % MAP.nRoutes;
   const d0 = at ? at.d : MAP.G.inside ? 0 : -extLen(), [sx, sy, si] = posAt(d0, route);
   S.enemies.push({type, tier, n, hp, max:hp, d:d0, x:sx, y:sy, si, route, speed:d.speed*(1 + Math.min(.5, (n-1)*.01))*T.sp, phase:0, digT:Math.random()*2, frzT:2 + Math.random()*2,
+    bark: d.bark ? Math.round(d.bark*hp/d.hp*10)/10 : 0, barkMax: d.bark ? Math.round(d.bark*hp/d.hp*10)/10 : 0,
     reward:Math.round(d.reward*(1 + (n-1)*.03)*T.rw), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
     seed:Math.random()*6.28, dead:false, dimCd:5});
 }
 function damage(e, v){
   if (e.dead) return;
+  // Ombre Écorce : tant que la carapace tient, elle prend les coups ; un petit tir (1 ou 2) ne l'égratigne qu'à peine
+  if (e.bark > 0){
+    const b = Math.max(v*.2, v - 1.5); e.hit = .1;
+    if (b < e.bark){ e.bark -= b; return; }
+    v = (b - e.bark)*v/b; e.bark = 0; barkBreak(e);
+    if (v <= 0) return;
+  }
   e.hp -= v; e.hit = .1;
   const D = SHADOWS[e.type];
   // le Roi Cauchemar lâche des Ombres Mères à 2/3 et à 1/3 de sa vie
   if (D.boss && D.split && !(e.hp <= 0)) while (e.phase < 2 && e.hp < e.max*(1 - (e.phase + 1)/3)){ e.phase++; splitOf(e); }
   if (e.hp <= 0){ e.dead = true; S.gold += e.reward; stat('kills'); if (D.boss){ stat('bosses'); persist(); } burst(e.x, e.y, e.r > 20 ? 30 : 10, ['#fff3a8','#ffd6f0','#c9f7ff']); if (D.split) splitOf(e); }
+}
+// l'écorce casse : les morceaux tombent et l'ombre, plus légère, court plus vite
+function barkBreak(e){
+  e.bare = true; e.speed *= 1.5;
+  burst(e.x, e.y, 14, ['#8a5a32', '#6b4a2e', '#b07a45', '#7bbf4a']);
+  for (let i = 0; i < 6; i++){ const a = -Math.PI*(.15 + .7*Math.random()), v = 50 + Math.random()*50; S.parts.push({x:e.x, y:e.y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:.8, c:i % 3 ? '#7a4f2c' : '#9bd25a', s:3.5 + Math.random()*2}); }
 }
 // une ombre qui se divise : ses petites ombres repartent du même endroit du chemin
 function splitOf(e){
@@ -463,7 +477,6 @@ function update(dt){
       const D = SHADOWS[e.type];
       let slow = 0;
       if (!D.fly) for (const p of S.plants) if ((p.type === 'ronce' || p.type === 'gland') && !(p.frozen > 0) && dist(p, e) < R(p) + e.r*.5) slow = Math.max(slow, lv(p).slow);
-      if (D.dig){ e.digT += dt; e.under = e.digT % 3.2 > 2.1; }
       if (D.freeze && !e.dead && e.d > 20){
         e.frzT -= dt;
         if (e.frzT <= 0){
@@ -765,7 +778,7 @@ function drawShadow(c, e, t){
   }
   const tk = e.tier > 1 ? TIERS[e.tier - 1] : null;
   c.fillStyle = tk ? hexA(tk.c, .24) : 'rgba(190,160,255,.22)'; c.beginPath(); c.arc(0, 0, r+5, 0, 7); c.fill();
-  const spr = (tk && IMG[`${d.img}-${e.tier}`]) || IMG[d.img];
+  const spr = (e.bare && IMG[d.img + '-nue']) || (tk && IMG[`${d.img}-${e.tier}`]) || IMG[d.img];
   if (spr){
     const sz = r*(d.boss ? 3.4 : 4);
     const gl = c.createRadialGradient(0, 0, 0, 0, 0, sz*.55);
@@ -794,6 +807,11 @@ function drawShadow(c, e, t){
   if (e.hp < e.max && a > .2 && !d.boss && !inTunnel(e)){
     c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(e.x-10, e.y-e.r-9, 20, 3.5);
     c.fillStyle = '#ffd23f'; c.fillRect(e.x-10, e.y-e.r-9, 20*ratio, 3.5);
+  }
+  // carapace d'écorce entamée : petite barre brune au-dessus
+  if (e.bark > 0 && e.bark < e.barkMax && a > .2 && !inTunnel(e)){
+    c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(e.x-10, e.y-e.r-14, 20, 3.5);
+    c.fillStyle = '#b07a45'; c.fillRect(e.x-10, e.y-e.r-14, 20*e.bark/e.barkMax, 3.5);
   }
 }
 function drawHouse(c){
@@ -1609,7 +1627,7 @@ function showSurvival(){
 }
 
 /* ================= Bac à sable : envoyer les ombres de son choix ================= */
-const SB_TYPES = ['brume', 'furtive', 'nuee', 'voilee', 'colosse', 'fouisseuse', 'givree', 'mere', 'volante', 'eclipse', 'roi'];
+const SB_TYPES = ['brume', 'furtive', 'nuee', 'voilee', 'colosse', 'ecorce', 'givree', 'mere', 'volante', 'eclipse', 'roi'];
 const SB_QTY = [1, 5, 10, 25];
 const SB_FORCE = [1, 5, 10, 15, 20, 30, 40, 50, 60, 75, 100];
 const sb = {q:0, f:0, k:1, open:true};
@@ -1868,5 +1886,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
+window.JN = {spawn:(t, n) => spawn(t, n || 1, 1), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
 }
