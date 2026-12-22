@@ -1549,8 +1549,7 @@ function resize(){
 // place la carte dans la place libre (moins le tiroir s'il est ouvert)
 function layout(snap){
   const dw = S && drawer.classList.contains('open') ? drawer.offsetWidth : 0;
-  const rb = MAP && MAP.G.W ? $('rbtns').offsetWidth + 16 : 0;
-  const aw = Math.max(200, CW - dw - rb);
+  const aw = Math.max(200, CW - dw);
   tScale = Math.max(.2, Math.min(aw/W, CH/H));
   // carte illustrée : l'image (plus haute que la carte) remplit l'écran, le chemin reste visible
   const art = MAP && MAP.G.art && IMG[MAP.G.art];
