@@ -65,8 +65,8 @@ function buildMap(g, l = 0){
     return {seg:sg, len:l};
   });
   if (G.routes){ MAP.seg = MAP.routes.flatMap(r => r.seg); MAP.routes[0].seg = seg; }
-  // chemin court : les ombres avancent moins vite, pour garder le même temps de traversée
-  MAP.pace = G.art ? Math.max(.7, Math.min(1, Math.min(...MAP.routes.map(r => r.len))/1000)) : 1;
+  // chemin plus court qu'avant : les ombres avancent moins vite, pour garder le même temps de traversée
+  MAP.pace = G.pace || (G.art ? Math.max(.7, Math.min(1, Math.min(...MAP.routes.map(r => r.len))/1000)) : 1);
   // ponts posés en travers du chemin : les ombres passent dessous, on peut planter dessus
   MAP.over = (G.over || []).map(([t, kind]) => {
     const r = MAP.routes[0].len, [x, y] = posAt(t*r), [x2, y2] = posAt(t*r + 8), [x0, y0] = posAt(t*r - 8);
