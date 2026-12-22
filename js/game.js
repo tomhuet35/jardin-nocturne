@@ -26,6 +26,7 @@ const TROPHIES = [
   {id:'max', name:'Pleine puissance', desc:'Amène une plante au niveau 4', ok:() => (save.stats.max || 0) > 0},
   {id:'colline', name:'Vue d’en haut', desc:'Plante sur une colline', ok:() => (save.stats.hills || 0) > 0},
   {id:'eclipse', name:'Plus fort que l’Éclipse', desc:'Vaincs une Grande Éclipse', ok:() => (save.stats.bosses || 0) > 0},
+  {id:'roi', name:'Plus fort que le Cauchemar', desc:'Vaincs le Roi Cauchemar au Palais de la Nuit', ok:() => (save.camp['9-2'] || 0) > 0},
   {id:'survie25', name:'Tenace', desc:'Tiens 25 vagues en Survie', ok:() => maxBest() >= 25},
   {id:'survie100', name:'Légende du jardin', desc:'Tiens 100 vagues en Survie', ok:() => maxBest() >= 100},
 ];
@@ -328,8 +329,10 @@ function spawn(type, force, tier = 1, at = null){
   if (d.boss) tier = 1;
   const T = TIERS[tier - 1];
   if (!S.sandbox){
-    if (!S.seenTypes.has(type)){ S.seenTypes.add(type); if (NEW_SHADOW[type]) toast(NEW_SHADOW[type], 4.5); }
-    else if (!S.seenTiers.has(tier)){ S.seenTiers.add(tier); if (NEW_TIER[tier]) toast(NEW_TIER[tier], 4.5); }
+    // chaque conseil n'est donné qu'une fois (il reste en mémoire d'une partie à l'autre)
+    const tips = save.tips || (save.tips = {}), tip = k => { if (tips[k]) return false; tips[k] = 1; persist(); return true; };
+    if (!S.seenTypes.has(type)){ S.seenTypes.add(type); if (NEW_SHADOW[type] && tip('o-' + type)) toast(NEW_SHADOW[type], 4.5); }
+    else if (!S.seenTiers.has(tier)){ S.seenTiers.add(tier); if (NEW_TIER[tier] && tip('t-' + tier)) toast(NEW_TIER[tier], 4.5); }
   }
   const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*(surv ? .1 : .06) : surv ? hpMultS(n)*T.hp : hpMult(n))*S.hp*10)/10);
   const p0 = MAP.G.pts[0];
@@ -385,7 +388,7 @@ function update(dt){
         e.frzT -= dt;
         if (e.frzT <= 0){
           let best = null, bd = 80;
-          for (const p of S.plants){ const k = dist(p, e); if (k < bd && !(p.frozen > 0)){ bd = k; best = p; } }
+          for (const p of S.plants){ const k = dist(p, e); if (k < bd && !(p.frozen > 0) && !(p.thaw > 0)){ bd = k; best = p; } }
           if (best){ best.frozen = 2.2; burst(best.x, best.y - 12, 10, ['#e6f7ff', '#9fd8ff', '#ffffff']); }
           e.frzT = best ? 4 : .5;
         }
@@ -404,7 +407,8 @@ function update(dt){
     const inRange = (p, r, lit) => S.enemies.filter(e => !e.dead && (!lit || targetable(e)) && dist(p, e) <= r + e.r);
     for (const p of S.plants){
       const L = lv(p), r = R(p);
-      if (p.frozen > 0){ p.frozen -= dt; continue; }   // gelée par une Givrée : elle ne tire plus
+      if (p.frozen > 0){ p.frozen -= dt; if (p.frozen <= 0) p.thaw = 1.5; continue; }   // gelée par une Givrée : elle ne tire plus
+      if (p.thaw > 0) p.thaw -= dt;   // vient de dégeler : protégée un instant
       p.cd = Math.max(0, (p.cd || 0) - dt);
       if (p.flash > 0) p.flash -= dt;
       if (p.type === 'ronce' && L.freeze){
@@ -1260,7 +1264,7 @@ function showStats(){
   curScreen = showStats;
   const st = save.stats, stars = Object.values(save.camp).reduce((a, b) => a + b, 0);
   const tiles = [['Ombres dissipées', st.kills], ['Plantes plantées', st.plants], ['Améliorations', st.upgrades], ['Vagues repoussées', st.waves],
-    ['Niveaux gagnés', st.wins], ['Étoiles', `${stars} / 45`], ['Éclipses vaincues', st.bosses], ['Record Survie', maxBest()]];
+    ['Niveaux gagnés', st.wins], ['Étoiles', `${stars} / ${GARDENS.length*9}`], ['Éclipses vaincues', st.bosses], ['Record Survie', maxBest()]];
   show(`<div class="panel wide">
     <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Statistiques</h2></div>
     <div class="tiles">${tiles.map(([k, v]) => `<div class="tile"><b>${(v || 0).toLocaleString('fr-FR')}</b><span>${k}</span></div>`).join('')}</div>
@@ -1278,10 +1282,13 @@ function showTrophies(){
   </div>`);
 }
 const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5', '#c8a26a', '#9fe3ff', '#5fd8a8', '#ff9ad6', '#d040ff'];
-const CAMP_ICO = [['icone-fleur', '🌼'], ['luciole-1', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙']];
+const CAMP_ICO = [['icone-fleur', '🌼'], ['luciole-1', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
+  ['gland-1', '🌰'], ['icone-etoile', '❄️'], ['icone-lotus', '🪷'], ['nuage-1', '☁️'], ['ombre-roi', '👑']];
 const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le Jardin<br>d’Eau', 'La Serre<br>de Cristal', 'Le Jardin<br>de la Lune'];
 // points des niveaux sur la carte du monde, en % de l'illustration (3 par jardin)
-const WORLD = [[5.2,65.5],[10.2,59.2],[15.2,62.2],[21.2,62.8],[24.9,49.4],[30.0,40.8],[45.0,39.3],[47.2,56.3],[52.1,63.1],[67.3,55.5],[71.0,43.1],[77.0,43.1],[82.4,50.8],[88.0,43.8],[92.45,21.6]];
+// la carte du monde fait 6912 px de large : le Monde 1 (3072 px) puis le Monde 2
+const WORLD_W = 6912, WSC = 3072/WORLD_W;
+const WORLD = [[2.31,65.5],[4.53,59.2],[6.76,62.2],[9.42,62.8],[11.07,49.4],[13.33,40.8],[20.0,39.3],[20.98,56.3],[23.16,63.1],[29.91,55.5],[31.56,43.1],[34.22,43.1],[36.62,50.8],[39.11,43.8],[41.09,21.6],[50.06,58.59],[51.79,74.22],[54.4,71.29],[57.58,64.84],[59.9,59.57],[64.67,71.29],[69.16,68.36],[72.19,57.03],[75.52,66.8],[81.02,58.59],[84.26,45.31],[86.46,27.73],[89.99,39.06],[92.16,42.38],[94.56,36.52]];
 let worldPick = null, worldAnim = 0;
 function showCampaign(){
   curScreen = showCampaign;
@@ -1292,8 +1299,8 @@ function showCampaign(){
   const total = nodes.reduce((a, n) => a + starsOf(n.g, n.l), 0);
   show(`<div class="wmap">
     <div class="wscroll"><div class="wbox">
-      <img class="wbg" src="assets/img/monde.jpg" alt="" onerror="this.onerror=null;this.src='assets/img/carte-monde.jpg'">
-      ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l), boss = n.i === nodes.length - 1;
+      <img class="wbg" src="assets/img/monde-grand.jpg" alt="">
+      ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l), boss = n.i === 14;   // la Lune (niveau 15) est le bouton
         if (boss) return `<button class="wnode moon${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%" aria-label="La Grande Éclipse"${o ? '' : ' disabled'}>${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`;
         return `<button class="wnode${o ? '' : ' off'}${boss ? ' boss' : ''}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%;--c:${CAMP_COL[n.g]}"${o ? '' : ' disabled'}>
           <span class="wdome">${o ? (boss ? ic('icone-croissant', '🌙', 'bossico') : `<i>${n.i + 1}</i>`) : ic('icone-cadenas', '🔒', 'lockico')}</span>
@@ -1305,7 +1312,7 @@ function showCampaign(){
     <div class="wbar"></div>
   </div>`, true);
   const sc = screen.querySelector('.wscroll'), lumi = screen.querySelector('.wlumi');
-  startWorldFX(sc.firstElementChild, open(nodes[nodes.length - 1]));
+  startWorldFX(sc.firstElementChild, open(nodes[14]));
   // se promener sur la carte : glisser avec la souris, avec un peu d'élan
   let drag = null, moved = false, vel = 0, glide = 0;
   sc.addEventListener('pointerdown', e => {
@@ -1364,14 +1371,14 @@ function showCampaign(){
 let worldGarden = () => {};
 
 // ——— vie de la carte du monde : lumières, eau, feuilles, lucioles, étoiles ———
-const P_ = (x, y) => [x/15.36, y/5.12];   // repères pris sur l'illustration (1536 x 512)
+const P_ = (x, y) => [x/15.36*WSC, y/5.12];   // repères pris sur l'illustration (1536 x 512)
 const WFX = {
   lights:[[165,148,26,'#ffcf6a'],[92,106,22,'#ffc35a'],[60,150,18,'#ffc35a'],[118,165,18,'#ffb84a'],[583,150,24,'#ffcf6a'],[548,368,30,'#ffcf6a'],
     [825,255,24,'#ffcf6a'],[912,255,24,'#ffcf6a'],[1003,122,18,'#ffd27a'],[1135,122,18,'#ffd27a'],[785,118,46,'#8fe3ff'],[1420,112,40,'#ffe27a'],
     [1250,82,14,'#ffe27a'],[1322,86,14,'#ffe27a'],[1445,290,14,'#ffe27a'],[1475,262,14,'#ffe27a'],[1215,118,22,'#c8a8ff'],[870,190,30,'#9fb8ff'],[905,205,26,'#b49cff'],[1125,410,40,'#a8c8ff']]
     .map(([x, y, r, c]) => [...P_(x, y), r/5.12, c]),
-  ponds:[[590,292,62,22],[880,420,70,38],[1365,352,70,18],[520,262,30,14],[1290,345,40,12]].map(([x, y, rx, ry]) => [...P_(x, y), rx/15.36, ry/5.12]),
-  falls:[[497,118,14,40],[570,215,14,40],[855,345,12,30],[1382,270,22,70]].map(([x, y, w, h]) => [...P_(x, y), w/15.36, h/5.12]),
+  ponds:[[590,292,62,22],[880,420,70,38],[1365,352,70,18],[520,262,30,14],[1290,345,40,12]].map(([x, y, rx, ry]) => [...P_(x, y), rx/15.36*WSC, ry/5.12]),
+  falls:[[497,118,14,40],[570,215,14,40],[855,345,12,30],[1382,270,22,70]].map(([x, y, w, h]) => [...P_(x, y), w/15.36*WSC, h/5.12]),
   moon:[...P_(920, 30), 34/5.12],
 };
 function startWorldFX(box, moonOpen){
@@ -1466,7 +1473,7 @@ function showSurvival(){
 }
 
 /* ================= Bac à sable : envoyer les ombres de son choix ================= */
-const SB_TYPES = ['brume', 'furtive', 'nuee', 'voilee', 'colosse', 'eclipse'];
+const SB_TYPES = ['brume', 'furtive', 'nuee', 'voilee', 'colosse', 'fouisseuse', 'givree', 'mere', 'volante', 'eclipse', 'roi'];
 const SB_QTY = [1, 5, 10, 25];
 const SB_FORCE = [1, 5, 10, 15, 20, 30, 40, 50, 60, 75, 100];
 const sb = {q:0, f:0, k:1, open:true};
@@ -1478,7 +1485,7 @@ function buildSandbox(){
   sbUI();
 }
 function sbList(){
-  const im = t => sb.k > 1 && t !== 'eclipse' ? `${SHADOWS[t].img}-${sb.k}` : SHADOWS[t].img;
+  const im = t => sb.k > 1 && TIER_IMGS.includes(`${SHADOWS[t].img}-${sb.k}`) ? `${SHADOWS[t].img}-${sb.k}` : SHADOWS[t].img;
   $('sbList').innerHTML = SB_TYPES.map(t => `<button class="sbb" data-t="${t}" aria-label="Envoyer : ${esc(shadowName(t, sb.k))}"><img src="assets/img/${im(t)}.png" alt=""></button>`).join('');
 }
 function sbUI(){
@@ -1492,7 +1499,7 @@ function sbSend(type){
   const n = SB_QTY[sb.q], force = SB_FORCE[sb.f];
   if (S.enemies.length + S.queue.length + n > 400) return toast('Il y a déjà beaucoup d’ombres sur le chemin !', 2);
   if (S.state !== 'wave'){ S.state = 'wave'; S.waveT = 0; S.queue = []; }
-  const gap = type === 'eclipse' ? 3 : type === 'colosse' ? 1.3 : GAP[type];
+  const gap = SHADOWS[type].boss ? 3 : type === 'colosse' ? 1.3 : GAP[type];
   const last = S.queue.length ? S.queue[S.queue.length - 1].t + .4 : 0, t0 = Math.max(S.waveT + .1, last);
   for (let i = 0; i < n; i++) S.queue.push({t:t0 + i*gap, type, n:force, k:sb.k});
   S.queue.sort((a, b) => a.t - b.t);
@@ -1586,10 +1593,10 @@ const ACT = {
   stats: showStats,
   trophies: showTrophies,
   optShake: () => { save.opts.shake = save.opts.shake === false; persist(); showSettings(); },
-  replayStory: () => { save.seen = {}; persist(); toast('L’histoire sera racontée de nouveau', 2.5); },
+  replayStory: () => { save.seen = {}; save.tips = {}; persist(); toast('L’histoire sera racontée de nouveau', 2.5); },
   reset: () => {
     if (!resetArmed){ resetArmed = true; const b = $('resetBtn'); b.textContent = 'Touche encore pour tout effacer'; return; }
-    save.camp = {}; save.best = {}; save.seen = {}; save.stats = {}; save.trophies = {}; persist(); toast('Progression effacée', 2.5); showSettings();
+    save.camp = {}; save.best = {}; save.seen = {}; save.tips = {}; save.stats = {}; save.trophies = {}; persist(); toast('Progression effacée', 2.5); showSettings();
   },
   campaign: showCampaign,
   survival: showSurvival,
@@ -1636,6 +1643,18 @@ function layout(snap){
 const extLen = () => Math.max(tOX, tOY, 0)/tScale + 30;
 addEventListener('resize', resize);
 new ResizeObserver(resize).observe($('stage'));
+// iPhone (appli plein écran) : si la page a glissé sous la barre d'état, on la remet en place,
+// sinon l'image et les zones de toucher des boutons ne sont plus au même endroit
+function pinPage(){
+  if (window.scrollX || window.scrollY || document.documentElement.scrollTop || document.body.scrollTop){
+    window.scrollTo(0, 0); document.documentElement.scrollTop = document.body.scrollTop = 0;
+  }
+}
+addEventListener('scroll', pinPage, {passive:true});
+addEventListener('orientationchange', () => { pinPage(); setTimeout(() => { pinPage(); resize(); }, 350); });
+addEventListener('pageshow', () => { pinPage(); resize(); });
+if (window.visualViewport){ visualViewport.addEventListener('resize', pinPage); visualViewport.addEventListener('scroll', pinPage); }
+document.addEventListener('focusout', () => setTimeout(pinPage, 50));
 
 let last = performance.now();
 function loop(now){

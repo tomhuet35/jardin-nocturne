@@ -20,6 +20,9 @@
 :root{--night:#1b1446;--night2:#2a1f66;--panel:#2f2470;--line:#4a3c9e;--ink:#fff8e7;--muted:#c9c0ff;--gold:#ffd23f;--pink:#ff8fc7;--mint:#7df0b4;--sky:#8fd8ff;--violet:#6b3fd0}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:Fredoka,"Baloo 2",system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+/* iPhone : la page ne doit jamais glisser, sinon les zones de toucher des boutons se décalent */
+html,body{position:fixed;inset:0;width:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
 button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:inherit}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
@@ -121,7 +124,8 @@ body.ui-banniere .dtitle{width:84%;align-self:center;margin:0;padding:clamp(8px,
 .sbar{pointer-events:auto;display:flex;align-items:center;gap:5px;max-width:100%;padding:4px 7px;border-radius:999px;background:linear-gradient(180deg,rgba(58,37,128,.94),rgba(33,19,79,.94));border:3px solid #f0b43a;box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 12px rgba(240,180,58,.3)}
 .sbody{display:flex;align-items:center;gap:5px;min-width:0}
 #sbox.closed .sbody{display:none}
-#sbList{display:flex;gap:4px;min-width:0}
+#sbList{display:flex;gap:4px;min-width:0;max-width:max(110px,calc(100vw - var(--pw) - 340px));overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x}
+#sbList::-webkit-scrollbar{display:none}
 .sbb,.sbtog,.sbq,.sbx,.sbf button{flex:none;padding:0;border:0;color:#fff;font-weight:700}
 .sbb{width:clamp(32px,9.5vh,44px);height:clamp(32px,9.5vh,44px);border-radius:50%;border:2px solid #fff3c2;background:radial-gradient(circle at 50% 38%,#fffbe8,#c9b8ff 70%,#9a84e8);display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .sbb img{width:88%;height:88%;object-fit:contain}
@@ -424,7 +428,7 @@ body.sandbox #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + clamp(44p
 .wscroll.drag{cursor:grabbing;user-select:none}
 .wscroll.drag *{pointer-events:none}
 .wscroll::-webkit-scrollbar{display:none}
-.wbox{position:relative;height:100%;aspect-ratio:3;min-width:100%}
+.wbox{position:relative;height:100%;aspect-ratio:6.75;min-width:100%}
 .wbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
 .wfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .chead{position:absolute;z-index:4;top:max(1.6vh,env(safe-area-inset-top));left:calc(1.2% + env(safe-area-inset-left));display:flex;align-items:center;gap:1.2vh}
@@ -498,8 +502,8 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo.png" alt="Jardin Nocturne" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo.png" alt="Jardin Nocturne" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261222-142113"></script>
-<script src="js/data.js?v=20261222-142113"></script>
-<script src="js/game.js?v=20261222-142113"></script>
+<script src="js/version.js?v=20261222-143014"></script>
+<script src="js/data.js?v=20261222-143014"></script>
+<script src="js/game.js?v=20261222-143014"></script>
 </body>
 </html>
