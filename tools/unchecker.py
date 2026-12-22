@@ -4,7 +4,9 @@ from PIL import Image
 for path in sys.argv[1:]:
     im = np.array(Image.open(path).convert('RGBA')); rgb = im[..., :3]
     hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV); s, v = hsv[..., 1].astype(int), hsv[..., 2].astype(int)
-    bgish = ((s < 38) & (v > 165)).astype(np.uint8)
+    corners = np.array([v[2, 2], v[2, -3], v[-3, 2], v[-3, -3]])
+    if np.median(corners) < 60: bgish = ((s < 70) & (v < 50)).astype(np.uint8)    # fond noir
+    else: bgish = ((s < 38) & (v > 165)).astype(np.uint8)                          # damier gris et blanc
     n, lab = cv2.connectedComponents(bgish, connectivity=4)
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     bg = np.isin(lab, list(edge))
