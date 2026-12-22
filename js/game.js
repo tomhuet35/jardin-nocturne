@@ -1443,11 +1443,11 @@ const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5', '#c8a26
 const CAMP_ICO = [['icone-fleur', '🌼'], ['luciole-1', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
   ['icone-feuille', '🍃'], ['icone-etoile', '❄️'], ['icone-lotus', '🪷'], ['nuage-1', '☁️'], ['ombre-roi', '👑']];
 const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le Jardin<br>d’Eau', 'La Serre<br>de Cristal', 'Le Jardin<br>de la Lune'];
-// points des niveaux sur la carte de la campagne, en % de l'illustration (5757 x 852, faite d'après les maquettes)
+// points des niveaux sur la carte de la campagne, en % de l'illustration (5403 x 852, faite d'après les 4 maquettes)
 // le point de chaque bulle est le centre de son dôme ; la Lune (15) et le château (30) sont eux-mêmes les boutons
-const MAP_W = 5757, MAP_H = 852, PM = (x, y) => [x/MAP_W*100, y/MAP_H*100];
+const MAP_W = 5403, MAP_H = 852, PM = (x, y) => [x/MAP_W*100, y/MAP_H*100];
 const MOON_I = 14, CASTLE_I = 29;
-const WORLD = [[244,361],[302,486],[436,516],[570,485],[651,373],[775,314],[1098,316],[1174,432],[1283,497],[1598,467],[1758,390],[1893,350],[2080,368],[2227,288],[2285,188],[2653,449],[2778,529],[2954,513],[3075,422],[3309,514],[3591,491],[3935,403],[4129,460],[4419,504],[4737,436],[4923,337],[5007,205],[5220,304],[5389,326],[5523,288]].map(([x, y]) => PM(x, y));
+const WORLD = [[244,403],[244,509],[351,523],[458,511],[482,415],[583,341],[891,347],[965,447],[1075,497],[1287,468],[1426,397],[1560,354],[1738,373],[1894,292],[1955,200],[2323,455],[2449,535],[2612,518],[2743,419],[2964,518],[3234,473],[3592,372],[3788,459],[4035,510],[4342,422],[4508,328],[4622,185],[4844,304],[5016,336],[5169,295]].map(([x, y]) => PM(x, y));
 let worldPick = null, worldAnim = 0;
 // l'image de chargement remplit l'écran : on peut rogner un peu le haut et le bas (marges vides de l'image), jamais le titre ni la barre
 function fitCampLoad(){
@@ -1465,7 +1465,7 @@ function openCampaign(){
   el.classList.remove('hide'); el.hidden = false; fitCampLoad(); fill.style.transition = 'none'; fill.style.width = '0%';
   const one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
   let ready = false;
-  Promise.race([Promise.all([one('assets/img/campagne-v2.jpg'), needImages(['bulle-verte-pierre', 'cadenas-or', 'lumi'], 0, 0)]), new Promise(r => setTimeout(r, 12000))]).then(() => { ready = true; });
+  Promise.race([Promise.all([one('assets/img/campagne-v3.jpg'), needImages(['bulle-verte-pierre', 'cadenas-or', 'lumi'], 0, 0)]), new Promise(r => setTimeout(r, 12000))]).then(() => { ready = true; });
   (function step(){
     const t = performance.now() - t0, k = Math.min(.92, t/MIN*.92);   // la barre avance toute seule, puis attend la fin du chargement
     fill.style.transition = 'width .15s linear';
@@ -1486,7 +1486,7 @@ function showCampaign(){
   const total = nodes.reduce((a, n) => a + starsOf(n.g, n.l), 0);
   show(`<div class="wmap">
     <div class="wscroll"><div class="wbox">
-      <img class="wbg" src="assets/img/campagne-v2.jpg" alt="">
+      <img class="wbg" src="assets/img/campagne-v3.jpg" alt="">
       ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l);
         if (n.i === MOON_I || n.i === CASTLE_I)   // pas de bulle au sol : on touche la Lune ou la porte du château, avec le numéro du niveau (un cadenas tant qu'il est fermé)
           return `<button class="wnode moon${n.i === CASTLE_I ? ' castle' : ''}${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%" aria-label="Niveau ${n.i + 1}"${o ? '' : ' disabled'}><b class="wnum">${o ? n.i + 1 : ic('cadenas-or', '🔒', 'wlock')}</b>${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`;
@@ -1560,9 +1560,9 @@ let worldGarden = () => {};
 
 // ——— vie de la carte du monde : lumières, eau, feuilles, lucioles, étoiles ———
 const WFX = {
-  lights:[[57,293,26,'#ffcf6a'],[182,193,20,'#ffcf6a'],[181,292,24,'#ffcf6a'],[288,288,24,'#ffc35a'],[979,258,26,'#ffcf6a'],[909,615,26,'#ffcf6a'],[1346,232,42,'#ffe08a'],[1455,180,34,'#c8a8ff'],[1435,365,30,'#c8a8ff'],[1309,419,26,'#ffcf6a'],[1549,264,22,'#ffcf6a'],[1755,265,22,'#ffcf6a'],[1805,580,30,'#c8a8ff'],[1967,243,24,'#ffcf6a'],[2145,186,20,'#ffd27a'],[2650,415,56,'#ffb84a'],[2687,628,26,'#ffcf6a'],[3700,440,24,'#ffcf6a'],[3845,388,24,'#ffcf6a'],[5195,570,34,'#d8a8ff'],[5578,405,28,'#d8a8ff'],[5645,592,30,'#d8a8ff'],[5326,424,26,'#ffcf6a'],[5476,435,26,'#ffcf6a'],[5535,163,16,'#ff9ad6'],[5463,273,14,'#ff9ad6']]
+  lights:[[75,320,22,'#ffcf6a'],[222,329,26,'#ffcf6a'],[334,311,22,'#ffcf6a'],[841,311,22,'#ffcf6a'],[684,587,30,'#ffcf6a'],[1138,444,24,'#ffcf6a'],[1075,284,40,'#ffcf6a'],[1271,293,22,'#ffcf6a'],[1194,355,26,'#e0a8ff'],[1426,300,22,'#ffcf6a'],[1614,241,14,'#ffcf6a'],[1783,188,20,'#ffcf6a'],[1955,206,50,'#ffcf6a'],[2320,401,62,'#ffcf6a'],[2334,624,26,'#ffcf6a'],[1458,579,30,'#e0a8ff'],[3345,411,20,'#ffcf6a'],[3502,367,20,'#ffcf6a'],[5169,289,46,'#ffcf6a'],[4963,440,24,'#ffcf6a'],[5141,440,24,'#ffcf6a'],[5240,386,28,'#e0a8ff'],[4853,655,28,'#e0a8ff'],[5173,164,14,'#ffcf6a']]
     .map(([x, y, r, c]) => [...PM(x, y), r/8.52, c]),
-  moons:[[1128,66,34],[3477,144,33]].map(([x, y, r]) => [...PM(x, y), r/8.52]),
+  moons:[[966,108,48],[2935,165,37],[4195,144,52]].map(([x, y, r]) => [...PM(x, y), r/8.52]),
 };
 function startWorldFX(box){
   const cv = document.createElement('canvas'); cv.className = 'wfx'; box.insertBefore(cv, box.querySelector('.wnode'));
