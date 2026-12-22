@@ -51,7 +51,7 @@ PLANTS.lotus = { name:'Lotus', cost:140, glow:34, water:true,
 PLANTS.tournesol = { name:'Tournesol-Rosée', cost:500, glow:30,
   base:[
     {name:'Tournesol-Rosée', col:'#ffd23f', acc:'#ff9fc7', range:0, dew:25},
-    {name:'Tournesol Doré', col:'#ffb347', acc:'#fff2c2', range:0, dew:45, cost:400, desc:'Récolte 45 rosée par vague'}],
+    {name:'Tournesol Doré', col:'#ffb347', acc:'#fff2c2', range:0, dew:45, cost:600, desc:'Récolte 45 rosée par vague'}],
   a:[
     {name:'Grand Soleil', col:'#ffe14d', acc:'#ffffff', range:0, dew:90, cost:600, desc:'Récolte 90 rosée par vague'},
     {name:'Astre', col:'#fff3b0', acc:'#ffd23f', range:0, dew:180, cost:1200, desc:'Récolte 180 rosée par vague'}],
