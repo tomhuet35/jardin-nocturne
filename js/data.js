@@ -48,16 +48,16 @@ PLANTS.lotus = { name:'Lotus', cost:140, glow:34, water:true,
     {name:'Tourbillon', col:'#5fe0d8', acc:'#e6fbff', range:110, rate:.9, dmg:2, knock:28, cost:210, desc:'Repousse les ombres bien plus loin'},
     {name:'Maelström', col:'#6a6ae8', acc:'#bfe8ff', range:120, rate:.8, dmg:3, knock:40, slow:.35, slowT:1.2, cost:380, desc:'Repousse et ralentit les ombres'}]};
 // ——— plantes débloquées pendant la campagne ———
-PLANTS.tournesol = { name:'Tournesol-Rosée', cost:150, glow:30,
+PLANTS.tournesol = { name:'Tournesol-Rosée', cost:500, glow:30,
   base:[
     {name:'Tournesol-Rosée', col:'#ffd23f', acc:'#ff9fc7', range:0, dew:25},
-    {name:'Tournesol Doré', col:'#ffb347', acc:'#fff2c2', range:0, dew:45, cost:110, desc:'Récolte 45 rosée par vague'}],
+    {name:'Tournesol Doré', col:'#ffb347', acc:'#fff2c2', range:0, dew:45, cost:400, desc:'Récolte 45 rosée par vague'}],
   a:[
-    {name:'Grand Soleil', col:'#ffe14d', acc:'#ffffff', range:0, dew:90, cost:200, desc:'Récolte 90 rosée par vague'},
-    {name:'Astre', col:'#fff3b0', acc:'#ffd23f', range:0, dew:180, cost:360, desc:'Récolte 180 rosée par vague'}],
+    {name:'Grand Soleil', col:'#ffe14d', acc:'#ffffff', range:0, dew:90, cost:600, desc:'Récolte 90 rosée par vague'},
+    {name:'Astre', col:'#fff3b0', acc:'#ffd23f', range:0, dew:180, cost:1200, desc:'Récolte 180 rosée par vague'}],
   b:[
-    {name:'Guérisseur', col:'#ff8fc7', acc:'#ffe0ef', range:0, dew:55, heal:1, cost:160, desc:'55 rosée et soigne 1 cœur par vague'},
-    {name:'Cœur d’or', col:'#ff4fa0', acc:'#ffd23f', range:0, dew:90, heal:3, cost:300, desc:'90 rosée et soigne 3 cœurs par vague'}]};
+    {name:'Guérisseur', col:'#ff8fc7', acc:'#ffe0ef', range:0, dew:55, heal:1, cost:500, desc:'55 rosée et soigne 1 cœur par vague'},
+    {name:'Cœur d’or', col:'#ff4fa0', acc:'#ffd23f', range:0, dew:90, heal:3, cost:1000, desc:'90 rosée et soigne 3 cœurs par vague'}]};
 PLANTS.prisme = { name:'Prisme de Cristal', cost:450, glow:38, sz:1.08,
   base:[
     {name:'Prisme de Cristal', col:'#a98af0', acc:'#8fe8ff', range:125, rate:1.3, dmg:2, beams:1},
