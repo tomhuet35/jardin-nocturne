@@ -99,6 +99,8 @@ for (const P of Object.values(PLANTS)) for (const br of ['a', 'b']) if (P[br]){
   P[br][0].cost = Math.round(P[br][0].cost*1.5/10)*10;
   P[br][1].cost = Math.round(P[br][1].cost*2/10)*10;
 }
+// toutes les améliorations : +10 %
+for (const P of Object.values(PLANTS)) for (const L of [P.base[1], ...P.a, ...P.b]) L.cost = Math.round(L.cost*1.1/10)*10;
 
 const SHADOWS = {
   brume:   {name:'Brume',   hp:3,   speed:40, reward:4,   r:12, eye:'#ffffff', body:'#5b4bb8'},
