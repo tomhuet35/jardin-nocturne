@@ -668,6 +668,26 @@ function drawDecor(c, d, kind){
   if (k < .75){ c.fillStyle = d.c; for (let i = 0; i < 5; i++){ const a = i/5*6.28; c.beginPath(); c.arc(x + Math.cos(a)*2.6*s, y + Math.sin(a)*2.6*s, 2*s, 0, 7); c.fill(); } c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(x, y, 1.6*s, 0, 7); c.fill(); return; }
   c.fillStyle = 'rgba(120,140,170,.6)'; c.beginPath(); c.ellipse(x, y, 5*s, 3.5*s, 0, 0, 7); c.fill();
 }
+// petite copie très floue de l'illustration, pour remplir les bords de l'écran
+const BLUR = new Map();
+function blurOf(art){
+  if (BLUR.has(art)) return BLUR.get(art);
+  const w = 96, h = Math.max(8, Math.round(96*art.height/art.width)), cv2 = document.createElement('canvas'), x = cv2.getContext('2d');
+  cv2.width = w; cv2.height = h; x.imageSmoothingQuality = 'high'; x.drawImage(art, 0, 0, w, h);
+  try {
+    const im = x.getImageData(0, 0, w, h), d = im.data, t = new Float32Array(d.length), r = 3;
+    const pass = (src, dst, dx, dy, n, m) => {
+      for (let j = 0; j < m; j++) for (let i = 0; i < n; i++){
+        const o = (dx ? j*w + i : i*w + j)*4; let a = [0, 0, 0], k = 0;
+        for (let q = -r; q <= r; q++){ const ii = Math.min(n - 1, Math.max(0, i + q)), oo = (dx ? j*w + ii : ii*w + j)*4; a[0] += src[oo]; a[1] += src[oo+1]; a[2] += src[oo+2]; k++; }
+        dst[o] = a[0]/k; dst[o+1] = a[1]/k; dst[o+2] = a[2]/k; dst[o+3] = 255;
+      }
+    };
+    for (let it = 0; it < 3; it++){ pass(d, t, 1, 0, w, h); pass(t, d, 0, 1, h, w); }
+    x.putImageData(im, 0, 0);
+  } catch (e) {}
+  BLUR.set(art, cv2); return cv2;
+}
 const view = c => c === ctx ? {x:-OX/scale, y:-OY/scale, w:CW/scale, h:CH/scale} : {x:0, y:0, w:W, h:H};
 function drawGround(c){
   const V = view(c), G = MAP.G, g = c.createLinearGradient(0, V.y, 0, V.y + V.h);
@@ -678,9 +698,11 @@ function drawGround(c){
     const sc = Math.max(W/art.width, H/art.height), aw = art.width*sc, ah = art.height*sc;
     if (c === ctx && (V.x < -1 || V.y < (H - ah)/2 - 1 || V.x + V.w > W + 1 || V.y + V.h > (H + ah)/2 + 1)){
       // bords : version floutée de l'illustration plutôt que des bandes vides
-      const bs = Math.max(V.w/art.width, V.h/art.height);
-      c.save(); c.filter = 'blur(10px) brightness(.85)';
-      c.drawImage(art, V.x + (V.w - art.width*bs)/2, V.y + (V.h - art.height*bs)/2, art.width*bs, art.height*bs);
+      // (flou calculé une fois à la main : le filtre « blur » du canvas ne marche pas sur iPhone)
+      const bs = Math.max(V.w/art.width, V.h/art.height), bl = blurOf(art);
+      c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+      c.drawImage(bl, V.x + (V.w - art.width*bs)/2, V.y + (V.h - art.height*bs)/2, art.width*bs, art.height*bs);
+      c.fillStyle = G.W ? 'rgba(14,9,38,.62)' : 'rgba(10,6,30,.18)'; c.fillRect(V.x, V.y, V.w, V.h);
       c.restore();
     }
     c.drawImage(art, (W - aw)/2, (H - ah)/2, aw, ah);
