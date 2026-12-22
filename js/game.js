@@ -37,7 +37,10 @@ function checkTrophies(){
   }
 }
 const starsOf = (g, l) => save.camp[`${g}-${l}`] || 0;
-const levelOpen = (g, l) => (g === 0 && l === 0) || (l > 0 ? starsOf(g, l-1) > 0 : starsOf(g-1, 2) > 0);
+// option des Réglages pour tout vérifier : tous les niveaux ouverts (activée tant qu'on ne la coupe pas)
+const unlockAll = () => save.opts.unlockAll !== false;
+const levelReached = (g, l) => (g === 0 && l === 0) || (l > 0 ? starsOf(g, l-1) > 0 : starsOf(g-1, 2) > 0);
+const levelOpen = (g, l) => unlockAll() || levelReached(g, l);
 const plantOpen = t => { const i = PLANT_UNLOCK[t] || 0; return levelOpen(Math.floor(i/3), i % 3); };
 const gardenOpen = g => levelOpen(g, 0);
 
@@ -1320,6 +1323,7 @@ function showSettings(){
   show(`<div class="panel">
     <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Réglages</h2></div>
     <button class="btn opt${save.opts.shake !== false ? ' on' : ''}" data-act="optShake">Tremblements de l’écran : ${save.opts.shake !== false ? 'oui' : 'non'}</button>
+    <button class="btn opt${unlockAll() ? ' on' : ''}" data-act="optUnlock">Tous les niveaux ouverts (pour tester) : ${unlockAll() ? 'oui' : 'non'}</button>
     <button class="btn" data-act="replayStory">Revoir l’histoire depuis le début</button>
     ${canInstall() ? '<button class="btn mint" data-act="install">Installer l’appli</button>' : ''}
     <button class="btn danger" data-act="reset" id="resetBtn">Effacer ma progression</button>
@@ -1361,7 +1365,7 @@ function showCampaign(){
   curScreen = showCampaign;
   const nodes = WORLD.map(([x, y], i) => ({x, y, g:Math.floor(i/3), l:i%3, i}));
   const open = n => levelOpen(n.g, n.l);
-  let last = 0; nodes.forEach(n => { if (open(n)) last = n.i; });
+  let last = 0; nodes.forEach(n => { if (levelReached(n.g, n.l)) last = n.i; });   // la luciole reste à ta vraie progression
   if (worldPick == null || !open(nodes[worldPick])) worldPick = last;
   const total = nodes.reduce((a, n) => a + starsOf(n.g, n.l), 0);
   show(`<div class="wmap">
@@ -1655,6 +1659,7 @@ const ACT = {
   stats: showStats,
   trophies: showTrophies,
   optShake: () => { save.opts.shake = save.opts.shake === false; persist(); showSettings(); },
+  optUnlock: () => { save.opts.unlockAll = !unlockAll(); persist(); showSettings(); },
   replayStory: () => { save.seen = {}; save.tips = {}; persist(); toast('L’histoire sera racontée de nouveau', 2.5); },
   reset: () => {
     if (!resetArmed){ resetArmed = true; const b = $('resetBtn'); b.textContent = 'Touche encore pour tout effacer'; return; }
