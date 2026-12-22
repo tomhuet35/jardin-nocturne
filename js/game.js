@@ -1453,7 +1453,7 @@ let worldPick = null, worldAnim = 0;
 function fitCampLoad(){
   const box = document.querySelector('#campload .clbox'); if (!box) return;
   const W = innerWidth, H = innerHeight, a = 1672/941, w = Math.min(W, H*a/.94), h = w/a;
-  Object.assign(box.style, {width:w + 'px', height:h + 'px', left:(W - w)/2 + 'px', top:(h > H ? -(h - H)*.37 : (H - h)/2) + 'px', translate:'none'});
+  Object.assign(box.style, {width:w + 'px', height:h + 'px', left:(W - w)/2 + 'px', top:(h > H ? -(h - H)*.25 : (H - h)/2) + 'px', translate:'none'});
   box.classList.toggle('bords', w < W - 2); box.classList.toggle('bordsv', h < H - 2);
 }
 addEventListener('resize', () => { const el = $('campload'); if (el && !el.hidden) fitCampLoad(); });
