@@ -266,6 +266,13 @@ function startGameNow(cfg){
 
 // force de la vague ; à partir du niveau 10, les 5 premières vagues montent en douceur
 const RAMP = [.25, .4, .55, .7, .85];
+// ralentissement des chemins courts : complet au début, il s'efface dans la seconde moitié du niveau
+const paceNow = () => {
+  const p = MAP.pace || 1;
+  if (p >= 1 || !isFinite(S.total)) return p;
+  const t = Math.max(0, Math.min(1, (S.wave - S.total*.5)/(S.total*.3)));
+  return p + (1 - p)*.8*t;
+};
 const waveN = () => {
   const n = S.startN + S.wave - 1;
   return S.ramp && S.wave >= 1 && S.wave <= RAMP.length ? Math.max(1, Math.round(1 + (n - 1)*RAMP[S.wave - 1])) : n;
@@ -327,7 +334,7 @@ function update(dt){
       if (SHADOWS[e.type].boss) slow *= .5;
       let f = 1 - slow;
       if (e.stun > 0){ e.stun -= dt; f = 0; }
-      e.d += e.speed*f*dt*(MAP.pace || 1);
+      e.d += e.speed*f*dt*paceNow();
       [e.x, e.y, e.si] = posAt(e.d, e.route);
       if (e.hit > 0) e.hit -= dt;
       if (e.type === 'eclipse'){ e.dimCd -= dt; if (e.dimCd <= 0){ S.dim = 3; e.dimCd = 8; } }
@@ -1438,5 +1445,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole')};
+window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow};
 }
