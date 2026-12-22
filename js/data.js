@@ -46,11 +46,49 @@ PLANTS.lotus = { name:'Lotus', cost:140, glow:34, water:true,
   b:[
     {name:'Tourbillon', col:'#5fe0d8', acc:'#e6fbff', range:110, rate:.9, dmg:2, knock:28, cost:210, desc:'Repousse les ombres bien plus loin'},
     {name:'Maelström', col:'#6a6ae8', acc:'#bfe8ff', range:120, rate:.8, dmg:3, knock:40, slow:.35, slowT:1.2, cost:380, desc:'Repousse et ralentit les ombres'}]};
+// ——— plantes débloquées pendant la campagne ———
+PLANTS.tournesol = { name:'Tournesol-Rosée', cost:150, glow:30,
+  base:[
+    {name:'Tournesol-Rosée', col:'#ffd23f', acc:'#ff9fc7', range:0, dew:25},
+    {name:'Tournesol Doré', col:'#ffb347', acc:'#fff2c2', range:0, dew:45, cost:110, desc:'Récolte 45 rosée par vague'}],
+  a:[
+    {name:'Grand Soleil', col:'#ffe14d', acc:'#ffffff', range:0, dew:90, cost:200, desc:'Récolte 90 rosée par vague'},
+    {name:'Astre', col:'#fff3b0', acc:'#ffd23f', range:0, dew:180, cost:360, desc:'Récolte 180 rosée par vague'}],
+  b:[
+    {name:'Guérisseur', col:'#ff8fc7', acc:'#ffe0ef', range:0, dew:55, heal:1, cost:160, desc:'55 rosée et soigne 1 cœur par vague'},
+    {name:'Cœur d’or', col:'#ff4fa0', acc:'#ffd23f', range:0, dew:90, heal:3, cost:300, desc:'90 rosée et soigne 3 cœurs par vague'}]};
+PLANTS.prisme = { name:'Prisme de Cristal', cost:450, glow:38, sz:1.08,
+  base:[
+    {name:'Prisme de Cristal', col:'#a98af0', acc:'#8fe8ff', range:125, rate:1.3, dmg:2, beams:1},
+    {name:'Prisme Taillé', col:'#8a6ad0', acc:'#bfe8ff', range:135, rate:1.1, dmg:3, beams:1, cost:300, desc:'Rayon plus fort et plus rapide'}],
+  a:[
+    {name:'Arc-en-ciel', col:'#ff7ad0', acc:'#ffe066', range:150, rate:1, dmg:4, beams:1, see:true, rainbow:true, cost:380, desc:'Voit les Voilées, rayon force 4'},
+    {name:'Aurore', col:'#7df0b4', acc:'#ff7ad0', range:165, rate:.8, dmg:7, beams:1, see:true, reveal:true, rainbow:true, cost:800, desc:'Montre les Voilées à toutes les plantes autour, force 7'}],
+  b:[
+    {name:'Éclats', col:'#ff4f9a', acc:'#ffc2e0', range:135, rate:1, dmg:3, beams:3, cost:380, desc:'Le rayon se divise en 3'},
+    {name:'Diamant', col:'#e6f6ff', acc:'#8fe8ff', range:150, rate:.75, dmg:6, beams:3, cost:800, desc:'3 rayons de diamant, force 6'}]};
+PLANTS.etoile = { name:'Fleur d’Étoile', cost:800, glow:44, sz:1.15,
+  base:[
+    {name:'Fleur d’Étoile', col:'#ffd23f', acc:'#fff3b0', range:230, rate:2.2, dmg:10, stars:1},
+    {name:'Étoile Dorée', col:'#ffb31f', acc:'#fff0a0', range:250, rate:2, dmg:16, stars:1, cost:500, desc:'Frappe encore plus fort (force 16)'}],
+  a:[
+    {name:'Pluie d’étoiles', col:'#8fd8ff', acc:'#e6f7ff', range:260, rate:1.6, dmg:16, stars:3, cost:700, desc:'Lance 3 étoiles à la fois'},
+    {name:'Météores', col:'#3d7fff', acc:'#cfe0ff', range:280, rate:1.4, dmg:30, stars:5, splash:30, cost:1500, desc:'5 météores qui explosent (force 30)'}],
+  b:[
+    {name:'Nova', col:'#c08aff', acc:'#f0e0ff', range:260, rate:2, dmg:40, stars:1, splash:40, cost:700, desc:'Une étoile géante qui explose (force 40)'},
+    {name:'Supernova', col:'#d040ff', acc:'#ffd23f', range:300, rate:1.8, dmg:120, stars:1, splash:60, stun:.6, cost:1500, desc:'Explosion énorme qui étourdit (force 120)'}]};
+// niveau de campagne (compté depuis 0) où chaque plante arrive
+const PLANT_UNLOCK = {luciole:0, ronce:1, lanterne:2, tournesol:4, lotus:6, prisme:9, etoile:12};
+const NEW_PLANTS = ['tournesol', 'prisme', 'etoile'];
+
 const IMGS = {
   luciole:  {base:['luciole-1','luciole-2'], a:['luciole-etoile','luciole-comete'], b:['luciole-feu','luciole-essaim']},
   lanterne: {base:['lanterne-1','lanterne-2'], a:['lanterne-soleil','lanterne-aurore'], b:['lanterne-lune','lanterne-pleine-lune']},
   ronce:    {base:['ronce-1','ronce-2'], a:['ronce-givree','ronce-glacier'], b:['ronce-epineuse','ronce-royale']},
   lotus:    {base:['lotus-1','lotus-2'], a:['lotus-geant','lotus-royal'], b:['lotus-tourbillon','lotus-maelstrom']},
+  tournesol:{base:['tournesol-1','tournesol-2'], a:['tournesol-soleil','tournesol-astre'], b:['tournesol-gueri','tournesol-coeur']},
+  prisme:   {base:['prisme-1','prisme-2'], a:['prisme-arcenciel','prisme-aurore'], b:['prisme-eclats','prisme-diamant']},
+  etoile:   {base:['fleur-etoile-1','fleur-etoile-2'], a:['fleur-etoile-pluie','fleur-etoile-meteore'], b:['fleur-etoile-nova','fleur-etoile-supernova']},
 };
 for (const t in IMGS) for (const k in IMGS[t]) IMGS[t][k].forEach((n, i) => PLANTS[t][k][i].img = n);
 
@@ -116,7 +154,7 @@ function levelDef(g, l){
     ramp: g >= 3,   // à partir du niveau 10 : les 5 premières vagues montent en douceur
     hp: (g === 0 ? .7 : 1) * (E.hp || 1),
     lives: 20,
-    plants: g === 0 && l === 0 ? ['luciole'] : g === 0 && l === 1 ? ['luciole','ronce'] : g < 2 ? ['luciole','ronce','lanterne'] : ['luciole','ronce','lanterne','lotus'],
+    plants: Object.keys(PLANTS).filter(t => g*3 + l >= (PLANT_UNLOCK[t] || 0)),
     maxLevel: g === 0 ? 1 : 3,
     pool: GARDENS[g].pool,
     boss: g === 4 && l === 2,
@@ -223,9 +261,35 @@ const STORY = {
     {t:'Tu as réussi ! La Grande Éclipse s’est dissipée et la Lune brille de nouveau !', bg:'histoire-fin',
       a:[L(18, 'jump'), ...[0, 1, 2, 3, 4].map(k => ({i:'icone-eclat', x:36 + k*12, y:76, h:14, e:'fade', l:'up', d:.2 + k*.2, glow:true}))]},
     {t:'Tous les jardins sont sauvés. Merci, petit jardinier de la nuit !', bg:'histoire-fin',
-      a:[L(14, 'jump'), {i:'luciole-1', x:34, y:66, h:20, e:'pop', l:'jump', d:.3}, {i:'lanterne-1', x:50, y:66, h:24, e:'pop', l:'jump', d:.45}, {i:'ronce-1', x:66, y:72, h:20, e:'pop', l:'jump', d:.6}, {i:'maison', x:85, y:64, h:32, e:'rise', l:'bob', d:.8}]},
+      a:[L(10, 'jump'), {i:'luciole-1', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'ronce-1', x:46, y:72, h:18, e:'pop', l:'jump', d:.5},
+         {i:'tournesol-1', x:57, y:68, h:22, e:'pop', l:'jump', d:.6}, {i:'prisme-1', x:68, y:66, h:24, e:'pop', l:'jump', d:.7}, {i:'fleur-etoile-1', x:79, y:64, h:28, e:'pop', l:'jump', d:.8}, {i:'maison', x:92, y:62, h:30, e:'rise', l:'bob', d:1}]},
     {t:'Si tu veux encore jouer, le mode Survie t’attend…', bg:'histoire-fin',
       a:[L(30, 'bob'), {i:'icone-lune', x:70, y:46, h:26, e:'pop', l:'spin', d:.4, glow:true}]},
+  ],
+  // ——— arrivée des nouvelles plantes ———
+  'p-tournesol': [
+    {t:'Oh ! Un Tournesol-Rosée vient de se réveiller dans le Verger.', bg:'histoire-2',
+      a:[L(18, 'jump'), {i:'tournesol-1', x:62, y:66, h:36, e:'rise', l:'sway', d:.4}]},
+    {t:'Il n’attaque pas les ombres, mais après chaque vague il te donne de la rosée. Plante-le tôt pour être riche !', bg:'histoire-2',
+      a:[L(16), {i:'tournesol-2', x:50, y:68, h:32, e:'pop', l:'sway', d:.3}, {i:'rosee', x:72, y:40, h:12, e:'top', l:'float', d:.7}, {i:'rosee', x:84, y:54, h:10, e:'top', l:'float', d:1}]},
+    {t:'Plus tard, il deviendra un Astre plein de rosée… ou un Cœur d’or qui soigne la maison.', bg:'histoire-2',
+      a:[L(14), {i:'tournesol-astre', x:52, y:64, h:34, e:'pop', l:'sway', d:.3}, {i:'tournesol-coeur', x:78, y:66, h:32, e:'pop', l:'sway', d:.6}]},
+  ],
+  'p-prisme': [
+    {t:'Chut… Au fond de la Serre dort un gardien : le Prisme de Cristal.', bg:'histoire-4', dark:true,
+      a:[L(16, 'shake'), {i:'prisme-1', x:64, y:62, h:48, e:'rise', l:'pulse', d:.4}]},
+    {t:'Son rayon traverse toutes les ombres alignées. Place-le face à une longue ligne droite du chemin !', bg:'histoire-4',
+      a:[L(14), {i:'prisme-2', x:42, y:62, h:42, e:'pop', l:'pulse', d:.3}, {i:'ombre-brume', x:64, y:72, h:15, e:'right', l:'bob', d:.6}, {i:'ombre-brume', x:76, y:72, h:15, e:'right', l:'bob', d:.8}, {i:'ombre-furtive', x:88, y:70, h:15, e:'right', l:'bob', d:1}]},
+    {t:'En Arc-en-ciel, il voit même les Voilées. En Éclats, son rayon se divise en trois !', bg:'histoire-4',
+      a:[L(14), {i:'prisme-aurore', x:50, y:60, h:46, e:'pop', l:'pulse', d:.3}, {i:'prisme-diamant', x:78, y:62, h:44, e:'pop', l:'pulse', d:.6}]},
+  ],
+  'p-etoile': [
+    {t:'Regarde là-haut ! Une étoile est tombée dans le Jardin de la Lune…', bg:'histoire-5', dark:true,
+      a:[L(16, 'float'), {i:'icone-etoile', x:70, y:22, h:14, e:'top', l:'spin', d:.3}]},
+    {t:'C’est la Fleur d’Étoile, la plus puissante de toutes les plantes. Elle tire de très loin et vise toujours l’ombre la plus forte.', bg:'histoire-5', quake:true,
+      a:[L(12, 'jump'), {i:'fleur-etoile-1', x:60, y:58, h:60, e:'grow', l:'pulse', d:.3}]},
+    {t:'Elle coûte cher… mais en Météores ou en Supernova, même la Grande Éclipse va trembler !', bg:'histoire-5',
+      a:[L(12), {i:'fleur-etoile-meteore', x:46, y:60, h:46, e:'pop', l:'pulse', d:.3}, {i:'fleur-etoile-supernova', x:75, y:58, h:50, e:'pop', l:'pulse', d:.6}]},
   ],
 };
 

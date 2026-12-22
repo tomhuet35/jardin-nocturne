@@ -14,7 +14,7 @@ try {
   if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}};
 } catch (e) {}
 function persist(){ checkTrophies(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
-const stat = (k, n = 1) => { save.stats[k] = (save.stats[k] || 0) + n; };
+const stat = (k, n = 1) => { if (S && S.sandbox) return; save.stats[k] = (save.stats[k] || 0) + n; };
 addEventListener('visibilitychange', () => { if (document.hidden) persist(); });
 const maxBest = () => Math.max(0, ...Object.values(save.best));
 const TROPHIES = [
@@ -37,6 +37,7 @@ function checkTrophies(){
 }
 const starsOf = (g, l) => save.camp[`${g}-${l}`] || 0;
 const levelOpen = (g, l) => (g === 0 && l === 0) || (l > 0 ? starsOf(g, l-1) > 0 : starsOf(g-1, 2) > 0);
+const plantOpen = t => { const i = PLANT_UNLOCK[t] || 0; return levelOpen(Math.floor(i/3), i % 3); };
 const gardenOpen = g => levelOpen(g, 0);
 
 /* ================= Carte ================= */
@@ -265,21 +266,25 @@ function startGame(cfg){
 }
 function startGameNow(cfg){
   buildMap(cfg.g, cfg.mode === 'campaign' ? cfg.l : 0);
-  const base = {wave:0, state:'build', plants:[], enemies:[], shots:[], fx:[], parts:[], queue:[], waveT:0,
+  const base = {wave:0, state:'build', plants:[], enemies:[], shots:[], fx:[], parts:[], beams:[], pops:[], queue:[], waveT:0,
     placing:null, sel:null, ghost:null, speed:S ? S.speed : 1, time:0, over:false, paused:false, dim:0,
     auto:false, autoT:0, endless:false, seenTypes:new Set(['brume']), cfg};
   if (cfg.mode === 'campaign'){
     const L = levelDef(cfg.g, cfg.l);
     S = {...base, gold:L.gold, lives:L.lives, maxLives:L.lives, total:L.waves, startN:L.startN, allowed:L.plants,
       maxLevel:L.maxLevel, pool:L.pool, boss:L.boss, hp:L.hp, ramp:!!L.ramp, seed:cfg.g*10 + cfg.l};
+  } else if (cfg.sandbox){
+    // bac à sable : rosée et cœurs infinis, toutes les plantes, on envoie les ombres qu'on veut
+    S = {...base, gold:Infinity, lives:Infinity, maxLives:Infinity, total:Infinity, startN:1, sandbox:true,
+      allowed:Object.keys(PLANTS), maxLevel:3, pool:['brume','furtive','nuee','voilee','colosse'], boss:false, hp:1, seed:cfg.g + 50};
   } else {
     const D = DIFFS[cfg.diff];
     S = {...base, gold:Math.round(260*D.gold), lives:D.lives, maxLives:D.lives, total:Infinity, startN:1,
-      allowed:['luciole','ronce','lanterne','lotus'], maxLevel:3, pool:['brume','furtive','nuee','voilee','colosse'], boss:false, hp:D.hp, seed:cfg.g + 50};
+      allowed:['luciole','ronce','lanterne','lotus', ...NEW_PLANTS.filter(plantOpen)], maxLevel:3, pool:['brume','furtive','nuee','voilee','colosse'], boss:false, hp:D.hp, seed:cfg.g + 50};
   }
-  buildShop(); hideScreen(); resize(); openDrawer();
+  buildShop(); buildSandbox(); hideScreen(); resize(); openDrawer();
   if (cfg.mode === 'campaign' && cfg.g === 0 && cfg.l === 0) toast('Fais glisser la Luciole depuis le panneau jusque sur l’herbe !', 5);
-  else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.g*3 + cfg.l + 1}` : `Survie · ${GARDENS[cfg.g].name}`, 2.5);
+  else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.g*3 + cfg.l + 1}` : cfg.sandbox ? 'Bac à sable : envoie les ombres de ton choix en bas de l’écran' : `Survie · ${GARDENS[cfg.g].name}`, cfg.sandbox ? 4 : 2.5);
 }
 
 // force de la vague ; à partir du niveau 10, les 5 premières vagues montent en douceur
@@ -296,20 +301,22 @@ const waveN = () => {
   return S.ramp && S.wave >= 1 && S.wave <= RAMP.length ? Math.max(1, Math.round(1 + (n - 1)*RAMP[S.wave - 1])) : n;
 };
 function startWave(){
-  if (!S || S.state !== 'build' || S.over) return;
-  S.wave++; S.state = 'wave'; S.waveT = 0; S.queue = []; S.autoT = 0;
+  if (!S || S.over || (S.state !== 'build' && !S.sandbox)) return;
+  const off = S.state === 'wave' ? S.waveT + .5 : 0;
+  if (S.state !== 'wave'){ S.state = 'wave'; S.waveT = 0; S.queue = []; }
+  S.wave++; S.autoT = 0;
   const n = waveN(), surv = S.cfg.mode === 'survival';
   const colosses = surv ? (n >= 10 && n % 5 === 0 ? 1 + Math.floor((n-10)/20) : 0)
                         : (S.pool.includes('colosse') && S.wave % 3 === 0 ? 1 + Math.floor(S.cfg.l/2) : 0);
   const groups = makeWave(n, S.pool, S.seed, colosses, surv);
   if ((surv && n % 25 === 0) || (S.boss && S.wave === S.total)) groups.push(['eclipse', 1, 1, 6]);
-  for (const [type, count, gap, delay] of groups) for (let i = 0; i < count; i++) S.queue.push({t:delay + i*gap, type});
+  for (const [type, count, gap, delay] of groups) for (let i = 0; i < count; i++) S.queue.push({t:off + delay + i*gap, type});
   S.queue.sort((a, b) => a.t - b.t);
 }
 
-function spawn(type){
-  const d = SHADOWS[type], n = waveN();
-  if (!S.seenTypes.has(type)){ S.seenTypes.add(type); if (NEW_SHADOW[type]) toast(NEW_SHADOW[type], 4.5); }
+function spawn(type, force){
+  const d = SHADOWS[type], n = force || waveN();
+  if (!S.seenTypes.has(type) && !S.sandbox){ S.seenTypes.add(type); if (NEW_SHADOW[type]) toast(NEW_SHADOW[type], 4.5); }
   const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*.06 : hpMult(n))*S.hp*10)/10);
   const p0 = MAP.G.pts[0];
   const route = (S.routeN = (S.routeN || 0) + 1) % MAP.routes.length;
@@ -330,7 +337,8 @@ function burst(x, y, n, cols){
     S.parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:.6 + Math.random()*.4, c:cols[i % cols.length], s:2 + Math.random()*2.5});
   }
 }
-const isLit = e => S.plants.some(p => p.type === 'lanterne' && dist(p, e) <= R(p));
+const isLit = e => S.plants.some(p => (p.type === 'lanterne' || (p.type === 'prisme' && lv(p).reveal)) && dist(p, e) <= R(p));
+const stunFor = (e, t) => { e.stun = Math.max(e.stun, SHADOWS[e.type].boss ? t*.15 : e.type === 'colosse' ? t*.3 : t); };
 const overLocal = (b, x, y) => { const dx = x - b.x, dy = y - b.y, c = Math.cos(b.a), s = Math.sin(b.a); return [dx*c + dy*s, -dx*s + dy*c]; };
 const underOver = e => (MAP.over || []).some(b => { const [al, ac] = overLocal(b, e.x, e.y); return Math.abs(al) < b.w/2 + 3 && Math.abs(ac) < b.len/2; });
 const onDeck = (x, y) => (MAP.over || []).some(b => { const [al, ac] = overLocal(b, x, y); return Math.abs(al) < b.w/2 && Math.abs(ac) < b.len/2*.8; });
@@ -343,7 +351,7 @@ function update(dt){
   if (S.state === 'build' && S.auto && !S.over){ S.autoT += dt; if (S.autoT > 1.5) startWave(); }
   if (S.state === 'wave'){
     S.waveT += dt;
-    while (S.queue.length && S.queue[0].t <= S.waveT) spawn(S.queue.shift().type);
+    while (S.queue.length && S.queue[0].t <= S.waveT){ const q = S.queue.shift(); spawn(q.type, q.n); }
 
     for (const e of S.enemies){
       let slow = 0;
@@ -356,11 +364,10 @@ function update(dt){
       [e.x, e.y, e.si] = posAt(e.d, e.route);
       if (e.hit > 0) e.hit -= dt;
       if (e.type === 'eclipse'){ e.dimCd -= dt; if (e.dimCd <= 0){ S.dim = 3; e.dimCd = 8; } }
-      if (e.d >= MAP.routes[e.route || 0].len && !e.dead){ e.dead = true; S.lives -= SHADOWS[e.type].lives || 1; burst(MAP.house.x, MAP.house.y, 6, ['#7a6bd8']); }
+      if (e.d >= MAP.routes[e.route || 0].len && !e.dead){ e.dead = true; if (!S.sandbox) S.lives -= SHADOWS[e.type].lives || 1; burst(MAP.house.x, MAP.house.y, 6, ['#7a6bd8']); }
     }
 
     const inRange = (p, r, lit) => S.enemies.filter(e => !e.dead && (!lit || targetable(e)) && dist(p, e) <= r + e.r);
-    const stunFor = (e, t) => { e.stun = Math.max(e.stun, SHADOWS[e.type].boss ? t*.15 : e.type === 'colosse' ? t*.3 : t); };
     for (const p of S.plants){
       const L = lv(p), r = R(p);
       p.cd = Math.max(0, (p.cd || 0) - dt);
@@ -396,6 +403,27 @@ function update(dt){
           S.shots.push({x:p.x, y:p.y-6, t:ts[0], dmg:L.dmg, chain:0, hitSet:[], col:'#8fd8ff', bubble:true, knock:L.knock, splash:L.splash || 0, slow:L.slow || 0, slowT:L.slowT || 0});
           p.cd = L.rate; p.flash = .12;
         }
+      } else if (p.type === 'prisme'){
+        // rayon perçant : il touche toutes les ombres sur sa ligne
+        const see = e => !e.dead && !inTunnel(e) && (e.type !== 'voilee' || L.see || isLit(e));
+        const ts = S.enemies.filter(e => see(e) && dist(p, e) <= r + e.r).sort((a, b) => prog(b) - prog(a));
+        if (ts.length){
+          const ox = p.x, oy = p.y - 14, a0 = Math.atan2(ts[0].y - oy, ts[0].x - ox), hit = new Set();
+          for (const a of L.beams > 1 ? [a0 - .3, a0, a0 + .3] : [a0]){
+            const b = {x1:ox, y1:oy, x2:ox + Math.cos(a)*r, y2:oy + Math.sin(a)*r, l:r};
+            for (const e of S.enemies) if (!hit.has(e) && see(e) && distSeg(e.x, e.y, b) <= e.r + 5){ hit.add(e); damage(e, L.dmg); }
+            S.beams.push({...b, c:L.col, rb:!!L.rainbow, t:0, life:.24});
+          }
+          p.cd = L.rate; p.flash = .12;
+        }
+      } else if (p.type === 'etoile'){
+        // vise toujours l'ombre la plus forte, de très loin
+        const ts = inRange(p, r, true).sort((a, b) => b.hp - a.hp);
+        if (ts.length){
+          for (let i = 0; i < L.stars; i++) S.shots.push({x:p.x + (i - (L.stars - 1)/2)*7, y:p.y - 20, t:ts[i % ts.length], dmg:L.dmg, chain:0, hitSet:[], col:L.col, acc:L.acc,
+            star:true, spd:640, big:L.stars > 1 ? .8 : 1 + Math.min(1, L.dmg/120), splash:L.splash || 0, stun:L.stun || 0});
+          p.cd = L.rate; p.flash = .15;
+        }
       } else if (p.type === 'ronce' && L.thorn){
         const ts = inRange(p, r, true).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
@@ -408,9 +436,17 @@ function update(dt){
 
   for (const s of S.shots){
     const t = s.t; if (t.dead){ s.done = true; continue; }
-    const dx = t.x - s.x, dy = t.y - s.y, dd = Math.hypot(dx, dy), step = 360*dt;
+    const dx = t.x - s.x, dy = t.y - s.y, dd = Math.hypot(dx, dy), step = (s.spd || 360)*dt;
     if (dd <= step + t.r*.5){
       damage(t, s.dmg); s.done = true;
+      if (s.star){
+        burst(t.x, t.y, s.splash ? 16 : 8, [s.col, s.acc, '#ffffff']);
+        if (s.stun && !t.dead) stunFor(t, s.stun);
+        if (s.splash){
+          for (const e of S.enemies) if (e !== t && !e.dead && !inTunnel(e) && dist(e, t) <= s.splash + e.r){ damage(e, s.dmg*.5); if (s.stun) stunFor(e, s.stun); }
+          S.fx.push({x:t.x, y:t.y, r:s.splash, t:0, life:.4, c:s.col});
+        }
+      }
       if (s.bubble){
         const push = e => { const f = SHADOWS[e.type].boss ? .15 : e.type === 'colosse' ? .4 : 1; e.d = Math.max(e.d - s.knock*f, -extLen()); if (s.slow){ e.slowAmt = Math.max(e.slowT > 0 ? e.slowAmt : 0, s.slow); e.slowT = s.slowT; } };
         push(t);
@@ -425,12 +461,16 @@ function update(dt){
         const nx = S.enemies.filter(e => !e.dead && !hs.includes(e) && targetable(e) && dist(e, t) < 90).sort((a, b) => dist(a, t) - dist(b, t))[0];
         if (nx) S.shots.push({x:t.x, y:t.y, t:nx, dmg:s.dmg, chain:s.chain-1, hitSet:hs, col:s.col});
       }
-    } else { s.x += dx/dd*step; s.y += dy/dd*step; }
+    } else { s.vx = dx/dd; s.vy = dy/dd; s.x += s.vx*step; s.y += s.vy*step; }
   }
   S.shots = S.shots.filter(s => !s.done);
   S.enemies = S.enemies.filter(e => !e.dead);
   for (const f of S.fx) f.t += dt;
   S.fx = S.fx.filter(f => f.t < f.life);
+  for (const b of S.beams) b.t += dt;
+  S.beams = S.beams.filter(b => b.t < b.life);
+  for (const q of S.pops) q.t += dt;
+  S.pops = S.pops.filter(q => q.t < q.life);
   for (const q of S.parts){ q.x += q.vx*dt; q.y += q.vy*dt; q.vx *= .94; q.vy = q.vy*.94 - 12*dt; q.life -= dt; }
   S.parts = S.parts.filter(q => q.life > 0);
   for (const m of MAP.motes){ m.x = (m.x + (m.vx + Math.sin(S.time + m.p)*4)*dt + W) % W; m.y = (m.y + (m.vy + Math.cos(S.time*.8 + m.p)*4)*dt + H) % H; }
@@ -440,8 +480,16 @@ function update(dt){
 }
 
 function waveDone(){
+  S.state = 'build'; S.shots = []; S.dim = 0;
+  if (S.sandbox) return;
   const n = waveN(), bonus = 30 + n*4;
-  S.gold += bonus; S.state = 'build'; S.shots = []; S.dim = 0;
+  S.gold += bonus;
+  for (const p of S.plants) if (p.type === 'tournesol'){
+    const L = lv(p);
+    S.gold += L.dew; S.pops.push({x:p.x, y:p.y, txt:'+' + L.dew, c:'#bff3ff', t:0, life:1.4});
+    burst(p.x, p.y - 10, 8, ['#8fe8ff', '#ffffff', '#ffd23f']);
+    if (L.heal && S.lives < S.maxLives){ const h = Math.min(L.heal, S.maxLives - S.lives); S.lives += h; S.pops.push({x:p.x, y:p.y - 16, txt:'+' + h + ' ♥', c:'#ff9fc7', t:-.35, life:1.4}); }
+  }
   stat('waves'); persist();
   if (S.cfg.mode === 'survival'){
     const key = `${S.cfg.g}-${S.cfg.diff}`;
@@ -483,12 +531,13 @@ function face(c, x, y, s){
   c.strokeStyle = '#2a1f4a'; c.lineWidth = 1.3*s; c.beginPath(); c.arc(x, y+1.5*s, 2.6*s, .25, 2.9); c.stroke();
   c.fillStyle = 'rgba(255,120,160,.55)'; c.beginPath(); c.arc(x-6.5*s, y+2*s, 1.8*s, 0, 7); c.arc(x+6.5*s, y+2*s, 1.8*s, 0, 7); c.fill();
 }
+const RAINBOW = ['#ff5f6d', '#ffc371', '#fff36b', '#7df0b4', '#5fb8ff', '#b98cf5'];
 function drawPlant(c, type, x, y, L, level, t, alpha = 1, flash = 0){
   c.save(); c.globalAlpha = alpha; c.translate(x, y);
   const bob = Math.sin(t*2.4 + x)*1.5, col = L.col, acc = L.acc, spr = L.img && IMG[L.img];
   c.fillStyle = 'rgba(10,30,25,.45)'; c.beginPath(); c.ellipse(0, 10, 15, 5.5, 0, 0, 7); c.fill();
   if (spr){
-    const sz = level < 0 ? 40 : 50 + level*3;
+    const sz = level < 0 ? 40 : (50 + level*3)*(PLANTS[type].sz || 1);
     if (flash > 0){ c.fillStyle = hexA(col, Math.min(.6, flash*3)); c.beginPath(); c.arc(0, -6, sz*.45, 0, 7); c.fill(); }
     c.drawImage(spr, -sz/2, -sz/2 - 6 + bob*.6, sz, sz);
   } else if (type === 'luciole'){
@@ -764,7 +813,23 @@ function draw(){
   for (const p of S.plants) drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, p === S.moving ? .3 : 1, p.flash > 0 ? p.flash : 0);
 
   ctx.globalCompositeOperation = 'lighter';
+  for (const b of S.beams){
+    const k = 1 - b.t/b.life;
+    let st = b.c;
+    if (b.rb){ st = ctx.createLinearGradient(b.x1, b.y1, b.x2, b.y2); RAINBOW.forEach((c, i) => st.addColorStop(i/(RAINBOW.length - 1), c)); }
+    ctx.globalAlpha = k; ctx.lineCap = 'round';
+    ctx.strokeStyle = st; ctx.lineWidth = 8*k + 2; ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.4*k + .6; ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
   for (const s of S.shots){
+    if (s.star){
+      const sz = 6.5*s.big + (s.splash ? 2 : 0);
+      if (s.vx != null){ ctx.strokeStyle = hexA(s.col, .45); ctx.lineCap = 'round'; ctx.lineWidth = sz*.9; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx*sz*4, s.y - s.vy*sz*4); ctx.stroke(); }
+      ctx.fillStyle = hexA(s.col, .4); ctx.beginPath(); ctx.arc(s.x, s.y, sz*1.5, 0, 7); ctx.fill();
+      ctx.fillStyle = s.acc; star(ctx, s.x, s.y, sz);
+      continue;
+    }
     ctx.fillStyle = hexA(s.col, .5); ctx.beginPath(); ctx.arc(s.x, s.y, s.thorn ? 5 : 6, 0, 7); ctx.fill();
     ctx.fillStyle = s.thorn ? s.col : '#fffbe0';
     if (s.thorn) star(ctx, s.x, s.y, 4);
@@ -776,19 +841,26 @@ function draw(){
   ctx.globalAlpha = 1;
   for (const m of MAP.motes){ ctx.fillStyle = `rgba(255,240,150,${.35 + .35*Math.sin(t*3 + m.p)})`; ctx.beginPath(); ctx.arc(m.x, m.y, 1.8, 0, 7); ctx.fill(); }
   ctx.globalCompositeOperation = 'source-over';
+  ctx.font = '700 14px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  for (const q of S.pops){
+    if (q.t < 0) continue;
+    const k = q.t/q.life, y = q.y - 34 - k*24;
+    ctx.globalAlpha = Math.min(1, (1 - k)*2.5); ctx.lineWidth = 4; ctx.strokeStyle = '#1b0f40'; ctx.strokeText(q.txt, q.x, y); ctx.fillStyle = q.c; ctx.fillText(q.txt, q.x, y);
+  }
+  ctx.globalAlpha = 1;
 
   if (S.sel){
-    { ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, R(S.sel), 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    if (R(S.sel) > 0){ ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, R(S.sel), 0, 7); ctx.stroke(); ctx.setLineDash([]); }
     ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(S.sel.x, S.sel.y, 21, 0, 7); ctx.stroke();
   }
   if (S.placing && S.ghost){
-    const ok = !invalid(S.ghost.x, S.ghost.y, null, S.placing), r = PLANTS[S.placing].base[0].range*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1);
+    const ok = !invalid(S.ghost.x, S.ghost.y, null, S.placing), r = PLANTS[S.placing].base[0].range*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1) || 22;
     ctx.fillStyle = ok ? 'rgba(125,240,180,.15)' : 'rgba(255,100,120,.18)'; ctx.strokeStyle = ok ? 'rgba(125,240,180,.8)' : 'rgba(255,100,120,.8)';
     ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x, S.ghost.y, r, 0, 7); ctx.fill(); ctx.stroke();
     drawPlant(ctx, S.placing, S.ghost.x, S.ghost.y, PLANTS[S.placing].base[0], -1, t, .6);
   }
   if (S.moving && S.ghost){
-    const p = S.moving, ok = !invalid(S.ghost.x, S.ghost.y, p, p.type), r = lv(p).range*rangeMul()*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1);
+    const p = S.moving, ok = !invalid(S.ghost.x, S.ghost.y, p, p.type), r = lv(p).range*rangeMul()*(onHill(S.ghost.x, S.ghost.y) ? HILL : 1) || 22;
     ctx.fillStyle = ok ? 'rgba(125,240,180,.15)' : 'rgba(255,100,120,.18)'; ctx.strokeStyle = ok ? 'rgba(125,240,180,.8)' : 'rgba(255,100,120,.8)';
     ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S.ghost.x, S.ghost.y, r, 0, 7); ctx.fill(); ctx.stroke();
     ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(S.ghost.x, S.ghost.y); ctx.stroke(); ctx.setLineDash([]);
@@ -857,7 +929,7 @@ cv.addEventListener('pointermove', ev => {
   if (!S) return;
   if (press){
     if (!press.moved && Math.hypot(ev.clientX - press.sx, ev.clientY - press.sy) > 10){
-      if (S.state !== 'build'){ toast('Tu peux déplacer tes plantes entre les vagues', 2); press = null; return; }
+      if (S.state !== 'build' && !S.sandbox){ toast('Tu peux déplacer tes plantes entre les vagues', 2); press = null; return; }
       press.moved = true; S.moving = press.p; S.sel = null; closeDrawer();
     }
     if (press.moved) S.ghost = dragPos(ev);
@@ -888,13 +960,15 @@ function drawHandle(){}
 
 /* ================= Panneau latéral ================= */
 const shop = $('shop'), icons = [];
-const UNLOCK_AT = {ronce:'Niveau 2', lanterne:'Niveau 3', lotus:'Niveau 7'};
+const UNLOCK_AT = Object.fromEntries(Object.entries(PLANT_UNLOCK).map(([t, i]) => [t, 'Niveau ' + (i + 1)]));
 function drawShopIcons(){
   for (const ic of icons){ const c = ic.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 48, 48); drawPlant(c, ic.dataset.type, 24, 28, PLANTS[ic.dataset.type].base[0], -1, 0, 1); }
 }
 function buildShop(){
   shop.textContent = ''; icons.length = 0;
-  for (const type of Object.keys(PLANTS)){
+  // les plantes disponibles d'abord, les plantes encore verrouillées ensuite
+  const order = Object.keys(PLANTS).sort((a, b) => S.allowed.includes(b) - S.allowed.includes(a));
+  for (const type of order){
     const D = PLANTS[type], b = document.createElement('button');
     if (!S.allowed.includes(type)){
       // plante encore verrouillée : on la montre quand même, assombrie, pour donner envie
@@ -940,7 +1014,12 @@ function buildShop(){
   }
   drawShopIcons();
   dropImgs();
+  shop.scrollTop = 0; requestAnimationFrame(moreHint);
 }
+// petite flèche en bas du panneau tant qu'il reste des plantes plus bas
+function moreHint(){ $('dyn').classList.toggle('more', shop.scrollHeight - shop.scrollTop - shop.clientHeight > 14); }
+shop.addEventListener('scroll', moreHint, {passive:true});
+addEventListener('resize', () => requestAnimationFrame(moreHint));
 // les deux cartes d'amélioration d'une plante : voie A et voie B
 function cardsFor(p){
   const D = PLANTS[p.type];
@@ -977,9 +1056,9 @@ $('pauseBtn').onclick = () => { if (S && !S.over){ S.paused = true; showPause();
 const cache = {};
 function setText(id, v){ if (cache[id] !== v){ cache[id] = v; $(id).textContent = v; } }
 function ui(){
-  setText('lives', String(Math.max(0, S.lives)));
-  setText('gold', String(Math.floor(S.gold)));
-  setText('wave', 'Vague ' + (S.total === Infinity ? `${S.wave}${S.endless ? '' : ' / 100'}` : `${S.wave} / ${S.total}`));
+  setText('lives', S.sandbox ? '∞' : String(Math.max(0, S.lives)));
+  setText('gold', S.sandbox ? '∞' : String(Math.floor(S.gold)));
+  setText('wave', S.sandbox && !S.wave ? 'Bac à sable' : 'Vague ' + (S.total === Infinity ? `${S.wave}${S.endless || S.sandbox ? '' : ' / 100'}` : `${S.wave} / ${S.total}`));
   { const h = (IMG['btn-vitesse'] ? '' : ic('icone-vitesse', '»', 'bico')) + `<small>×${S.speed}</small>`; if (cache.speedBtn !== h){ cache.speedBtn = h; $('speedBtn').innerHTML = h; } }
   { const h = IMG['btn-auto'] ? '' : `${ic('icone-auto', 'A', 'bico')}`; if (cache.autoBtn !== h){ cache.autoBtn = h; $('autoBtn').innerHTML = h; } }
   const surv = S.cfg.mode === 'survival';
@@ -987,7 +1066,7 @@ function ui(){
   $('autoBtn').classList.toggle('on', S.auto);
   { const h = IMG['btn-play'] ? '' : `${ic('icone-play', '▶', 'bico')}`; if (cache.waveBtn !== h){ cache.waveBtn = h; $('waveBtn').innerHTML = h; } }
   $('waveBtn').classList.toggle('run', S.state === 'wave');
-  $('waveBtn').disabled = S.state === 'wave' || S.over;
+  $('waveBtn').disabled = (S.state === 'wave' && !S.sandbox) || S.over;
   for (const b of shop.children){
     b.classList.toggle('active', S.placing === b.dataset.type);
     if (b.dataset.type) b.classList.toggle('poor', S.gold < PLANTS[b.dataset.type].cost);
@@ -1001,8 +1080,11 @@ function ui(){
     if (cache.iPort !== key){ cache.iPort = key; const c = $('iPort').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 60, 60); drawPlant(c, p.type, 30, 34, L, -1, 0, 1); } }
   setText('iStats', (p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/L.rate).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
     : p.type === 'lotus' ? `Portée ${L.range} · Force ${L.dmg} · repousse ${L.knock}${L.splash ? ' · éclaboussures' : ''}${L.slow ? ' · ralentit' : ''}`
+    : p.type === 'tournesol' ? `Récolte ${L.dew} rosée après chaque vague${L.heal ? ' · soigne ' + L.heal + ' cœur' + (L.heal > 1 ? 's' : '') : ''}`
+    : p.type === 'prisme' ? `Portée ${L.range} · Force ${L.dmg} · rayon qui traverse${L.beams > 1 ? ' · ' + L.beams + ' rayons' : ''}${L.see ? ' · voit les Voilées' : ''}${L.reveal ? ' et les montre' : ''}`
+    : p.type === 'etoile' ? `Portée ${L.range} · Force ${L.dmg} · vise l’ombre la plus forte${L.stars > 1 ? ' · ' + L.stars + ' étoiles' : ''}${L.splash ? ' · explose' : ''}${L.stun ? ' · étourdit' : ''}`
     : p.type === 'lanterne' ? `Halo ${L.range} · Force ${L.dmg} sur ${L.max} ombres${L.slow ? ' · ralentit' : ''}${L.stun ? ' · endort' : ''}`
-    : `Portée ${L.range} · Ralentit ${Math.round(L.slow*100)} %${L.thorn ? ' · ' + L.thorns + ' épine(s) force ' + L.thorn : ''}${L.freeze ? ' · gèle' : ''}`) + (p.hill ? ' · colline +20 %' : ''));
+    : `Portée ${L.range} · Ralentit ${Math.round(L.slow*100)} %${L.thorn ? ' · ' + L.thorns + ' épine(s) force ' + L.thorn : ''}${L.freeze ? ' · gèle' : ''}`) + (p.hill && L.range ? ' · colline +20 %' : ''));
   cardsFor(p).forEach((o, i) => {
     const b = $(i ? 'iUp2' : 'iUp');
     const img = o.L && o.L.img && IMG[o.L.img] ? `<img class="ubg" src="assets/img/${o.L.img}.png" alt="">` : '';
@@ -1259,21 +1341,64 @@ function drawThumb(c, g){
   drawGround(x); drawBridges(x); drawHouse(x);
   MAP = keep;
 }
-let survPick = {g:0, diff:'normal'};
+let survPick = {g:0, diff:'normal', sandbox:false};
 function showSurvival(){
   curScreen = showSurvival;
+  const sbx = survPick.sandbox, open = g => sbx || gardenOpen(g);
+  if (!open(survPick.g)) survPick.g = 0;
   const key = `${survPick.g}-${survPick.diff}`, best = save.best[key] || 0;
   show(`<div class="panel wide">
-    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Survie</h2></div>
-    <p class="sub">Tiens 100 vagues… puis continue aussi longtemps que tu peux. Une Grande Éclipse arrive toutes les 25 vagues.</p>
-    <div class="gardens small">${GARDENS.map((G, g) => gardenOpen(g)
+    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Survie</h2>
+      <div class="tabs"><button class="tab${sbx ? '' : ' on'}" data-act="smode" data-m="0">Survie</button><button class="tab${sbx ? ' on' : ''}" data-act="smode" data-m="1">Bac à sable</button></div></div>
+    <p class="sub">${sbx ? 'Rosée infinie, cœurs infinis et toutes les plantes. Choisis les ombres à envoyer, leur nombre et leur force, pour tester tes défenses.'
+      : 'Tiens 100 vagues… puis continue aussi longtemps que tu peux. Une Grande Éclipse arrive toutes les 25 vagues.'}</p>
+    <div class="gardens small">${GARDENS.map((G, g) => open(g)
       ? `<button class="gpick${survPick.g === g ? ' on' : ''}" data-act="sg" data-g="${g}" style="--c:${G.color}"><canvas class="thumb" data-g="${g}" width="240" height="140"></canvas>${esc(G.name)}</button>`
       : `<button class="gpick locked" disabled><span>${ic('icone-cadenas', '🔒')}</span>Jardin ${g+1}</button>`).join('')}</div>
-    <div class="row diffs">${Object.entries(DIFFS).map(([k, D]) => `<button class="btn${survPick.diff === k ? ' on' : ''}" data-act="sd" data-d="${k}">${D.name}</button>`).join('')}</div>
-    <div class="row"><span class="best">Record : ${best} vague${best > 1 ? 's' : ''}</span><button class="btn go" data-act="splay">Jouer</button></div>
+    ${sbx ? '' : `<div class="row diffs">${Object.entries(DIFFS).map(([k, D]) => `<button class="btn${survPick.diff === k ? ' on' : ''}" data-act="sd" data-d="${k}">${D.name}</button>`).join('')}</div>`}
+    <div class="row">${sbx ? '<span class="best">∞ rosée · ∞ cœurs</span>' : `<span class="best">Record : ${best} vague${best > 1 ? 's' : ''}</span>`}<button class="btn go" data-act="splay">Jouer</button></div>
   </div>`);
   for (const c of screen.querySelectorAll('.thumb')) drawThumb(c, +c.dataset.g);
 }
+
+/* ================= Bac à sable : envoyer les ombres de son choix ================= */
+const SB_TYPES = ['brume', 'furtive', 'nuee', 'voilee', 'colosse', 'eclipse'];
+const SB_QTY = [1, 5, 10, 25];
+const SB_FORCE = [1, 5, 10, 15, 20, 30, 40, 50, 60, 75, 100];
+const sb = {q:0, f:0, open:true};
+function buildSandbox(){
+  const on = !!(S && S.sandbox);
+  $('sbox').hidden = !on; document.body.classList.toggle('sandbox', on);
+  if (!on) return;
+  $('sbList').innerHTML = SB_TYPES.map(t => `<button class="sbb" data-t="${t}" aria-label="Envoyer : ${esc(SHADOWS[t].name)}">${IMG[SHADOWS[t].img] ? `<img src="assets/img/${SHADOWS[t].img}.png" alt="">` : esc(SHADOWS[t].name[0])}</button>`).join('');
+  sbUI();
+}
+function sbUI(){
+  $('sbQty').textContent = '×' + SB_QTY[sb.q];
+  $('sbForce').textContent = SB_FORCE[sb.f];
+  $('sbox').classList.toggle('closed', !sb.open);
+}
+function sbSend(type){
+  if (!S || !S.sandbox || S.over || S.paused) return;
+  const n = SB_QTY[sb.q], force = SB_FORCE[sb.f];
+  if (S.enemies.length + S.queue.length + n > 400) return toast('Il y a déjà beaucoup d’ombres sur le chemin !', 2);
+  if (S.state !== 'wave'){ S.state = 'wave'; S.waveT = 0; S.queue = []; }
+  const gap = type === 'eclipse' ? 3 : type === 'colosse' ? 1.3 : GAP[type];
+  const last = S.queue.length ? S.queue[S.queue.length - 1].t + .4 : 0, t0 = Math.max(S.waveT + .1, last);
+  for (let i = 0; i < n; i++) S.queue.push({t:t0 + i*gap, type, n:force});
+  S.queue.sort((a, b) => a.t - b.t);
+  toast(`${SHADOWS[type].name} ×${n} · force ${force}`, 1.3);
+}
+$('sbList').addEventListener('click', e => { const b = e.target.closest('.sbb'); if (b) sbSend(b.dataset.t); });
+$('sbQty').onclick = () => { sb.q = (sb.q + 1) % SB_QTY.length; sbUI(); };
+$('sbMinus').onclick = () => { sb.f = Math.max(0, sb.f - 1); sbUI(); };
+$('sbPlus').onclick = () => { sb.f = Math.min(SB_FORCE.length - 1, sb.f + 1); sbUI(); };
+$('sbTog').onclick = () => { sb.open = !sb.open; sbUI(); };
+$('sbClear').onclick = () => {
+  if (!S || !S.sandbox) return;
+  S.queue = [];
+  for (const e of S.enemies) if (!e.dead){ e.dead = true; burst(e.x, e.y, 6, ['#c9f7ff', '#ffffff']); }
+};
 let story = null;
 function showStory(lines, done){
   curScreen = null;
@@ -1339,8 +1464,11 @@ function showEnd(win, st){
     <button class="btn ghost" data-act="${surv ? 'survival' : 'campaign'}">${surv ? 'Survie' : 'Carte des jardins'}</button></div>`);
 }
 function playLevel(g, l){
+  const scenes = [];
+  if (l === 0 && !save.seen[g]){ save.seen[g] = 1; scenes.push(...STORY[`${g}-intro`]); }
+  for (const t of NEW_PLANTS) if (g*3 + l >= PLANT_UNLOCK[t] && !save.seen['p-' + t]){ save.seen['p-' + t] = 1; scenes.push(...STORY['p-' + t]); }
   const go = () => startGame({mode:'campaign', g, l});
-  if (l === 0 && !save.seen[g]){ save.seen[g] = 1; persist(); showStory(STORY[`${g}-intro`], go); } else go();
+  if (scenes.length){ persist(); showStory(scenes, go); } else go();
 }
 const ACT = {
   menu: showMenu, forceUpdate: () => forceUpdate(true), wpick: d => worldMove(+d.i), wgarden: d => worldGarden(+d.g),
@@ -1358,9 +1486,10 @@ const ACT = {
   level: d => playLevel(+d.g, +d.l),
   sg: d => { survPick.g = +d.g; showSurvival(); },
   sd: d => { survPick.diff = d.d; showSurvival(); },
-  splay: () => startGame({mode:'survival', g:survPick.g, diff:survPick.diff}),
-  snext: () => { if (!story.typed) return story.finish(); if (story.i < story.lines.length - 1){ story.i++; renderStory(); } else { const f = story.done; story = null; f(); } },
-  sskip: () => { clearInterval(typer); const f = story.done; story = null; f(); },
+  smode: d => { survPick.sandbox = d.m === '1'; showSurvival(); },
+  splay: () => startGame({mode:'survival', g:survPick.g, diff:survPick.diff, sandbox:survPick.sandbox}),
+  snext: () => { if (!story) return; if (!story.typed) return story.finish(); if (story.i < story.lines.length - 1){ story.i++; renderStory(); } else { const f = story.done; story = null; f(); } },
+  sskip: () => { if (!story) return; clearInterval(typer); const f = story.done; story = null; f(); },
   resume: () => { S.paused = false; hideScreen(); },
   restart: () => startGame(S.cfg),
   quit: () => (S && S.cfg.mode === 'survival' ? showSurvival() : showCampaign()),
@@ -1471,5 +1600,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt};
+window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
 }
