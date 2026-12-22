@@ -7,7 +7,7 @@ R = '/home/claude/repo/assets/img/'; J = '/home/claude/work/jardin-v2.json'
 try: out = json.load(open(J))
 except Exception: out = {}
 sheet = []
-ART = {22: 'map-m2-22-v3', 23: 'map-m2-23-v3'}   # cartes refaites d'après les maquettes
+ART = {22: 'map-m2-22-v3', 23: 'map-m2-23-v3', 24: 'map-m2-24-v3'}   # cartes refaites d'après les maquettes
 for lv in map(int, sys.argv[1:]):
     art = ART.get(lv, f'map-m2-{lv}-v2'); im = cv2.imread(f'{R}{art}.jpg'); H, W = im.shape[:2]
     hsv = cv2.cvtColor(cv2.GaussianBlur(im, (0, 0), 1.5), cv2.COLOR_BGR2HSV).astype(int); h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
