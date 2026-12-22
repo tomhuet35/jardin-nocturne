@@ -45,7 +45,19 @@ for lv in map(int, sys.argv[1:] or (28, 29, 30)):
     cnts, _ = cv2.findContours(obst, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE); full = np.zeros_like(obst)
     for c in cnts:
         if cv2.contourArea(c) >= 700: cv2.drawContours(full, [c], -1, 1, -1)
-    obst = cv2.dilate(full, np.ones((9, 9), np.uint8)); obst[:150] = 1; obst[pm > 0] = 0
+    obst = cv2.dilate(full, np.ones((9, 9), np.uint8)); obst[:150] = 1
+    # cages-lanternes et cristaux : le cœur rose lumineux hors du chemin, avec tout l'objet autour
+    hsv = cv2.cvtColor(cv2.GaussianBlur(im, (0, 0), 1.5), cv2.COLOR_BGR2HSV).astype(int); h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    glow = ((h >= 135) & (h <= 175) & (s > 90) & (v > 120)).astype(np.uint8); glow[cv2.dilate(band, np.ones((15, 15), np.uint8)) > 0] = 0
+    glow = cv2.morphologyEx(glow, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(glow)
+    for i in range(1, n):
+        if st[i, 4] > 120 and cen[i][1] > 160: cv2.ellipse(obst, (int(cen[i][0]), int(cen[i][1]) + 10), (80, 70), 0, 0, 360, 1, -1)
+    # le château en haut au centre
+    cas = ((h >= 135) & (h <= 175) & (s > 80) & (v > 110)).astype(np.uint8); cas[260:] = 0; cas[:, :450] = 0; cas[:, 1100:] = 0
+    ys, xs = np.nonzero(cas)
+    if len(xs): obst[:max(ys) + 20, max(0, xs.min() - 60):xs.max() + 60] = 1
+    obst[cv2.dilate(band, np.ones((5, 5), np.uint8)) > 0] = 0; obst[pm > 0] = 0
     gw, gh = 180, 120
     ob = cv2.resize(obst.astype(np.float32), (gw, gh), interpolation=cv2.INTER_AREA) > .35
     m = np.zeros((gh, gw, 3), np.uint8); m[..., 1] = ob*255; cv2.imwrite(f'{R}mask-{art}.png', m)
