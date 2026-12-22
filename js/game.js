@@ -217,6 +217,9 @@ function entryArrows(V){
 }
 function drawArrows(c, t){
   // la flèche dorée de la maquette, tournée dans le sens du chemin, qui avance doucement
+  // elle n'est là qu'avant la première vague (ou avant les premières ombres du Bac à sable)
+  if (S.wave > 0 || S.enemies.length) S.arrowOff = true;
+  if (S.arrowOff) return;
   const im = IMG['fleche-entree'], h = (MAP.G.pathW || 44)*.52;
   for (const o of entryArrows(view(c))){
     // le triangle est presque équilatéral : penché, il semble pointer ailleurs ; on le tourne donc par quarts de tour
