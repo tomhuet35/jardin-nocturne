@@ -421,7 +421,7 @@ function update(dt){
         const ts = inRange(p, r, true).sort((a, b) => b.hp - a.hp);
         if (ts.length){
           for (let i = 0; i < L.stars; i++) S.shots.push({x:p.x + (i - (L.stars - 1)/2)*7, y:p.y - 20, t:ts[i % ts.length], dmg:L.dmg, chain:0, hitSet:[], col:L.col, acc:L.acc,
-            star:true, spd:640, big:L.stars > 1 ? .8 : 1 + Math.min(1, L.dmg/120), splash:L.splash || 0, stun:L.stun || 0});
+            star:true, spd:640, big:L.stars > 1 ? .8 : 1 + Math.min(1, L.dmg/90), splash:L.splash || 0, stun:L.stun || 0});
           p.cd = L.rate; p.flash = .15;
         }
       } else if (p.type === 'ronce' && L.thorn){

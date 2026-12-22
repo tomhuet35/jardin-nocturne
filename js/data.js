@@ -69,14 +69,14 @@ PLANTS.prisme = { name:'Prisme de Cristal', cost:450, glow:38, sz:1.08,
     {name:'Diamant', col:'#e6f6ff', acc:'#8fe8ff', range:150, rate:.75, dmg:6, beams:3, cost:800, desc:'3 rayons de diamant, force 6'}]};
 PLANTS.etoile = { name:'Fleur d’Étoile', cost:800, glow:44, sz:1.15,
   base:[
-    {name:'Fleur d’Étoile', col:'#ffd23f', acc:'#fff3b0', range:230, rate:2.2, dmg:10, stars:1},
-    {name:'Étoile Dorée', col:'#ffb31f', acc:'#fff0a0', range:250, rate:2, dmg:16, stars:1, cost:500, desc:'Frappe encore plus fort (force 16)'}],
+    {name:'Fleur d’Étoile', col:'#ffd23f', acc:'#fff3b0', range:210, rate:2.4, dmg:8, stars:1},
+    {name:'Étoile Dorée', col:'#ffb31f', acc:'#fff0a0', range:225, rate:2.2, dmg:13, stars:1, cost:500, desc:'Frappe encore plus fort (force 13)'}],
   a:[
-    {name:'Pluie d’étoiles', col:'#8fd8ff', acc:'#e6f7ff', range:260, rate:1.6, dmg:16, stars:3, cost:700, desc:'Lance 3 étoiles à la fois'},
-    {name:'Météores', col:'#3d7fff', acc:'#cfe0ff', range:280, rate:1.4, dmg:30, stars:5, splash:30, cost:1500, desc:'5 météores qui explosent (force 30)'}],
+    {name:'Pluie d’étoiles', col:'#8fd8ff', acc:'#e6f7ff', range:235, rate:1.8, dmg:13, stars:3, cost:700, desc:'Lance 3 étoiles à la fois'},
+    {name:'Météores', col:'#3d7fff', acc:'#cfe0ff', range:250, rate:1.6, dmg:24, stars:5, splash:28, cost:1500, desc:'5 météores qui explosent (force 24)'}],
   b:[
-    {name:'Nova', col:'#c08aff', acc:'#f0e0ff', range:260, rate:2, dmg:40, stars:1, splash:40, cost:700, desc:'Une étoile géante qui explose (force 40)'},
-    {name:'Supernova', col:'#d040ff', acc:'#ffd23f', range:300, rate:1.8, dmg:120, stars:1, splash:60, stun:.6, cost:1500, desc:'Explosion énorme qui étourdit (force 120)'}]};
+    {name:'Nova', col:'#c08aff', acc:'#f0e0ff', range:235, rate:2.2, dmg:30, stars:1, splash:36, cost:700, desc:'Une étoile géante qui explose (force 30)'},
+    {name:'Supernova', col:'#d040ff', acc:'#ffd23f', range:270, rate:2, dmg:90, stars:1, splash:54, stun:.45, cost:1500, desc:'Explosion énorme qui étourdit (force 90)'}]};
 // niveau de campagne (compté depuis 0) où chaque plante arrive
 const PLANT_UNLOCK = {luciole:0, ronce:1, lanterne:2, tournesol:4, lotus:6, prisme:9, etoile:12};
 const NEW_PLANTS = ['tournesol', 'prisme', 'etoile'];
