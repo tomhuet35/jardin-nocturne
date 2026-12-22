@@ -46,6 +46,24 @@ function distSeg(px, py, s){
   let t = ((px-s.x1)*dx + (py-s.y1)*dy)/(s.l*s.l); t = Math.max(0, Math.min(1, t));
   return Math.hypot(px-(s.x1+dx*t), py-(s.y1+dy*t));
 }
+// carte de placement : 1 case = 4 unités, l'illustration couvre y de -30 à 450
+let PMASK = null;
+function placeMask(){
+  const art = MAP && MAP.G.art; if (!art) return null;
+  if (PMASK && PMASK.art === art) return PMASK;
+  const im = IMG['mask-' + art]; if (!im) return null;
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+  const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  PMASK = {art, w:im.width, h:im.height, d:x.getImageData(0, 0, im.width, im.height).data};
+  return PMASK;
+}
+function maskAt(x, y){
+  const m = placeMask(); if (!m) return null;
+  const gx = Math.floor(x/4), gy = Math.floor((y + 30)/4);
+  if (gx < 0 || gy < 0 || gx >= m.w || gy >= m.h) return {water:false, obst:true};
+  const i = (gy*m.w + gx)*4; return {water:m.d[i] > 127, obst:m.d[i+1] > 127};
+}
+const around = (x, y, r) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].map(([dx, dy]) => maskAt(x + dx, y + dy));
 const inPond = (x, y, m) => MAP.ponds.some(([cx,cy,rx,ry]) => ((x-cx)/(rx+m))**2 + ((y-cy)/(ry+m))**2 < 1);
 function buildMap(g, l = 0){
   patGrass = null; patPath = null;
@@ -190,7 +208,7 @@ function loadImages(){
     setLoader(1, 'C’est prêt !');
     setTimeout(hideLoader, Math.max(250, 900 - (performance.now() - t0)));
     // les grandes cartes se chargent ensuite, une par une, sans gêner
-    maps.reduce((p, n) => p.then(() => loadOne(n)), Promise.resolve());
+    maps.reduce((p, n) => p.then(() => loadOne(n)).then(() => loadOne('mask-' + n)), Promise.resolve());
   });
 }
 
@@ -237,7 +255,7 @@ const LOAD_TIPS = ['Le jardin se prépare…', 'Les lucioles s’allument…', '
 function startGame(cfg){
   const l = cfg.mode === 'campaign' ? cfg.l : 0, LM = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${cfg.g}-${l}`];
   const G = LM ? {...GARDENS[cfg.g], ...LM} : GARDENS[cfg.g];
-  const names = [G.art, ...((G.over || []).map(([, k]) => 'pont-' + k))];
+  const names = [G.art, G.art && 'mask-' + G.art, ...((G.over || []).map(([, k]) => 'pont-' + k))];
   showLoader(LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)]);
   const t0 = performance.now();
   Promise.race([needImages(names, .1, .95), new Promise(r => setTimeout(r, 15000))]).then(() => {
@@ -790,9 +808,17 @@ function draw(){
 
 /* ================= Entrées ================= */
 function invalid(x, y, ignore, type){
-  if (x < 16 || x > W-16 || y < 16 || y > H-16) return 'Trop près du bord';
+  if (x < 16 || x > W-16 || y < (MAP.G.art ? -12 : 16) || y > (MAP.G.art ? H+18 : H-16)) return 'Trop près du bord';
   if (!onDeck(x, y) && MAP.seg.some(s => distSeg(x, y, s) < (MAP.G.pathW || 52)/2 + 8)) return 'On ne peut pas planter sur le chemin';
-  if (type === 'lotus'){ if (!inPond(x, y, -8)) return 'Le Lotus ne pousse que dans l’eau'; }
+  if (placeMask()){
+    const pts = around(x, y, 7);
+    if (type === 'lotus'){ if (!pts[0].water || pts.filter(p => p.water).length < 4) return 'Le Lotus ne pousse que dans l’eau'; }
+    else {
+      if (pts.some(p => p.water)) return 'Seul le Lotus pousse dans l’eau';
+      if (pts[0].obst || pts.filter(p => p.obst).length >= 2) return 'Il y a déjà quelque chose ici';
+    }
+  }
+  else if (type === 'lotus'){ if (!inPond(x, y, -8)) return 'Le Lotus ne pousse que dans l’eau'; }
   else if (inPond(x, y, 10)) return 'Seul le Lotus pousse dans l’eau';
   if (Math.hypot(x-MAP.house.x, y-MAP.house.y) < 40) return 'C’est la maison !';
   if (MAP.deco.some(d => BLOCKERS.includes(d.k) && Math.hypot(d.x - x, d.y - y) < d.s*.38) || (MAP.G.block || []).some(([bx, by, br]) => Math.hypot(bx - x, by - y) < br)) return 'Il y a déjà quelque chose ici';
@@ -1445,5 +1471,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow};
+window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt};
 }
