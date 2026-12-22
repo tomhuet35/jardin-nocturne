@@ -82,13 +82,13 @@ PLANTS.etoile = { name:'Fleur d’Étoile', cost:800, glow:44, sz:1.15,
 PLANTS.gland = { name:'Gland-Gardien', cost:350, glow:30,
   base:[
     {name:'Gland-Gardien', col:'#b07a3c', acc:'#7fd65a', range:72, rate:1, slow:.3},
-    {name:'Gland Robuste', col:'#9a6630', acc:'#a8e26a', range:82, rate:1, slow:.36, cost:220, desc:'Ralentit plus fort et plus loin'}],
+    {name:'Gland Germé', col:'#9a6630', acc:'#a8e26a', range:82, rate:1, slow:.36, cost:220, desc:'Ralentit plus fort et plus loin'}],
   a:[
-    {name:'Chêne-Bouclier', col:'#6fa83c', acc:'#c8f08a', range:95, rate:5, slow:.42, root:.8, cost:360, desc:'Ses racines bloquent les ombres autour de lui'},
-    {name:'Grand Chêne', col:'#4f8a2c', acc:'#ffd23f', range:110, rate:4, slow:.5, root:1.2, cost:700, desc:'Grandes racines qui bloquent plus souvent'}],
+    {name:'Jeune Chêne', col:'#6fa83c', acc:'#c8f08a', range:95, rate:5, slow:.42, root:.8, cost:360, desc:'Ses racines bloquent les ombres autour de lui'},
+    {name:'Chêne Ancien', col:'#4f8a2c', acc:'#ffd23f', range:110, rate:4, slow:.5, root:1.2, cost:700, desc:'Grandes racines qui bloquent plus souvent'}],
   b:[
-    {name:'Gland Piquant', col:'#c08040', acc:'#ffe0a0', range:85, rate:.6, slow:.36, dmg:1, cost:380, desc:'Pique toutes les ombres autour de lui'},
-    {name:'Gland Tonnerre', col:'#ffc83d', acc:'#fff3b0', range:95, rate:.5, slow:.42, dmg:4, cost:760, desc:'Frappe toutes les ombres autour (force 4)'}]};
+    {name:'Gland Chevalier', col:'#c08040', acc:'#ffe0a0', range:85, rate:.6, slow:.36, dmg:1, cost:380, desc:'Frappe toutes les ombres autour de lui'},
+    {name:'Gland Paladin', col:'#ffc83d', acc:'#fff3b0', range:95, rate:.5, slow:.42, dmg:4, cost:760, desc:'Frappe toutes les ombres autour (force 4)'}]};
 PLANTS.sniper = { name:'Iris Chasseur', cost:600, glow:32, sniper:true,
   base:[
     {name:'Iris Chasseur', col:'#5b7cff', acc:'#ffd23f', range:2000, minR:85, rate:1.8, dmg:8},
@@ -120,7 +120,7 @@ const IMGS = {
   lotus:    {base:['lotus-1','lotus-2'], a:['lotus-geant','lotus-royal'], b:['lotus-tourbillon','lotus-maelstrom']},
   tournesol:{base:['tournesol-1','tournesol-p1-2'], a:['tournesol-p1-soleil','tournesol-p1-astre'], b:['tournesol-p1-gueri','tournesol-p1-coeur']},
   prisme:   {base:['prisme-1','prisme-2'], a:['prisme-arcenciel','prisme-aurore'], b:['prisme-eclats','prisme-diamant']},
-  gland:    {base:['gland-1','gland-2'], a:['gland-chene','gland-grandchene'], b:['gland-piquant','gland-tonnerre']},
+  gland:    {base:['gland-1','gland-q1-2'], a:['gland-q1-a1','gland-q1-a2'], b:['gland-q1-b1','gland-q1-b2']},
   sniper:   {base:['sniper-b-1','sniper-2'], a:['sniper-percant','sniper-royal'], b:['sniper-rafale','sniper-eclair']},
   nuage:    {base:['nuage-1','nuage-2'], a:['nuage-orage','nuage-tempete'], b:['nuage-doux','nuage-arcenciel']},
   etoile:   {base:['fleur-etoile-1','fleur-etoile-2'], a:['fleur-etoile-pluie','fleur-etoile-meteore'], b:['fleur-etoile-nova','fleur-etoile-supernova']},
@@ -415,8 +415,8 @@ const STORY = {
   'p-gland': [
     {t:'Un Gland-Gardien s’est réveillé dans la forêt ! Il ralentit toutes les ombres autour de lui.', bg:'histoire-m2-1',
       a:[L(18, 'jump'), {i:'gland-1', x:62, y:64, h:32, e:'rise', l:'bob', d:.4}]},
-    {t:'Plus tard, ses racines pourront bloquer les ombres… ou il les piquera toutes d’un coup !', bg:'histoire-m2-1',
-      a:[L(14), {i:'gland-grandchene', x:52, y:62, h:34, e:'pop', l:'bob', d:.3}, {i:'gland-tonnerre', x:78, y:64, h:32, e:'pop', l:'bob', d:.6}]},
+    {t:'Plus tard, il deviendra un vieux chêne dont les racines bloquent les ombres… ou un paladin qui les frappe toutes d’un coup !', bg:'histoire-m2-1',
+      a:[L(14), {i:'gland-q1-a2', x:52, y:62, h:36, e:'pop', l:'bob', d:.3}, {i:'gland-q1-b2', x:78, y:64, h:32, e:'pop', l:'bob', d:.6}]},
   ],
   'p-sniper': [
     {t:'Voici l’Iris Chasseur ! Il vise de très loin : n’importe où sur la carte… sauf juste à côté de lui.', bg:'histoire-m2-2',
