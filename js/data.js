@@ -354,7 +354,7 @@ const STORY = {
       a:[L(18, 'jump'), ...[0, 1, 2, 3, 4].map(k => ({i:'icone-eclat', x:36 + k*12, y:76, h:14, e:'fade', l:'up', d:.2 + k*.2, glow:true}))]},
     {t:'Tous les jardins sont sauvés. Merci, petit jardinier de la nuit !', bg:'histoire-fin',
       a:[L(10, 'jump'), {i:'luciole-1', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'ronce-1', x:46, y:72, h:18, e:'pop', l:'jump', d:.5},
-         {i:'tournesol-1', x:57, y:68, h:22, e:'pop', l:'jump', d:.6}, {i:'prisme-1', x:68, y:66, h:24, e:'pop', l:'jump', d:.7}, {i:'fleur-etoile-1', x:79, y:64, h:28, e:'pop', l:'jump', d:.8}, {i:'maison', x:92, y:62, h:30, e:'rise', l:'bob', d:1}]},
+         {i:'tournesol-1', x:57, y:68, h:22, e:'pop', l:'jump', d:.6}, {i:'prisme-1', x:68, y:66, h:24, e:'pop', l:'jump', d:.7}, {i:'fleur-etoile-1', x:79, y:64, h:28, e:'pop', l:'jump', d:.8}, {i:'maison-v2', x:92, y:62, h:30, e:'rise', l:'bob', d:1}]},
     {t:'Mais… tout au bout du ciel, une voix ricane. C’est le Roi Cauchemar ! Notre voyage ne fait que commencer…', bg:'histoire-fin', dark:true, quake:true,
       a:[L(16, 'shake'), {i:'ombre-roi', x:68, y:48, h:46, e:'top', l:'float', d:.4}]},
   ],

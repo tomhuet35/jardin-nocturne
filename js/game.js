@@ -170,6 +170,33 @@ function posAt(d, r = 0){
   const s = sg[sg.length-1]; return [s.x2, s.y2, sg.length - 1];
 }
 const dist = (a, b) => Math.hypot(a.x-b.x, a.y-b.y);
+// petites flèches jaunes : par où arrivent les ombres (au premier endroit visible de chaque chemin)
+function entryArrows(V){
+  const key = `${V.x|0}|${V.y|0}|${V.w|0}|${V.h|0}`;
+  if (MAP.arrowKey === key) return MAP.arrows;
+  const m = 30, out = [], inside = (x, y) => x > V.x + m && x < V.x + V.w - m && y > V.y + m && y < V.y + V.h - m;
+  for (let r = 0; r < MAP.nRoutes; r++){
+    const L = MAP.routes[r].len; let d = 0;
+    while (d < L*.5 && !inside(...posAt(d, r))) d += 4;
+    d += 6;
+    const [x, y] = posAt(d, r), [x2, y2] = posAt(d + 14, r), [x0, y0] = posAt(Math.max(0, d - 14), r);
+    if (!out.some(o => Math.hypot(o.x - x, o.y - y) < 44)) out.push({x, y, a:Math.atan2(y2 - y0, x2 - x0)});
+  }
+  MAP.arrowKey = key; MAP.arrows = out; return out;
+}
+function drawArrows(c, t){
+  // flèche discrète : juste son contour, qui respire doucement
+  for (const o of entryArrows(view(c))){
+    const k = Math.sin(t*3);
+    c.save(); c.translate(o.x + Math.cos(o.a)*k*2, o.y + Math.sin(o.a)*k*2); c.rotate(o.a); c.scale(.9, .9);
+    c.beginPath(); c.moveTo(-12, -4); c.lineTo(1, -4); c.lineTo(1, -10); c.lineTo(14, 0); c.lineTo(1, 10); c.lineTo(1, 4); c.lineTo(-12, 4); c.closePath();
+    c.lineJoin = 'round';
+    c.globalAlpha = .35; c.lineWidth = 4; c.strokeStyle = '#1a0e30'; c.stroke();
+    c.globalAlpha = .72 + .18*k; c.lineWidth = 2; c.strokeStyle = '#ffd84a'; c.stroke();
+    c.restore();
+  }
+  c.globalAlpha = 1;
+}
 
 /* ================= Images générées ================= */
 const IMG = {};
@@ -209,7 +236,7 @@ function needImages(names, from = 0, to = 1){
   return Promise.all(names.map(n => loadOne(n).then(() => { done++; setLoader(from + (to - from)*done/names.length); })));
 }
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'maison', 'lumi', 'logo', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'maison-v2', 'lumi', 'logo', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
@@ -714,7 +741,7 @@ function drawShadow(c, e, t){
 function drawHouse(c){
   const {x, y} = MAP.house;
   if (MAP.G.artHouse && IMG[MAP.G.art]) return;
-  if (IMG.maison){ c.drawImage(IMG.maison, x-40, y-62, 80, 80); return; }
+  if (IMG['maison-v2']){ c.drawImage(IMG['maison-v2'], x-40, y-62, 80, 80); return; }
   c.save(); c.translate(x, y);
   c.fillStyle = 'rgba(255,210,120,.18)'; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill();
   c.fillStyle = '#ffb46b'; c.fillRect(-15, -8, 30, 24);
@@ -897,6 +924,7 @@ function draw(){
     ctx.globalCompositeOperation = 'source-over';
   }
 
+  drawArrows(ctx, t);
   for (const e of S.enemies) drawShadow(ctx, e, t);
   drawBridges(ctx);
   for (const b of MAP.over || []){
@@ -1289,7 +1317,7 @@ const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le J
 // le point de chaque bulle est le centre de son dôme ; la Lune (15) et le château (30) sont eux-mêmes les boutons
 const MAP_W = 5757, MAP_H = 852, PM = (x, y) => [x/MAP_W*100, y/MAP_H*100];
 const MOON_I = 14, CASTLE_I = 29;
-const WORLD = [[153,523],[260,464],[383,497],[523,492],[632,382],[758,317],[1098,316],[1174,432],[1283,497],[1598,467],[1758,390],[1893,350],[2080,368],[2227,288],[2285,188],[2653,449],[2778,529],[2954,513],[3075,422],[3309,514],[3591,491],[3935,403],[4129,460],[4419,504],[4737,436],[4923,337],[5007,205],[5220,304],[5389,326],[5523,288]].map(([x, y]) => PM(x, y));
+const WORLD = [[244,361],[302,486],[436,516],[570,485],[651,373],[775,314],[1098,316],[1174,432],[1283,497],[1598,467],[1758,390],[1893,350],[2080,368],[2227,288],[2285,188],[2653,449],[2778,529],[2954,513],[3075,422],[3309,514],[3591,491],[3935,403],[4129,460],[4419,504],[4737,436],[4923,337],[5007,205],[5220,304],[5389,326],[5523,288]].map(([x, y]) => PM(x, y));
 let worldPick = null, worldAnim = 0;
 function showCampaign(){
   curScreen = showCampaign;
@@ -1300,7 +1328,7 @@ function showCampaign(){
   const total = nodes.reduce((a, n) => a + starsOf(n.g, n.l), 0);
   show(`<div class="wmap">
     <div class="wscroll"><div class="wbox">
-      <img class="wbg" src="assets/img/campagne.jpg" alt="">
+      <img class="wbg" src="assets/img/campagne-v2.jpg" alt="">
       ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l);
         if (n.i === MOON_I || n.i === CASTLE_I)   // pas de bulle au sol : on touche la Lune ou la porte du château, avec le numéro du niveau (un cadenas tant qu'il est fermé)
           return `<button class="wnode moon${n.i === CASTLE_I ? ' castle' : ''}${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%" aria-label="Niveau ${n.i + 1}"${o ? '' : ' disabled'}><b class="wnum">${o ? n.i + 1 : ic('cadenas-or', '🔒', 'wlock')}</b>${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`;
