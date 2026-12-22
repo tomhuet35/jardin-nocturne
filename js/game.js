@@ -1452,9 +1452,12 @@ let worldPick = null, worldAnim = 0;
 // l'image de chargement remplit l'écran : on peut rogner un peu le haut et le bas (marges vides de l'image), jamais le titre ni la barre
 function fitCampLoad(){
   const box = document.querySelector('#campload .clbox'); if (!box) return;
-  const W = innerWidth, H = innerHeight, a = 1672/941, w = Math.min(W, H*a/.94), h = w/a;
-  Object.assign(box.style, {width:w + 'px', height:h + 'px', left:(W - w)/2 + 'px', top:(h > H ? -(h - H)*.25 : (H - h)/2) + 'px', translate:'none'});
-  box.classList.toggle('bords', w < W - 2); box.classList.toggle('bordsv', h < H - 2);
+  // l'image couvre tout l'écran ; on rogne les côtés ou le haut et le bas, jamais le titre, les personnages ni la barre
+  const W = innerWidth, H = innerHeight, a = 1896/830;
+  let w = Math.max(W, H*a); if (w*.66 > W) w = W/.66;   // au moins le milieu de l'image (titre, personnages, barre) reste visible
+  const h = w/a;
+  Object.assign(box.style, {width:w + 'px', height:h + 'px', left:(W - w)/2 + 'px', top:(h > H ? -(h - H)*.45 : (H - h)/2) + 'px', translate:'none'});
+  box.classList.toggle('bords', false); box.classList.toggle('bordsv', h < H - 2);
 }
 addEventListener('resize', () => { const el = $('campload'); if (el && !el.hidden) fitCampLoad(); });
 // écran de chargement de la campagne : la grande carte et les bulles se chargent pendant que la barre se remplit
