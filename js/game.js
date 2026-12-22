@@ -1772,7 +1772,9 @@ function layout(snap){
   tScale = Math.max(.2, Math.min(aw/W, CH/H));
   // carte illustrée : l'image (plus haute que la carte) remplit l'écran, le chemin reste visible
   const art = MAP && MAP.G.art && IMG[MAP.G.art];
-  if (art){ const ah = W*art.height/art.width; tScale = Math.max(.2, Math.min(Math.max(aw/W, CH/ah), aw/W, CH/H)); }
+  // si l'illustration ne remplit pas la hauteur, on agrandit un peu quitte à rogner les bords gauche et droit
+  // (au plus 48 unités de chaque côté : seuls le début et la fin du chemin y passent)
+  if (art){ const ah = W*art.height/art.width, fill = CH/ah, cw = aw/W; tScale = Math.max(.2, fill > cw ? Math.min(fill, aw/(W - 96)) : Math.min(cw, CH/H)); }
   tOX = (aw - W*tScale)/2; tOY = (CH - H*tScale)/2;
   if (snap){ scale = tScale; OX = tOX; OY = tOY; }
 }
