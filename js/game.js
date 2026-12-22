@@ -55,11 +55,12 @@ function distSeg(px, py, s){
 let PMASK = null;
 function placeMask(){
   const art = MAP && MAP.G.art; if (!art) return null;
-  if (PMASK && PMASK.art === art) return PMASK;
-  const im = IMG['mask-' + art]; if (!im) return null;
+  const mk = MAP.G.mask || 'mask-' + art;   // une carte peut avoir un masque à elle (ex. îles volantes des nuages)
+  if (PMASK && PMASK.art === mk) return PMASK;
+  const im = IMG[mk]; if (!im) return null;
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
   const x = c.getContext('2d'); x.drawImage(im, 0, 0);
-  PMASK = {art, w:im.width, h:im.height, d:x.getImageData(0, 0, im.width, im.height).data};
+  PMASK = {art:mk, w:im.width, h:im.height, d:x.getImageData(0, 0, im.width, im.height).data};
   return PMASK;
 }
 function maskAt(x, y){
@@ -333,7 +334,7 @@ const LOAD_TIPS = ['Le jardin se prépare…', 'Les lucioles s’allument…', '
 function startGame(cfg){
   const l = cfg.mode === 'campaign' ? cfg.l : 0, LM = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${cfg.g}-${l}`];
   const G = cfg.mode === 'survival' ? SURVIVAL_MAP : LM ? {...GARDENS[cfg.g], ...LM} : GARDENS[cfg.g];
-  const names = [G.art, G.art && 'mask-' + G.art, ...((G.over || []).map(([, k]) => 'pont-' + k)), ...(cfg.mode === 'survival' ? TIER_IMGS : [])];
+  const names = [G.art, G.art && (G.mask || 'mask-' + G.art), ...((G.over || []).map(([, k]) => 'pont-' + k)), ...(cfg.mode === 'survival' ? TIER_IMGS : [])];
   showLoader(LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)]);
   const t0 = performance.now();
   Promise.race([needImages(names, .1, .95), new Promise(r => setTimeout(r, 15000))]).then(() => {
