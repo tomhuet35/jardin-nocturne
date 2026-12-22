@@ -8,11 +8,12 @@ try: out = json.load(open(J))
 except Exception: out = {}
 sheet = []
 # guides grossiers (coordonnées de l'image réduite 768 x 512), quand les murets ne suffisent pas à trouver le bon couloir
-GUIDES = {16: [(0, 298), (90, 290), (150, 250), (190, 172), (240, 132), (300, 140), (335, 210), (365, 300), (410, 360), (470, 375), (530, 340), (580, 272), (630, 236), (700, 246), (768, 278)],
+ART = {16: 'map-m2-16-v3', 17: 'map-m2-17-v3'}   # cartes refaites d'après les maquettes
+GUIDES = {16: [(0, 268), (60, 262), (100, 230), (135, 175), (175, 135), (225, 120), (265, 130), (290, 165), (310, 220), (340, 290), (385, 342), (440, 358), (495, 335), (530, 295), (570, 270), (630, 272), (700, 290), (768, 300)],
           17: [(0, 262), (80, 250), (180, 195), (265, 160), (300, 180), (295, 225), (245, 290), (245, 350), (300, 388), (420, 398), (520, 375), (560, 320), (575, 245), (615, 208), (685, 235), (768, 285)],
           18: [(0, 325), (100, 318), (140, 270), (140, 180), (185, 145), (240, 155), (258, 220), (260, 300), (305, 352), (385, 368), (455, 340), (468, 260), (475, 185), (520, 148), (580, 165), (602, 250), (650, 305), (768, 325)]}
 for lv in map(int, sys.argv[1:]):
-    art = f'map-m2-{lv}-v2'; im = cv2.imread(f'{R}{art}.jpg'); H, W = im.shape[:2]
+    art = ART.get(lv, f'map-m2-{lv}-v2'); im = cv2.imread(f'{R}{art}.jpg'); H, W = im.shape[:2]
     hsv = cv2.cvtColor(cv2.GaussianBlur(im, (0, 0), 1.5), cv2.COLOR_BGR2HSV).astype(int); h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     # chemin de terre orangée (les troncs ont la même couleur : le guide garde le trajet sur le chemin)
     band = ((h >= 4) & (h <= 22) & (s > 70) & (v > 70)).astype(np.uint8); band[:180] = 0
@@ -23,7 +24,7 @@ for lv in map(int, sys.argv[1:]):
     f = 2; cost = np.where(band[::f, ::f] > 0, 1 + 80/(dt[::f, ::f] + 1)**1.6, 2000)
     gm = np.full((H, W), 255, np.uint8); gp = np.array([(x*2, y*2) for x, y in GUIDES[lv]], np.int32)
     cv2.polylines(gm, [gp], False, 0, 3); gd = cv2.distanceTransform(gm, cv2.DIST_L2, 5)
-    cost = cost*(1 + (gd[::f, ::f]/60)**2)
+    cost = cost*(1 + (gd[::f, ::f]/30)**2)
     def near(px, py):   # le point le plus au centre du chemin près du bord, autour du guide
         x0, x1 = (0, 40) if px < W/2 else (W - 40, W); lo, hi = max(220, py - 80), min(H, py + 80)
         win = dt[lo:hi, x0:x1]; j = np.unravel_index(win.argmax(), win.shape); return ((lo + j[0])//f, (x0 + j[1])//f)
@@ -79,7 +80,7 @@ for lv in map(int, sys.argv[1:]):
     ponds = []
     n, lab, st, cen = cv2.connectedComponentsWithStats(water)
     for i in range(1, n): ponds.append([round(float(Lg(*cen[i])[0]), 1), round(float(Lg(*cen[i])[1]), 1), round(float(np.sqrt(st[i, 4]/np.pi)/K), 1)])
-    out[str(lv)] = {'pts': pts, 'off': off, 'w': round(float(wid), 1), 'ponds': ponds}
+    out[str(lv)] = {'art': art, 'pts': pts, 'off': off, 'w': round(float(wid), 1), 'ponds': ponds}
     vis = im.copy(); o = cv2.resize(m, (W, H), interpolation=cv2.INTER_NEAREST)
     vis[o[..., 2] > 0] = (vis[o[..., 2] > 0]*.4 + np.array((255, 200, 0))*.6).astype(np.uint8)
     vis[o[..., 1] > 0] = (vis[o[..., 1] > 0]*.45 + np.array((40, 40, 255))*.55).astype(np.uint8)
