@@ -87,7 +87,7 @@ const IMGS = {
   lanterne: {base:['lanterne-1','lanterne-2'], a:['lanterne-soleil','lanterne-aurore-v2'], b:['lanterne-lune','lanterne-pleine-lune-v2']},
   ronce:    {base:['ronce-1','ronce-2'], a:['ronce-givree','ronce-glacier'], b:['ronce-epineuse','ronce-royale']},
   lotus:    {base:['lotus-1','lotus-2'], a:['lotus-geant','lotus-royal'], b:['lotus-tourbillon','lotus-maelstrom']},
-  tournesol:{base:['tournesol-1','tournesol-2'], a:['tournesol-soleil','tournesol-astre'], b:['tournesol-gueri','tournesol-coeur']},
+  tournesol:{base:['tournesol-1','tournesol-p1-2'], a:['tournesol-p1-soleil','tournesol-p1-astre'], b:['tournesol-p1-gueri','tournesol-p1-coeur']},
   prisme:   {base:['prisme-1','prisme-2'], a:['prisme-arcenciel','prisme-aurore'], b:['prisme-eclats','prisme-diamant']},
   etoile:   {base:['fleur-etoile-1','fleur-etoile-2'], a:['fleur-etoile-pluie','fleur-etoile-meteore'], b:['fleur-etoile-nova','fleur-etoile-supernova']},
 };
@@ -302,9 +302,9 @@ const STORY = {
     {t:'Oh ! Un Tournesol-Rosée vient de se réveiller dans le Verger.', bg:'histoire-2',
       a:[L(18, 'jump'), {i:'tournesol-1', x:62, y:66, h:36, e:'rise', l:'sway', d:.4}]},
     {t:'Il n’attaque pas les ombres, mais après chaque vague il te donne de la rosée. Plante-le tôt pour être riche !', bg:'histoire-2',
-      a:[L(16), {i:'tournesol-2', x:50, y:68, h:32, e:'pop', l:'sway', d:.3}, {i:'rosee', x:72, y:40, h:12, e:'top', l:'float', d:.7}, {i:'rosee', x:84, y:54, h:10, e:'top', l:'float', d:1}]},
+      a:[L(16), {i:'tournesol-p1-2', x:50, y:68, h:32, e:'pop', l:'sway', d:.3}, {i:'rosee', x:72, y:40, h:12, e:'top', l:'float', d:.7}, {i:'rosee', x:84, y:54, h:10, e:'top', l:'float', d:1}]},
     {t:'Plus tard, il deviendra un Astre plein de rosée… ou un Cœur d’or qui soigne la maison.', bg:'histoire-2',
-      a:[L(14), {i:'tournesol-astre', x:52, y:64, h:34, e:'pop', l:'sway', d:.3}, {i:'tournesol-coeur', x:78, y:66, h:32, e:'pop', l:'sway', d:.6}]},
+      a:[L(14), {i:'tournesol-p1-astre', x:52, y:64, h:34, e:'pop', l:'sway', d:.3}, {i:'tournesol-p1-coeur', x:78, y:66, h:32, e:'pop', l:'sway', d:.6}]},
   ],
   'p-prisme': [
     {t:'Chut… Au fond de la Serre dort un gardien : le Prisme de Cristal.', bg:'histoire-4', dark:true,
