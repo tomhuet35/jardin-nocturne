@@ -185,17 +185,20 @@ function entryArrows(V){
   MAP.arrowKey = key; MAP.arrows = out; return out;
 }
 function drawArrows(c, t){
-  // flèche discrète : juste son contour, qui respire doucement
+  // la flèche dorée de la maquette, tournée dans le sens du chemin, qui avance doucement
+  const im = IMG['fleche-entree'], h = (MAP.G.pathW || 44)*.52;
   for (const o of entryArrows(view(c))){
     const k = Math.sin(t*3);
-    c.save(); c.translate(o.x + Math.cos(o.a)*k*2, o.y + Math.sin(o.a)*k*2); c.rotate(o.a); c.scale(.9, .9);
-    c.beginPath(); c.moveTo(-12, -4); c.lineTo(1, -4); c.lineTo(1, -10); c.lineTo(14, 0); c.lineTo(1, 10); c.lineTo(1, 4); c.lineTo(-12, 4); c.closePath();
-    c.lineJoin = 'round';
-    c.globalAlpha = .35; c.lineWidth = 4; c.strokeStyle = '#1a0e30'; c.stroke();
-    c.globalAlpha = .72 + .18*k; c.lineWidth = 2; c.strokeStyle = '#ffd84a'; c.stroke();
+    c.save(); c.translate(o.x + Math.cos(o.a)*k*2, o.y + Math.sin(o.a)*k*2); c.rotate(o.a);
+    if (im){
+      const w = h*im.width/im.height;
+      c.shadowColor = 'rgba(255,170,30,.55)'; c.shadowBlur = 7; c.drawImage(im, -w/2, -h/2, w, h);
+    } else {
+      c.beginPath(); c.moveTo(-9, -11); c.lineTo(11, 0); c.lineTo(-9, 11); c.closePath();
+      c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = '#f39a00'; c.fillStyle = '#ffd23a'; c.fill(); c.stroke();
+    }
     c.restore();
   }
-  c.globalAlpha = 1;
 }
 
 /* ================= Images générées ================= */
@@ -236,7 +239,7 @@ function needImages(names, from = 0, to = 1){
   return Promise.all(names.map(n => loadOne(n).then(() => { done++; setLoader(from + (to - from)*done/names.length); })));
 }
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'maison-v2', 'lumi', 'logo', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'maison-v2', 'fleche-entree', 'lumi', 'logo', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
