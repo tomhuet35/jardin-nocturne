@@ -7,8 +7,9 @@ R = '/home/claude/repo/assets/img/'; J = '/home/claude/work/jardin-v2.json'
 try: out = json.load(open(J))
 except Exception: out = {}
 sheet = []
+ART = {22: 'map-m2-22-v3', 23: 'map-m2-23-v3'}   # cartes refaites d'après les maquettes
 for lv in map(int, sys.argv[1:]):
-    art = f'map-m2-{lv}-v2'; im = cv2.imread(f'{R}{art}.jpg'); H, W = im.shape[:2]
+    art = ART.get(lv, f'map-m2-{lv}-v2'); im = cv2.imread(f'{R}{art}.jpg'); H, W = im.shape[:2]
     hsv = cv2.cvtColor(cv2.GaussianBlur(im, (0, 0), 1.5), cv2.COLOR_BGR2HSV).astype(int); h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     b = (((h <= 14) | (h >= 165)) & (s > 60) & (v > 80)).astype(np.uint8); b[:150] = 0
     b = cv2.morphologyEx(b, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
@@ -64,7 +65,7 @@ for lv in map(int, sys.argv[1:]):
     ponds = []
     n, lab, st, cen = cv2.connectedComponentsWithStats(water)
     for i in range(1, n): ponds.append([round(float(Lg(*cen[i])[0]), 1), round(float(Lg(*cen[i])[1]), 1), round(float(np.sqrt(st[i, 4]/np.pi)/K), 1)])
-    out[str(lv)] = {'pts': pts, 'off': off, 'w': round(float(wid), 1), 'ponds': ponds}
+    out[str(lv)] = {'art': art, 'pts': pts, 'off': off, 'w': round(float(wid), 1), 'ponds': ponds}
     vis = im.copy(); o = cv2.resize(m, (W, H), interpolation=cv2.INTER_NEAREST)
     vis[o[..., 2] > 0] = (vis[o[..., 2] > 0]*.4 + np.array((255, 200, 0))*.6).astype(np.uint8)
     vis[o[..., 1] > 0] = (vis[o[..., 1] > 0]*.45 + np.array((40, 40, 255))*.55).astype(np.uint8)
