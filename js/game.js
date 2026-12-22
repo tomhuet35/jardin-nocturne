@@ -1449,36 +1449,14 @@ const MAP_W = 5403, MAP_H = 852, PM = (x, y) => [x/MAP_W*100, y/MAP_H*100];
 const MOON_I = 14, CASTLE_I = 29;
 const WORLD = [[244,403],[244,509],[351,523],[458,511],[482,415],[583,341],[891,347],[965,447],[1075,497],[1287,468],[1426,397],[1560,354],[1738,373],[1894,292],[1955,200],[2323,455],[2449,535],[2612,518],[2743,419],[2964,518],[3234,473],[3592,372],[3788,459],[4035,510],[4342,422],[4508,328],[4622,185],[4844,304],[5016,336],[5169,295]].map(([x, y]) => PM(x, y));
 let worldPick = null, worldAnim = 0;
-// l'image de chargement remplit l'écran : on peut rogner un peu le haut et le bas (marges vides de l'image), jamais le titre ni la barre
-function fitCampLoad(){
-  const box = document.querySelector('#campload .clbox'); if (!box) return;
-  // l'image couvre tout l'écran ; on rogne les côtés ou le haut et le bas, jamais le titre, les personnages ni la barre
-  const W = innerWidth, H = innerHeight, a = 1896/830;
-  let w = Math.max(W, H*a); if (w*.66 > W) w = W/.66;   // au moins le milieu de l'image (titre, personnages, barre) reste visible
-  const h = w/a;
-  Object.assign(box.style, {width:w + 'px', height:h + 'px', left:(W - w)/2 + 'px', top:(h > H ? -(h - H)*.45 : (H - h)/2) + 'px', translate:'none'});
-  box.classList.toggle('bords', false); box.classList.toggle('bordsv', h < H - 2);
-}
-addEventListener('resize', () => { const el = $('campload'); if (el && !el.hidden) fitCampLoad(); });
-// écran de chargement de la campagne : la grande carte et les bulles se chargent pendant que la barre se remplit
+// ouverture de la campagne : l'écran de chargement habituel (logo et barre) pendant que la grande carte se charge
 function openCampaign(){
-  const el = $('campload'), fill = $('clfill');
-  if (!el){ showCampaign(); return; }
-  const t0 = performance.now(), MIN = 1500;
-  el.classList.remove('hide'); el.hidden = false; fitCampLoad(); fill.style.transition = 'none'; fill.style.width = '0%';
-  const one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
-  let ready = false;
-  Promise.race([Promise.all([one('assets/img/campagne-v4.jpg'), needImages(['bulle-verte-pierre', 'cadenas-or', 'lumi'], 0, 0)]), new Promise(r => setTimeout(r, 12000))]).then(() => { ready = true; });
-  (function step(){
-    const t = performance.now() - t0, k = Math.min(.92, t/MIN*.92);   // la barre avance toute seule, puis attend la fin du chargement
-    fill.style.transition = 'width .15s linear';
-    if (ready && t >= MIN){
-      fill.style.transition = 'width .3s ease-out'; fill.style.width = '100%';
-      setTimeout(() => { showCampaign(); requestAnimationFrame(() => { el.classList.add('hide'); setTimeout(() => { if (el.classList.contains('hide')) el.hidden = true; }, 450); }); }, 380);
-      return;
-    }
-    fill.style.width = (k*100).toFixed(1) + '%'; requestAnimationFrame(step);
-  })();
+  showLoader(LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)]);
+  const t0 = performance.now(), one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
+  Promise.race([Promise.all([one('assets/img/campagne-v4.jpg'), needImages(['bulle-verte-pierre', 'bulle-verrou', 'cadenas-or', 'lumi'], .1, .95)]), new Promise(r => setTimeout(r, 12000))]).then(() => {
+    setLoader(1);
+    setTimeout(() => { showCampaign(); requestAnimationFrame(() => requestAnimationFrame(hideLoader)); }, Math.max(150, 700 - (performance.now() - t0)));
+  });
 }
 function showCampaign(){
   curScreen = showCampaign;
