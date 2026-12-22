@@ -8,9 +8,9 @@ try: out = json.load(open(J))
 except Exception: out = {}
 sheet = []
 # guides grossiers (coordonnées de l'image réduite 768 x 512), quand les murets ne suffisent pas à trouver le bon couloir
-ART = {16: 'map-m2-16-v3', 17: 'map-m2-17-v3'}   # cartes refaites d'après les maquettes
+ART = {16: 'map-m2-16-v3', 17: 'map-m2-17-v3', 18: 'map-m2-18-v3'}   # cartes refaites d'après les maquettes
 GUIDES = {16: [(0, 268), (60, 262), (100, 230), (135, 175), (175, 135), (225, 120), (265, 130), (290, 165), (310, 220), (340, 290), (385, 342), (440, 358), (495, 335), (530, 295), (570, 270), (630, 272), (700, 290), (768, 300)],
-          17: [(0, 262), (80, 250), (180, 195), (265, 160), (300, 180), (295, 225), (245, 290), (245, 350), (300, 388), (420, 398), (520, 375), (560, 320), (575, 245), (615, 208), (685, 235), (768, 285)],
+          17: [(0, 232), (70, 218), (140, 190), (205, 162), (260, 152), (300, 168), (310, 205), (285, 245), (250, 280), (240, 325), (262, 368), (320, 395), (400, 408), (480, 400), (545, 378), (590, 345), (605, 295), (605, 245), (620, 205), (665, 188), (715, 205), (768, 238)],
           18: [(0, 325), (100, 318), (140, 270), (140, 180), (185, 145), (240, 155), (258, 220), (260, 300), (305, 352), (385, 368), (455, 340), (468, 260), (475, 185), (520, 148), (580, 165), (602, 250), (650, 305), (768, 325)]}
 for lv in map(int, sys.argv[1:]):
     art = ART.get(lv, f'map-m2-{lv}-v2'); im = cv2.imread(f'{R}{art}.jpg'); H, W = im.shape[:2]
@@ -68,10 +68,11 @@ for lv in map(int, sys.argv[1:]):
         if st[i, 4] > 9000:
             cs, _ = cv2.findContours((lab == i).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE); cv2.drawContours(obst, [cv2.convexHull(np.vstack(cs))], -1, 1, -1)
     obst[:150] = 1; obst[pmw > 0] = 0
-    lan = ((h >= 10) & (h <= 30) & (s > 120) & (v > 220)).astype(np.uint8); lan[:150] = 0
+    lan = ((h >= 10) & (h <= 30) & (s > 120) & (v > 220)).astype(np.uint8); lan[:150] = 0; lan[cv2.dilate(pmw, np.ones((31, 31), np.uint8)) > 0] = 0   # le chemin orangé n'est pas une lanterne
     n, lab, st, cen = cv2.connectedComponentsWithStats(cv2.morphologyEx(lan, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)))
     for i in range(1, n):   # lanternes (pas les lucioles, trop petites)
         if st[i, 4] > 350: cv2.ellipse(obst, (int(cen[i][0]) - 20, int(cen[i][1]) + 20), (70, 120), 0, 0, 360, 1, -1)
+    obst[pmw > 0] = 0
     gw, gh = 180, 120
     wq = cv2.resize(water.astype(np.float32), (gw, gh), interpolation=cv2.INTER_AREA) > .5
     ob = cv2.resize(obst.astype(np.float32), (gw, gh), interpolation=cv2.INTER_AREA) > .35
