@@ -109,9 +109,21 @@ const SHADOWS = {
   voilee:  {name:'Voilée',  hp:7,   speed:44, reward:9,   r:13, eye:'#fff3a8', body:'#4b4b7a'},
   colosse: {name:'Colosse', hp:26,  speed:20, reward:30,  r:19, eye:'#ffb4b4', body:'#3a2a6a', lives:5},
   eclipse: {name:'Grande Éclipse', hp:420, speed:13, reward:250, r:30, eye:'#ffd23f', body:'#140b2e', lives:25, boss:true},
+  // ——— Monde 2 : La Nuit Sans Fin ———
+  fouisseuse: {name:'Fouisseuse', hp:6,  speed:46, reward:7, r:12, eye:'#ffd08a', body:'#6b4a2e', dig:true, art:false},
+  givree:     {name:'Givrée',     hp:8,  speed:38, reward:9, r:13, eye:'#bff3ff', body:'#5b8fd0', freeze:true, art:false},
+  mere:       {name:'Ombre Mère', hp:14, speed:32, reward:6, r:16, eye:'#ffc2e8', body:'#7a3b9a', split:['brume', 3], art:false},
+  volante:    {name:'Volante',    hp:5,  speed:52, reward:8, r:11, eye:'#fff3a8', body:'#4b6bd0', fly:true, art:false},
+  roi:        {name:'Roi Cauchemar', hp:900, speed:11, reward:500, r:34, eye:'#ff5f8f', body:'#1a0b30', lives:30, boss:true, split:['mere', 4], art:false},
 };
-for (const k in SHADOWS) SHADOWS[k].img = 'ombre-' + k;
+// art:false : dessin pas encore fait (le jeu dessine alors une ombre simple)
+for (const k in SHADOWS) SHADOWS[k].img = SHADOWS[k].art === false ? null : 'ombre-' + k;
 const NEW_SHADOW = {
+  fouisseuse:'Une Fouisseuse ! Elle passe sous terre par moments : personne ne peut la toucher pendant ce temps.',
+  givree:'Une Givrée ! Elle gèle la plante la plus proche, qui s’arrête de tirer quelques secondes.',
+  mere:'Une Ombre Mère ! Quand on la dissipe, elle se divise en trois petites ombres.',
+  volante:'Une Volante ! Elle ne suit pas le chemin : elle vole tout droit vers la maison.',
+  roi:'Le Roi Cauchemar ! Chaque fois qu’il faiblit, il lâche des Ombres Mères.',
   furtive:'Une Furtive ! Elle court très vite : une Ronce la ralentit.',
   nuee:'Une Nuée ! Plein de petites ombres : la Fleur-Lanterne en touche plusieurs d’un coup.',
   voilee:'Une Voilée ! Invisible dans le noir : éclaire le chemin avec une Fleur-Lanterne.',

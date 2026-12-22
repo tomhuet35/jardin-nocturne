@@ -89,6 +89,11 @@ function buildMap(g, l = 0, G0 = null){
   if (G.routes){ MAP.seg = MAP.routes.flatMap(r => r.seg); MAP.routes[0].seg = seg; }
   // chemin plus court qu'avant : les ombres avancent moins vite, pour garder le même temps de traversée
   MAP.pace = G.pace || (G.art ? Math.max(.7, Math.min(1, Math.min(...MAP.routes.map(r => r.len))/1000)) : 1);
+  // trajet des ombres Volantes : tout droit dans le ciel (ne compte pas comme chemin pour planter)
+  MAP.nRoutes = MAP.routes.length;
+  { const ap = G.air || [G.pts[0], G.pts[G.pts.length - 1]], sg = []; let l = 0;
+    for (let i = 0; i < ap.length - 1; i++){ const [x1,y1] = ap[i], [x2,y2] = ap[i+1], d = Math.hypot(x2-x1, y2-y1); sg.push({x1,y1,x2,y2,l:d,start:l,h:y1 === y2}); l += d; }
+    MAP.airI = MAP.routes.length; MAP.routes.push({seg:sg, len:l, air:true}); }
   // ponts posés en travers du chemin : les ombres passent dessous, on peut planter dessus
   MAP.over = (G.over || []).map(([t, kind]) => {
     const r = MAP.routes[0].len, [x, y] = posAt(t*r), [x2, y2] = posAt(t*r + 8), [x0, y0] = posAt(t*r - 8);
@@ -203,7 +208,7 @@ function needImages(names, from = 0, to = 1){
   return Promise.all(names.map(n => loadOne(n).then(() => { done++; setLoader(from + (to - from)*done/names.length); })));
 }
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img), 'maison', 'lumi', 'logo', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'maison', 'lumi', 'logo', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
@@ -318,7 +323,7 @@ function startWave(){
   S.queue.sort((a, b) => a.t - b.t);
 }
 
-function spawn(type, force, tier = 1){
+function spawn(type, force, tier = 1, at = null){
   const d = SHADOWS[type], n = force || waveN(), surv = S.cfg.mode === 'survival';
   if (d.boss) tier = 1;
   const T = TIERS[tier - 1];
@@ -328,16 +333,25 @@ function spawn(type, force, tier = 1){
   }
   const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*(surv ? .1 : .06) : surv ? hpMultS(n)*T.hp : hpMult(n))*S.hp*10)/10);
   const p0 = MAP.G.pts[0];
-  const route = (S.routeN = (S.routeN || 0) + 1) % MAP.routes.length;
-  const d0 = MAP.G.inside ? 0 : -extLen(), [sx, sy, si] = posAt(d0, route);
-  S.enemies.push({type, tier, hp, max:hp, d:d0, x:sx, y:sy, si, route, speed:d.speed*(1 + Math.min(.5, (n-1)*.01))*T.sp,
+  const route = at ? at.route : d.fly ? MAP.airI : (S.routeN = (S.routeN || 0) + 1) % MAP.nRoutes;
+  const d0 = at ? at.d : MAP.G.inside ? 0 : -extLen(), [sx, sy, si] = posAt(d0, route);
+  S.enemies.push({type, tier, n, hp, max:hp, d:d0, x:sx, y:sy, si, route, speed:d.speed*(1 + Math.min(.5, (n-1)*.01))*T.sp, phase:0, digT:Math.random()*2, frzT:2 + Math.random()*2,
     reward:Math.round(d.reward*(1 + (n-1)*.03)*T.rw), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
     seed:Math.random()*6.28, dead:false, dimCd:5});
 }
 function damage(e, v){
   if (e.dead) return;
   e.hp -= v; e.hit = .1;
-  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; stat('kills'); if (SHADOWS[e.type].boss){ stat('bosses'); persist(); } burst(e.x, e.y, e.r > 20 ? 30 : 10, ['#fff3a8','#ffd6f0','#c9f7ff']); }
+  const D = SHADOWS[e.type];
+  // le Roi Cauchemar lâche des Ombres Mères à 2/3 et à 1/3 de sa vie
+  if (D.boss && D.split && !(e.hp <= 0)) while (e.phase < 2 && e.hp < e.max*(1 - (e.phase + 1)/3)){ e.phase++; splitOf(e); }
+  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; stat('kills'); if (D.boss){ stat('bosses'); persist(); } burst(e.x, e.y, e.r > 20 ? 30 : 10, ['#fff3a8','#ffd6f0','#c9f7ff']); if (D.split) splitOf(e); }
+}
+// une ombre qui se divise : ses petites ombres repartent du même endroit du chemin
+function splitOf(e){
+  const [type, k] = SHADOWS[e.type].split, route = e.route === MAP.airI ? 0 : e.route;
+  for (let i = 0; i < k; i++) spawn(type, e.n, e.tier || 1, {d:Math.max(0, e.d - 6 - i*9), route});
+  burst(e.x, e.y, 12, ['#ffc2e8', '#c9a8ff', '#ffffff']);
 }
 function burst(x, y, n, cols){
   if (S.parts.length > 400) return;
@@ -351,7 +365,7 @@ const stunFor = (e, t) => { e.stun = Math.max(e.stun, SHADOWS[e.type].boss ? t*.
 const overLocal = (b, x, y) => { const dx = x - b.x, dy = y - b.y, c = Math.cos(b.a), s = Math.sin(b.a); return [dx*c + dy*s, -dx*s + dy*c]; };
 const underOver = e => (MAP.over || []).some(b => { const [al, ac] = overLocal(b, e.x, e.y); return Math.abs(al) < b.w/2 + 3 && Math.abs(ac) < b.len/2; });
 const onDeck = (x, y) => (MAP.over || []).some(b => { const [al, ac] = overLocal(b, x, y); return Math.abs(al) < b.w/2 && Math.abs(ac) < b.len/2*.8; });
-const inTunnel = e => underBridge(e) || inTunnel0(e) || underOver(e);
+const inTunnel = e => e.under || (e.route !== MAP.airI && (underBridge(e) || inTunnel0(e) || underOver(e)));
 const targetable = e => !inTunnel(e) && (e.type !== 'voilee' || isLit(e));
 
 function update(dt){
@@ -363,8 +377,19 @@ function update(dt){
     while (S.queue.length && S.queue[0].t <= S.waveT){ const q = S.queue.shift(); spawn(q.type, q.n, q.k || 1); }
 
     for (const e of S.enemies){
+      const D = SHADOWS[e.type];
       let slow = 0;
-      for (const p of S.plants) if (p.type === 'ronce' && dist(p, e) < R(p) + e.r*.5) slow = Math.max(slow, lv(p).slow);
+      if (!D.fly) for (const p of S.plants) if (p.type === 'ronce' && !(p.frozen > 0) && dist(p, e) < R(p) + e.r*.5) slow = Math.max(slow, lv(p).slow);
+      if (D.dig){ e.digT += dt; e.under = e.digT % 3.2 > 2.1; }
+      if (D.freeze && !e.dead && e.d > 20){
+        e.frzT -= dt;
+        if (e.frzT <= 0){
+          let best = null, bd = 80;
+          for (const p of S.plants){ const k = dist(p, e); if (k < bd && !(p.frozen > 0)){ bd = k; best = p; } }
+          if (best){ best.frozen = 2.2; burst(best.x, best.y - 12, 10, ['#e6f7ff', '#9fd8ff', '#ffffff']); }
+          e.frzT = best ? 4 : .5;
+        }
+      }
       if (e.slowT > 0){ e.slowT -= dt; slow = Math.max(slow, e.slowAmt); }
       if (SHADOWS[e.type].boss) slow *= .5;
       let f = 1 - slow;
@@ -379,6 +404,7 @@ function update(dt){
     const inRange = (p, r, lit) => S.enemies.filter(e => !e.dead && (!lit || targetable(e)) && dist(p, e) <= r + e.r);
     for (const p of S.plants){
       const L = lv(p), r = R(p);
+      if (p.frozen > 0){ p.frozen -= dt; continue; }   // gelée par une Givrée : elle ne tire plus
       p.cd = Math.max(0, (p.cd || 0) - dt);
       if (p.flash > 0) p.flash -= dt;
       if (p.type === 'ronce' && L.freeze){
@@ -603,6 +629,13 @@ function drawPlant(c, type, x, y, L, level, t, alpha = 1, flash = 0){
 }
 function drawShadow(c, e, t){
   const d = SHADOWS[e.type], ratio = Math.max(0, e.hp/e.max);
+  if (e.under){
+    c.save(); c.translate(e.x, e.y);
+    c.fillStyle = '#6b4a2e'; c.beginPath(); c.ellipse(0, 4, e.r*1.1, e.r*.55, 0, Math.PI, 0); c.fill();
+    c.fillStyle = '#8a6440'; for (const [dx, dy] of [[-6, 2], [5, 0], [0, -2]]){ c.beginPath(); c.arc(dx, dy, 2.5, 0, 7); c.fill(); }
+    c.restore(); return;
+  }
+  if (d.fly){ c.fillStyle = 'rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(e.x, e.y + 16, e.r*.9, e.r*.35, 0, 0, 7); c.fill(); }
   let a = (d.boss ? 1 : .55 + .45*ratio) * (MAP.G.inside ? Math.min(1, Math.max(0, e.d/40)) : 1);
   if (e.type === 'furtive') a *= .8;
   if (e.type === 'voilee' && !isLit(e)) a = .12;
@@ -842,7 +875,16 @@ function draw(){
   }
   for (const e of S.enemies) if (onBridge(e)) drawShadow(ctx, e, t);
   drawTunnels(ctx);
-  for (const p of S.plants) drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, p === S.moving ? .3 : 1, p.flash > 0 ? p.flash : 0);
+  for (const p of S.plants){
+    drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, p === S.moving ? .3 : 1, p.flash > 0 ? p.flash : 0);
+    if (p.frozen > 0){   // plante gelée : un bloc de glace par-dessus
+      ctx.save(); ctx.globalAlpha = Math.min(1, p.frozen*2)*.75;
+      ctx.fillStyle = 'rgba(190,235,255,.55)'; ctx.strokeStyle = '#e6f7ff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(p.x - 18, p.y - 40, 36, 44, 8); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.beginPath(); ctx.moveTo(p.x - 10, p.y - 32); ctx.lineTo(p.x - 4, p.y - 20); ctx.stroke();
+      ctx.restore();
+    }
+  }
 
   ctx.globalCompositeOperation = 'lighter';
   for (const b of S.beams){
