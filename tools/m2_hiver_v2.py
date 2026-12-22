@@ -7,35 +7,36 @@ R = '/home/claude/repo/assets/img/'; J = '/home/claude/work/hiver-v2.json'
 try: out = json.load(open(J))
 except Exception: out = {}
 sheet = []
+# guides grossiers (coordonnées de l'image réduite 768 x 512), quand les murets ne suffisent pas à trouver le bon couloir
+GUIDES = {20: [(0, 278), (100, 228), (200, 140), (280, 118), (330, 145), (340, 210), (335, 290), (375, 352), (450, 375), (550, 352), (620, 285), (700, 258), (768, 270)],
+          21: [(0, 258), (90, 245), (160, 280), (230, 345), (300, 370), (370, 340), (415, 270), (395, 180), (405, 115), (470, 100), (530, 140), (545, 230), (595, 305), (680, 345), (768, 348)]}
 for lv in map(int, sys.argv[1:]):
     art = f'map-m2-{lv}-v2'; im = cv2.imread(f'{R}{art}.jpg'); H, W = im.shape[:2]
     hsv = cv2.cvtColor(cv2.GaussianBlur(im, (0, 0), 1.5), cv2.COLOR_BGR2HSV).astype(int); h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-    rim = ((h >= 100) & (h <= 128) & (s > 165) & (v < 200) & (v > 60)).astype(np.uint8); rim[:200] = 0
-    rim = cv2.morphologyEx(rim, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-    n, lab, st, _ = cv2.connectedComponentsWithStats(rim)
-    rim = np.isin(lab, [i for i in range(1, n) if st[i, 4] > 2500]).astype(np.uint8)
-    white = ((s < 125) & (v > 205)).astype(np.float32); white2 = ((s < 155) & (v > 195)).astype(np.float32)
-    d = cv2.distanceTransform(1 - rim, cv2.DIST_L2, 5)
-    def gaps(x):
-        ys = np.nonzero(rim[200:, x])[0] + 200
-        gr = np.split(ys, np.where(np.diff(ys) > 6)[0] + 1) if len(ys) else []
-        return [(int(g0[-1]), int(g1[0])) for g0, g1 in zip(gr, gr[1:]) if 50 < g1[0] - g0[-1] < 160 and white2[g0[-1]:g1[0], x].mean() > .5]
-    G0 = gaps(8) + gaps(W - 9); hw = int(np.median([(q - p)/2 for p, q in G0])) if G0 else 45
-    f = 2; dd = d[::f, ::f]; ww = white[::f, ::f]
-    cost = np.where((dd > 6) & (dd < 2*hw), 1 + 60*((dd - hw)/hw)**2, 3000)*(1 + 12*(1 - ww))
-    def edge_node(right):
-        x = W - 9 if right else 8; g = gaps(x)
-        y = (g[0][0] + g[0][1])//2 if g else H//2
-        return (y//f, x//f)
-    a, bb = edge_node(False), edge_node(True)
-    band = ((d > 4) & (d < 2*hw) & (white > 0)).astype(np.uint8); dt = np.minimum(d, 2*hw - d).clip(0)
+    # chemin = neige tassée claire et peu saturée ; la neige autour est plus bleue (seuil d'Otsu propre à chaque carte)
+    hs = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); sb = cv2.GaussianBlur(hs[..., 1], (0, 0), 6); vb = cv2.GaussianBlur(hs[..., 2], (0, 0), 6)
+    m = vb > 200; m[:220] = False
+    t, _ = cv2.threshold(sb[m].reshape(-1, 1), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    band = ((sb < t) & m).astype(np.uint8)
+    band = cv2.morphologyEx(band, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+    white = band.astype(np.float32)
+    dt = cv2.distanceTransform(band, cv2.DIST_L2, 5)
+    f = 2; cost = np.where(band[::f, ::f] > 0, 1 + 80/(dt[::f, ::f] + 1)**1.6, 2000)
+    gm = np.full((H, W), 255, np.uint8); gp = np.array([(x*2, y*2) for x, y in GUIDES[lv]], np.int32)
+    cv2.polylines(gm, [gp], False, 0, 3); gd = cv2.distanceTransform(gm, cv2.DIST_L2, 5)
+    cost = cost*(1 + (gd[::f, ::f]/60)**2)
+    def near(px, py):   # le point le plus au centre du chemin près du bord, autour du guide
+        x0, x1 = (0, 40) if px < W/2 else (W - 40, W); lo, hi = max(220, py - 80), min(H, py + 80)
+        win = dt[lo:hi, x0:x1]; j = np.unravel_index(win.argmax(), win.shape); return ((lo + j[0])//f, (x0 + j[1])//f)
+    a, bb = near(*gp[0]), near(*gp[-1])
+    hw = 40
     path, _ = route_through_array(cost, a, bb, fully_connected=True, geometric=True)
     A = np.array([[x*f + f/2, y*f + f/2] for y, x in path], np.float32)
     for _ in range(24): A[1:-1] = (A[:-2] + 2*A[1:-1] + A[2:])/4
     A = cv2.approxPolyDP(A.reshape(-1, 1, 2), 1.4, False).reshape(-1, 2)
     pts = [[round(float(Lg(X, Y)[0]), 1), round(float(Lg(X, Y)[1]), 1)] for X, Y in A]
     pts.insert(0, [-30, pts[0][1]]); pts.append([752, pts[-1][1]])
-    wid = 2*hw/K
+    wid = 2*np.percentile([dt[int(Y), int(X)] for X, Y in A if 0 <= X < W and 0 <= Y < H], 60)/K
     pmw = np.zeros((H, W), np.uint8); cv2.polylines(pmw, [np.array([Im(*p) for p in pts], np.int32)], False, 1, int((wid + 28)*K))
     # mares : eau bleue (avec nénuphars et lotus dedans), le muret de pierres autour = obstacle
     wat = ((h >= 95) & (h <= 110) & (s > 150) & (v > 120)).astype(np.uint8); wat[:150] = 0; wat[pmw > 0] = 0
