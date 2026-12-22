@@ -8,7 +8,9 @@ try: out = json.load(open(J))
 except Exception: out = {}
 sheet = []
 # guides grossiers (coordonnées de l'image réduite 768 x 512), quand les murets ne suffisent pas à trouver le bon couloir
-GUIDES = {15: [(0, 290), (100, 258), (200, 236), (260, 196), (320, 160), (400, 150), (470, 165), (482, 210), (450, 252), (440, 292), (475, 320), (540, 312), (590, 287), (632, 266)]}
+GUIDES = {13: [(0, 246), (100, 252), (200, 290), (270, 262), (310, 192), (370, 160), (430, 175), (470, 232), (530, 285), (620, 266), (700, 248), (768, 247)],
+          14: [(0, 248), (120, 248), (220, 244), (300, 192), (400, 150), (495, 160), (530, 212), (500, 270), (492, 318), (540, 345), (640, 322), (768, 298)],
+          15: [(0, 290), (100, 258), (200, 236), (260, 196), (320, 160), (400, 150), (470, 165), (482, 210), (450, 252), (440, 292), (475, 320), (540, 312), (590, 287), (632, 266)]}
 for lv in map(int, sys.argv[1:]):
     art = f'map-m2-{lv}-v2'; im = cv2.imread(f'{R}{art}.jpg'); H, W = im.shape[:2]
     hsv = cv2.cvtColor(cv2.GaussianBlur(im, (0, 0), 1.5), cv2.COLOR_BGR2HSV).astype(int); h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
@@ -47,7 +49,7 @@ for lv in map(int, sys.argv[1:]):
     wat = cv2.morphologyEx(wat, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(wat); water = np.zeros_like(wat); rimm = np.zeros_like(wat); npond = 0
     for i in range(1, n):
-        if st[i, 4] < 5000 or st[i, 3] < 60 or st[i, 2] > 4*st[i, 3]: continue   # pas les bandes de ciel
+        if st[i, 4] < 7500 or st[i, 3] < 60 or st[i, 2] > 4*st[i, 3]: continue   # pas les bandes de ciel
         hull = cv2.convexHull(cv2.findNonZero((lab == i).astype(np.uint8)))
         one = np.zeros_like(wat); cv2.drawContours(one, [hull], -1, 1, -1)
         water |= cv2.erode(one, np.ones((15, 15), np.uint8)); rimm |= cv2.dilate(one, np.ones((41, 41), np.uint8)); npond += 1
