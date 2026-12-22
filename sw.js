@@ -5,7 +5,7 @@
 const VERSION = 'jn-v21';
 const CORE = [
   './', 'index.html', 'js/data.js', 'js/game.js', 'manifest.webmanifest',
-  'assets/accueil-hd.jpg', 'assets/img/logo.png', 'assets/icon-192.png', 'assets/icon-512.png',
+  'assets/accueil-hd.jpg', 'assets/img/logo.png', 'assets/icon-v2-192.png', 'assets/icon-v2-512.png', 'assets/apple-touch-icon-v2.png',
 ];
 
 self.addEventListener('install', e => {
