@@ -170,6 +170,36 @@ function posAt(d, r = 0){
   const s = sg[sg.length-1]; return [s.x2, s.y2, sg.length - 1];
 }
 const dist = (a, b) => Math.hypot(a.x-b.x, a.y-b.y);
+// lecture des couleurs de l'illustration du niveau (posée comme dans drawGround), pour trouver le milieu du chemin peint
+function artSampler(){
+  if (MAP.artS !== undefined) return MAP.artS;
+  MAP.artS = null;
+  const art = MAP.G.art && IMG[MAP.G.art]; if (!art || !MAP.G.artPath) return null;
+  const k = 2, cw = Math.ceil(W*k), ch = Math.ceil(H*k), cv2 = document.createElement('canvas'); cv2.width = cw; cv2.height = ch;
+  const x = cv2.getContext('2d', {willReadFrequently:true}), sc = Math.max(W/art.width, H/art.height), aw = art.width*sc, ah = art.height*sc;
+  x.drawImage(art, (W - aw)/2*k, (H - ah)/2*k, aw*k, ah*k);
+  let d; try { d = x.getImageData(0, 0, cw, ch).data; } catch (e) { return null; }
+  MAP.artS = (px, py) => {   // couleur moyenne sur un petit carré (lisse les pavés)
+    const X = Math.round(px*k), Y = Math.round(py*k); let r = 0, gg = 0, b = 0, n = 0;
+    for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++){
+      const u = X + i, v = Y + j; if (u < 0 || v < 0 || u >= cw || v >= ch) continue;
+      const o = (v*cw + u)*4; r += d[o]; gg += d[o + 1]; b += d[o + 2]; n++;
+    }
+    return n ? [r/n, gg/n, b/n] : null;
+  };
+  return MAP.artS;
+}
+// recentre un point au milieu du chemin peint, en travers de la direction a
+function centerOnPath(x, y, a){
+  const S_ = artSampler(); if (!S_) return [x, y];
+  const nx = -Math.sin(a), ny = Math.cos(a), R = (MAP.G.pathW || 44)*1.3;
+  const ref = S_(x, y); if (!ref) return [x, y];
+  const far = c => !c || Math.hypot(c[0] - ref[0], c[1] - ref[1], c[2] - ref[2]) > 62;
+  const edge = s => { let bad = 0; for (let t = 1; t <= R; t++){ if (far(S_(x + nx*t*s, y + ny*t*s))){ if (++bad >= 3) return t - 3; } else bad = 0; } return R; };
+  const e1 = edge(1), e2 = edge(-1), w = e1 + e2;
+  if (w < (MAP.G.pathW || 44)*.45 || w > (MAP.G.pathW || 44)*2.2) return [x, y];   // mesure pas fiable : on ne bouge pas
+  const off = (e1 - e2)/2; return [x + nx*off, y + ny*off];
+}
 // petites flèches jaunes : par où arrivent les ombres (au premier endroit visible de chaque chemin)
 function entryArrows(V){
   const key = `${V.x|0}|${V.y|0}|${V.w|0}|${V.h|0}`;
@@ -180,7 +210,8 @@ function entryArrows(V){
     while (d < L*.5 && !inside(...posAt(d, r))) d += 4;
     d += 6;
     const [x, y] = posAt(d, r), [x2, y2] = posAt(d + 14, r), [x0, y0] = posAt(Math.max(0, d - 14), r);
-    if (!out.some(o => Math.hypot(o.x - x, o.y - y) < 44)) out.push({x, y, a:Math.atan2(y2 - y0, x2 - x0)});
+    const ang = Math.atan2(y2 - y0, x2 - x0), [cx, cy] = centerOnPath(x, y, ang);
+    if (!out.some(o => Math.hypot(o.x - cx, o.y - cy) < 44)) out.push({x:cx, y:cy, a:ang});
   }
   MAP.arrowKey = key; MAP.arrows = out; return out;
 }
@@ -188,8 +219,9 @@ function drawArrows(c, t){
   // la flèche dorée de la maquette, tournée dans le sens du chemin, qui avance doucement
   const im = IMG['fleche-entree'], h = (MAP.G.pathW || 44)*.52;
   for (const o of entryArrows(view(c))){
-    const k = Math.sin(t*3);
-    c.save(); c.translate(o.x + Math.cos(o.a)*k*2, o.y + Math.sin(o.a)*k*2); c.rotate(o.a);
+    // le triangle est presque équilatéral : penché, il semble pointer ailleurs ; on le tourne donc par quarts de tour
+    const k = Math.sin(t*3), q = Math.round(o.a/(Math.PI/2))*(Math.PI/2);
+    c.save(); c.translate(o.x + Math.cos(q)*k*2, o.y + Math.sin(q)*k*2); c.rotate(q);
     if (im){
       const w = h*im.width/im.height;
       c.shadowColor = 'rgba(255,170,30,.55)'; c.shadowBlur = 7; c.drawImage(im, -w/2, -h/2, w, h);
@@ -1756,5 +1788,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
+window.JN = {centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
 }
