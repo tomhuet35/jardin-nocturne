@@ -1449,6 +1449,34 @@ const MAP_W = 5757, MAP_H = 852, PM = (x, y) => [x/MAP_W*100, y/MAP_H*100];
 const MOON_I = 14, CASTLE_I = 29;
 const WORLD = [[244,361],[302,486],[436,516],[570,485],[651,373],[775,314],[1098,316],[1174,432],[1283,497],[1598,467],[1758,390],[1893,350],[2080,368],[2227,288],[2285,188],[2653,449],[2778,529],[2954,513],[3075,422],[3309,514],[3591,491],[3935,403],[4129,460],[4419,504],[4737,436],[4923,337],[5007,205],[5220,304],[5389,326],[5523,288]].map(([x, y]) => PM(x, y));
 let worldPick = null, worldAnim = 0;
+// l'image de chargement remplit l'écran : on peut rogner un peu le haut et le bas (marges vides de l'image), jamais le titre ni la barre
+function fitCampLoad(){
+  const box = document.querySelector('#campload .clbox'); if (!box) return;
+  const W = innerWidth, H = innerHeight, a = 1672/941, w = Math.min(W, H*a/.94), h = w/a;
+  Object.assign(box.style, {width:w + 'px', height:h + 'px', left:(W - w)/2 + 'px', top:(h > H ? -(h - H)*.37 : (H - h)/2) + 'px', translate:'none'});
+  box.classList.toggle('bords', w < W - 2); box.classList.toggle('bordsv', h < H - 2);
+}
+addEventListener('resize', () => { const el = $('campload'); if (el && !el.hidden) fitCampLoad(); });
+// écran de chargement de la campagne : la grande carte et les bulles se chargent pendant que la barre se remplit
+function openCampaign(){
+  const el = $('campload'), fill = $('clfill');
+  if (!el){ showCampaign(); return; }
+  const t0 = performance.now(), MIN = 1500;
+  el.classList.remove('hide'); el.hidden = false; fitCampLoad(); fill.style.transition = 'none'; fill.style.width = '0%';
+  const one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
+  let ready = false;
+  Promise.race([Promise.all([one('assets/img/campagne-v2.jpg'), needImages(['bulle-verte-pierre', 'cadenas-or', 'lumi'], 0, 0)]), new Promise(r => setTimeout(r, 12000))]).then(() => { ready = true; });
+  (function step(){
+    const t = performance.now() - t0, k = Math.min(.92, t/MIN*.92);   // la barre avance toute seule, puis attend la fin du chargement
+    fill.style.transition = 'width .15s linear';
+    if (ready && t >= MIN){
+      fill.style.transition = 'width .3s ease-out'; fill.style.width = '100%';
+      setTimeout(() => { showCampaign(); requestAnimationFrame(() => { el.classList.add('hide'); setTimeout(() => { if (el.classList.contains('hide')) el.hidden = true; }, 450); }); }, 380);
+      return;
+    }
+    fill.style.width = (k*100).toFixed(1) + '%'; requestAnimationFrame(step);
+  })();
+}
 function showCampaign(){
   curScreen = showCampaign;
   const nodes = WORLD.map(([x, y], i) => ({x, y, g:Math.floor(i/3), l:i%3, i}));
@@ -1753,7 +1781,7 @@ const ACT = {
     if (!resetArmed){ resetArmed = true; const b = $('resetBtn'); b.textContent = 'Touche encore pour tout effacer'; return; }
     save.camp = {}; save.best = {}; save.seen = {}; save.tips = {}; save.stats = {}; save.trophies = {}; persist(); toast('Progression effacée', 2.5); showSettings();
   },
-  campaign: showCampaign,
+  campaign: openCampaign,
   survival: showSurvival,
   level: d => playLevel(+d.g, +d.l),
   sg: d => { survPick.g = +d.g; showSurvival(); },
