@@ -138,6 +138,7 @@ body.ui-banniere .dtitle{width:84%;align-self:center;margin:0;padding:clamp(8px,
 .sbf span{display:flex;flex-direction:column;align-items:center;min-width:32px;line-height:1}
 .sbf small{font-size:9px;color:#cbb8ff;font-weight:600}
 .sbf b{font-size:14px;color:var(--gold)}
+.sbk{flex:none;width:clamp(28px,8vh,36px);height:clamp(28px,8vh,36px);border-radius:50%;border:3px solid #fff3c2;padding:0;box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.35)}
 .sbx{width:clamp(28px,8vh,36px);height:clamp(28px,8vh,36px);border-radius:50%;background:linear-gradient(180deg,#ff8fa8,#e0446a);font-size:14px}
 body.sandbox #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + clamp(44px,12vh,58px))}
 /* panneau des plantes : 2 par ligne, on fait défiler vers le bas pour voir les autres */
@@ -148,6 +149,15 @@ body.sandbox #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + clamp(44p
 #dyn.more::after{content:"▼";position:absolute;left:0;right:0;bottom:0;height:34px;display:grid;place-items:end center;padding-bottom:2px;font-size:15px;color:var(--gold);background:linear-gradient(180deg,rgba(37,18,90,0),rgba(37,18,90,.95) 75%);pointer-events:none;z-index:3;animation:moreb 1.4s ease-in-out infinite}
 #drawer.sel #dyn.more::after{display:none}
 @keyframes moreb{50%{padding-bottom:6px}}
+/* écran Survie : la grande carte */
+.smap{display:flex;gap:14px;align-items:center}
+.smap img{width:min(42%,340px);aspect-ratio:3/2;object-fit:cover;border-radius:16px;border:3px solid #7df0b4;flex:none}
+.sinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.smap b{font-size:20px;color:var(--gold)}
+.smap .sub{margin:0;font-size:14px}
+.sinfo .diffs .btn{padding:7px 6px;font-size:14px}
+.sinfo .row{margin:0}
+.tiers{display:flex;gap:6px}.tiers i{width:20px;height:20px;border-radius:50%;border:2px solid #fff3c2;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 /* onglets Survie / Bac à sable */
 .tabs{margin-left:auto;display:flex;gap:4px;background:rgba(0,0,0,.25);border-radius:999px;padding:3px}
 .tab{border:0;border-radius:999px;padding:6px 12px;background:transparent;color:var(--muted);font-weight:700;font-size:14px}
@@ -171,6 +181,7 @@ body.sandbox #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + clamp(44p
       <button id="sbTog" class="sbtog" aria-label="Montrer ou cacher les ombres"><img src="assets/img/ombre-brume.png" alt=""><span>Ombres</span><i>‹</i></button>
       <div class="sbody">
         <div id="sbList"></div>
+        <button id="sbTier" class="sbk" aria-label="Couleur"></button>
         <button id="sbQty" class="sbq" aria-label="Nombre d’ombres">×1</button>
         <div class="sbf"><button id="sbMinus" aria-label="Moins fortes">−</button><span><small>Force</small><b id="sbForce">1</b></span><button id="sbPlus" aria-label="Plus fortes">+</button></div>
         <button id="sbClear" class="sbx" aria-label="Effacer toutes les ombres">✕</button>
@@ -487,8 +498,8 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo.png" alt="Jardin Nocturne" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo.png" alt="Jardin Nocturne" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261222-112153"></script>
-<script src="js/data.js?v=20261222-112153"></script>
-<script src="js/game.js?v=20261222-112153"></script>
+<script src="js/version.js?v=20261222-112740"></script>
+<script src="js/data.js?v=20261222-112740"></script>
+<script src="js/game.js?v=20261222-112740"></script>
 </body>
 </html>

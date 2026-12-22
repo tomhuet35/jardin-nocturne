@@ -1,7 +1,8 @@
 'use strict';
 /* Données du jeu : plantes, ombres, jardins, histoire, vagues. */
 
-const W = 720, H = 420;
+// taille de la carte en unités du jeu ; la grande carte de Survie est plus grande
+let W = 720, H = 420;
 
 /* ---------- Plantes : niveaux 1-2 communs, puis pouvoir a ou b (niveaux 3-4) ---------- */
 const PLANTS = {
@@ -116,6 +117,26 @@ const NEW_SHADOW = {
   eclipse:'La Grande Éclipse arrive ! Elle assombrit le jardin : tes plantes voient moins loin.',
 };
 const UNLOCK = {brume:1, furtive:3, nuee:5, voilee:7, colosse:10};
+/* ---------- Ombres de couleurs (Survie et Bac à sable) : même dessin, plus fortes selon la couleur ---------- */
+const TIERS = [
+  {f:'violette', m:'violet', c:'#a35cff', hp:1,   sp:1,    rw:1,   lives:0},
+  {f:'bleue',    m:'bleu',   c:'#3d8bff', hp:1.7, sp:1.04, rw:1.4, lives:1},
+  {f:'verte',    m:'vert',   c:'#3fdc5a', hp:2.6, sp:1.08, rw:1.8, lives:2},
+  {f:'dorée',    m:'doré',   c:'#ffc83d', hp:3.8, sp:1.12, rw:2.3, lives:3},
+  {f:'rouge',    m:'rouge',  c:'#ff4040', hp:5.2, sp:1.16, rw:2.8, lives:4},
+  {f:'noire',    m:'noir',   c:'#4a4458', hp:7,   sp:1.2,  rw:3.4, lives:5},
+];
+const TIER_IMGS = ['brume', 'furtive', 'nuee', 'voilee', 'colosse'].flatMap(t => [2, 3, 4, 5, 6].map(k => `ombre-${t}-${k}`));
+const shadowName = (type, tier = 1) => tier > 1 && !SHADOWS[type].boss ? `${SHADOWS[type].name} ${type === 'colosse' ? TIERS[tier-1].m : TIERS[tier-1].f}` : SHADOWS[type].name;
+const NEW_TIER = {
+  2:'Des ombres bleues ! Elles sont plus costaudes que les violettes.',
+  3:'Des ombres vertes ! Encore plus résistantes.',
+  4:'Des ombres dorées ! Elles sont très fortes.',
+  5:'Des ombres rouges ! Il te faut une vraie armée.',
+  6:'Des ombres noires ! Les plus fortes de toutes.',
+};
+// rang d'un groupe d'ombres en Survie : une nouvelle couleur environ toutes les 14 vagues
+const pickTier = (n, r) => Math.max(1, Math.min(6, 1 + Math.floor((n - 1)/14 + r() - .35)));
 
 /* ---------- Jardins ---------- */
 const GARDENS = [
@@ -141,6 +162,12 @@ const GARDENS = [
   { name:'Le Jardin de la Lune', color:'#b49cff', ground:['#2a2466','#1b1446'], path:['#5a3f98','#9a7ad8'], decor:'lune',
     pts:[[-24,240],[140,240],[140,60],[380,60],[380,380],[600,380],[600,140],[240,140],[240,310],[470,310],[470,215]], tree:'arbreLune', ponds:1, pool:['brume','furtive','nuee','voilee','colosse'], },
 ];
+
+/* ---------- La grande carte de Survie : 960 x 560 unités, un long chemin en trois allers-retours ---------- */
+const SURVIVAL_MAP = { name:'Le Grand Jardin', color:'#7df0b4', ground:['#1f5a52','#1a4a5c'], path:['#6b4f7a','#9a7aa8'], decor:'potager', tree:'arbre', ponds:0,
+  art:'map-survie', inside:true, artPath:true, artHouse:true, pathW:46, W:960, H:560, pace:1.3,
+  pts:[[-24,131.2],[0.0,131.2],[78.8,131.3],[108.8,133.7],[206.2,133.6],[231.2,130.4],[298.8,117.0],[358.8,116.3],[371.2,117.1],[393.8,122.5],[448.8,140.4],[496.2,148.5],[533.8,148.0],[571.2,141.7],[613.8,132.4],[653.8,128.8],[716.2,128.8],[741.2,131.1],[806.2,131.5],[831.2,136.0],[851.2,142.5],[861.2,148.0],[871.2,156.4],[885.6,171.3],[894.1,183.8],[900.7,203.8],[901.1,236.2],[899.8,246.2],[896.5,256.2],[885.6,273.7],[863.8,294.8],[853.8,301.4],[843.8,305.6],[816.2,310.5],[766.2,311.0],[711.2,306.3],[636.2,306.5],[616.2,309.8],[543.8,326.7],[508.8,331.2],[456.2,330.1],[388.8,312.3],[351.2,306.5],[291.2,306.4],[243.8,311.1],[186.2,311.7],[146.2,318.3],[133.8,323.3],[121.3,330.5],[106.4,343.8],[96.3,356.2],[89.1,371.2],[86.5,383.8],[87.3,418.8],[93.3,433.8],[101.9,446.2],[116.3,460.3],[131.2,470.3],[148.8,477.7],[171.2,482.9],[223.8,484.0],[323.8,495.8],[358.8,496.1],[386.2,491.2],[453.8,474.6],[483.8,471.4],[523.8,471.3],[548.8,474.3],[631.2,492.5],[666.2,496.0],[726.2,496.1],[771.2,491.5],[826.2,488.8],[866,491]],
+  lights:[[117,58,70],[848,71,70],[862,497,55]], block:[[905,470,40]], artPonds:[[336,210,52,34],[644,394,52,34]] };
 
 /* ---------- Niveaux de campagne : 5 jardins × 3 niveaux ---------- */
 // réglages à la main pour les niveaux jugés trop durs (clé : jardin-niveau)
@@ -192,6 +219,8 @@ function makeWave(n, pool, seed, colosses, gate){
   return groups;
 }
 const hpMult = n => 1 + .08*(n-1) + .0008*(n-1)*(n-1);
+// en Survie, la force vient surtout de la couleur des ombres
+const hpMultS = n => 1 + .04*(n-1) + .0004*(n-1)*(n-1);
 
 /* ---------- Scènes animées de l'histoire ----------
    Chaque scène : t (texte de Lumi), bg (décor), a (acteurs).
