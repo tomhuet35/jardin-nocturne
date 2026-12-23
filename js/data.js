@@ -307,14 +307,18 @@ const GAP  = {brume:.6, furtive:.45, nuee:.2, voilee:.9, ecorce:.75, givree:.85,
 // n : numéro de difficulté de la vague. gate : n'autorise un type qu'à partir de son numéro (Survie).
 // w : numéro de la vague dans le niveau (campagne) : les 2 premières vagues n'ont que des ombres déjà connues,
 // les plus nouvelles du jardin arrivent à partir de la 3e vague
-const MAXN = {nuee:30, volante:8, voilee:8, mere:6};   // nombre maximal par vague
-function makeWave(n, pool, seed, colosses, gate, w){
+const MAXN = {nuee:30, volante:8, voilee:8, mere:6};
+// campagne : à partir de la 3e vague, chaque vague a des ombres un peu plus solides et plus nombreuses
+// (le jardin du joueur grandit pendant le niveau : sans ça, la fin des niveaux devient trop facile)
+const PRESS = {hp:0, n:0};
+const pressAt = w => Math.max(0, w - 2);   // nombre maximal par vague
+function makeWave(n, pool, seed, colosses, gate, w, bm = 1){
   const r = rng(n*7919 + seed*131 + 17);
   let avail = pool.filter(t => t !== 'colosse' && (!gate || n >= UNLOCK[t]));
   if (w && w <= 2 && avail.length > 1) avail = avail.slice(0, Math.max(1, avail.length - 2));
   if (!avail.length) avail = ['brume'];
   const groups = [];
-  const budget = 6 + n*2.5;
+  const budget = (6 + n*2.5)*bm;
   const parts = 1 + Math.min(4, Math.floor(n/6));
   let start = 0, gelDone = false;
   const used = {}, room = t => (MAXN[t] || 99) - (used[t] || 0);
