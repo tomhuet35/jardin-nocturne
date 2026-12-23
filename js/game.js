@@ -303,7 +303,7 @@ function dropImgs(){
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre', 'bulle-verte-pierre', 'bulle-verrou'];
-const ICONS = ['icone-graine', 'icone-ameliorer', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['icone-graine', 'icone-ameliorer', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
@@ -1661,7 +1661,7 @@ function showTrophies(){
   </div>`);
 }
 const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5', '#c8a26a', '#9fe3ff', '#5fd8a8', '#ff9ad6', '#d040ff'];
-const CAMP_ICO = [['icone-fleur', '🌼'], ['luciole-1', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
+const CAMP_ICO = [['icone-fleur-v2', '🌼'], ['luciole-1', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
   ['icone-feuille', '🍃'], ['icone-etoile', '❄️'], ['icone-lotus', '🪷'], ['nuage-1', '☁️'], ['ombre-roi', '👑']];
 const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le Jardin<br>d’Eau', 'La Serre<br>de Cristal', 'Le Jardin<br>de la Lune'];
 // points des niveaux sur la carte de la campagne, en % de l'illustration (5403 x 852, faite d'après les 4 maquettes)
