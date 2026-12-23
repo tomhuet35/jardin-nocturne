@@ -1827,18 +1827,35 @@ function showSettings(){
     <button class="btn" data-act="forceUpdate">Mettre à jour le jeu</button>
     <p class="sub small">Jardin Nocturne · version ${APP_VERSION}</p></div>`);
 }
+// Statistiques, d'après la maquette (1846 × 852) : 8 cases, puis les records de la Survie (Le Grand Jardin, par difficulté)
 function showStats(){
   curScreen = showStats;
-  const st = save.stats, stars = Object.values(save.camp).reduce((a, b) => a + b, 0);
-  const tiles = [['Ombres dissipées', st.kills], ['Plantes plantées', st.plants], ['Améliorations', st.upgrades], ['Vagues repoussées', st.waves],
-    ['Niveaux gagnés', st.wins], ['Étoiles', `${stars} / ${GARDENS.length*9}`], ['Éclipses vaincues', st.bosses], ['Record Survie', maxBest()]];
-  show(`<div class="panel wide">
-    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Statistiques</h2></div>
-    <div class="tiles">${tiles.map(([k, v]) => `<div class="tile"><b>${(v || 0).toLocaleString('fr-FR')}</b><span>${k}</span></div>`).join('')}</div>
-    <h3>Records de Survie</h3>
-    <div class="scroll"><table class="rec"><thead><tr><th>Jardin</th>${Object.values(DIFFS).map(D => `<th>${D.name}</th>`).join('')}</tr></thead>
-    <tbody>${GARDENS.map((G, g) => `<tr><td>${esc(G.name)}</td>${Object.keys(DIFFS).map(d => `<td>${save.best[`${g}-${d}`] || '–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  </div>`);
+  const st = save.stats, stars = Object.values(save.camp).reduce((a, b) => a + b, 0), fr = v => (v || 0).toLocaleString('fr-FR');
+  const tiles = [['ombre-brume', fr(st.kills), 'Ombres dissipées'], ['icone-mis-planter', fr(st.plants), 'Plantes plantées'],
+    ['icone-ameliorer', fr(st.upgrades), 'Améliorations'], ['icone-mis-ombres', fr(st.waves), 'Vagues repoussées'],
+    ['icone-trophee', fr(st.wins), 'Niveaux gagnés'], ['icone-mis-3etoiles', `${stars} / ${GARDENS.length*9}`, 'Étoiles'],
+    ['ombre-eclipse', fr(st.bosses), 'Éclipses vaincues'], ['icone-infini', fr(maxBest()), 'Record Survie']];
+  const CX = [180, 560, 932, 1308], CY = [185, 325];
+  const cards = tiles.map(([img, v, k], i) => {
+    const x = CX[i % 4], y = CY[i >> 2];
+    return `<img class="sico${img.startsWith('ombre') ? ' glow' : ''}" src="assets/img/${img}.png" alt="" style="${fxAt(x + 14, y + 6, 106, 106)}">`
+      + `<b class="snum" style="left:calc(var(--u)*${x + 134});top:calc(var(--u)*${y + 41})">${v}</b>`
+      + `<span class="slab" style="left:calc(var(--u)*${x + 134});top:calc(var(--u)*${y + 84})">${k}</span>`;
+  }).join('');
+  const DI = {facile:'icone-feuille', normal:'icone-fleur-v2', difficile:'icone-lotus'}, COLX = [925, 1212, 1498];
+  const head = `<span class="sth" style="left:calc(var(--u)*246);top:calc(var(--u)*560)"><img src="assets/img/icone-carte.png" alt="">Jardin</span>`
+    + Object.entries(DIFFS).map(([k, D], i) => `<span class="sth c" style="left:calc(var(--u)*${COLX[i]});top:calc(var(--u)*560)"><img src="assets/img/${DI[k]}.png" alt="">${D.name}</span>`).join('');
+  const row = `<img class="sthumb" src="assets/img/${SURVIVAL_MAP.art}.jpg" alt="" style="${fxAt(232, 638, 128, 62)}">`
+    + `<span class="srow" style="left:calc(var(--u)*388);top:calc(var(--u)*669)">${esc(SURVIVAL_MAP.name)}</span>`
+    + Object.keys(DIFFS).map((d, i) => { const b = save.best[`grand-${d}`] || 0;
+      return `<span class="sval${b ? '' : ' none'}" style="left:calc(var(--u)*${COLX[i]});top:calc(var(--u)*669)">${b ? `${b} <small>vague${b > 1 ? 's' : ''}</small>` : '—'}</span>`; }).join('');
+  show(fxScene('stats-v1.jpg', 'fxstats', fxBack(205, 104, 92)
+    + `<b class="stit" style="left:calc(var(--u)*290);top:calc(var(--u)*102)">Statistiques</b>`
+    + endSpr('e-luc', 1000, 6, 152, '<i class="hglow"></i><img src="assets/img/acc-luciole.webp" alt="">')
+    + endSpr('e-lan', 1170, 14, 168, '<img src="assets/img/acc-lanterne.webp" alt="">')
+    + endSpr('e-ron', 1326, 24, 156, '<img src="assets/img/acc-ronce-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ronce-yeux.webp" alt="">')
+    + endSpr('e-omb', 1490, 0, 108, '<img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt="">')
+    + cards + `<b class="sban" style="left:calc(var(--u)*922);top:calc(var(--u)*496)">Records de Survie</b>` + head + `<i class="sline" style="${fxAt(226, 585, 1394, 3)}"></i>` + row), true);
 }
 function showTrophies(){
   curScreen = showTrophies;
