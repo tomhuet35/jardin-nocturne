@@ -281,9 +281,9 @@ function levelDef(g, l){
   return {
     g, l, startN,
     waves: (g === 0 ? 6 + l*2 : g >= 5 ? 14 + (g-5) + l*2 : 8 + g*2 + l*2) + (E.waves || 0),
-    gold: g >= 5 ? 1200 : g >= 3 ? 1000 : Math.round(250 + (startN-1)*40) + (g === 0 ? 60 : 0) + (E.gold || 0),   // à partir du niveau 10 : 1000 de départ, Monde 2 : 1200
-    ramp: g >= 3,   // à partir du niveau 10 : les 5 premières vagues montent en douceur
-    hp: (g === 0 ? .7 : g >= 5 ? .8 : 1) * (E.hp || 1),   // Monde 2 : ombres un peu moins solides
+    gold: g >= 5 ? 1200 : g >= 3 ? 850 : Math.round(250 + (startN-1)*40) + (g === 0 ? 60 : 0) + (E.gold || 0),   // à partir du niveau 10 : 850 de départ, Monde 2 : 1200
+    ramp: g >= 1,   // à partir du niveau 4 : les 5 premières vagues montent en douceur (la pression monte ensuite vague après vague)
+    hp: (g === 0 ? .7 : g >= 5 ? .8 : g >= 3 ? 1.1 : 1) * (E.hp || 1),   // niveaux 10-15 un peu plus solides ; Monde 2 un peu moins
     lives: 20,
     rw: g >= 8 ? 1.5 : g >= 5 ? 1.25 : 1,   // Monde 2 : les ombres, plus solides, rapportent plus de rosée
     plants: Object.keys(PLANTS).filter(t => g*3 + l >= (PLANT_UNLOCK[t] || 0)),
@@ -310,7 +310,7 @@ const GAP  = {brume:.6, furtive:.45, nuee:.2, voilee:.9, ecorce:.75, givree:.85,
 const MAXN = {nuee:30, volante:8, voilee:8, mere:6};
 // campagne : à partir de la 3e vague, chaque vague a des ombres un peu plus solides et plus nombreuses
 // (le jardin du joueur grandit pendant le niveau : sans ça, la fin des niveaux devient trop facile)
-const PRESS = {hp:0, n:0};
+const PRESS = {hp:.03, n:.02};
 const pressAt = w => Math.max(0, w - 2);   // nombre maximal par vague
 function makeWave(n, pool, seed, colosses, gate, w, bm = 1){
   const r = rng(n*7919 + seed*131 + 17);

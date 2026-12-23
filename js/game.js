@@ -466,7 +466,7 @@ function spawn(type, force, tier = 1, at = null){
     if (!S.seenTypes.has(type)){ S.seenTypes.add(type); if (NEW_SHADOW[type] && tip('o-' + type)) toast(NEW_SHADOW[type], 4.5); }
     else if (!S.seenTiers.has(tier)){ S.seenTiers.add(tier); if (NEW_TIER[tier] && tip('t-' + tier)) toast(NEW_TIER[tier], 4.5); }
   }
-  const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*(surv ? .1 : .06) : surv ? hpMultS(n)*T.hp : hpMult(n))*S.hp*(S.hpMul || 1)*(surv ? 1 : S.press || 1)*10)/10);
+  const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*(surv ? .1 : .06) : surv ? hpMultS(n)*T.hp : hpMult(n))*S.hp*(S.hpMul || 1)*(surv || d.boss ? 1 : S.press || 1)*10)/10);
   const p0 = MAP.G.pts[0];
   const route = at ? at.route : d.fly ? MAP.airI : (S.routeN = (S.routeN || 0) + 1) % MAP.nRoutes;
   const d0 = at ? at.d : MAP.G.inside ? 0 : -extLen(), [sx, sy, si] = posAt(d0, route);
