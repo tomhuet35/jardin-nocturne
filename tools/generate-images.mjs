@@ -389,6 +389,8 @@ const ASSETS = [
   ['icone-lune', 'Icon: a cute glossy golden crescent moon.', 'icon'],
   ['icone-etoile', 'Icon: a cute glossy golden star.', 'icon'],
   ['icone-eclat', 'Icon: a glowing pale blue moon crystal shard.', 'icon'],
+  ['icone-graine', 'Icon: a cute glossy glowing golden magic seed shaped like a plump drop, with a tiny sparkling white star shining inside it and two small bright green leaves sprouting on top, soft golden glow, a few tiny sparkles.', 'icon'],
+  ['icone-ameliorer', 'Icon: a cute smiling green sprout with two leaves in a small round terracotta pot, with a big glossy golden upward arrow behind it and a few little golden sparkles.', 'icon'],
   ['icone-cadenas', 'Icon: a cute small purple padlock, closed.', 'icon'],
   // Icônes de boutons (fond transparent, sans texte)
   ['icone-play', 'Icon: a round glossy yellow play button with a white triangle.', 'icon'],
