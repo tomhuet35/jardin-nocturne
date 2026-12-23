@@ -530,6 +530,13 @@ const targetable = e => !inTunnel(e) && (e.type !== 'voilee' || isLit(e));
 const GEL_TIME = 5, GEL_JUMP = 85;
 let gelLoaded = false;
 function loadGel(){ if (gelLoaded) return; gelLoaded = true; for (const n of Object.values(IMGS).flatMap(o => Object.values(o).flat())) loadOne(n + '-gel'); }   // Givrée : durée du gel d'une plante (s), distance à laquelle elle saute sur une plante
+// sens du regard des ombres : -1 vers la gauche (sens des dessins), 1 vers la droite ; on regarde un peu plus loin sur le chemin
+function turnFace(e, dt){ const f = e.face ?? -1; e.fs = (e.fs ?? f) + (f - (e.fs ?? f))*Math.min(1, dt*9); }
+function faceAlong(e, dt){
+  const dx = posAt(e.d + 14, e.route)[0] - e.x;
+  if (Math.abs(dx) > 2) e.face = dx > 0 ? 1 : -1;
+  turnFace(e, dt);
+}
 function update(dt){
   S.time += dt;
   if (S.dim > 0) S.dim -= dt;
@@ -547,6 +554,8 @@ function update(dt){
         if (e.jump){
           const j = e.jump; j.t += dt; const k = Math.min(1, j.t/j.dur);
           e.x = j.x0 + (j.p.x - j.x0)*k; e.y = j.y0 + (j.p.y - 10 - j.y0)*k - Math.sin(k*Math.PI)*36;
+          if (Math.abs(j.p.x - j.x0) > 2) e.face = j.p.x > j.x0 ? 1 : -1;
+          turnFace(e, dt);
           if (e.hit > 0) e.hit -= dt;
           if (k >= 1){
             e.dead = true;   // pas de récompense : elle s'est sacrifiée
@@ -570,6 +579,7 @@ function update(dt){
       if (e.stun > 0){ e.stun -= dt; f = 0; }
       e.d += e.speed*f*dt*paceNow();
       [e.x, e.y, e.si] = posAt(e.d, e.route);
+      faceAlong(e, dt);
       if (e.hit > 0) e.hit -= dt;
       if (D.dim){ e.dimCd -= dt; if (e.dimCd <= 0){ S.dim = 3; e.dimCd = 8; } }
       if (e.d >= MAP.routes[e.route || 0].len && !e.dead){ e.dead = true; if (!S.sandbox) S.lives -= (SHADOWS[e.type].lives || 1) + TIERS[(e.tier || 1) - 1].lives; burst(MAP.house.x, MAP.house.y, 6, ['#7a6bd8']); }
@@ -881,6 +891,7 @@ function drawShadow(c, e, t){
   const tk = e.tier > 1 ? TIERS[e.tier - 1] : null;
   c.fillStyle = tk ? hexA(tk.c, .24) : 'rgba(190,160,255,.22)'; c.beginPath(); c.arc(0, 0, r+5, 0, 7); c.fill();
   const spr = (e.bare && IMG[d.img + '-nue']) || (tk && IMG[`${d.img}-${e.tier}`]) || IMG[d.img];
+  { const dir = e.fs ?? e.face ?? -1, sx = spr ? -dir : dir; c.scale(Math.abs(sx) < .08 ? (sx < 0 ? -.08 : .08) : sx, 1); }   // les dessins regardent à gauche
   if (spr){
     const sz = r*(d.boss ? 3.4 : 4);
     const gl = c.createRadialGradient(0, 0, 0, 0, 0, sz*.55);
