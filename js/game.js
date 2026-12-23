@@ -1657,7 +1657,7 @@ function showMenu(){
     </div>
     ${canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''}
   </div>`, true);
-  if (giftReady() && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 700); }
+  if (giftReady() && Object.keys(save.camp).length && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 700); }
 }
 // ——— écrans : cadeau du jour, missions, défi du jour ———
 const gpill = () => `<div class="gpill">${ic('icone-graine', '✦', 'gico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>`;
