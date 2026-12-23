@@ -959,6 +959,60 @@ function drawBridge(c, b){
 const drawBridges = c => { for (const b of MAP.bridges) drawBridge(c, b); };
 const drawTunnels = c => { for (const d of MAP.deco) if (d.k === 'tunnel') drawDeco(c, d); };
 
+// eau animée : des reflets qui scintillent et de petits ronds qui s'élargissent, seulement sur les cases « eau » du masque des plantes
+let WATERFX = null;
+function waterSpots(){
+  const m = placeMask(), art = MAP && MAP.G.art && IMG[MAP.G.art];
+  if (!m || !art) return null;
+  if (WATERFX && WATERFX.mk === m.art && WATERFX.W === W && WATERFX.H === H) return WATERFX;
+  const sc = Math.max(W/art.width, H/art.height), aw = art.width*sc, ah = art.height*sc, cw = aw/m.w, chh = ah/m.h, x0 = (W - aw)/2, y0 = (H - ah)/2;
+  const wet = (gx, gy) => gx >= 0 && gy >= 0 && gx < m.w && gy < m.h && m.d[(gy*m.w + gx)*4] > 127;
+  // l'illustration en petit, pour ne garder que les endroits vraiment bleus (pas le pont, les nénuphars ni les pierres)
+  const vw = m.w*3, vh = m.h*3, cv = document.createElement('canvas'); cv.width = vw; cv.height = vh;
+  const vx = cv.getContext('2d', {willReadFrequently:true}); vx.drawImage(art, 0, 0, vw, vh);
+  const vd = vx.getImageData(0, 0, vw, vh).data;
+  const blue = (x, y) => { const px = Math.floor((x - x0)/aw*vw), py = Math.floor((y - y0)/ah*vh); if (px < 0 || py < 0 || px >= vw || py >= vh) return false;
+    const i = (py*vw + px)*4, r = vd[i], g = vd[i+1], b = vd[i+2]; return b > 90 && b > r + 40 && b > g + 10; };
+  const cells = [];   // cases d'eau entourées d'eau : les reflets ne débordent pas sur les bords
+  for (let gy = 1; gy < m.h - 1; gy++) for (let gx = 1; gx < m.w - 1; gx++)
+    if (wet(gx, gy) && (wet(gx + 1, gy) + wet(gx - 1, gy) + wet(gx, gy + 1) + wet(gx, gy - 1)) >= 3){ const cx = x0 + (gx + .5)*cw, cy = y0 + (gy + .5)*chh; if (blue(cx, cy)) cells.push([cx, cy]); }
+  let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647)/2147483647;
+  const glints = [];
+  for (let i = 0, n = Math.min(90, Math.round(cells.length/2.5)); i < n; i++){
+    const c = cells[Math.floor(rnd()*cells.length)], gx = c[0] + (rnd() - .5)*cw*.6, gy = c[1] + (rnd() - .5)*chh*.6;
+    if (!blue(gx, gy)) continue;
+    glints.push({x:gx, y:gy, ph:rnd()*6.28, sp:.7 + rnd()*1.1, w:2 + rnd()*3});
+  }
+  WATERFX = {mk:m.art, W, H, cells, glints, rings:[], next:0};
+  return WATERFX;
+}
+function drawWater(c){
+  const w = waterSpots(); if (!w || !w.cells.length) return;
+  const t = performance.now()/1000;
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (const g of w.glints){
+    const a = Math.pow(Math.max(0, Math.sin(t*g.sp + g.ph)), 2)*.85; if (a < .03) continue;
+    const gx = g.x + Math.sin(t*.6 + g.ph)*2, gw = g.w*(.7 + .3*a);
+    c.globalAlpha = a*.6; c.fillStyle = '#7fc8ff';
+    c.beginPath(); c.ellipse(gx, g.y, gw*1.6, gw*.55, 0, 0, 7); c.fill();
+    c.globalAlpha = a; c.fillStyle = '#f2fbff';
+    c.beginPath(); c.ellipse(gx, g.y, gw, gw*.28, 0, 0, 7); c.fill();
+  }
+  if (t > w.next){   // un petit rond dans l'eau de temps en temps
+    const cl = w.cells[Math.floor(Math.random()*w.cells.length)];
+    w.rings.push({x:cl[0], y:cl[1], t0:t}); w.next = t + Math.max(.25, 2.2 - w.cells.length/300)*(.6 + Math.random()*.8);
+  }
+  c.lineWidth = 1.4;
+  w.rings = w.rings.filter(r => t - r.t0 < 2);
+  for (const r of w.rings){
+    const k = (t - r.t0)/2, rr = 2 + k*11;
+    c.globalAlpha = (1 - k)*.7; c.strokeStyle = '#e4f6ff';
+    c.beginPath(); c.ellipse(r.x, r.y, rr, rr*.42, 0, 0, 7); c.stroke();
+    if (k > .2){ const r2 = rr*.55; c.globalAlpha = (1 - k)*.4; c.beginPath(); c.ellipse(r.x, r.y, r2, r2*.42, 0, 0, 7); c.stroke(); }
+  }
+  c.restore();
+}
+
 // fumée de cheminée animée (niveaux avec smoke:[x, y]) : des bouffées qui montent en ondulant, grossissent et s'effacent
 function drawSmoke(c){
   const sm = MAP.G.smoke; if (!sm) return;
@@ -983,6 +1037,7 @@ function draw(){
   ctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
   drawGround(ctx);
   drawHouse(ctx);
+  drawWater(ctx);
   drawSmoke(ctx);
 
   // la nuit, percée par la lumière des plantes
