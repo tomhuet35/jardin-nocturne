@@ -1593,7 +1593,7 @@ const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le J
 // le point de chaque bulle est le centre de son dôme ; la Lune (15) et le château (30) sont eux-mêmes les boutons
 const MAP_W = 5403, MAP_H = 852, PM = (x, y) => [x/MAP_W*100, y/MAP_H*100];
 const MOON_I = 14, CASTLE_I = 29;
-const WORLD = [[244,403],[244,509],[351,523],[458,511],[482,415],[583,341],[891,347],[965,447],[1075,497],[1287,468],[1426,397],[1560,354],[1738,373],[1894,292],[1955,200],[2323,455],[2449,535],[2612,518],[2743,419],[2964,518],[3234,473],[3592,372],[3788,459],[4035,510],[4342,422],[4508,328],[4622,185],[4844,304],[5016,336],[5169,295]].map(([x, y]) => PM(x, y));
+const WORLD = [[244,403],[269,525],[427,526],[491,409],[609,329],[767,325],[924,342],[1004,471],[1156,496],[1301,452],[1443,381],[1596,343],[1752,352],[1894,292],[1955,200],[2323,455],[2449,535],[2612,518],[2743,419],[2964,518],[3234,473],[3592,372],[3788,459],[4035,510],[4342,422],[4508,328],[4622,185],[4844,304],[5016,336],[5169,295]].map(([x, y]) => PM(x, y));
 let worldPick = null, worldAnim = 0;
 // ouverture de la campagne : l'écran de chargement habituel (logo et barre) pendant que la grande carte se charge
 function openCampaign(){
