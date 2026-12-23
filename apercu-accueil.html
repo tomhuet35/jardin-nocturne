@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Jardin Nocturne — aperçu du nouvel accueil</title>
+<style>
+@font-face{font-family:Fredoka;src:url(assets/fonts/Fredoka.ttf) format('truetype');font-weight:300 700;font-display:swap}
+:root{--nuit:#121638;--nuit2:#1c2254;--violet:#3a2378;--violet2:#2a1a5c;--or:#ffd34d;--or2:#f5a81c;--creme:#fff3d6;--lilas:#c9b2f4;--rose:#ff7ab6;--vert:#2f6e48}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;color:inherit}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--nuit);font-family:Fredoka,system-ui,sans-serif;color:var(--creme);user-select:none;-webkit-user-select:none}
+/* décor : remplit tout l'écran */
+.decor{position:fixed;inset:0}
+.decor svg{position:absolute;inset:0;width:100%;height:100%}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 75% at 50% 48%,rgba(10,8,30,0) 55%,rgba(8,6,24,.55) 100%)}
+/* scène 1704 × 786 (unité u), centrée et à l'échelle de l'écran */
+.scene{--u:min(calc(100vw/1704),calc(100dvh/786));position:fixed;left:50%;top:50%;width:calc(var(--u)*1704);height:calc(var(--u)*786);transform:translate(-50%,-50%)}
+.at{position:absolute}
+/* logo */
+.logo{left:calc(var(--u)*552);top:calc(var(--u)*46);width:calc(var(--u)*600);text-align:center;line-height:.86}
+.logo .l1,.logo .l2{display:block;font-weight:700;letter-spacing:calc(var(--u)*1)}
+.logo .l1{font-size:calc(var(--u)*118);color:var(--or);text-shadow:0 calc(var(--u)*7) 0 #8a4a10,0 calc(var(--u)*12) calc(var(--u)*24) rgba(0,0,0,.35)}
+.logo .l2{font-size:calc(var(--u)*92);color:var(--lilas);text-shadow:0 calc(var(--u)*6) 0 #4a2a8c,0 calc(var(--u)*12) calc(var(--u)*24) rgba(0,0,0,.35)}
+.logo svg{position:absolute;left:calc(var(--u)*52);top:calc(var(--u)*-6);width:calc(var(--u)*70)}
+/* boutons principaux (plats, comme les panneaux de fin) */
+.big{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*26);border:0;border-radius:999px;font-family:inherit;font-weight:700;cursor:pointer;padding:0}
+.big svg{height:58%;width:auto}
+.big.camp{left:calc(var(--u)*572);top:calc(var(--u)*336);width:calc(var(--u)*560);height:calc(var(--u)*122);font-size:calc(var(--u)*58);color:#2e1563;
+  background:linear-gradient(#ffe36a,#ffd33a 50%,#ffc41c);box-shadow:inset 0 calc(var(--u)*7) 0 rgba(255,250,210,.6),inset 0 calc(var(--u)*-9) 0 rgba(220,140,0,.35),0 calc(var(--u)*12) calc(var(--u)*24) rgba(6,2,24,.45)}
+.big.surv{left:calc(var(--u)*602);top:calc(var(--u)*486);width:calc(var(--u)*500);height:calc(var(--u)*106);font-size:calc(var(--u)*52);color:#fff;
+  background:linear-gradient(#9a5ff0,#7a3fd8 55%,#6530c2);box-shadow:inset 0 calc(var(--u)*6) 0 rgba(255,255,255,.25),inset 0 calc(var(--u)*-8) 0 rgba(40,10,100,.35),0 calc(var(--u)*12) calc(var(--u)*24) rgba(6,2,24,.45)}
+.big:active,.sq:active,.rd:active{transform:translateY(calc(var(--u)*4))}
+/* rangée du bas : carrés arrondis */
+.sq{top:calc(var(--u)*640);width:calc(var(--u)*96);height:calc(var(--u)*96);border-radius:calc(var(--u)*26);border:calc(var(--u)*3) solid rgba(201,178,244,.55);background:var(--violet);display:grid;place-items:center;cursor:pointer;padding:0;
+  box-shadow:0 calc(var(--u)*7) 0 #1c0f42,0 calc(var(--u)*12) calc(var(--u)*20) rgba(6,2,24,.4)}
+.sq svg{width:56%;height:56%}
+/* colonne de gauche : ronds avec une étiquette */
+.rd{left:calc(var(--u)*130);width:calc(var(--u)*118);height:calc(var(--u)*118);border-radius:50%;border:calc(var(--u)*3) solid rgba(255,211,77,.75);background:var(--violet2);display:grid;place-items:center;cursor:pointer;padding:0;
+  box-shadow:0 calc(var(--u)*7) 0 #160b36,0 calc(var(--u)*12) calc(var(--u)*20) rgba(6,2,24,.4)}
+.rd svg{width:54%;height:54%}
+.rd b{position:absolute;left:50%;bottom:calc(var(--u)*-26);transform:translateX(-50%);padding:calc(var(--u)*4) calc(var(--u)*16);border-radius:999px;background:var(--violet);border:calc(var(--u)*2) solid rgba(201,178,244,.55);font-size:calc(var(--u)*26);white-space:nowrap;color:var(--creme)}
+.rd i{position:absolute;right:calc(var(--u)*2);top:calc(var(--u)*2);width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%;background:#ff5a7a;border:calc(var(--u)*3) solid var(--violet2)}
+/* compteurs en haut à droite */
+.pill{top:calc(var(--u)*26);height:calc(var(--u)*70);width:calc(var(--u)*236);white-space:nowrap;display:flex;align-items:center;gap:calc(var(--u)*12);padding:0 calc(var(--u)*10) 0 calc(var(--u)*12);border-radius:999px;background:rgba(28,16,70,.82);border:calc(var(--u)*3) solid rgba(255,211,77,.6)}
+.pill svg{height:calc(var(--u)*50);width:calc(var(--u)*50);flex:none}
+.pill b{flex:1;text-align:center;font-size:calc(var(--u)*38)}
+.pill button{width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:50%;border:0;background:#4fb86a;color:#fff;font:700 calc(var(--u)*36)/1 Fredoka,sans-serif;display:grid;place-items:center;padding:0 0 calc(var(--u)*3);box-shadow:inset 0 calc(var(--u)*-4) 0 rgba(0,60,20,.3)}
+/* personnages (les seules illustrations) */
+.perso{pointer-events:none}.perso img{display:block;width:100%;height:auto}.perso .yeux{position:absolute;left:0;top:0}
+.luc{left:calc(var(--u)*330);top:calc(var(--u)*240);width:calc(var(--u)*150);animation:luc 4.2s ease-in-out infinite}
+@keyframes luc{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(calc(var(--u)*14),calc(var(--u)*-22)) rotate(3deg)}}
+.lan{left:calc(var(--u)*1250);top:calc(var(--u)*360);width:calc(var(--u)*170);transform-origin:20% 100%;animation:lan 3.6s ease-in-out infinite}
+@keyframes lan{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+.ron{left:calc(var(--u)*1470);top:calc(var(--u)*560);width:calc(var(--u)*230);transform-origin:50% 100%;animation:ron 2.6s ease-in-out infinite}
+@keyframes ron{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+.ron .yeux,.omb .yeux{animation:cligne 4.4s infinite}
+.ron .yeux{transform-origin:47.6% 50%}.omb .yeux{transform-origin:41.6% 73.2%}
+@keyframes cligne{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+/* ombres qui remontent le chemin vers la maison */
+.ombs{position:absolute;inset:0;pointer-events:none}
+.omb{position:absolute;width:calc(var(--u)*72);transform-origin:50% 100%;opacity:0}
+.note{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(6px,env(safe-area-inset-bottom));font-size:12px;color:rgba(255,243,214,.55);pointer-events:none;white-space:nowrap}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(20,12,50,.9);font-size:14px;opacity:0;transition:opacity .3s}
+.toast.on{opacity:1}
+/* lucioles du décor */
+.fly{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe78a;box-shadow:0 0 10px 4px rgba(255,214,90,.55);animation:vole var(--t) ease-in-out infinite;animation-delay:var(--d)}
+@keyframes vole{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(var(--x),var(--y));opacity:1}}
+.tw{animation:scint var(--t) ease-in-out infinite;animation-delay:var(--d)}
+@keyframes scint{0%,100%{opacity:.25}50%{opacity:1}}
+.nuage{animation:derive 70s linear infinite}
+@keyframes derive{0%{transform:translateX(-120px)}100%{transform:translateX(120px)}}
+.halo{animation:halo 6s ease-in-out infinite;transform-origin:1190px 120px}
+@keyframes halo{0%,100%{opacity:.75}50%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="decor">
+<svg viewBox="0 0 1704 786" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1230"/><stop offset=".55" stop-color="#1e2156"/><stop offset="1" stop-color="#2e2a6e"/></linearGradient>
+    <radialGradient id="lune" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff8dc"/><stop offset="1" stop-color="#ffe9a8"/></radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c4" stop-opacity=".45"/><stop offset=".4" stop-color="#bfb6ff" stop-opacity=".18"/><stop offset="1" stop-color="#8a7dff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="loin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2c6e"/><stop offset="1" stop-color="#23245a"/></linearGradient>
+    <linearGradient id="milieu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a5a"/><stop offset="1" stop-color="#17304a"/></linearGradient>
+    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a3c"/><stop offset="1" stop-color="#0f2a22"/></linearGradient>
+    <linearGradient id="chemin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4596"/><stop offset="1" stop-color="#7a5cc0"/></linearGradient>
+    <radialGradient id="fenetre" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd36b" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1704" height="786" fill="url(#ciel)"/>
+  <g id="etoiles"></g>
+  <circle class="halo" cx="1190" cy="120" r="170" fill="url(#halo)"/>
+  <circle cx="1190" cy="120" r="50" fill="url(#lune)"/>
+  <circle cx="1172" cy="108" r="9" fill="#f3dc96" opacity=".55"/><circle cx="1205" cy="135" r="6" fill="#f3dc96" opacity=".5"/><circle cx="1200" cy="100" r="4" fill="#f3dc96" opacity=".45"/>
+  <g class="nuage" fill="#3a3c86" opacity=".55"><path d="M300 150 q25 -38 70 -20 q22 -30 62 -8 q40 -6 46 28 z"/><path d="M880 92 q20 -30 58 -16 q20 -24 52 -6 q34 -4 38 22 z"/></g>
+  <!-- collines lointaines et château -->
+  <path d="M0 400 Q 200 330 420 362 T 840 350 T 1260 372 T 1704 340 V 786 H0 Z" fill="url(#loin)"/>
+  <g fill="#10112f">
+    <path d="M1060 330 Q 1150 276 1250 312 Q 1300 326 1330 352 L 1020 352 Z"/>
+    <path d="M1096 296 v-52 h12 v-20 l15 -30 l15 30 v20 h12 v52 h22 v-74 l22 -38 l22 38 v74 h16 v36 h-168 z"/>
+    <path d="M1150 230 h12 v66 h-12 z"/>
+  </g>
+  <g fill="#ffd36b"><rect x="1118" y="260" width="8" height="13" rx="4"/><rect x="1184" y="240" width="8" height="13" rx="4"/><rect x="1186" y="278" width="8" height="12" rx="4"/><rect x="1126" y="304" width="7" height="10" rx="3"/></g>
+  <!-- collines du milieu -->
+  <path d="M0 470 Q 260 400 520 438 T 1040 430 T 1704 420 V 786 H0 Z" fill="url(#milieu)"/>
+  <g fill="#1a3552" opacity=".8"><ellipse cx="300" cy="452" rx="60" ry="16"/><ellipse cx="345" cy="446" rx="40" ry="18"/><ellipse cx="1610" cy="432" rx="80" ry="20"/></g>
+  <!-- maison à droite -->
+  <g>
+    <circle cx="1418" cy="470" r="80" fill="url(#fenetre)"/>
+    <path d="M1338 430 L1430 372 L1522 430 Z" fill="#4a2468"/>
+    <rect x="1352" y="428" width="156" height="102" rx="6" fill="#33264f"/>
+    <path d="M1338 432 L1430 374 L1522 432" fill="none" stroke="#5f3486" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="1388" y="466" width="40" height="64" rx="18" fill="#22183a"/>
+    <rect x="1448" y="452" width="36" height="32" rx="6" fill="#ffd36b"/>
+    <path d="M1466 452 v32 M1448 468 h36" stroke="#c98a2a" stroke-width="3"/>
+    <rect x="1480" y="384" width="18" height="34" fill="#2a1f42"/>
+  </g>
+  <!-- jardin au premier plan et chemin vers la maison -->
+  <path d="M0 540 Q 300 498 640 520 T 1250 512 T 1704 500 V 786 H0 Z" fill="url(#sol)"/>
+  <path d="M1255 786 C 1200 700, 1070 690, 1100 620 C 1120 575, 1300 572, 1360 530 L 1430 530 C 1380 584, 1190 596, 1190 640 C 1190 690, 1320 720, 1400 786 Z" fill="url(#chemin)" opacity=".9"/>
+  <g fill="none" stroke="#2f6e48" stroke-width="5" stroke-linecap="round">
+    <path d="M140 620 q6 -26 2 -40 M150 620 q8 -20 16 -28 M132 620 q-6 -18 -16 -24"/>
+    <path d="M820 690 q6 -24 2 -36 M830 690 q8 -18 16 -26 M812 690 q-6 -16 -16 -22"/>
+    <path d="M1010 600 q5 -20 2 -30 M1018 600 q6 -14 13 -20"/>
+    <path d="M460 560 q5 -20 2 -30 M468 560 q6 -14 13 -20"/>
+  </g>
+  <g fill="#ff7ab6"><circle cx="260" cy="700" r="7"/><circle cx="274" cy="694" r="7"/><circle cx="268" cy="710" r="7"/><circle cx="1060" cy="720" r="6"/><circle cx="1072" cy="714" r="6"/><circle cx="1068" cy="728" r="6"/></g>
+  <g fill="#ffd34d"><circle cx="268" cy="703" r="4"/><circle cx="1066" cy="720" r="3.5"/></g>
+  <!-- arbre en ombre chinoise à gauche (cadre) -->
+  <path d="M22 786 C 30 600 26 420 54 300 C 64 258 88 236 120 222" fill="none" stroke="#231a2e" stroke-width="34" stroke-linecap="round"/>
+  <path d="M54 300 C 80 280 120 284 150 300" fill="none" stroke="#231a2e" stroke-width="14" stroke-linecap="round"/>
+  <g fill="#123a2e"><circle cx="40" cy="60" r="110"/><circle cx="170" cy="40" r="90"/><circle cx="210" cy="150" r="70"/><circle cx="110" cy="200" r="80"/><circle cx="10" cy="210" r="70"/></g>
+  <g fill="#18493a"><circle cx="70" cy="40" r="70"/><circle cx="185" cy="28" r="55"/><circle cx="200" cy="140" r="42"/><circle cx="118" cy="178" r="48"/></g>
+  <g fill="#1f5a46" opacity=".8"><circle cx="96" cy="22" r="34"/><circle cx="196" cy="118" r="20"/><circle cx="134" cy="160" r="22"/></g>
+  <g id="lucioles"></g>
+</svg>
+</div>
+<div class="vignette"></div>
+
+<div class="scene">
+  <!-- logo -->
+  <div class="at logo" role="img" aria-label="Jardin Nocturne">
+    <svg viewBox="0 0 70 70" aria-hidden="true"><path d="M44 8 A28 28 0 1 0 62 46 A22 22 0 1 1 44 8 Z" fill="#ffd34d"/><circle cx="58" cy="16" r="3" fill="#fff3d6"/></svg>
+    <span class="l1">Jardin</span><span class="l2">Nocturne</span>
+  </div>
+
+  <!-- compteurs -->
+  <div class="at pill" style="left:calc(var(--u)*1196)"><svg viewBox="0 0 50 50"><path d="M25 16 C 36 26 38 34 34 40 C 30 46 20 46 16 40 C 12 34 14 26 25 16 Z" fill="#ffd34d"/><path d="M25 17 C 22 10 16 8 11 9 C 13 15 19 18 25 17 Z M25 17 C 28 10 34 8 39 9 C 37 15 31 18 25 17 Z" fill="#5fc27a"/><path d="M20 30 q3 -4 6 -5" stroke="#fff3d6" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></svg><b>140</b><button aria-label="Gagner des graines">+</button></div>
+  <div class="at pill" style="left:calc(var(--u)*1460)"><svg viewBox="0 0 50 50"><path d="M25 6 L30.6 18.2 L44 19.6 L34 28.6 L36.8 41.8 L25 35 L13.2 41.8 L16 28.6 L6 19.6 L19.4 18.2 Z" fill="#ffd34d" stroke="#f5a81c" stroke-width="2.5" stroke-linejoin="round"/></svg><b>9 / 90</b><button aria-label="Gagner des étoiles">+</button></div>
+
+  <!-- colonne de gauche -->
+  <button class="at rd" style="top:calc(var(--u)*150)" aria-label="Cadeau"><svg viewBox="0 0 60 60"><rect x="10" y="26" width="40" height="26" rx="4" fill="#fff3d6"/><rect x="7" y="18" width="46" height="11" rx="3" fill="#ffd34d"/><rect x="27" y="18" width="6" height="34" fill="#ff7ab6"/><path d="M30 18 C 22 6 12 10 16 16 C 18 19 25 18 30 18 Z M30 18 C 38 6 48 10 44 16 C 42 19 35 18 30 18 Z" fill="#ff7ab6"/></svg><b>Cadeau</b></button>
+  <button class="at rd" style="top:calc(var(--u)*330)" aria-label="Missions"><svg viewBox="0 0 60 60"><rect x="12" y="8" width="36" height="46" rx="6" fill="#fff3d6"/><rect x="22" y="4" width="16" height="9" rx="3" fill="#ffd34d"/><path d="M19 24 l4 4 l7 -8 M19 37 l4 4 l7 -8" stroke="#4fb86a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 25 h8 M34 38 h8" stroke="#b9a3e8" stroke-width="4" stroke-linecap="round"/></svg><b>Missions</b><i></i></button>
+  <button class="at rd" style="top:calc(var(--u)*510)" aria-label="Défi du jour"><svg viewBox="0 0 60 60"><path d="M20 4 h20 l-6 18 h-8 z" fill="#ff7ab6"/><circle cx="30" cy="38" r="17" fill="#ffd34d"/><circle cx="30" cy="38" r="12" fill="#f5a81c"/><path d="M33 29 A9 9 0 1 0 39 41 A7 7 0 1 1 33 29 Z" fill="#fff3d6"/></svg><b>Défi</b><i></i></button>
+
+  <!-- boutons principaux -->
+  <button class="at big camp"><svg viewBox="0 0 64 54"><path d="M4 10 L21 4 L43 10 L60 4 L60 44 L43 50 L21 44 L4 50 Z" fill="#fff3d6" stroke="#2e1563" stroke-width="4" stroke-linejoin="round"/><path d="M21 4 V44 M43 10 V50" stroke="#2e1563" stroke-width="3.5"/><path d="M11 36 Q 20 22 30 30 T 48 18" fill="none" stroke="#ff7ab6" stroke-width="3.5" stroke-dasharray="4 4" stroke-linecap="round"/><path d="M46 13 l6 6 m0 -6 l-6 6" stroke="#2e1563" stroke-width="3.5" stroke-linecap="round"/></svg>Campagne</button>
+  <button class="at big surv"><svg viewBox="0 0 70 40"><path d="M35 20 C 27 8 8 6 8 20 C 8 34 27 32 35 20 C 43 8 62 6 62 20 C 62 34 43 32 35 20 Z" fill="none" stroke="#fff3d6" stroke-width="7" stroke-linejoin="round"/></svg>Survie</button>
+
+  <!-- rangée du bas -->
+  <button class="at sq" style="left:calc(var(--u)*642)" aria-label="Améliorations"><svg viewBox="0 0 60 60"><path d="M30 8 L46 26 H36 V48 H24 V26 H14 Z" fill="#ffd34d"/><path d="M24 40 C 16 40 12 34 12 28 C 20 28 24 34 24 40 Z" fill="#5fc27a"/></svg></button>
+  <button class="at sq" style="left:calc(var(--u)*768)" aria-label="Réglages"><svg viewBox="0 0 60 60"><path d="M26 6 h8 l2 7 l6 3 l7 -3 l5 6 l-4 6 l1 7 l6 4 l-3 8 h-7 l-4 6 l2 7 l-8 3 l-4 -6 h-7 l-4 6 l-8 -3 l2 -7 l-4 -6 h-7 l-3 -8 l6 -4 l1 -7 l-4 -6 l5 -6 l7 3 l6 -3 z" fill="#c9b2f4" transform="translate(30 30) scale(.9) translate(-30 -30)"/><circle cx="30" cy="30" r="9" fill="#3a2378"/></svg></button>
+  <button class="at sq" style="left:calc(var(--u)*894)" aria-label="Statistiques"><svg viewBox="0 0 60 60"><rect x="10" y="32" width="10" height="18" rx="3" fill="#c9b2f4"/><rect x="25" y="20" width="10" height="30" rx="3" fill="#ff7ab6"/><rect x="40" y="10" width="10" height="40" rx="3" fill="#ffd34d"/></svg></button>
+  <button class="at sq" style="left:calc(var(--u)*1020)" aria-label="Trophées"><svg viewBox="0 0 60 60"><path d="M18 8 H42 V22 C 42 32 36 38 30 38 C 24 38 18 32 18 22 Z" fill="#ffd34d"/><path d="M18 12 H10 C 10 22 14 26 19 27 M42 12 H50 C 50 22 46 26 41 27" fill="none" stroke="#ffd34d" stroke-width="4"/><rect x="26" y="38" width="8" height="8" fill="#f5a81c"/><rect x="18" y="46" width="24" height="7" rx="3" fill="#f5a81c"/></svg></button>
+
+  <!-- personnages -->
+  <div class="at perso luc"><img src="assets/img/acc-luciole.webp" alt=""></div>
+  <div class="at perso lan"><img src="assets/img/acc-lanterne.webp" alt=""></div>
+  <div class="ombs" aria-hidden="true">
+    <div class="perso omb"><img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt=""></div>
+    <div class="perso omb"><img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt=""></div>
+    <div class="perso omb"><img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt=""></div>
+  </div>
+  <div class="at perso ron"><img src="assets/img/acc-ronce-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ronce-yeux.webp" alt=""></div>
+</div>
+<div class="note">Aperçu du nouvel accueil — pas encore dans le jeu</div>
+<div class="toast" id="toast">Aperçu : les boutons seront actifs une fois l’accueil validé</div>
+<script>
+// étoiles et lucioles du décor (positions fixes, tirées une fois)
+let s = 7; const r = () => (s = (s*16807) % 2147483647) / 2147483647;
+const NS = 'http://www.w3.org/2000/svg', et = document.getElementById('etoiles'), lu = document.getElementById('lucioles');
+for (let i = 0; i < 46; i++){
+  const c = document.createElementNS(NS, 'circle'), x = r()*1704, y = r()*300;
+  if (Math.hypot(x - 1190, y - 120) < 90) continue;
+  c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', .8 + r()*1.8); c.setAttribute('fill', '#fff3d6');
+  c.setAttribute('class', 'tw'); c.style.setProperty('--t', (2.5 + r()*4).toFixed(1) + 's'); c.style.setProperty('--d', (-r()*5).toFixed(1) + 's');
+  et.appendChild(c);
+}
+for (let i = 0; i < 12; i++){
+  const g = document.createElementNS(NS, 'circle'), x = 180 + r()*1400, y = 430 + r()*320;
+  g.setAttribute('cx', x); g.setAttribute('cy', y); g.setAttribute('r', 3.2); g.setAttribute('fill', '#ffe78a');
+  g.setAttribute('class', 'tw'); g.style.setProperty('--t', (2 + r()*3).toFixed(1) + 's'); g.style.setProperty('--d', (-r()*4).toFixed(1) + 's');
+  g.style.filter = 'drop-shadow(0 0 6px rgba(255,214,90,.9))';
+  g.animate([{transform:'translate(0,0)'}, {transform:`translate(${(r()*40 - 20).toFixed(0)}px,${(-10 - r()*30).toFixed(0)}px)`}, {transform:'translate(0,0)'}], {duration:5000 + r()*5000, iterations:Infinity, easing:'ease-in-out'});
+  lu.appendChild(g);
+}
+// les ombres remontent le chemin violet jusqu'à la porte, de plus en plus petites (elles s'éloignent)
+const route = document.createElementNS(NS, 'path'); route.setAttribute('d', 'M 1300 800 C 1230 700, 1080 690, 1120 615 C 1150 570, 1300 565, 1400 528');
+const L = route.getTotalLength(), ombs = [...document.querySelectorAll('.omb')], T = 15000;
+function marche(now){
+  ombs.forEach((o, i) => {
+    const k = ((now + i*T/3) % T)/T, pt = route.getPointAtLength(k*L), sc = 1 - .5*k;
+    o.style.left = `calc(var(--u)*${(pt.x - 36).toFixed(1)})`; o.style.top = `calc(var(--u)*${(pt.y - 100).toFixed(1)})`;
+    o.style.transform = `scale(${sc.toFixed(3)}) translateY(${(Math.sin(now/260 + i)*3).toFixed(1)}%)`;
+    o.style.opacity = Math.min(1, k*10, (1 - k)*8).toFixed(2);
+  });
+  requestAnimationFrame(marche);
+}
+requestAnimationFrame(marche);
+const toast = document.getElementById('toast'); let tt;
+document.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); }));
+</script>
+</body>
+</html>
