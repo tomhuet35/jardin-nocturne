@@ -329,7 +329,7 @@ function loadImages(){
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
-  const home = new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = 'assets/img/accueil-fond.jpg'; });
+  const home = new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = 'assets/img/accueil-fond-v2.jpg'; });
   Promise.race([Promise.all([needImages(names, 0, .95), fonts, home]), new Promise(r => setTimeout(r, 20000))]).then(() => {
     setLoader(1, 'C’est prêt !');
     setTimeout(hideLoader, Math.max(250, 900 - (performance.now() - t0)));
@@ -345,7 +345,7 @@ function dropImgs(){
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre', 'bulle-verte-pierre', 'bulle-verrou'];
-const ICONS = ['icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
@@ -1632,6 +1632,35 @@ function show(html, full = false){ screen.innerHTML = html; screen.hidden = fals
 function hideScreen(){ curScreen = null; screen.hidden = true; screen.innerHTML = ''; }
 const starTxt = n => IMG['icone-etoile'] ? [0, 1, 2].map(i => `<img class="sico${i < n ? '' : ' off'}" src="assets/img/icone-etoile.png" alt="">`).join('') : '★'.repeat(n) + '☆'.repeat(3-n);
 
+// ——— accueil : personnages posés sur le fond (coordonnées en pixels de accueil-fond-v2, 1672×941) ———
+const HB_W = 1672, HB_H = 941;
+const hspr = (cls, x, y, w, html) => `<div class="hspr ${cls}" style="left:${(x/HB_W*100).toFixed(2)}%;top:${(y/HB_H*100).toFixed(2)}%;width:${(w/HB_W*100).toFixed(2)}%">${html}</div>`;
+// les ombres remontent le chemin violet jusqu'à la porte de la maison, de plus en plus petites (elles s'éloignent)
+const HOMB_PATH = [[1330,990],[1300,890],[1268,850],[1231,820],[1195,790],[1170,760],[1160,730],[1172,700],[1213,670],[1280,640],[1355,612],[1435,585],[1470,555],[1475,520],[1450,490],[1412,462],[1402,432],[1425,404]];
+function homeShadows(){
+  const box = document.querySelector('.h-ombs'); if (!box) return;
+  const P = HOMB_PATH, cum = [0];
+  for (let i = 1; i < P.length; i++) cum.push(cum[i-1] + Math.hypot(P[i][0] - P[i-1][0], P[i][1] - P[i-1][1]));
+  const L = cum[cum.length - 1], N = 4, T = 17;
+  const at = d => { let i = 1; while (i < P.length - 1 && cum[i] < d) i++; const f = (d - cum[i-1])/(cum[i] - cum[i-1]); return [P[i-1][0] + (P[i][0] - P[i-1][0])*f, P[i-1][1] + (P[i][1] - P[i-1][1])*f]; };
+  const els = Array.from({length:N}, (_, i) => { const e = document.createElement('div'); e.className = 'h-omb';
+    e.innerHTML = `<div class="hob" style="animation-delay:${(-i*.37).toFixed(2)}s"><img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt="" style="animation-delay:${(-i*1.3 - Math.random()*3).toFixed(1)}s"></div>`;
+    box.appendChild(e); return e; });
+  const t0 = performance.now() - 6000;
+  const step = now => {
+    if (!box.isConnected) return;
+    const t = (now - t0)/1000;
+    els.forEach((e, i) => {
+      const k = ((t/T + i/N) % 1), [x, y] = at(k*L), near = Math.min(1, Math.max(0, (y - 404)/(990 - 404)));
+      const w = 56 + 62*near, h = w*300/203;
+      e.style.left = ((x - w/2)/HB_W*100).toFixed(3) + '%'; e.style.top = ((y - h*.93)/HB_H*100).toFixed(3) + '%';
+      e.style.width = (w/HB_W*100).toFixed(3) + '%'; e.style.zIndex = Math.round(y);
+      e.style.opacity = k > .9 ? ((1 - k)/.1).toFixed(2) : 1;
+    });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 function showMenu(){
   if (pendingUpdate){ pendingUpdate = false; forceUpdate(false); }
   curScreen = showMenu;
@@ -1639,12 +1668,22 @@ function showMenu(){
   const ff = Array.from({length:16}, () => { const v = Math.random;
     return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(v()*100).toFixed(1)}%;--mx:${((v()-.5)*160).toFixed(0)}px;--my:${((v()-.5)*120).toFixed(0)}px;--d:${(6 + v()*8).toFixed(1)}s;--b:${(1.5 + v()*2.5).toFixed(1)}s"></i>`; }).join('');
   show(`<div class="home">
-    <img class="hbg" src="assets/img/accueil-fond.jpg" alt="" onerror="this.onerror=null;this.src='assets/accueil-hd.jpg'">
+    <div class="hscene"><div class="hsin">
+      <img class="hbg" src="assets/img/accueil-fond-v2.jpg" alt="" onerror="this.onerror=null;this.src='assets/img/accueil-fond.jpg'">
+      ${hspr('h-luc', 360, 250, 140, '<i class="hglow"></i><img src="assets/img/acc-luciole.webp" alt="">')}
+      ${hspr('h-lan', 1140, 272, 190, '<i class="hglow"></i><img src="assets/img/acc-lanterne.webp" alt="">')}
+      <div class="h-ombs"></div>
+      ${hspr('h-ron', 1335, 598, 305, '<img src="assets/img/acc-ronce-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ronce-yeux.webp" alt="">')}
+    </div></div>
     <div class="hshade"></div>
     ${ff}
+    <div class="htop">
+      <div class="hpill">${ic('icone-graine', '✦', 'hpi')}<b>${save.graines || 0}</b><button class="hplus" data-act="missions" aria-label="Gagner des graines">+</button></div>
+      <div class="hpill">${ic('icone-etoile', '★', 'hpi')}<b>${Object.values(save.camp).reduce((a, b) => a + (+b || 0), 0)} / 90</b><button class="hplus" data-act="campaign" aria-label="Gagner des étoiles">+</button></div>
+    </div>
     <div class="hside">
       ${[['gift', 'Cadeau', 'icone-cadeau', '🎁', giftReady()], ['missions', 'Missions', 'icone-missions', '📜', misReady()], ['defi', 'Défi', 'icone-defi', '🏅', !defiToday().won]].map(([a, l, n, f, dot]) =>
-        `<button class="hround" data-act="${a}" aria-label="${l}"><span class="hrc">${ic(n, f, 'hri')}</span><b>${l}</b>${dot ? '<i class="hdot"></i>' : ''}</button>`).join('')}
+        `<button class="hround" data-act="${a}" aria-label="${l}"><span class="hrc">${ic(n, f, 'hri')}${dot ? '<i class="hdot"></i>' : ''}</span><b>${l}</b></button>`).join('')}
     </div>
     <div class="hcenter">
       ${IMG.logo ? '<h1 class="hlogo"><img src="assets/img/logo.png" alt="Jardin Nocturne"></h1>'
@@ -1658,54 +1697,70 @@ function showMenu(){
     </div>
     ${canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''}
   </div>`, true);
+  homeShadows();
   if (giftReady() && Object.keys(save.camp).length && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 700); }
 }
 // ——— écrans : cadeau du jour, missions, défi du jour ———
 const gpill = () => `<div class="gpill">${ic('icone-graine', '✦', 'gico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>`;
 const backBtn = () => `<button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button>`;
+// ——— écrans décorés (maquettes 1846×852) : le décor est une image, le contenu vivant est posé dessus en unités de la maquette ———
+const fxAt = (x, y, w, h) => `left:calc(var(--u)*${x});top:calc(var(--u)*${y});width:calc(var(--u)*${w})${h != null ? `;height:calc(var(--u)*${h})` : ''}`;
+const fxScene = (bg, cls, inner) => `<div class="fx ${cls}"><img class="fxblur" src="assets/img/${bg}" alt=""><div class="fxs"><img class="fxbg" src="assets/img/${bg}" alt="">${inner}</div></div>`;
+const fxBack = (x, y, d) => `<button class="fxback" data-act="menu" aria-label="Retour" style="${fxAt(x, y, d, d)}"></button>`;
+const fxCount = (x, y, w, h) => `<div class="fxcount" style="${fxAt(x, y, w, h)}">${ic('icone-graine', '✦', 'fxci')}<b>${save.graines || 0}</b></div>`;
+const fxLuc = (x, y, w) => `<div class="fxluc" style="${fxAt(x, y, w)}"><i class="hglow"></i><img src="assets/img/acc-luciole.webp" alt=""></div>`;
+const fxOmb = (x, y, w) => `<div class="fxomb" style="${fxAt(x, y, w)}"><div class="fxob"><img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt=""></div></div>`;
 function showGift(){
   curScreen = showGift;
-  const ready = giftReady(), cur = (save.gift.n || 0) % 7, round = Math.floor((save.gift.n || 0)/7);
+  const ready = giftReady(), cur = (save.gift.n || 0) % 7;
   const done = i => ready ? i < cur : i < (cur === 0 ? 7 : cur);   // cases déjà ouvertes dans ce tour de 7 jours
-  const today_ = i => ready && i === cur;
-  const days = GIFTS.map((g, i) => `<div class="gday${done(i) ? ' got' : ''}${today_(i) ? ' now' : ''}${i === 6 ? ' big' : ''}">
-      <span class="gd">Jour ${i + 1}</span>${i === 6 ? ic('icone-cadeau', '🎁', 'gbig') : ic('icone-graine', '✦', 'gico')}<b>+${g}</b>${done(i) ? '<i class="gok">✓</i>' : ''}</div>`).join('');
-  show(`<div class="panel wide daily">
-    <div class="top">${backBtn()}<h2>Cadeau du jour</h2>${gpill()}</div>
-    <p class="sub">Reviens chaque jour pour ouvrir la case suivante. Le 7<sup>e</sup> jour, un gros cadeau t’attend !</p>
-    <div class="gdays">${days}</div>
-    ${ready ? `<button class="btn go" data-act="giftTake">Ouvrir le cadeau : +${GIFTS[cur]} graines</button>` : '<p class="sub center">Cadeau récupéré ! Reviens demain pour le suivant.</p>'}
-  </div>`);
+  const CX = [243, 465, 687, 909, 1131, 1353, 1605];
+  const cards = GIFTS.map((g, i) => {
+    const big = i === 6, w = big ? 262 : 204, h = big ? 308 : 278, top = big ? 322 : 336, now = ready && i === cur;
+    return `<div class="gcard${big ? ' big' : ''}${now ? ' now' : ''}${done(i) ? ' got' : ''}" style="${fxAt(CX[i] - w/2, top, w, h)}">
+      <span class="glab">Jour ${i + 1}</span>${big ? `<i class="grays"></i>${ic('icone-cadeau', '🎁', 'gimg')}` : ic('icone-graine', '✦', 'gimg')}
+      <span class="gval">+${g}</span><img class="gleaf" src="assets/img/deco-feuilles-carte.png" alt="">${done(i) ? '<i class="gchk">✓</i>' : ''}</div>`;
+  }).join('');
+  const btn = ready ? `<button class="fxbtn" data-act="giftTake" style="${fxAt(400, 668, 1040, 122)}">${ic('icone-graine', '✦', 'fxbi')}<b>Ouvrir le cadeau : +${GIFTS[cur]} graines</b></button>`
+    : `<div class="fxbtn off" style="${fxAt(400, 668, 1040, 122)}"><b>Cadeau récupéré ! Reviens demain pour le suivant.</b></div>`;
+  show(fxScene('fond-cadeau-v1.jpg', 'fxgift', fxBack(122, 96, 106) + fxCount(1528, 103, 214, 96) + fxLuc(392, 18, 158) + fxOmb(1258, 50, 106) + cards + btn), true);
 }
+const MIS_ICON = {kill:'icone-mis-ombres', survWave:'icone-infini', win:'icone-mis-etoile', win3:'icone-mis-3etoiles', winNoLuc:'icone-mis-dodo', winFew:'icone-mis-petit', plant:'icone-mis-planter', upgrade:'icone-ameliorer', defi:'icone-defi'};
 function showMissions(){
   curScreen = showMissions;
-  const list = missions().map(m => `<div class="mis${m.got ? ' got' : m.p >= m.n ? ' ok' : ''}">
-      <div class="mtx"><b>${esc(m.txt)}</b><div class="mbar"><i style="width:${Math.round(m.p/m.n*100)}%"></i></div><span>${m.p.toLocaleString('fr-FR')} / ${m.n.toLocaleString('fr-FR')}</span></div>
-      ${m.got ? '<span class="mgot">✓ Récupérée</span>' : m.p >= m.n ? `<button class="ubuy" data-act="misTake" data-id="${m.id}">+${m.r}${ic('icone-graine', '✦', 'gico')}</button>`
-        : `<span class="mrew">+${m.r}${ic('icone-graine', '✦', 'gico')}</span>`}</div>`).join('');
-  show(`<div class="panel wide missions">
-    <div class="top">${backBtn()}<h2>Missions du jour</h2>${gpill()}</div>
-    <div class="mlist">${list}</div>
-    <p class="sub small center">De nouvelles missions arrivent chaque jour.</p>
-  </div>`);
+  const list = missions().map((m, i) => {
+    const y0 = 200 + i*210, ok = m.p >= m.n && !m.got, ico = IMG[MIS_ICON[m.ev]] ? MIS_ICON[m.ev] : 'icone-missions';
+    const rew = m.got ? `<span class="mrw got" style="${fxAt(1432, y0 + 36, 255, 118)}">✓</span>`
+      : `<${ok ? `button data-act="misTake" data-id="${m.id}"` : 'span'} class="mrw${ok ? ' ready' : ''}" style="${fxAt(1432, y0 + 36, 255, 118)}"><b>+${m.r}</b>${ic('icone-graine', '✦', 'mri')}</${ok ? 'button' : 'span'}>`;
+    return `${ok ? `<i class="mglow" style="${fxAt(100, y0 - 4, 1652, 196)}"></i>` : ''}
+      <img class="micon${m.got ? ' got' : ''}" src="assets/img/${ico}.png" alt="" style="${fxAt(190, y0 + 18, 168, 156)}"><i class="mdiv" style="${fxAt(395, y0 + 30, 4, 132)}"></i>
+      <b class="mtit" style="${fxAt(430, y0 + 24, 980)}">${esc(m.txt)}</b>
+      <div class="mtrack" style="${fxAt(430, y0 + 88, 935, 30)}"><i style="width:${Math.max(m.p ? 3 : 0, Math.round(m.p/m.n*100))}%"></i></div>
+      <span class="mcnt" style="${fxAt(430, y0 + 124, 935)}">${m.p.toLocaleString('fr-FR')} / ${m.n.toLocaleString('fr-FR')}</span>${rew}`;
+  }).join('');
+  show(fxScene('fond-missions-v1.jpg', 'fxmis', fxBack(124, 44, 112) + fxCount(1488, 48, 230, 106) + fxLuc(1262, 4, 150) + list), true);
 }
+// icône de chaque règle du défi
+const DEFI_ICO = {
+  coeurs:() => '<span class="dhearts">' + '<img src="assets/img/icone-coeur.png" alt="">'.repeat(3) + '</span>',
+  vite:() => '<img class="dico" src="assets/img/icone-defi-vite.png" alt="">',
+  ronces:() => '<span class="dico dron"><img src="assets/img/acc-ronce-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ronce-yeux.webp" alt=""></span>',
+  riche:() => '<span class="dhearts">' + '<img src="assets/img/rosee.png" alt="">'.repeat(3) + '</span>',
+  petit:() => '<img class="dico" src="assets/img/icone-mis-petit.png" alt="">',
+  givre:() => '<img class="dico" src="assets/img/icone-defi-givre.png" alt="">',
+};
 function showDefi(){
   curScreen = showDefi;
   const D = defiToday(), M = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${D.g}-${D.l}`], art = M && M.art;
-  show(`<div class="panel wide defi">
-    <div class="top">${backBtn()}<h2>Défi du jour</h2>${gpill()}</div>
-    <div class="dbox">
-      ${art ? `<img class="dpic" src="assets/img/${art}.jpg" alt="">` : ''}
-      <div class="dtx">
-        <span class="dlv">${esc(GARDENS[D.g].name)} · niveau ${D.g*3 + D.l + 1}</span>
-        <h3>${esc(D.rule.name)}</h3>
-        <p class="sub">${esc(D.rule.desc)}</p>
-        <div class="drew">${D.won ? '<span class="mgot">✓ Défi réussi aujourd’hui</span>' : `Récompense : <b>+${DEFI_GAIN}</b>${ic('icone-graine', '✦', 'gico')}`}</div>
-        <button class="btn go" data-act="defiPlay">${D.won ? 'Rejouer le défi' : 'Relever le défi'}</button>
-      </div>
-    </div>
-    <p class="sub small center">Un nouveau défi chaque jour. Tu peux réessayer autant de fois que tu veux.</p>
-  </div>`);
+  const play = '<svg class="dplay" viewBox="0 0 40 44" aria-hidden="true"><path d="M8 5 L35 22 L8 39 Z" fill="#ffd23f" stroke="#3b1155" stroke-width="5" stroke-linejoin="round"/></svg>';
+  show(fxScene('fond-defi-v1.jpg', 'fxdefi', fxBack(103, 62, 100) + fxCount(1548, 66, 208, 98) + fxLuc(366, 6, 152)
+    + (art ? `<img class="dmap" src="assets/img/${art}.jpg" alt="" style="${fxAt(113, 203, 741, 476)}">` : '')
+    + `<span class="dchip" style="left:calc(var(--u)*918);top:calc(var(--u)*212)">${esc(GARDENS[D.g].name)} · niveau ${D.g*3 + D.l + 1}</span>`
+    + `<b class="dtit" style="${fxAt(924, 276, 600)}">${esc(D.rule.name)}</b>`
+    + `<div class="dicon" style="${fxAt(1470, 262, 240, 100)}">${(DEFI_ICO[D.rule.id] || DEFI_ICO.coeurs)()}</div>`
+    + `<p class="ddesc" style="${fxAt(924, 346, 800)}">${esc(D.rule.desc)}</p>`
+    + `<div class="drw${D.won ? ' won' : ''}" style="${fxAt(1058, 456, 505, 82)}">${D.won ? '✓ Défi réussi aujourd’hui' : `Récompense : <b>+${DEFI_GAIN}</b>${ic('icone-graine', '✦', 'dri')}`}</div>`
+    + `<button class="fxbtn dgo" data-act="defiPlay" style="${fxAt(948, 562, 722, 118)}">${play}<b>${D.won ? 'Rejouer le défi' : 'Relever le défi'}</b></button>`), true);
 }
 let giftShown = '';
 
