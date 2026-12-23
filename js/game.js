@@ -1599,7 +1599,7 @@ let worldPick = null, worldAnim = 0;
 function openCampaign(){
   showLoader(LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)]);
   const t0 = performance.now(), one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
-  Promise.race([Promise.all([one('assets/img/campagne-v4.jpg'), needImages(['bulle-verte-pierre', 'bulle-verrou', 'cadenas-or', 'lumi'], .1, .95)]), new Promise(r => setTimeout(r, 12000))]).then(() => {
+  Promise.race([Promise.all([one('assets/img/campagne-v5.jpg'), needImages(['bulle-verte-pierre', 'bulle-verrou', 'cadenas-or', 'lumi'], .1, .95)]), new Promise(r => setTimeout(r, 12000))]).then(() => {
     setLoader(1);
     setTimeout(() => { showCampaign(); requestAnimationFrame(() => requestAnimationFrame(hideLoader)); }, Math.max(150, 700 - (performance.now() - t0)));
   });
@@ -1613,7 +1613,7 @@ function showCampaign(){
   const total = nodes.reduce((a, n) => a + starsOf(n.g, n.l), 0);
   show(`<div class="wmap">
     <div class="wscroll"><div class="wbox">
-      <img class="wbg" src="assets/img/campagne-v4.jpg" alt="">
+      <img class="wbg" src="assets/img/campagne-v5.jpg" alt="">
       ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l);
         if (n.i === MOON_I || n.i === CASTLE_I)   // pas de bulle au sol : on touche la Lune ou la porte du château, avec le numéro du niveau (un cadenas tant qu'il est fermé)
           return `<button class="wnode moon${n.i === CASTLE_I ? ' castle' : ''}${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%" aria-label="Niveau ${n.i + 1}"${o ? '' : ' disabled'}><b class="wnum">${o ? n.i + 1 : ic('cadenas-or', '🔒', 'wlock')}</b>${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`;
