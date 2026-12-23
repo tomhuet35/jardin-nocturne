@@ -114,7 +114,7 @@ const PLANT_UNLOCK = {luciole:0, ronce:1, lanterne:2, tournesol:4, lotus:6, pris
 const NEW_PLANTS = ['tournesol', 'prisme', 'etoile', 'gland', 'sniper', 'nuage'];
 
 // Améliorations permanentes de chaque plante, achetées avec les Graines d'étoile (3 niveaux chacune)
-const UPG_PRICE = [15, 30, 60];
+const UPG_PRICE = [30, 80, 200];
 const UPG_PRIX = {name:'Moins chère', v:k => `−${k*8} %`, u:'sur le prix'};
 // 2e amélioration : plus rapide pour la plupart, adaptée pour la Ronce (ralentit) et le Tournesol (récolte)
 const SPD = [0, 8, 18, 29];

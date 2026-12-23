@@ -38,8 +38,8 @@ const upVite = t => UPG_VITE[t] || UPG_VITE.def;
 function checkTrophies(){
   for (const t of TROPHIES) if (!save.trophies[t.id] && t.ok()){
     save.trophies[t.id] = Date.now();
-    save.graines = (save.graines || 0) + 20;
-    setTimeout(() => toast('Trophée gagné : ' + t.name + ' ! +20 graines d’étoile', 3.5), 300);
+    save.graines = (save.graines || 0) + 10;
+    setTimeout(() => toast('Trophée gagné : ' + t.name + ' ! +10 graines d’étoile', 3.5), 300);
   }
 }
 const starsOf = (g, l) => save.camp[`${g}-${l}`] || 0;
@@ -697,14 +697,14 @@ function endGame(win){
     if (win){
       const st = S.lives >= S.maxLives*.9 ? 3 : S.lives >= S.maxLives*.5 ? 2 : 1;
       const key = `${c.g}-${c.l}`, first = !save.camp[key], before = save.camp[key] || 0;
-      S.gain = 5 + 10*Math.max(0, st - before);   // graines d'étoile : 5 par victoire, +10 par nouvelle étoile
+      S.gain = 3 + 5*Math.max(0, st - before);   // graines d'étoile : 3 par victoire, +5 par nouvelle étoile
       save.graines = (save.graines || 0) + S.gain;
       save.camp[key] = Math.max(before, st); stat('wins'); persist();
       const after = () => showEnd(true, st);
       if (c.l === 2 && first && STORY[`${c.g}-outro`]) showStory(STORY[`${c.g}-outro`], after); else after();
     } else showEnd(false, 0);
   } else {
-    if (c.mode === 'survival' && !S.sandbox){ S.gain = Math.floor(Math.max(0, S.wave - 1)/2); if (S.gain){ save.graines = (save.graines || 0) + S.gain; persist(); } }
+    if (c.mode === 'survival' && !S.sandbox){ S.gain = Math.floor(Math.max(0, S.wave - 1)/4); if (S.gain){ save.graines = (save.graines || 0) + S.gain; persist(); } }
     showEnd(false, 0);
   }
 }
@@ -1614,7 +1614,7 @@ function showUpgrades(){
   show(`<div class="panel wide upg">
     <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Améliorations</h2>
       <div class="gpill">${ic('icone-graine', '✦', 'gico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div></div>
-    <p class="sub small">Gagne des graines d’étoile en finissant des niveaux (+10 par nouvelle étoile), en Survie et avec les trophées. Les améliorations sont gardées pour toujours.</p>
+    <p class="sub small">Gagne des graines d’étoile en finissant des niveaux (+5 par nouvelle étoile), en Survie et avec les trophées. Les améliorations sont gardées pour toujours.</p>
     <div class="ugrid">${cards}</div></div>`);
 }
 function buyUp(t, key){
