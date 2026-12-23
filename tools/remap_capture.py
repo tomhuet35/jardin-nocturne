@@ -27,6 +27,24 @@ for c in range(3):
     a = la[..., c][ov]; b = ln[..., c][ov]
     ha = np.bincount(a, minlength=256).cumsum()/a.size; hb = np.bincount(b, minlength=256).cumsum()/b.size
     out_l[..., c] = cv2.LUT(la[..., c], np.searchsorted(hb, ha).clip(0, 255).astype(np.uint8))
+if cfg.get('lut'):
+    # Correspondance couleur par couleur (ancienne -> nouvelle) apprise là où les deux cartes se recouvrent :
+    # chaque teinte (feuillage, chemin, herbe…) prend sa propre correction ; sinon repli sur l'égalisation globale.
+    from scipy import ndimage
+    N = 16; q = (la.astype(np.int32)*N) >> 8; idx = (q[..., 0]*N + q[..., 1])*N + q[..., 2]
+    io = idx[ov]; cnt = np.bincount(io, minlength=N**3).reshape(N, N, N).astype(np.float32)
+    dlt = []
+    for c in range(3):
+        s = np.bincount(io, (ln[..., c][ov].astype(np.float32) - la[..., c][ov]), minlength=N**3).reshape(N, N, N)
+        dlt.append(ndimage.gaussian_filter(s, 0.8) / (ndimage.gaussian_filter(cnt, 0.8) + 1e-6))
+    wc = ndimage.gaussian_filter(cnt, 0.8); wc = wc/(wc + 30)
+    coords = (la.astype(np.float32)*N/256 - 0.5).transpose(2, 0, 1)
+    wpx = ndimage.map_coordinates(wc, coords, order=1, mode='nearest')
+    lab = la.astype(np.float32)
+    for c in range(3):
+        dp = ndimage.map_coordinates(dlt[c], coords, order=1, mode='nearest')
+        lab[..., c] = la[..., c] + wpx*dp + (1 - wpx)*(out_l[..., c].astype(np.float32) - la[..., c])
+    out_l = np.clip(lab, 0, 255).astype(np.uint8)
 artm = cv2.cvtColor(out_l, cv2.COLOR_LAB2BGR)
 w = cv2.GaussianBlur(cv2.erode(good.astype(np.uint8), np.ones((25, 25), np.uint8)).astype(np.float32), (0, 0), 14)[..., None]
 res = (warp*w + artm*(1 - w)).astype(np.uint8)
