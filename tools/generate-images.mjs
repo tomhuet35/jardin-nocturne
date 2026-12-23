@@ -390,6 +390,9 @@ const ASSETS = [
   ['icone-etoile', 'Icon: a cute glossy golden star.', 'icon'],
   ['icone-eclat', 'Icon: a glowing pale blue moon crystal shard.', 'icon'],
   ['icone-graine', 'Icon: a cute glossy glowing golden magic seed shaped like a plump drop, with a tiny sparkling white star shining inside it and two small bright green leaves sprouting on top, soft golden glow, a few tiny sparkles.', 'icon'],
+  ['icone-cadeau', 'Icon: a cute glossy gift box wrapped in purple paper with a big shiny golden ribbon bow on top, a few little golden sparkles around it.', 'icon'],
+  ['icone-missions', 'Icon: a cute rolled parchment scroll, half open, with three small green check marks on it, and a little golden star seal, glossy.', 'icon'],
+  ['icone-defi', 'Icon: a cute glossy round golden medal with a small crescent moon and a star in its middle, hanging from a short purple ribbon, a few sparkles.', 'icon'],
   ['icone-ameliorer', 'Icon: a cute smiling green sprout with two leaves in a small round terracotta pot, with a big glossy golden upward arrow behind it and a few little golden sparkles.', 'icon'],
   ['icone-cadenas', 'Icon: a cute small purple padlock, closed.', 'icon'],
   // Icônes de boutons (fond transparent, sans texte)
