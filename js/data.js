@@ -113,6 +113,20 @@ PLANTS.nuage = { name:'Fleur-Nuage', cost:420, glow:34,
 const PLANT_UNLOCK = {luciole:0, ronce:1, lanterne:2, tournesol:4, lotus:6, prisme:9, etoile:12, gland:15, sniper:18, nuage:24};
 const NEW_PLANTS = ['tournesol', 'prisme', 'etoile', 'gland', 'sniper', 'nuage'];
 
+// Améliorations permanentes de chaque plante, achetées avec les Graines d'étoile (3 niveaux chacune)
+const UPG_PRICE = [15, 30, 60];
+const UPG_PRIX = {name:'Moins chère', v:k => `−${k*8} %`, u:'sur le prix'};
+// 2e amélioration : plus rapide pour la plupart, adaptée pour la Ronce (ralentit) et le Tournesol (récolte)
+const SPD = [0, 8, 18, 29];
+const UPG_VITE = {
+  ronce:    {name:'Ralentit plus', v:k => `+${k*4} %`, u:'de ralentissement'},
+  tournesol:{name:'Récolte plus', v:k => `+${k*15} %`, u:'de rosée'},
+  lanterne: {name:'Brille plus vite', v:k => `+${SPD[k]} %`, u:'de vitesse'},
+  gland:    {name:'Agit plus vite', v:k => `+${SPD[k]} %`, u:'de vitesse'},
+  nuage:    {name:'Souffle plus vite', v:k => `+${SPD[k]} %`, u:'de vitesse'},
+  def:      {name:'Tire plus vite', v:k => `+${SPD[k]} %`, u:'de tirs'},
+};
+
 const IMGS = {
   luciole:  {base:['luciole-1','luciole-2'], a:['luciole-etoile','luciole-comete'], b:['luciole-feu','luciole-essaim']},
   lanterne: {base:['lanterne-1','lanterne-2'], a:['lanterne-soleil','lanterne-aurore-v2'], b:['lanterne-lune','lanterne-pleine-lune-v2']},

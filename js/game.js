@@ -8,10 +8,10 @@ let scale = 1, dpr = 1, OX = 0, OY = 0, CW = 1, CH = 1, tScale = 1, tOX = 0, tOY
 
 /* ================= Sauvegarde ================= */
 const SAVE_KEY = 'jardin-nocturne-v1';
-let save = {camp:{}, best:{}, seen:{}, stats:{}, trophies:{}, opts:{}};
+let save = {camp:{}, best:{}, seen:{}, stats:{}, trophies:{}, opts:{}, graines:0, up:{}};
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}};
+  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}, graines:+s.graines || 0, up:s.up || {}};
 } catch (e) {}
 function persist(){ checkTrophies(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 const stat = (k, n = 1) => { if (S && S.sandbox) return; save.stats[k] = (save.stats[k] || 0) + n; };
@@ -30,10 +30,16 @@ const TROPHIES = [
   {id:'survie25', name:'Tenace', desc:'Tiens 25 vagues en Survie', ok:() => maxBest() >= 25},
   {id:'survie100', name:'Légende du jardin', desc:'Tiens 100 vagues en Survie', ok:() => maxBest() >= 100},
 ];
+// ——— améliorations permanentes (Graines d'étoile) ———
+const upLv = (t, k) => (save.up[t] && save.up[t][k]) || 0;
+const plantCost = t => { const c = PLANTS[t].cost, k = upLv(t, 'prix'); return k ? Math.round(c*(1 - .08*k)/5)*5 : c; };
+const rateMul = t => 1 - .075*upLv(t, 'vite');
+const upVite = t => UPG_VITE[t] || UPG_VITE.def;
 function checkTrophies(){
   for (const t of TROPHIES) if (!save.trophies[t.id] && t.ok()){
     save.trophies[t.id] = Date.now();
-    setTimeout(() => toast('Trophée gagné : ' + t.name + ' !', 3.5), 300);
+    save.graines = (save.graines || 0) + 20;
+    setTimeout(() => toast('Trophée gagné : ' + t.name + ' ! +20 graines d’étoile', 3.5), 300);
   }
 }
 const starsOf = (g, l) => save.camp[`${g}-${l}`] || 0;
@@ -297,7 +303,7 @@ function dropImgs(){
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre', 'bulle-verte-pierre', 'bulle-verrou'];
-const ICONS = ['cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['icone-graine', 'icone-ameliorer', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
@@ -481,7 +487,7 @@ function update(dt){
     for (const e of S.enemies){
       const D = SHADOWS[e.type];
       let slow = 0;
-      if (!D.fly) for (const p of S.plants) if ((p.type === 'ronce' || p.type === 'gland') && !(p.frozen > 0) && dist(p, e) < R(p) + e.r*.5) slow = Math.max(slow, lv(p).slow);
+      if (!D.fly) for (const p of S.plants) if ((p.type === 'ronce' || p.type === 'gland') && !(p.frozen > 0) && dist(p, e) < R(p) + e.r*.5) slow = Math.max(slow, Math.min(.9, lv(p).slow + (p.type === 'ronce' ? .04*upLv('ronce', 'vite') : 0)));
       // Givrée : dès qu'une plante non gelée est à sa portée, elle quitte le chemin, saute dessus, la gèle et disparaît (elle se sacrifie)
       if (D.freeze && !e.dead){
         if (e.jump){
@@ -538,7 +544,7 @@ function update(dt){
         const ts = inRange(p, r, true).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
           for (let i = 0; i < L.shots; i++) S.shots.push({x:p.x, y:p.y-8, t:ts[i % ts.length], dmg:L.dmg, chain:L.chain || 0, hitSet:[], col:L.col});
-          p.cd = L.rate; p.flash = .12;
+          p.cd = L.rate*rateMul(p.type); p.flash = .12;
         }
       } else if (p.type === 'lanterne'){
         const ts = S.enemies.filter(e => !e.dead && !inTunnel(e) && dist(p, e) <= r).sort((a, b) => prog(b) - prog(a)).slice(0, L.max);
@@ -548,13 +554,13 @@ function update(dt){
             if (L.slow){ e.slowAmt = Math.max(e.slowT > 0 ? e.slowAmt : 0, L.slow); e.slowT = L.slowT; }
             if (L.stun) stunFor(e, L.stun);
           }
-          S.fx.push({x:p.x, y:p.y, r, t:0, life:.55, c:L.col, k:'light'}); p.cd = L.rate; p.flash = .2;
+          S.fx.push({x:p.x, y:p.y, r, t:0, life:.55, c:L.col, k:'light'}); p.cd = L.rate*rateMul(p.type); p.flash = .2;
         }
       } else if (p.type === 'lotus'){
         const ts = inRange(p, r, true).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
           S.shots.push({x:p.x, y:p.y-6, t:ts[0], dmg:L.dmg, chain:0, hitSet:[], col:'#8fd8ff', bubble:true, knock:L.knock, splash:L.splash || 0, slow:L.slow || 0, slowT:L.slowT || 0});
-          p.cd = L.rate; p.flash = .12;
+          p.cd = L.rate*rateMul(p.type); p.flash = .12;
         }
       } else if (p.type === 'gland'){
         // Gland-Gardien : ses racines bloquent (voie A) ou il pique tout autour (voie B)
@@ -562,7 +568,7 @@ function update(dt){
           const ts = S.enemies.filter(e => !e.dead && !inTunnel(e) && !SHADOWS[e.type].fly && dist(p, e) <= r + e.r);
           if (ts.length){
             for (const e of ts){ if (L.root) stunFor(e, L.root); if (L.dmg) damage(e, L.dmg); }
-            S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.root ? '#8a6440' : L.acc, k:'roots'}); p.cd = L.rate; p.flash = .12;
+            S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.root ? '#8a6440' : L.acc, k:'roots'}); p.cd = L.rate*rateMul(p.type); p.flash = .12;
           }
         }
       } else if (p.type === 'sniper'){
@@ -571,7 +577,7 @@ function update(dt){
         if (ts.length){
           const e = ts[0], sz = (50 + p.level*3)*(PLANTS.sniper.sz || 1); p.face = e.x < p.x ? -1 : 1;
           S.shots.push({x:p.x + p.face*sz*.42, y:p.y - 6 - sz*.08, t:e, dmg:L.dmg, chain:0, hitSet:[], col:L.acc, seed:true, spd:900, stun:L.stun || 0});
-          p.cd = L.rate; p.flash = .1;
+          p.cd = L.rate*rateMul(p.type); p.flash = .1;
         }
       } else if (p.type === 'nuage'){
         // Fleur-Nuage : un coup de vent qui repousse les ombres en arrière sur le chemin
@@ -583,7 +589,7 @@ function update(dt){
             if (L.stun && !e.dead) stunFor(e, L.stun);
             if (L.slowA){ e.slowT = Math.max(e.slowT, L.slowT); e.slowAmt = Math.max(e.slowAmt, L.slowA); }
           }
-          S.fx.push({x:p.x, y:p.y, r, t:0, life:.55, c:L.dmg ? '#ffe14d' : '#e6f4ff', k:'wind'}); p.cd = L.rate; p.flash = .15;
+          S.fx.push({x:p.x, y:p.y, r, t:0, life:.55, c:L.dmg ? '#ffe14d' : '#e6f4ff', k:'wind'}); p.cd = L.rate*rateMul(p.type); p.flash = .15;
         }
       } else if (p.type === 'prisme'){
         // rayon perçant : il touche toutes les ombres sur sa ligne
@@ -596,7 +602,7 @@ function update(dt){
             for (const e of S.enemies) if (!hit.has(e) && see(e) && distSeg(e.x, e.y, b) <= e.r + 5){ hit.add(e); damage(e, L.dmg); if (hit.size <= 3) burst(e.x, e.y, 2, [L.col, '#ffffff']); }
             S.beams.push({...b, c:L.col, rb:!!L.rainbow, t:0, life:.24});
           }
-          p.cd = L.rate; p.flash = .12;
+          p.cd = L.rate*rateMul(p.type); p.flash = .12;
         }
       } else if (p.type === 'etoile'){
         // vise toujours l'ombre la plus forte, de très loin
@@ -604,13 +610,13 @@ function update(dt){
         if (ts.length){
           for (let i = 0; i < L.stars; i++) S.shots.push({x:p.x + (i - (L.stars - 1)/2)*7, y:p.y - 20, t:ts[i % ts.length], dmg:L.dmg, chain:0, hitSet:[], col:L.col, acc:L.acc,
             star:true, spd:640, big:L.stars > 1 ? .8 : 1 + Math.min(1, L.dmg/90), splash:L.splash || 0, stun:L.stun || 0});
-          p.cd = L.rate; p.flash = .15;
+          p.cd = L.rate*rateMul(p.type); p.flash = .15;
         }
       } else if (p.type === 'ronce' && L.thorn){
         const ts = inRange(p, r, true).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
           for (let i = 0; i < Math.min(L.thorns, ts.length); i++) S.shots.push({x:p.x, y:p.y-4, t:ts[i], dmg:L.thorn, chain:0, hitSet:[], col:L.acc, thorn:true});
-          p.cd = L.rate; p.flash = .12;
+          p.cd = L.rate*rateMul(p.type); p.flash = .12;
         }
       }
     }
@@ -671,7 +677,7 @@ function waveDone(){
   S.gold += bonus;
   for (const p of S.plants) if (p.type === 'tournesol'){
     const L = lv(p);
-    S.gold += L.dew; S.pops.push({x:p.x, y:p.y, txt:'+' + L.dew, c:'#bff3ff', t:0, life:1.4});
+    const dew = Math.round(L.dew*(1 + .15*upLv('tournesol', 'vite'))); S.gold += dew; S.pops.push({x:p.x, y:p.y, txt:'+' + dew, c:'#bff3ff', t:0, life:1.4});
     burst(p.x, p.y - 10, 8, ['#8fe8ff', '#ffffff', '#ffd23f']);
     if (L.heal && S.lives < S.maxLives){ const h = Math.min(L.heal, S.maxLives - S.lives); S.lives += h; S.pops.push({x:p.x, y:p.y - 16, txt:'+' + h + ' ♥', c:'#ff9fc7', t:-.35, life:1.4}); }
   }
@@ -690,12 +696,17 @@ function endGame(win){
   if (c.mode === 'campaign'){
     if (win){
       const st = S.lives >= S.maxLives*.9 ? 3 : S.lives >= S.maxLives*.5 ? 2 : 1;
-      const key = `${c.g}-${c.l}`, first = !save.camp[key];
-      save.camp[key] = Math.max(save.camp[key] || 0, st); stat('wins'); persist();
+      const key = `${c.g}-${c.l}`, first = !save.camp[key], before = save.camp[key] || 0;
+      S.gain = 5 + 10*Math.max(0, st - before);   // graines d'étoile : 5 par victoire, +10 par nouvelle étoile
+      save.graines = (save.graines || 0) + S.gain;
+      save.camp[key] = Math.max(before, st); stat('wins'); persist();
       const after = () => showEnd(true, st);
       if (c.l === 2 && first && STORY[`${c.g}-outro`]) showStory(STORY[`${c.g}-outro`], after); else after();
     } else showEnd(false, 0);
-  } else showEnd(false, 0);
+  } else {
+    if (c.mode === 'survival' && !S.sandbox){ S.gain = Math.floor(Math.max(0, S.wave - 1)/2); if (S.gain){ save.graines = (save.graines || 0) + S.gain; persist(); } }
+    showEnd(false, 0);
+  }
 }
 
 /* ================= Dessin ================= */
@@ -1341,15 +1352,15 @@ function toLocal(ev){ const r = cv.getBoundingClientRect(); return {x:(ev.client
 // position sous le doigt : sur écran tactile, la plante apparaît un peu au-dessus pour rester visible
 function dragPos(ev){ const p = toLocal(ev); if (ev.pointerType === 'touch') p.y -= 38/scale; return p; }
 function tryPlace(x, y, fromDrag){
-  const D = PLANTS[S.placing], why = invalid(x, y, null, S.placing);
-  if (why || S.gold < D.cost){
+  const D = PLANTS[S.placing], cost = plantCost(S.placing), why = invalid(x, y, null, S.placing);
+  if (why || S.gold < cost){
     toast(why || 'Pas assez de rosée');
     if (fromDrag){ S.placing = null; S.ghost = null; } else S.ghost = {x, y};
     return;
   }
-  S.gold -= D.cost;
+  S.gold -= cost;
   const hill = onHill(x, y);
-  S.plants.push({type:S.placing, x, y, hill, level:0, branch:null, cd:0, spent:D.cost, flash:0, face:posAt(60)[0] < x ? -1 : 1});
+  S.plants.push({type:S.placing, x, y, hill, level:0, branch:null, cd:0, spent:cost, flash:0, face:posAt(60)[0] < x ? -1 : 1});
   if (hill) toast('Sur la colline : portée +20 % !', 2);
   stat('plants'); if (hill) stat('hills');
   burst(x, y, 10, ['#7df0b4', '#ffd23f', '#ffffff']);
@@ -1423,12 +1434,12 @@ function buildShop(){
     }
     b.className = 'card'; b.dataset.type = type; b.setAttribute('aria-label', D.name);
     const ic2 = document.createElement('canvas'); ic2.width = 96; ic2.height = 96; ic2.dataset.type = type; icons.push(ic2);
-    const p = document.createElement('span'); p.className = 'cost'; p.innerHTML = `${D.cost}<i class="drop"></i>`;
+    const p = document.createElement('span'); p.className = 'cost'; p.innerHTML = `${plantCost(type)}<i class="drop"></i>`;
     b.append(ic2, p);
     // glisser la carte sur la carte du jardin, ou la toucher puis toucher l'herbe
     b.addEventListener('pointerdown', ev => {
       if (!S || S.over || S.paused) return;
-      if (S.gold < D.cost) return toast('Pas assez de rosée');
+      if (S.gold < plantCost(type)) return toast('Pas assez de rosée');
       ev.preventDefault();
       const drag = {sx:ev.clientX, sy:ev.clientY, moved:false, id:ev.pointerId};
       S.sel = null;
@@ -1509,7 +1520,7 @@ function ui(){
   $('waveBtn').disabled = (S.state === 'wave' && !S.sandbox) || S.over;
   for (const b of shop.children){
     b.classList.toggle('active', S.placing === b.dataset.type);
-    if (b.dataset.type) b.classList.toggle('poor', S.gold < PLANTS[b.dataset.type].cost);
+    if (b.dataset.type) b.classList.toggle('poor', S.gold < plantCost(b.dataset.type));
   }
   const p = S.sel;
   shop.classList.toggle('hidden', !!p); $('info').classList.toggle('hidden', !p); drawer.classList.toggle('sel', !!p);
@@ -1518,12 +1529,12 @@ function ui(){
   setText('iName', L.name);
   { const key = `${p.type}-${p.level}-${p.branch}-${!!IMG[L.img]}`;
     if (cache.iPort !== key){ cache.iPort = key; const c = $('iPort').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 60, 60); drawPlant(c, p.type, 30, 34, L, -1, 0, 1); } }
-  setText('iStats', (p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/L.rate).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
+  setText('iStats', (p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/(L.rate*rateMul(p.type))).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
     : p.type === 'lotus' ? `Portée ${L.range} · Force ${L.dmg} · repousse ${L.knock}${L.splash ? ' · éclaboussures' : ''}${L.slow ? ' · ralentit' : ''}`
     : p.type === 'gland' ? `Ralentit de ${Math.round(L.slow*100)} % autour de lui${L.root ? ' · ses racines bloquent les ombres' : ''}${L.dmg ? ' · force ' + L.dmg + ' sur toutes les ombres autour' : ''}`
     : p.type === 'sniper' ? `Tire n’importe où sur la carte, sauf tout près · Force ${L.dmg}${L.stun ? ' · étourdit' : ''}`
     : p.type === 'nuage' ? `Repousse les ombres de ${L.push}${L.dmg ? ' · force ' + L.dmg : ''}${L.stun ? ' · étourdit' : ''}${L.slowA ? ' · ralentit' : ''}`
-    : p.type === 'tournesol' ? `Récolte ${L.dew} rosée après chaque vague${L.heal ? ' · soigne ' + L.heal + ' cœur' + (L.heal > 1 ? 's' : '') : ''}`
+    : p.type === 'tournesol' ? `Récolte ${Math.round(L.dew*(1 + .15*upLv('tournesol', 'vite')))} rosée après chaque vague${L.heal ? ' · soigne ' + L.heal + ' cœur' + (L.heal > 1 ? 's' : '') : ''}`
     : p.type === 'prisme' ? `Portée ${L.range} · Force ${L.dmg} · rayon qui traverse${L.beams > 1 ? ' · ' + L.beams + ' rayons' : ''}${L.see ? ' · voit les Voilées' : ''}${L.reveal ? ' et les montre' : ''}`
     : p.type === 'etoile' ? `Portée ${L.range} · Force ${L.dmg} · vise l’ombre la plus forte${L.stars > 1 ? ' · ' + L.stars + ' étoiles' : ''}${L.splash ? ' · explose' : ''}${L.stun ? ' · étourdit' : ''}`
     : p.type === 'lanterne' ? `Halo ${L.range} · Force ${L.dmg} sur ${L.max} ombres${L.slow ? ' · ralentit' : ''}${L.stun ? ' · endort' : ''}`
@@ -1573,12 +1584,47 @@ function showMenu(){
       <button class="hbtn camp" data-act="campaign"><img class="bbg" src="assets/img/bouton-campagne.png" alt="" onerror="this.parentNode.classList.add('plain');this.remove()"><span class="bin">${ic('icone-carte', '<i></i>')}<b>Campagne</b></span></button>
       <button class="hbtn surv" data-act="survival"><img class="bbg" src="assets/img/bouton-survie.png" alt="" onerror="this.parentNode.classList.add('plain');this.remove()"><span class="bin">${ic('icone-infini', '<i></i>')}<b>Survie</b></span></button>
       <div class="hsmall">
-        ${[['settings', 'Réglages', 'icone-reglages', '⚙'], ['stats', 'Statistiques', 'icone-stats', '▮'], ['trophies', 'Trophées', 'icone-trophee', '★']].map(([a, l, n, f]) =>
+        ${[['upgrades', 'Améliorations', 'icone-ameliorer', '⬆'], ['settings', 'Réglages', 'icone-reglages', '⚙'], ['stats', 'Statistiques', 'icone-stats', '▮'], ['trophies', 'Trophées', 'icone-trophee', '★']].map(([a, l, n, f]) =>
           `<button data-act="${a}" aria-label="${l}"><img class="bbg" src="assets/img/bouton-petit.png" alt="" onerror="this.parentNode.classList.add('plain');this.remove()"><span class="bin">${ic(n, f)}</span></button>`).join('')}
       </div>
     </div>
     ${canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''}
   </div>`, true);
+}
+// ——— écran des améliorations des plantes (Graines d'étoile) ———
+function showUpgrades(){
+  curScreen = showUpgrades;
+  const order = Object.keys(PLANT_UNLOCK).sort((a, b) => PLANT_UNLOCK[a] - PLANT_UNLOCK[b]);
+  const pips = k => [0, 1, 2].map(i => `<i class="${i < k ? 'on' : ''}"></i>`).join('');
+  const row = (t, key, U) => {
+    const k = upLv(t, key), max = k >= 3, price = UPG_PRICE[k];
+    const txt = max ? `${U.v(3)} ${U.u} · maximum` : k ? `${U.v(k)} → ${U.v(k + 1)} ${U.u}` : `${U.v(1)} ${U.u}`;
+    return `<div class="urow"><div class="utx"><b>${U.name}</b><span>${txt}</span></div>
+      <span class="pips">${pips(k)}</span>
+      ${max ? '<span class="umax">Max</span>' : `<button class="ubuy${(save.graines || 0) < price ? ' poor' : ''}" data-act="upBuy" data-t="${t}" data-k="${key}">${price}${ic('icone-graine', '✦', 'gico')}</button>`}</div>`;
+  };
+  const cards = order.map(t => {
+    const P = PLANTS[t], open = unlockAll() || plantOpen(t), img = P.base[0].img;
+    const pic = IMG[img] ? `<img class="upic" src="assets/img/${img}.png" alt="">` : '<span class="upic"></span>';
+    if (!open) return `<div class="ucard locked">${pic}<div class="ubody"><h4>${esc(P.name)}</h4><span class="ulock">${ic('icone-cadenas', '🔒', 'lico')} Arrive au niveau ${PLANT_UNLOCK[t] + 1}</span></div></div>`;
+    const V = upVite(t);
+    return `<div class="ucard">${pic}<div class="ubody"><h4>${esc(P.name)}</h4>
+      ${row(t, 'prix', UPG_PRIX)}${row(t, 'vite', V)}</div></div>`;
+  }).join('');
+  show(`<div class="panel wide upg">
+    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Améliorations</h2>
+      <div class="gpill">${ic('icone-graine', '✦', 'gico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div></div>
+    <p class="sub small">Gagne des graines d’étoile en finissant des niveaux (+10 par nouvelle étoile), en Survie et avec les trophées. Les améliorations sont gardées pour toujours.</p>
+    <div class="ugrid">${cards}</div></div>`);
+}
+function buyUp(t, key){
+  const k = upLv(t, key), price = UPG_PRICE[k];
+  if (k >= 3) return;
+  if ((save.graines || 0) < price) return toast('Pas assez de graines d’étoile', 2);
+  save.graines -= price; (save.up[t] ||= {})[key] = k + 1; persist();
+  const scr = document.querySelector('.upg'), y = scr ? scr.scrollTop : 0;
+  showUpgrades(); const n = document.querySelector('.upg'); if (n) n.scrollTop = y;
+  toast(`${PLANTS[t].name} améliorée !`, 1.6);
 }
 let resetArmed = false;
 function showSettings(){
@@ -1652,7 +1698,7 @@ function showCampaign(){
       <img class="wlumi" src="assets/img/lumi.png" alt="">
     </div></div>
     <div class="chead"><button class="cback" data-act="menu" aria-label="Retour"><img class="bico" src="assets/img/icone-retour-v2.png" alt=""></button><h2 class="ctitle">Campagne</h2></div>
-    <div class="wstars">${ic('icone-etoile', '★', 'ico')}<span>${total} / ${nodes.length*3}</span></div>
+    <div class="wstars">${ic('icone-etoile', '★', 'ico')}<span>${total} / ${nodes.length*3}</span><i class="wsep"></i>${ic('icone-graine', '✦', 'ico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>
     <div class="wbar"></div>
   </div>`, true);
   const sc = screen.querySelector('.wscroll'), lumi = screen.querySelector('.wlumi');
@@ -1946,6 +1992,7 @@ function showEnd(win, st){
     <p class="sub">${surv ? `Tu as tenu ${Math.max(0, S.wave - 1)} vague${S.wave > 2 ? 's' : ''}. Record : ${best}.`
       : win ? (st < 3 ? 'Garde plus de cœurs pour gagner 3 étoiles !' : 'Parfait, aucune ombre n’est passée !')
       : 'Les ombres sont entrées dans la maison. Essaie de placer tes plantes autrement !'}</p>
+    ${S.gain ? `<div class="gain">${ic('icone-graine', '✦', 'gico')}<span>+${S.gain} graine${S.gain > 1 ? 's' : ''} d’étoile</span></div>` : ''}
     ${win && hasNext ? '<button class="btn go" data-act="next">Niveau suivant</button>' : ''}
     <button class="btn${win && hasNext ? '' : ' go'}" data-act="restart">Rejouer</button>
     <button class="btn ghost" data-act="${surv ? 'survival' : 'campaign'}">${surv ? 'Survie' : 'Carte des jardins'}</button></div>`);
@@ -1962,12 +2009,13 @@ const ACT = {
   settings: showSettings,
   stats: showStats,
   trophies: showTrophies,
+  upgrades: showUpgrades, upBuy: d => buyUp(d.t, d.k),
   optShake: () => { save.opts.shake = save.opts.shake === false; persist(); showSettings(); },
   optUnlock: () => { save.opts.unlockAll = !unlockAll(); persist(); showSettings(); },
   replayStory: () => { save.seen = {}; save.tips = {}; persist(); toast('L’histoire sera racontée de nouveau', 2.5); },
   reset: () => {
     if (!resetArmed){ resetArmed = true; const b = $('resetBtn'); b.textContent = 'Touche encore pour tout effacer'; return; }
-    save.camp = {}; save.best = {}; save.seen = {}; save.tips = {}; save.stats = {}; save.trophies = {}; persist(); toast('Progression effacée', 2.5); showSettings();
+    save.camp = {}; save.best = {}; save.seen = {}; save.tips = {}; save.stats = {}; save.trophies = {}; save.graines = 0; save.up = {}; persist(); toast('Progression effacée', 2.5); showSettings();
   },
   campaign: openCampaign,
   survival: showSurvival,
@@ -2102,5 +2150,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {spawn:(t, n) => spawn(t, n || 1, 1), posAt:(d, r) => posAt(d, r), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
+window.JN = {spawn:(t, n) => spawn(t, n || 1, 1), posAt:(d, r) => posAt(d, r), endGame:w => endGame(w), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
 }
