@@ -1666,6 +1666,7 @@ function startWorldFX(box){
   const leaves = Array.from({length:26}, () => ({x:R()*100, y:R()*100, s:.6 + R()*.8, r:R()*6, v:.6 + R()*.8, ph:R()*6, c:['#7fd65a','#a8e26a','#ff9ad6','#c89cff','#f7c96a'][R()*5|0]}));
   const flies = Array.from({length:34}, () => ({x:R()*100, y:20 + R()*60, ph:R()*6, sp:.4 + R()*.6}));
   let shoot = null, nextShoot = 1.5;
+  const leafImg = new Image(), leafBg = new Image(); leafImg.src = 'assets/img/campagne-feuilles-v1.webp'; leafBg.src = 'assets/img/campagne-feuilles-fond-v1.webp';
   const glow = (cx, cy, r, col, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = a; x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); };
   let last = t0;
   const frame = now => {
@@ -1673,6 +1674,19 @@ function startWorldFX(box){
     if (box.offsetWidth !== w || box.offsetHeight !== h) size();
     const t = (now - t0)/1000, dt = Math.min(.05, (now - last)/1000); last = now;
     x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+    // grandes feuilles des arbres qui bougent au vent : le fond peint derrière, puis les feuilles découpées en fines colonnes qui ondulent
+    if (leafImg.complete && leafImg.naturalWidth && leafBg.complete && leafBg.naturalWidth){
+      const u = w/MAP_W, cw = 4; x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+      for (const [lx, ly, lw, lh, sy, fy] of CAMP_LEAVES){
+        x.drawImage(leafBg, 0, fy, lw/2, lh/2, lx*u, ly*u, lw*u, lh*u);
+        for (let cx = 0; cx < lw; cx += cw){
+          const gx = lx + cx, ph = t*1.1 - gx*.021, gust = .6 + .4*Math.sin(t*.37 + gx*.002);
+          const dx = (4*Math.sin(ph) + 1.5*Math.sin(t*2.3 - gx*.05))*gust, dy = 1.6*Math.sin(ph*1.3 + 1)*gust;
+          const sw = Math.min(cw + 1, lw - cx);
+          x.drawImage(leafImg, cx, sy, sw, lh, (gx + dx)*u, (ly + dy)*u, sw*u, lh*u);
+        }
+      }
+    }
     x.globalCompositeOperation = 'lighter';
     // lune qui respire
     WFX.moons.forEach(([mx, my, mr], k) => glow(X(mx), Y(my), Y(mr)*2.2, 'rgba(200,220,255,.55)', .55 + .2*Math.sin(t*.8 + k*2)));
