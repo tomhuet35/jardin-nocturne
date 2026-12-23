@@ -5,7 +5,7 @@
 const VERSION = 'jn-v21';
 const CORE = [
   './', 'index.html', 'js/data.js', 'js/game.js', 'manifest.webmanifest',
-  'assets/accueil-hd.jpg', 'assets/img/logo.png', 'assets/icon-v3-192.png', 'assets/icon-v3-512.png', 'assets/apple-touch-icon-v3.png', 'assets/fonts/Fredoka.ttf',
+  'assets/accueil-hd.jpg', 'assets/img/logo-lumi-v1.png', 'assets/icon-v3-192.png', 'assets/icon-v3-512.png', 'assets/apple-touch-icon-v3.png', 'assets/fonts/Fredoka.ttf',
 ];
 
 self.addEventListener('install', e => {

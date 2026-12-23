@@ -300,7 +300,6 @@ function onImg(n, im){
   IMG[n] = im;
   if (n === 'rosee' || n === 'da-ico-rosee') dropImgs();
   if (ICONS.includes(n) || UIIMG.includes(n)){ staticIcons(); if (UIIMG.includes(n)) document.body.classList.add('ui-' + n); }
-  if (n === 'logo' && curScreen === showMenu) showMenu();
   if (MAP && n === MAP.G.art) layout(true);
   if ((n.startsWith('icone') || /^(sol|chemin)-/.test(n)) && !screen.hidden && curScreen) curScreen();
   drawShopIcons(); drawHandle();
@@ -325,12 +324,12 @@ function needImages(names, from = 0, to = 1){
   return Promise.all(names.map(n => loadOne(n).then(() => { done++; setLoader(from + (to - from)*done/names.length); })));
 }
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-nue', 'maison-v2', 'fleche-entree', 'lumi', 'logo', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-nue', 'maison-v2', 'fleche-entree', 'lumi', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
   const one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
-  const home = Promise.all(['assets/img/accueil-da-fond-v1.jpg', ...['luciole', 'lanterne', 'ronce', 'ombre1', 'ombre2', 'ombre3'].map(n => `assets/img/da-acc-${n}.png`)].map(one));
+  const home = Promise.all(['assets/img/accueil-da-fond-v2.jpg', ...['luciole', 'lanterne', 'ronce', 'ombre1', 'ombre2', 'ombre3'].map(n => `assets/img/da-acc8-${n}.png`)].map(one));
   Promise.race([Promise.all([needImages(names, 0, .95), fonts, home]), new Promise(r => setTimeout(r, 20000))]).then(() => {
     setLoader(1, 'C’est prêt !');
     setTimeout(hideLoader, Math.max(250, 900 - (performance.now() - t0)));
@@ -1685,26 +1684,26 @@ function showMenu(){
   const ff = Array.from({length:14}, () => { const v = Math.random;
     return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(10 + v()*80).toFixed(1)}%;--mx:${((v()-.5)*160).toFixed(0)}px;--my:${((v()-.5)*120).toFixed(0)}px;--d:${(6 + v()*8).toFixed(1)}s;--b:${(1.5 + v()*2.5).toFixed(1)}s"></i>`; }).join('');
   const stars = Object.values(save.camp).reduce((a, b) => a + (+b || 0), 0);
-  const spr = (cls, n, x, y, w, h, extra = '') => `<div class="dah ${cls}" style="${fxAt(x, y, w, h)}">${extra}<img src="assets/img/da-acc-${n}.png" alt=""></div>`;
+  const spr = (cls, n, x, y, w, h, extra = '') => `<div class="dah ${cls}" style="${fxAt(x, y, w, h)}">${extra}<img src="assets/img/da-acc8-${n}.png" alt=""></div>`;
   const dot = (cx, cy) => `<i class="dadot" style="${fxAt(cx - 21, cy - 21, 42, 42)}"></i>`;
   const round = (a, l, x, y, w, h, cx, cy, ty, on) => `<button class="dabtn round" data-act="${a}" aria-label="${l}" style="${fxAt(x, y, w, h)}"><i class="dapress" style="${fxAt(cx - x - 64, cy - y - 64, 128, 128)}"></i><b style="left:50%;top:calc(var(--u)*${ty - y})">${l}</b></button>${on ? dot(cx + 52, cy - 46) : ''}`;
-  show(fxScene('accueil-da-fond-v1.jpg', 'fxhome', `
-    ${spr('d-luc', 'luciole', 364, 236, 155, 174, '<i class="daglow" style="left:62%;top:58%"></i>')}
-    ${spr('d-lan', 'lanterne', 1248, 219, 228, 232, '<i class="daglow" style="left:59%;top:55%"></i>')}
-    ${spr('d-omb o1', 'ombre1', 1526, 399, 89, 116)}${spr('d-omb o2', 'ombre2', 1343, 460, 97, 132)}${spr('d-omb o3', 'ombre3', 1237, 584, 103, 134)}
-    ${spr('d-ron', 'ronce', 1490, 531, 319, 264)}
+  show(fxScene('accueil-da-fond-v2.jpg', 'fxhome', `
+    ${spr('d-luc', 'luciole', 371, 238, 168, 182, '<i class="daglow" style="left:62%;top:60%"></i>')}
+    ${spr('d-lan', 'lanterne', 1253, 219, 230, 228, '<i class="daglow" style="left:57%;top:62%"></i>')}
+    ${spr('d-omb o1', 'ombre1', 1524, 401, 91, 115)}${spr('d-omb o2', 'ombre2', 1350, 452, 100, 138)}${spr('d-omb o3', 'ombre3', 1243, 578, 107, 152)}
+    ${spr('d-ron', 'ronce', 1476, 528, 324, 254)}
     <div class="daff">${ff}</div>
-    <b class="dacnt" style="left:calc(var(--u)*1227);top:calc(var(--u)*62)">${(save.graines || 0).toLocaleString('fr-FR')}</b>
-    <b class="dacnt" style="left:calc(var(--u)*1597);top:calc(var(--u)*62)">${stars} / 90</b>
-    <button class="dabtn plus" data-act="missions" aria-label="Gagner des graines" style="${fxAt(1312, 28, 68, 68)}"></button>
-    <button class="dabtn plus" data-act="campaign" aria-label="Gagner des étoiles" style="${fxAt(1682, 28, 68, 68)}"></button>
-    ${round('gift', 'Cadeau', 72, 172, 186, 176, 157, 239, 320, giftReady())}
-    ${round('missions', 'Missions', 70, 356, 190, 170, 158, 422, 497, misReady())}
-    ${round('defi', 'Défi', 76, 543, 168, 176, 158, 614, 689, !defiToday().won)}
-    <button class="dabtn big camp" data-act="campaign" style="${fxAt(626, 331, 558, 152)}"><b style="left:calc(var(--u)*361);top:50%">Campagne</b></button>
-    <button class="dabtn big surv" data-act="survival" style="${fxAt(636, 509, 540, 140)}"><b style="left:calc(var(--u)*360);top:50%">Survie</b></button>
-    ${[['upgrades', 'Améliorations', 634], ['settings', 'Réglages', 779], ['stats', 'Statistiques', 924], ['trophies', 'Trophées', 1067]].map(([a, l, x]) =>
-      `<button class="dabtn small" data-act="${a}" aria-label="${l}" style="${fxAt(x, 689, 114, 106)}"></button>`).join('')}
+    <b class="dacnt" style="left:calc(var(--u)*1252);top:calc(var(--u)*58)">${(save.graines || 0).toLocaleString('fr-FR')}</b>
+    <b class="dacnt" style="left:calc(var(--u)*1630);top:calc(var(--u)*58)">${stars} / 90</b>
+    <button class="dabtn plus" data-act="missions" aria-label="Gagner des graines" style="${fxAt(1334, 19, 76, 76)}"></button>
+    <button class="dabtn plus" data-act="campaign" aria-label="Gagner des étoiles" style="${fxAt(1704, 19, 76, 76)}"></button>
+    ${round('gift', 'Cadeau', 68, 176, 180, 172, 154, 245, 320, giftReady())}
+    ${round('missions', 'Missions', 58, 362, 200, 166, 154, 427, 498, misReady())}
+    ${round('defi', 'Défi', 80, 538, 166, 176, 158, 609, 684, !defiToday().won)}
+    <button class="dabtn big camp" data-act="campaign" style="${fxAt(619, 321, 580, 148)}"><b style="left:calc(var(--u)*376);top:50%">Campagne</b></button>
+    <button class="dabtn big surv" data-act="survival" style="${fxAt(626, 491, 563, 143)}"><b style="left:calc(var(--u)*376);top:50%">Survie</b></button>
+    ${[['upgrades', 'Améliorations', 641], ['settings', 'Réglages', 781], ['stats', 'Statistiques', 921], ['trophies', 'Trophées', 1061]].map(([a, l, x]) =>
+      `<button class="dabtn small" data-act="${a}" aria-label="${l}" style="${fxAt(x, 666, 112, 112)}"></button>`).join('')}
   `) + (canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''), true);
   if (giftReady() && Object.keys(save.camp).length && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 700); }
 }
@@ -1822,7 +1821,7 @@ function showSettings(){
     ${canInstall() ? '<button class="btn mint" data-act="install">Installer l’appli</button>' : ''}
     <button class="btn danger" data-act="reset" id="resetBtn">Effacer ma progression</button>
     <button class="btn" data-act="forceUpdate">Mettre à jour le jeu</button>
-    <p class="sub small">Jardin Nocturne · version ${APP_VERSION}</p></div>`);
+    <p class="sub small">Lumi TD · version ${APP_VERSION}</p></div>`);
 }
 // Statistiques, d'après la maquette (1846 × 852) : 8 cases, puis les records de la Survie (Le Grand Jardin, par difficulté)
 function showStats(){
@@ -2335,7 +2334,7 @@ const standalone = matchMedia('(display-mode: standalone), (display-mode: fullsc
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function canInstall(){ return !inFrame && !standalone && (installEvt || isIOS); }
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (curScreen === showMenu) showMenu(); });
-addEventListener('appinstalled', () => { installEvt = null; if (curScreen === showMenu) showMenu(); toast('Jardin Nocturne est installé !', 3); });
+addEventListener('appinstalled', () => { installEvt = null; if (curScreen === showMenu) showMenu(); toast('Lumi TD est installé !', 3); });
 ACT.install = async () => {
   if (installEvt){ installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; showMenu(); return; }
   const home = screen.querySelector('.home'); if (!home) return;
