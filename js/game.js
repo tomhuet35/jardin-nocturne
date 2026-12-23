@@ -2166,23 +2166,54 @@ function show100(){
     <button class="btn go" data-act="endless">Continuer</button>
     <button class="btn ghost" data-act="quit">Terminer</button></div>`);
 }
+// Écrans de fin, d'après les maquettes : « Oh non… » (1846 × 852) et « Jardin sauvé ! » (1702 × 924)
+const END_ICO = {
+  replay: '<svg class="eico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M10 23 A14 14 0 0 1 35 15"/><path d="M38 25 A14 14 0 0 1 13 33"/></g><path d="M28 13 L42 9 L39 23 Z M20 35 L6 39 L9 25 Z" fill="currentColor"/></svg>',
+  play: '<svg class="eico" viewBox="0 0 40 44" aria-hidden="true"><path d="M9 5 L35 22 L9 39 Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>',
+  map: '<svg class="eico emap" viewBox="0 0 52 44" aria-hidden="true"><path d="M3 9 L17 4 L35 9 L49 4 L49 35 L35 40 L17 35 L3 40 Z" fill="#7a3fb8" stroke="#f6dcae" stroke-width="3.5" stroke-linejoin="round"/><path d="M17 4 V35 M35 9 V40" stroke="#f6dcae" stroke-width="3"/><path d="M9 30 Q16 18 24 24 T40 14" fill="none" stroke="#f6dcae" stroke-width="2.6" stroke-dasharray="3 3.5"/><path d="M38 10 l5 5 m0 -5 l-5 5" stroke="#ff9f7a" stroke-width="3" stroke-linecap="round"/></svg>',
+};
+const endSpr = (cls, x, y, w, inner) => `<div class="esp ${cls}" style="${fxAt(x, y, w)}"><div class="esi">${inner}</div></div>`;
 function showEnd(win, st){
   curScreen = null;
   const c = S.cfg, surv = c.mode === 'survival';
-  const hasNext = !surv && !c.defi && !(c.g === 4 && c.l === 2);
+  const hasNext = !surv && !c.defi && !(c.g === GARDENS.length - 1 && c.l === 2);
   const best = surv ? save.best[`grand-${c.diff}`] || 0 : 0;
-  show(`<div class="panel">
-    <h2>${c.defi ? (win ? 'Défi réussi !' : 'Défi raté…') : win ? 'Jardin sauvé !' : surv ? 'Fin de la partie' : 'Oh non…'}</h2>
-    ${win && !c.defi ? `<div class="bigstars">${starTxt(st)}</div>` : ''}
-    <p class="sub">${surv ? `Tu as tenu ${Math.max(0, S.wave - 1)} vague${S.wave > 2 ? 's' : ''}. Record : ${best}.`
-      : c.defi ? (win ? (S.gain ? 'Bravo ! Reviens demain pour un nouveau défi.' : 'Bravo ! Tu as déjà gagné la récompense du jour.') : 'Réessaie, tu peux recommencer autant que tu veux !')
-      : win ? (st < 3 ? 'Garde plus de cœurs pour gagner 3 étoiles !' : 'Parfait, aucune ombre n’est passée !')
-      : 'Les ombres sont entrées dans la maison. Essaie de placer tes plantes autrement !'}</p>
-    ${S.gain ? `<div class="gain">${ic('icone-graine', '✦', 'gico')}<span>+${S.gain} graine${S.gain > 1 ? 's' : ''} d’étoile</span></div>` : ''}
-    ${win && hasNext ? '<button class="btn go" data-act="next">Niveau suivant</button>' : ''}
-    <button class="btn${win && hasNext ? '' : ' go'}" data-act="restart">Rejouer</button>
-    <button class="btn ghost" data-act="${c.defi ? 'menu' : surv ? 'survival' : 'campaign'}">${c.defi ? 'Accueil' : surv ? 'Survie' : 'Carte des jardins'}</button></div>`);
+  const gain = S.gain ? `+${S.gain} graine${S.gain > 1 ? 's' : ''} d’étoile` : '';
+  const back = `data-act="${c.defi ? 'menu' : surv ? 'survival' : 'campaign'}"`, backTxt = c.defi ? 'Accueil' : surv ? 'Survie' : 'Carte des jardins';
+  if (win){
+    const sub = c.defi ? (S.gain ? 'Bravo ! Reviens demain pour un nouveau défi.' : 'Bravo ! Tu as déjà gagné la récompense du jour.')
+      : st < 3 ? 'Garde plus de cœurs pour gagner 3 étoiles !' : 'Parfait, aucune ombre n’est passée !';
+    const stars = c.defi ? '' : [0, 1, 2].map(i => `<img class="estar${i < st ? ' on' : ''}" src="assets/img/${i < st ? 'etoile-joie' : 'etoile-grise'}.png" alt="" style="${fxAt(661 + i*131, 194, 118)};--d:${.35 + i*.3}s">`).join('');
+    const btns = hasNext
+      ? [['y', 'next', END_ICO.play, 'Niveau suivant'], ['p', 'restart', END_ICO.replay, 'Rejouer'], ['g', null, END_ICO.map, backTxt]]
+      : [['y', 'restart', END_ICO.replay, 'Rejouer'], ['g', null, c.defi || surv ? '' : END_ICO.map, backTxt]];
+    show(fxScene('fin-gagne-v1.jpg', 'fxend fxwin',
+      endSpr('e-luc', 170, 245, 196, '<i class="hglow"></i><img src="assets/img/acc-luciole.webp" alt="">')
+      + endSpr('e-lan', 180, 452, 290, '<img src="assets/img/acc-lanterne.webp" alt="">')
+      + endSpr('e-omb', 1312, 282, 146, '<img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt="">')
+      + endSpr('e-ron', 1240, 486, 277, '<img src="assets/img/acc-ronce-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ronce-yeux.webp" alt="">')
+      + `<b class="etit" style="${fxAt(451, c.defi ? 150 : 104, 800)}">${c.defi ? 'Défi réussi !' : 'Jardin sauvé !'}</b>${stars}`
+      + `<p class="esub" style="${fxAt(470, c.defi ? 270 : 314, 762)}">${sub}</p>`
+      + (gain ? `<div class="egain" style="${fxAt(596, 383, 512, 68)}"><img src="assets/img/icone-sac-graines.png" alt=""><b>${gain}</b></div>` : '')
+      + btns.map(([k, act, ico, txt], i) => `<button class="ebtn ${k}" ${act ? `data-act="${act}"` : back} style="${fxAt(494, 478 + i*111 + (btns.length < 3 ? 40 : 0), 714, i ? 90 : 96)}">${ico}<b>${txt}</b></button>`).join('')), true);
+    return;
+  }
+  const title = c.defi ? 'Défi raté…' : surv ? 'Fin de la partie' : 'Oh non…';
+  const sub = surv ? `Tu as tenu ${Math.max(0, S.wave - 1)} vague${S.wave > 2 ? 's' : ''}. Record : ${best}.${gain ? ` ${gain} !` : ''}`
+    : c.defi ? 'Réessaie, tu peux recommencer autant que tu veux !' : 'Les ombres sont entrées dans la maison. Essaye de placer tes plantes autrement !';
+  show(fxScene('fin-perdu-v1.jpg', 'fxend fxlose',
+    endSpr('e-omb', 220, 166, 150, '<img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt="">')
+    + endSpr('e-luc', END_POS.luc[0], END_POS.luc[1], END_POS.luc[2], '<i class="hglow"></i><img src="assets/img/fin-luciole-triste.png" alt="">')
+    + `<b class="ebang" style="${fxAt(306, 368, 64, 56)}">!!</b>`
+    + endSpr('e-ron', END_POS.ron[0], END_POS.ron[1], END_POS.ron[2], '<img src="assets/img/fin-ronce-triste.png" alt="">')
+    + endSpr('e-lan', END_POS.lan[0], END_POS.lan[1], END_POS.lan[2], '<img src="assets/img/fin-lanterne-triste.png" alt="">')
+    + `<b class="etit" style="${fxAt(423, 172, 1000)}">${title}</b>`
+    + `<p class="esub" style="${fxAt(470, 268, 906)}">${sub}</p>`
+    + `<button class="ebtn y" data-act="restart" style="${fxAt(488, 408, 868, 114)}">${END_ICO.replay}<b>Rejouer</b></button>`
+    + `<button class="ebtn p" ${back} style="${fxAt(503, 553, 838, 106)}">${c.defi || surv ? '' : END_ICO.map}<b>${backTxt}</b></button>`), true);
 }
+// place des personnages tristes (calée sur la maquette une fois leurs images détourées) : x, y, largeur
+const END_POS = { luc:[153, 406, 243], ron:[1444, 247, 250], lan:[1388, 425, 307] };
 function playLevel(g, l){
   const scenes = [];
   if (l === 0 && !save.seen[g]){ save.seen[g] = 1; scenes.push(...STORY[`${g}-intro`]); }

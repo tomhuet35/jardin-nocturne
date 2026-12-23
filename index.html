@@ -13,9 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jardin Nocturne">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
 <script>
 // hauteur réelle de la page : sur iPhone, « vh » suit toute la hauteur de l'écran même quand iOS rétrécit la page
 (function(){
@@ -33,6 +31,8 @@
 })();
 </script>
 <style>
+/* police Fredoka (licence SIL OFL, voir assets/fonts/OFL.txt), fournie avec le jeu pour un rendu identique partout, même hors ligne */
+@font-face{font-family:Fredoka;src:url(assets/fonts/Fredoka.ttf) format('truetype');font-weight:300 700;font-stretch:75% 125%;font-display:swap}
 :root{--night:#1b1446;--night2:#2a1f66;--panel:#2f2470;--line:#4a3c9e;--ink:#fff8e7;--muted:#c9c0ff;--gold:#ffd23f;--pink:#ff8fc7;--mint:#7df0b4;--sky:#8fd8ff;--violet:#6b3fd0}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:Fredoka,"Baloo 2",system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;overflow:hidden}
@@ -355,7 +355,42 @@ body.sandbox #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + clamp(44p
 /* écrans décorés (Cadeau, Missions, Défi) : maquette 1846×852 posée en entier sur l'écran */
 .fx{position:absolute;inset:0;overflow:hidden;background:#140a33}
 .fxblur{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(16px) brightness(.55) saturate(1.2)}
-.fxs{--W:min(100vw,calc(100*var(--vh,1vh)*1846/852));--u:calc(var(--W)/1846);position:absolute;left:50%;top:50%;width:var(--W);height:calc(var(--W)*852/1846);translate:-50% -50%;color:#fff}
+.fxs{--MW:1846;--MH:852;--W:min(100vw,calc(100*var(--vh,1vh)*var(--MW)/var(--MH)));--u:calc(var(--W)/var(--MW));position:absolute;left:50%;top:50%;width:var(--W);height:calc(var(--W)*var(--MH)/var(--MW));translate:-50% -50%;color:#fff}
+/* écrans de fin (maquettes « Oh non… » et « Jardin sauvé ! ») */
+.fxwin .fxs{--MW:1702;--MH:924}
+.esp{pointer-events:none}.esi{position:relative}.esi img{display:block;width:100%;height:auto;position:relative}.esi .yeux{position:absolute;left:0;top:0}
+.esp .hglow{left:20%;top:20%;width:70%;height:70%;background:radial-gradient(circle,rgba(255,236,120,.5),rgba(255,210,60,0) 70%)}
+.etit{text-align:center;line-height:1.1;font-size:calc(var(--u)*86);font-weight:700;white-space:nowrap;color:#ffd23f;background:linear-gradient(#fff4a6 10%,#ffd23f 50%,#f6a512 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 calc(var(--u)*5) 0 #3a0f5c) drop-shadow(0 0 calc(var(--u)*3) #3a0f5c)}
+.fxwin .etit{font-size:calc(var(--u)*84)}
+.esub{margin:0;text-align:center;font-size:calc(var(--u)*37);line-height:1.3;font-weight:500;color:#ecdcff;text-shadow:0 calc(var(--u)*2) calc(var(--u)*4) rgba(20,0,40,.6)}
+.fxwin .esub{font-size:calc(var(--u)*32)}
+.estar{opacity:0;animation:estar .55s cubic-bezier(.3,1.6,.5,1) forwards var(--d)}.estar:not(.on){animation-name:estar0}
+.estar.on{filter:drop-shadow(0 0 calc(var(--u)*12) rgba(255,214,80,.6))}
+@keyframes estar{0%{opacity:0;transform:scale(.2) rotate(-30deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes estar0{0%{opacity:0}100%{opacity:1}}
+.egain{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*18);box-sizing:border-box;border-radius:999px;border:calc(var(--u)*3) solid #c79a4a;background:rgba(36,8,66,.55);box-shadow:inset 0 0 calc(var(--u)*12) rgba(255,200,90,.15)}
+.egain img{height:125%;width:auto;margin-top:-2%;animation:hhop 2.2s ease-in-out infinite}.egain b{font-size:calc(var(--u)*38);color:#ffe9a6}
+.ebtn{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*26);border-radius:999px;box-sizing:border-box;padding:0;color:#fff}
+.ebtn b{font-size:calc(var(--u)*46);font-weight:700}.ebtn .eico{height:52%;width:auto}.ebtn .emap{height:62%}
+.ebtn.y{border:calc(var(--u)*6) solid #d98a0b;background:linear-gradient(#ffe56b,#ffc928 45%,#f7a90c);box-shadow:0 calc(var(--u)*8) 0 #9a5806,inset 0 calc(var(--u)*6) 0 rgba(255,255,255,.55),inset 0 calc(-1*var(--u)*8) 0 rgba(214,120,0,.35);color:#3b1155}
+.ebtn.y b{font-size:calc(var(--u)*54)}
+.ebtn.p{border:calc(var(--u)*4) solid #e2a24c;background:linear-gradient(#9d52e6,#7433c4 55%,#5c22a6);box-shadow:0 calc(var(--u)*6) 0 #2e0b5c,inset 0 calc(var(--u)*4) 0 rgba(255,255,255,.25)}
+.ebtn.g{border:calc(var(--u)*3) solid #a57ae0;background:linear-gradient(#4e2189,#3a156c);box-shadow:0 calc(var(--u)*5) 0 #1d0740;color:#eadcff}
+.fxwin .ebtn.p{border-color:#c9a8ff}.fxwin .ebtn b{font-size:calc(var(--u)*40)}.fxwin .ebtn.y b{font-size:calc(var(--u)*44)}
+.ebtn:active{translate:0 calc(var(--u)*5)}
+.ebang{text-align:center;font-size:calc(var(--u)*58);line-height:1;color:#ffd23f;font-weight:700;letter-spacing:calc(var(--u)*-4);text-shadow:calc(var(--u)*3) 0 0 #3b1155,calc(var(--u)*-3) 0 0 #3b1155,0 calc(var(--u)*3) 0 #3b1155,0 calc(var(--u)*-3) 0 #3b1155;transform-origin:50% 100%;animation:ebang 1.1s ease-in-out infinite;pointer-events:none}
+@keyframes ebang{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.22) rotate(5deg)}}
+/* personnages tristes : la Luciole s'agite, la Ronce tremble, la Lanterne se penche ; joyeux : ils dansent */
+.fxlose .e-luc .esi{animation:eluc 2.4s ease-in-out infinite}
+@keyframes eluc{0%,100%{transform:translate(0,0) rotate(-3deg)}25%{transform:translate(-2%,-4%) rotate(2deg)}50%{transform:translate(1%,-6%) rotate(-2deg)}75%{transform:translate(2%,-2%) rotate(3deg)}}
+.fxlose .e-ron .esi{transform-origin:50% 100%;animation:eshiv 2s ease-in-out infinite}
+@keyframes eshiv{0%,40%,100%{transform:rotate(0)}5%{transform:rotate(-2.5deg)}10%{transform:rotate(2.5deg)}15%{transform:rotate(-2deg)}20%{transform:rotate(2deg)}25%{transform:rotate(-1deg)}30%{transform:rotate(1deg)}}
+.fxlose .e-lan .esi{transform-origin:72% 100%;animation:elan 3.6s ease-in-out infinite}
+@keyframes elan{0%,100%{transform:rotate(1deg)}50%{transform:rotate(-3.5deg) translateY(1.5%)}}
+.e-omb .esi{transform-origin:50% 95%;animation:fxfloat 2.8s ease-in-out infinite}.e-omb .yeux{transform-origin:41.6% 73.2%;animation:hblink 3.6s infinite .8s}
+.fxwin .e-luc .esi{transform-origin:60% 50%;animation:hluc 3.4s ease-in-out infinite}
+.fxwin .e-lan .esi{transform-origin:12% 100%;animation:hlan 3.2s ease-in-out infinite}
+.fxwin .e-ron .esi{transform-origin:50% 100%;animation:hhop 1.9s ease-in-out infinite}.fxwin .e-ron .yeux{transform-origin:47.6% 50%;animation:hblink 4.6s infinite 1.2s}
 .fxs>*{position:absolute}
 .fxbg{left:0;top:0;width:100%;height:100%;display:block}
 .fxback{display:grid;place-items:center;border:0;border-radius:50%;background:transparent;padding:0}.fxback img{width:88%;height:88%;border-radius:50%;display:block}.fxback:active img{transform:scale(.94)}
@@ -688,9 +723,9 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo.png" alt="Jardin Nocturne" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo.png" alt="Jardin Nocturne" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261223-155816"></script>
-<script src="js/data.js?v=20261223-155816"></script>
-<script src="js/game.js?v=20261223-155816"></script>
+<script src="js/version.js?v=20261223-160505"></script>
+<script src="js/data.js?v=20261223-160505"></script>
+<script src="js/game.js?v=20261223-160505"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 </body>
 </html>
