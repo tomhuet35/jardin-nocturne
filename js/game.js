@@ -1019,6 +1019,41 @@ function drawWater(c){
   c.restore();
 }
 
+// feuillages des niveaux qui bougent au vent : chaque arbre (ellipse [cx, cy, rx, ry] en pixels de l'image 1536×1024) est recopié
+// avec des bords fondus, puis redessiné en fines colonnes qui ondulent ; la marge fondue cache le raccord avec le décor
+let LEAFFX = null;
+function levelLeaves(){
+  const L = MAP.G.leaves, art = L && MAP.G.art && IMG[MAP.G.art]; if (!art) return null;
+  if (LEAFFX && LEAFFX.art === MAP.G.art) return LEAFFX;
+  const k = art.width/1536, patches = [];
+  for (const [cx, cy, rx, ry] of L){
+    const x0 = Math.max(0, cx - rx), y0 = Math.max(0, cy - ry), x1 = Math.min(1536, cx + rx), y1 = Math.min(1024, cy + ry), w = Math.ceil(x1 - x0), h = Math.ceil(y1 - y0);
+    if (w < 8 || h < 8) continue;
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d');
+    g.drawImage(art, x0*k, y0*k, w*k, h*k, 0, 0, w, h);
+    g.globalCompositeOperation = 'destination-in';
+    g.setTransform(1, 0, 0, ry/rx, cx - x0, (cy - y0));
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, '#000'); gr.addColorStop(.72, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill();
+    patches.push({cv, x0, y0, w, h, ph:cx*.013});
+  }
+  return LEAFFX = {art:MAP.G.art, patches};
+}
+function drawLevelLeaves(c){
+  const lf = levelLeaves(), art = lf && IMG[MAP.G.art]; if (!lf) return;
+  const sc = Math.max(W/art.width, H/art.height), fu = sc*art.width/1536, ox = (W - art.width*sc)/2, oy = (H - art.height*sc)/2, t = performance.now()/1000, cw = 6;
+  c.save(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  for (const p of lf.patches){
+    for (let cx = 0; cx < p.w; cx += cw){
+      const gx = p.x0 + cx, ph = t*1.1 - gx*.012 + p.ph, gust = .6 + .4*Math.sin(t*.37 + gx*.002);
+      const dx = (3.2*Math.sin(ph) + 1.2*Math.sin(t*2.3 - gx*.045))*gust, dy = 1.3*Math.sin(ph*1.3 + 1)*gust;
+      const sw = Math.min(cw + 1, p.w - cx);
+      c.drawImage(p.cv, cx, 0, sw, p.h, ox + (gx + dx)*fu, oy + (p.y0 + dy)*fu, sw*fu, p.h*fu);
+    }
+  }
+  c.restore();
+}
+
 // cascades : de fins filets de lumière qui descendent, seulement à l'intérieur de chaque nappe d'eau
 // q = suite de [x haut gauche, x haut droite, y haut, x bas gauche, x bas droite, y bas] en pixels de l'image ; position = o + pixel*u
 function drawFalls(c, q, u, ox, oy){
@@ -1070,6 +1105,7 @@ function draw(){
   const k = scale*dpr, t = S.time;
   ctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
   drawGround(ctx);
+  drawLevelLeaves(ctx);
   drawHouse(ctx);
   drawWater(ctx);
   drawLevelFalls(ctx);
