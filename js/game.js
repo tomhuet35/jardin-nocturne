@@ -465,6 +465,7 @@ const onDeck = (x, y) => (MAP.over || []).some(b => { const [al, ac] = overLocal
 const inTunnel = e => e.under || (e.route !== MAP.airI && (underBridge(e) || inTunnel0(e) || underOver(e)));
 const targetable = e => !inTunnel(e) && (e.type !== 'voilee' || isLit(e));
 
+const GEL_TIME = 5, GEL_JUMP = 85;   // Givrée : durée du gel d'une plante (s), distance à laquelle elle saute sur une plante
 function update(dt){
   S.time += dt;
   if (S.dim > 0) S.dim -= dt;
@@ -477,13 +478,26 @@ function update(dt){
       const D = SHADOWS[e.type];
       let slow = 0;
       if (!D.fly) for (const p of S.plants) if ((p.type === 'ronce' || p.type === 'gland') && !(p.frozen > 0) && dist(p, e) < R(p) + e.r*.5) slow = Math.max(slow, lv(p).slow);
-      if (D.freeze && !e.dead && e.d > 20){
-        e.frzT -= dt;
-        if (e.frzT <= 0){
-          let best = null, bd = 80;
-          for (const p of S.plants){ const k = dist(p, e); if (k < bd && !(p.frozen > 0) && !(p.thaw > 0)){ bd = k; best = p; } }
-          if (best){ best.frozen = 2.2; burst(best.x, best.y - 12, 10, ['#e6f7ff', '#9fd8ff', '#ffffff']); }
-          e.frzT = best ? 4 : .5;
+      // Givrée : dès qu'une plante non gelée est à sa portée, elle quitte le chemin, saute dessus, la gèle et disparaît (elle se sacrifie)
+      if (D.freeze && !e.dead){
+        if (e.jump){
+          const j = e.jump; j.t += dt; const k = Math.min(1, j.t/j.dur);
+          e.x = j.x0 + (j.p.x - j.x0)*k; e.y = j.y0 + (j.p.y - 10 - j.y0)*k - Math.sin(k*Math.PI)*36;
+          if (e.hit > 0) e.hit -= dt;
+          if (k >= 1){
+            e.dead = true;   // pas de récompense : elle s'est sacrifiée
+            if (S.plants.includes(j.p) && !(j.p.frozen > 0)){
+              j.p.frozen = GEL_TIME; j.p.thaw = 0;
+              S.fx.push({x:j.p.x, y:j.p.y, r:30, t:0, life:.6, c:'#c8ecff', k:'frost'});
+            }
+            burst(j.p.x, j.p.y - 12, 16, ['#e6f7ff', '#9fd8ff', '#ffffff']);
+          }
+          continue;
+        }
+        if (e.d > 20){
+          let best = null, bd = GEL_JUMP;
+          for (const p of S.plants){ const k = dist(p, e); if (k < bd && !(p.frozen > 0) && !(p.thaw > 0) && !(p.gelBy && !p.gelBy.dead)){ bd = k; best = p; } }
+          if (best){ best.gelBy = e; e.jump = {p:best, t:0, dur:.55, x0:e.x, y0:e.y}; }
         }
       }
       if (e.slowT > 0){ e.slowT -= dt; slow = Math.max(slow, e.slowAmt); }
@@ -500,7 +514,7 @@ function update(dt){
     const inRange = (p, r, lit) => S.enemies.filter(e => !e.dead && (!lit || targetable(e)) && dist(p, e) <= r + e.r);
     for (const p of S.plants){
       const L = lv(p), r = R(p);
-      if (p.frozen > 0){ p.frozen -= dt; if (p.frozen <= 0) p.thaw = 1.5; continue; }   // gelée par une Givrée : elle ne tire plus
+      if (p.frozen > 0){ p.frozen -= dt; if (p.frozen <= 0) p.thaw = .6; continue; }   // gelée par une Givrée : elle ne tire plus
       if (p.thaw > 0) p.thaw -= dt;   // vient de dégeler : protégée un instant
       // elle se tourne vers l'ombre qu'elle vise, avec un petit demi-tour
       if ((p.ft = (p.ft || 0) - dt) <= 0){ p.ft = .12; const fe = faceTarget(p, L, r); if (fe && Math.abs(fe.x - p.x) > 3) p.face = fe.x < p.x ? -1 : 1; }
@@ -646,6 +660,7 @@ function update(dt){
 }
 
 function waveDone(){
+  for (const p of S.plants){ p.frozen = 0; p.thaw = 0; p.gelBy = null; }   // fin de vague : les plantes gelées dégèlent
   S.state = 'build'; S.shots = []; S.dim = 0;
   if (S.sandbox) return;
   const n = waveN(), bonus = 30 + n*4;
@@ -2073,5 +2088,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {spawn:(t, n) => spawn(t, n || 1, 1), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
+window.JN = {spawn:(t, n) => spawn(t, n || 1, 1), posAt:(d, r) => posAt(d, r), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
 }

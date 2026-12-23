@@ -158,7 +158,7 @@ const SHADOWS = {
 for (const k in SHADOWS) SHADOWS[k].img = SHADOWS[k].img2 || (SHADOWS[k].art === false ? null : 'ombre-' + k);
 const NEW_SHADOW = {
   ecorce:'Une Ombre Écorce ! Sa carapace encaisse les coups : les petits tirs l’égratignent à peine. Quand l’écorce casse, elle court plus vite.',
-  givree:'Une Givrée ! Elle gèle la plante la plus proche, qui s’arrête de tirer quelques secondes.',
+  givree:'Une Givrée ! Elle saute sur la première plante qu’elle croise et la gèle 5 secondes, puis disparaît. Mets une petite plante en première ligne pour qu’elle se sacrifie dessus !',
   mere:'Une Ombre Mère ! Quand on la dissipe, elle se divise en trois petites ombres.',
   volante:'Une Volante ! Elle ne suit pas le chemin : elle vole tout droit vers la maison.',
   roi:'Le Roi Cauchemar ! Chaque fois qu’il faiblit, il lâche des Ombres Mères.',
@@ -270,9 +270,21 @@ function makeWave(n, pool, seed, colosses, gate){
   const groups = [];
   const budget = 6 + n*2.5;
   const parts = 1 + Math.min(4, Math.floor(n/6));
-  let start = 0;
+  let start = 0, gelDone = false;
   for (let i = 0; i < parts; i++){
-    const type = i === 0 ? avail[avail.length-1 - Math.floor(r()*Math.min(2, avail.length))] : avail[Math.floor(r()*avail.length)];
+    let type = i === 0 ? avail[avail.length-1 - Math.floor(r()*Math.min(2, avail.length))] : avail[Math.floor(r()*avail.length)];
+    if (type === 'givree' && gelDone){ const o = avail.filter(t => t !== 'givree'); type = o.length ? o[Math.floor(r()*o.length)] : 'brume'; }   // un seul petit groupe de Givrées par vague
+    if (type === 'givree'){
+      gelDone = true;
+      // peu de Givrées (1 à 3), bien espacées, accompagnées d'autres ombres qui prennent le reste de la vague
+      const gc = Math.min(3, 1 + Math.floor(Math.max(0, n - 14)/12));
+      groups.push(['givree', gc, 3.2, start + 1.5]);
+      const others = avail.filter(t => t !== 'givree'), esc = others.length ? others[Math.floor(r()*others.length)] : 'brume';
+      const ec = Math.max(3, Math.round(budget/parts/COST[esc]));
+      groups.push([esc, ec, GAP[esc]*Math.max(.4, 1 - n*.006), start]);
+      start += Math.max(gc*3.2, ec*GAP[esc]*.55) + 1;
+      continue;
+    }
     const count = Math.max(3, Math.round(budget/parts/COST[type]));
     const gap = GAP[type]*Math.max(.4, 1 - n*.006);
     groups.push([type, count, gap, start]);
@@ -373,7 +385,7 @@ const STORY = {
   '6-intro': [
     {t:'Brrr ! Bienvenue dans l’Hiver des Étoiles.', bg:'histoire-m2-2',
       a:[L(18, 'shake'), {i:'icone-etoile', x:70, y:24, h:12, e:'top', l:'spin', d:.4}]},
-    {t:'Les Givrées gèlent la plante la plus proche. Ne mets pas toutes tes plantes au même endroit !', bg:'histoire-m2-2',
+    {t:'Les Givrées sautent sur la première plante qu’elles croisent et la gèlent. Mets une petite plante en première ligne pour les piéger !', bg:'histoire-m2-2',
       a:[L(16), {i:'ombre-givree', x:64, y:64, h:26, e:'right', l:'bob', d:.4}]},
   ],
   '6-outro': [
