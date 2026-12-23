@@ -1476,7 +1476,7 @@ function showCampaign(){
           ${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`; }).join('')}
       <img class="wlumi" src="assets/img/lumi.png" alt="">
     </div></div>
-    <div class="chead"><button class="cback" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2 class="ctitle">Campagne</h2></div>
+    <div class="chead"><button class="cback" data-act="menu" aria-label="Retour"><img class="bico" src="assets/img/icone-retour-v2.png" alt=""></button><h2 class="ctitle">Campagne</h2></div>
     <div class="wstars">${ic('icone-etoile', '★', 'ico')}<span>${total} / ${nodes.length*3}</span></div>
     <div class="wbar"></div>
   </div>`, true);
