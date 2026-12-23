@@ -1642,6 +1642,40 @@ function startWorldFX(box){
     x.globalCompositeOperation = 'lighter';
     // lune qui respire
     WFX.moons.forEach(([mx, my, mr], k) => glow(X(mx), Y(my), Y(mr)*2.2, 'rgba(200,220,255,.55)', .55 + .2*Math.sin(t*.8 + k*2)));
+    // eau : cascades qui coulent, écume au pied, reflets qui scintillent, petits ronds
+    { const u = w/MAP_W, Wd = CAMP_WATER; x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
+      for (let i = 0; i < Wd.f.length; i += 3){
+        const fx = Wd.f[i]*u, top = Wd.f[i+1]*u, bot = Wd.f[i+2]*u, hh = bot - top;
+        for (let j = 0; j < 2; j++){
+          const k = (t*.9 + ((i*7.31 + j*.5) % 1)) % 1, y1 = top + k*hh, len = hh*.22;
+          x.globalAlpha = Math.sin(k*Math.PI)*.45; x.strokeStyle = '#f4fdff'; x.lineWidth = Math.max(1, 2.6*u);
+          x.beginPath(); x.moveTo(fx, Math.max(top, y1 - len)); x.lineTo(fx, Math.min(bot, y1)); x.stroke();
+        }
+      }
+      for (let i = 0; i < Wd.b.length; i += 3){
+        const bx = Wd.b[i]*u, by = Wd.b[i+1]*u, bw = Wd.b[i+2]*u;
+        for (let j = 0; j < 3; j++){
+          const k = (t*.55 + j/3 + i*.13) % 1;
+          x.globalAlpha = (1 - k)*.5; x.strokeStyle = '#dff6ff'; x.lineWidth = Math.max(1, 2*u);
+          x.beginPath(); x.ellipse(bx, by + 6*u, bw*(.8 + k*.9), bw*(.8 + k*.9)*.22, 0, 0, 7); x.stroke();
+        }
+        for (let j = 0; j < 5; j++){
+          const k = (t*1.3 + j*.37 + i*.11) % 1, ox = Math.sin(j*2.3 + i)*bw*.7;
+          glow(bx + ox, by + (2 - k*10)*u, (5 + k*6)*u, 'rgba(240,252,255,1)', (1 - k)*.45);
+        }
+      }
+      for (let i = 0; i < Wd.g.length; i += 2){
+        const ph = i*1.618, a = Math.pow(Math.max(0, Math.sin(t*(.7 + (i % 7)*.13) + ph)), 2)*.85; if (a < .03) continue;
+        const gx = Wd.g[i]*u + Math.sin(t*.6 + ph)*2*u, gy = Wd.g[i+1]*u, gw = (4 + (i % 5)*1.2)*u*(.7 + .3*a);
+        x.globalAlpha = a*.55; x.fillStyle = '#7fc8ff'; x.beginPath(); x.ellipse(gx, gy, gw*1.6, gw*.55, 0, 0, 7); x.fill();
+        x.globalAlpha = a; x.fillStyle = '#f2fbff'; x.beginPath(); x.ellipse(gx, gy, gw, gw*.28, 0, 0, 7); x.fill();
+      }
+      for (let i = 0; i < Wd.r.length; i += 2){
+        const per = 3.5 + (i % 9)*.6, k = ((t + i*.77) % per)/2.2; if (k >= 1) continue;
+        const rr = (5 + k*24)*u; x.globalAlpha = (1 - k)*.6; x.strokeStyle = '#e4f6ff'; x.lineWidth = Math.max(1, 2*u);
+        x.beginPath(); x.ellipse(Wd.r[i]*u, Wd.r[i+1]*u, rr, rr*.42, 0, 0, 7); x.stroke();
+      }
+      x.globalAlpha = 1; }
     // fumée de la cheminée de la maison
     { const u = w/MAP_W; smokePuffs(x, WFX.smoke[0]*u, WFX.smoke[1]*u, 3*u, 36, -.4); x.globalCompositeOperation = 'lighter'; x.globalAlpha = 1; }
     // étoile filante
