@@ -1639,7 +1639,7 @@ function toast(msg, sec = 2.2){
 /* ================= Écrans ================= */
 const screen = $('screen');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(html, full = false){ screen.innerHTML = html; screen.hidden = false; screen.classList.toggle('full', full); }
+function show(html, full = false, over = false){ screen.innerHTML = html; screen.hidden = false; screen.classList.toggle('full', full); screen.classList.toggle('over', over); }
 function hideScreen(){ curScreen = null; screen.hidden = true; screen.innerHTML = ''; }
 const starTxt = n => IMG['icone-etoile'] ? [0, 1, 2].map(i => `<img class="sico${i < n ? '' : ' off'}" src="assets/img/icone-etoile.png" alt="">`).join('') : '★'.repeat(n) + '☆'.repeat(3-n);
 
@@ -2201,21 +2201,21 @@ function showEnd(win, st){
   const gain = S.gain ? `+${S.gain} graine${S.gain > 1 ? 's' : ''} d’étoile` : '';
   const back = `data-act="${c.defi ? 'menu' : surv ? 'survival' : 'campaign'}"`, backTxt = c.defi ? 'Accueil' : surv ? 'Survie' : 'Carte des jardins';
   if (win){
+    // petit panneau posé sur le niveau (maquette « Jardin sauvé ! ») ; le jardin reste visible derrière
     const sub = c.defi ? (S.gain ? 'Bravo ! Reviens demain pour un nouveau défi.' : 'Bravo ! Tu as déjà gagné la récompense du jour.')
       : st < 3 ? 'Garde plus de cœurs pour gagner 3 étoiles !' : 'Parfait, aucune ombre n’est passée !';
-    const stars = c.defi ? '' : [0, 1, 2].map(i => `<img class="estar${i < st ? ' on' : ''}" src="assets/img/${i < st ? 'etoile-joie' : 'etoile-grise'}.png" alt="" style="${fxAt(661 + i*131, 194, 118)};--d:${.35 + i*.3}s">`).join('');
+    const leaf = c => `<svg viewBox="0 0 60 50" aria-hidden="true"><path d="M30 46 C 14 40 4 26 6 8 C 22 12 32 26 30 46 Z" fill="${c}"/><path d="M33 46 C 36 30 46 18 58 16 C 58 32 48 44 33 46 Z" fill="${c}" opacity=".85"/></svg>`;
+    const stars = c.defi ? '' : `<div class="vstars">${[0, 1, 2].map(i => `<span class="vst" style="--d:${.25 + i*.28}s"><img src="assets/img/${i < st ? 'etoile-joie' : 'etoile-grise'}.png" alt="">${i === 0 && st ? '<svg class="vspark" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3 L19 11 M5 13 L12 16 M6 27 L13 24" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/></svg>' : ''}</span>`).join('')}</div>`;
     const btns = hasNext
-      ? [['y', 'next', END_ICO.play, 'Niveau suivant'], ['p', 'restart', END_ICO.replay, 'Rejouer'], ['g', null, END_ICO.map, backTxt]]
-      : [['y', 'restart', END_ICO.replay, 'Rejouer'], ['g', null, c.defi || surv ? '' : END_ICO.map, backTxt]];
-    show(fxScene('fin-gagne-v1.jpg', 'fxend fxwin',
-      endSpr('e-luc', 170, 245, 196, '<i class="hglow"></i><img src="assets/img/acc-luciole.webp" alt="">')
-      + endSpr('e-lan', 180, 452, 290, '<img src="assets/img/acc-lanterne.webp" alt="">')
-      + endSpr('e-omb', 1312, 282, 146, '<img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt="">')
-      + endSpr('e-ron', 1240, 486, 277, '<img src="assets/img/acc-ronce-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ronce-yeux.webp" alt="">')
-      + `<b class="etit" style="${fxAt(451, c.defi ? 150 : 104, 800)}">${c.defi ? 'Défi réussi !' : 'Jardin sauvé !'}</b>${stars}`
-      + `<p class="esub" style="${fxAt(470, c.defi ? 270 : 314, 762)}">${sub}</p>`
-      + (gain ? `<div class="egain" style="${fxAt(596, 383, 512, 68)}"><img src="assets/img/icone-sac-graines.png" alt=""><b>${gain}</b></div>` : '')
-      + btns.map(([k, act, ico, txt], i) => `<button class="ebtn ${k}" ${act ? `data-act="${act}"` : back} style="${fxAt(494, 478 + i*111 + (btns.length < 3 ? 40 : 0), 714, i ? 90 : 96)}">${ico}<b>${txt}</b></button>`).join('')), true);
+      ? [['y', 'next', END_ICO.play, 'Niveau suivant'], ['l', 'restart', END_ICO.replay, 'Rejouer'], ['d', null, END_ICO.map, backTxt]]
+      : [['y', 'restart', END_ICO.replay, 'Rejouer'], ['d', null, c.defi || surv ? '' : END_ICO.map, backTxt]];
+    show(`<div class="wcard" role="dialog" aria-label="${c.defi ? 'Défi réussi' : 'Jardin sauvé'}">
+      <i class="wleaf tl">${leaf('#7d9488')}</i><i class="wleaf tr">${leaf('#7d9488')}</i><i class="wleaf bl">${leaf('#8a6cc8')}</i><i class="wleaf br">${leaf('#8a6cc8')}</i>
+      <h2 class="wtit">${c.defi ? 'Défi réussi !' : 'Jardin sauvé !'}</h2>${stars}
+      <p class="wsub">${sub}</p>
+      ${gain ? `<div class="wgain"><img src="assets/img/icone-sac-graines.png" alt=""><b>${gain}</b></div>` : ''}
+      ${btns.map(([k, act, ico, txt]) => `<button class="wbtn ${k}" ${act ? `data-act="${act}"` : back}>${ico}<b>${txt}</b></button>`).join('')}
+    </div>`, false, true);
     return;
   }
   const title = c.defi ? 'Défi raté…' : surv ? 'Fin de la partie' : 'Oh non…';
