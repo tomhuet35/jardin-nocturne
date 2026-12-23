@@ -391,10 +391,12 @@ function startWave(){
   if ((surv && n % 25 === 0) || (S.boss && S.wave === S.total)) groups.push([S.boss === true ? 'eclipse' : S.boss, 1, 1, 6]);
   for (const [type, count, gap, delay, k] of groups) for (let i = 0; i < count; i++) S.queue.push({t:off + delay + i*gap, type, k});
   S.queue.sort((a, b) => a.t - b.t);
+  if (S.queue.some(q => SHADOWS[q.type].freeze)) loadGel();   // images des plantes gelées, chargées avant l arrivée des Givrées
 }
 
 function spawn(type, force, tier = 1, at = null){
   const d = SHADOWS[type], n = force || waveN(), surv = S.cfg.mode === 'survival';
+  if (d.freeze) loadGel();
   if (d.boss) tier = 1;
   const T = TIERS[tier - 1];
   if (!S.sandbox){
@@ -465,7 +467,9 @@ const onDeck = (x, y) => (MAP.over || []).some(b => { const [al, ac] = overLocal
 const inTunnel = e => e.under || (e.route !== MAP.airI && (underBridge(e) || inTunnel0(e) || underOver(e)));
 const targetable = e => !inTunnel(e) && (e.type !== 'voilee' || isLit(e));
 
-const GEL_TIME = 5, GEL_JUMP = 85;   // Givrée : durée du gel d'une plante (s), distance à laquelle elle saute sur une plante
+const GEL_TIME = 5, GEL_JUMP = 85;
+let gelLoaded = false;
+function loadGel(){ if (gelLoaded) return; gelLoaded = true; for (const n of Object.values(IMGS).flatMap(o => Object.values(o).flat())) loadOne(n + '-gel'); }   // Givrée : durée du gel d'une plante (s), distance à laquelle elle saute sur une plante
 function update(dt){
   S.time += dt;
   if (S.dim > 0) S.dim -= dt;
@@ -713,14 +717,23 @@ function face(c, x, y, s){
   c.fillStyle = 'rgba(255,120,160,.55)'; c.beginPath(); c.arc(x-6.5*s, y+2*s, 1.8*s, 0, 7); c.arc(x+6.5*s, y+2*s, 1.8*s, 0, 7); c.fill();
 }
 const RAINBOW = ['#ff5f6d', '#ffc371', '#fff36b', '#7df0b4', '#5fb8ff', '#b98cf5'];
-function drawPlant(c, type, x, y, L, level, t, alpha = 1, flash = 0, sx = 1){
+function drawPlant(c, type, x, y, L, level, t, alpha = 1, flash = 0, sx = 1, frz = 0){
   c.save(); c.globalAlpha = alpha; c.translate(x, y); if (sx !== 1) c.scale(sx, 1);
-  const bob = Math.sin(t*2.4 + x)*1.5, col = L.col, acc = L.acc, spr = L.img && IMG[L.img];
+  const bob = Math.sin(t*2.4 + x)*1.5*(1 - frz), col = L.col, acc = L.acc, spr = L.img && IMG[L.img], gel = frz > 0 && L.img && IMG[L.img + '-gel'];
   c.fillStyle = 'rgba(10,30,25,.45)'; c.beginPath(); c.ellipse(0, 10, 15, 5.5, 0, 0, 7); c.fill();
   if (spr){
     const sz = level < 0 ? 40 : (50 + level*3)*(PLANTS[type].sz || 1);
     if (flash > 0){ c.fillStyle = hexA(col, Math.min(.6, flash*3)); c.beginPath(); c.arc(0, -6, sz*.45, 0, 7); c.fill(); }
-    c.drawImage(spr, -sz/2, -sz/2 - 6 + bob*.6, sz, sz);
+    if (gel){   // gelée par une Givrée : l'image de la plante prise dans la glace, en fondu
+      if (frz < 1){ c.globalAlpha = alpha*(1 - frz); c.drawImage(spr, -sz/2, -sz/2 - 6 + bob*.6, sz, sz); }
+      c.globalAlpha = alpha*frz; c.drawImage(gel, -sz/2, -sz/2 - 6, sz, sz);
+      c.globalAlpha = alpha*frz; c.globalCompositeOperation = 'lighter';   // petits éclats de givre qui scintillent
+      for (let i = 0; i < 3; i++){ const a = Math.max(0, Math.sin(t*3 + i*2.1 + x)); if (a < .2) continue;
+        const gx = Math.cos(i*2.4 + x)*sz*.32, gy = -6 + Math.sin(i*1.7 + x)*sz*.3, gr = 2.5 + a*2.5;
+        c.fillStyle = `rgba(235,250,255,${a*.9})`; c.beginPath(); c.moveTo(gx, gy - gr); c.lineTo(gx + gr*.3, gy); c.lineTo(gx, gy + gr); c.lineTo(gx - gr*.3, gy); c.fill();
+        c.beginPath(); c.moveTo(gx - gr, gy); c.lineTo(gx, gy + gr*.3); c.lineTo(gx + gr, gy); c.lineTo(gx, gy - gr*.3); c.fill(); }
+      c.globalCompositeOperation = 'source-over';
+    } else c.drawImage(spr, -sz/2, -sz/2 - 6 + bob*.6, sz, sz);
   } else if (type === 'luciole'){
     c.translate(0, -4 + bob);
     c.fillStyle = hexA(col, .28 + flash*3); c.beginPath(); c.arc(0, 0, 17 + Math.max(0, level)*1.5 + Math.sin(t*5)*2, 0, 7); c.fill();
@@ -1174,8 +1187,9 @@ function draw(){
   for (const e of S.enemies) if (onBridge(e)) drawShadow(ctx, e, t);
   drawTunnels(ctx);
   for (const p of S.plants){
-    drawPlant(ctx, p.type, p.x, p.y, lv(p), p.level, t, p === S.moving ? .3 : 1, p.flash > 0 ? p.flash : 0, p.fs ?? p.face ?? 1);
-    if (p.frozen > 0){   // plante gelée : un bloc de glace par-dessus
+    const L = lv(p), frz = p.frozen > 0 ? Math.max(0, Math.min(1, (GEL_TIME - p.frozen)/.35, p.frozen/.5)) : 0;
+    drawPlant(ctx, p.type, p.x, p.y, L, p.level, t, p === S.moving ? .3 : 1, p.flash > 0 ? p.flash : 0, p.fs ?? p.face ?? 1, frz);
+    if (p.frozen > 0 && !(L.img && IMG[L.img + '-gel'])){   // pas encore d'image gelée : un bloc de glace par-dessus
       ctx.save(); ctx.globalAlpha = Math.min(1, p.frozen*2)*.75;
       ctx.fillStyle = 'rgba(190,235,255,.55)'; ctx.strokeStyle = '#e6f7ff'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.roundRect(p.x - 18, p.y - 40, 36, 44, 8); ctx.fill(); ctx.stroke();
