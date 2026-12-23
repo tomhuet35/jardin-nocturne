@@ -126,6 +126,12 @@ html.ios-court #iosfix:not(.vu){display:flex}
 #hLives i{background:var(--pink)}#hWave i{background:var(--gold)}
 #hGold i.drop{width:16px;height:16px;border-radius:50% 0 50% 50%;margin:0 6px}
 #hWave b{color:#fff}
+/* compteurs en haut à gauche : même hauteur, même cadre (les bouts arrondis gardent leur forme), icônes de même taille alignées en colonne */
+#hud{--sh:clamp(26px,calc(8*var(--vh,1vh)),34px);gap:calc(var(--sh)*.14)}
+#hud .stat{box-sizing:border-box;height:var(--sh);min-width:calc(var(--sh)*3.3);padding:0 calc(var(--sh)*.42) 0 calc(var(--sh)*.22);gap:calc(var(--sh)*.12);border-style:solid;border-width:0;border-color:transparent;border-radius:0;box-shadow:none;background:none;border-image:url(assets/img/pill.png) 0 78 fill / 0 calc(var(--sh)*.497) / 0 stretch;font-size:calc(var(--sh)*.48)}
+#hud #hWave{min-width:calc(var(--sh)*4.9);padding-left:calc(var(--sh)*.22);background:none}
+#hud .stat .hico,#hud .stat i{width:calc(var(--sh)*.72)!important;height:calc(var(--sh)*.72)!important;margin:0!important;flex:none;object-fit:contain}
+#hud .stat b{flex:1;text-align:center;line-height:1}
 /* colonne de boutons ronds, en haut à droite de la carte */
 #rbtns{position:absolute;right:calc(var(--pw) + 10px);top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;align-items:center}
 .rb{position:relative;width:clamp(46px,calc(8*var(--vh,1vh)),60px);height:clamp(46px,calc(8*var(--vh,1vh)),60px);padding:0;border:3px solid #f0b43a;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6b5fd8,#2f2470);box-shadow:0 4px 0 rgba(0,0,0,.4),0 0 0 2px #6b3a08,0 0 14px rgba(240,180,58,.35);display:grid;place-items:center;font-size:18px;font-weight:700}
@@ -529,9 +535,9 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo.png" alt="Jardin Nocturne" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo.png" alt="Jardin Nocturne" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261223-090435"></script>
-<script src="js/data.js?v=20261223-090435"></script>
-<script src="js/game.js?v=20261223-090435"></script>
+<script src="js/version.js?v=20261223-090751"></script>
+<script src="js/data.js?v=20261223-090751"></script>
+<script src="js/game.js?v=20261223-090751"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 </body>
 </html>

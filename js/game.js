@@ -302,7 +302,7 @@ const ICONS = ['cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'i
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
   const sw = (pill, n) => { const i = $(pill).querySelector('i'); if (IMG[n] && i) i.outerHTML = ic(n, '', 'hico'); };
-  sw('hLives', 'icone-coeur'); sw('hWave', 'icone-lune');
+  sw('hLives', 'icone-coeur'); sw('hWave', 'icone-lune'); sw('hGold', 'rosee');
   if (IMG['btn-pause']) $('pauseBtn').innerHTML = ''; else if (IMG['icone-pause']) $('pauseBtn').innerHTML = ic('icone-pause', 'II', 'bico');
   cache.waveBtn = null;
 }
