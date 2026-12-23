@@ -2192,6 +2192,12 @@ const END_ICO = {
   play: '<svg class="eico" viewBox="0 0 40 44" aria-hidden="true"><path d="M9 5 L35 22 L9 39 Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>',
   map: '<svg class="eico emap" viewBox="0 0 52 44" aria-hidden="true"><path d="M3 9 L17 4 L35 9 L49 4 L49 35 L35 40 L17 35 L3 40 Z" fill="#7a3fb8" stroke="#f6dcae" stroke-width="3.5" stroke-linejoin="round"/><path d="M17 4 V35 M35 9 V40" stroke="#f6dcae" stroke-width="3"/><path d="M9 30 Q16 18 24 24 T40 14" fill="none" stroke="#f6dcae" stroke-width="2.6" stroke-dasharray="3 3.5"/><path d="M38 10 l5 5 m0 -5 l-5 5" stroke="#ff9f7a" stroke-width="3" stroke-linecap="round"/></svg>',
 };
+const END_IMG = {
+  play: '<i class="emk" style="--m:url(assets/img/ico-jouer-v1.png);--r:.85"></i>',
+  replay: '<i class="emk" style="--m:url(assets/img/ico-rejouer-v1.png);--r:1"></i>',
+  replay2: '<i class="emk" style="--m:url(assets/img/ico-rejouer-v2.png);--r:.99"></i>',
+  map: '<img class="emapi" src="assets/img/ico-carte-v1.png" alt="">',
+};
 const endSpr = (cls, x, y, w, inner) => `<div class="esp ${cls}" style="${fxAt(x, y, w)}"><div class="esi">${inner}</div></div>`;
 function showEnd(win, st){
   curScreen = null;
@@ -2206,32 +2212,31 @@ function showEnd(win, st){
       : st < 3 ? 'Garde plus de cœurs pour gagner 3 étoiles !' : 'Parfait, aucune ombre n’est passée !';
     const stars = c.defi ? '' : `<div class="vstars">${[0, 1, 2].map(i => `<span class="vst" style="--d:${.25 + i*.28}s"><img src="assets/img/${i < st ? 'etoile-joie' : 'etoile-grise'}.png" alt=""${i < st ? '' : ' class="off"'}>${i === 0 && st ? '<svg class="vspark" viewBox="0 0 72 76" aria-hidden="true"><path d="M48 8 L56 34 M16 26 L42 48 M6 62 L36 62" stroke="#ffd52e" stroke-width="9" stroke-linecap="round"/></svg>' : ''}</span>`).join('')}</div>`;
     const btns = hasNext
-      ? [['y', 'next', END_ICO.play, 'Niveau suivant'], ['l', 'restart', END_ICO.replay, 'Rejouer'], ['d', null, END_ICO.map, backTxt]]
-      : [['y', 'restart', END_ICO.replay, 'Rejouer'], ['d', null, c.defi || surv ? '' : END_ICO.map, backTxt]];
+      ? [['y', 'next', END_IMG.play, 'Niveau suivant'], ['l', 'restart', END_IMG.replay, 'Rejouer'], ['d', null, END_IMG.map, backTxt]]
+      : [['y', 'restart', END_IMG.replay2, 'Rejouer'], ['d', null, c.defi || surv ? '' : END_IMG.map, backTxt]];
     show(`<div class="wcard" role="dialog" aria-label="${c.defi ? 'Défi réussi' : 'Jardin sauvé'}">
-      <h2 class="wtit">${c.defi ? 'Défi réussi !' : 'Jardin sauvé !'}</h2>${stars}
+      ${END_TITLE(c.defi ? 'Défi réussi !' : 'Jardin sauvé !')}${stars}
       <p class="wsub">${sub}</p>
-      ${gain ? `<div class="wgain"><img src="assets/img/icone-sac-graines.png" alt=""><b>${gain}</b></div>` : ''}
+      ${gain ? `<div class="wgain"><img src="assets/img/icone-graine.png" alt=""><b>${gain}</b></div>` : ''}
       ${btns.map(([k, act, ico, txt]) => `<button class="wbtn ${k}" ${act ? `data-act="${act}"` : back}>${ico}<b>${txt}</b></button>`).join('')}
     </div>`, false, true);
     return;
   }
   const title = c.defi ? 'Défi raté…' : surv ? 'Fin de la partie' : 'Oh non…';
-  const sub = surv ? `Tu as tenu ${Math.max(0, S.wave - 1)} vague${S.wave > 2 ? 's' : ''}. Record : ${best}.${gain ? ` ${gain} !` : ''}`
-    : c.defi ? 'Réessaie, tu peux recommencer autant que tu veux !' : 'Les ombres sont entrées dans la maison. Essaye de placer tes plantes autrement !';
-  show(fxScene('fin-perdu-v1.jpg', 'fxend fxlose',
-    endSpr('e-omb', 220, 166, 150, '<img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt="">')
-    + endSpr('e-luc', END_POS.luc[0], END_POS.luc[1], END_POS.luc[2], '<i class="hglow"></i><img src="assets/img/fin-luciole-triste.png" alt="">')
-    + `<b class="ebang" style="${fxAt(306, 368, 64, 56)}">!!</b>`
-    + endSpr('e-ron', END_POS.ron[0], END_POS.ron[1], END_POS.ron[2], '<img src="assets/img/fin-ronce-triste.png" alt="">')
-    + endSpr('e-lan', END_POS.lan[0], END_POS.lan[1], END_POS.lan[2], '<img src="assets/img/fin-lanterne-triste.png" alt="">')
-    + `<b class="etit" style="${fxAt(423, 172, 1000)}">${title}</b>`
-    + `<p class="esub" style="${fxAt(470, 268, 906)}">${sub}</p>`
-    + `<button class="ebtn y" data-act="restart" style="${fxAt(488, 408, 868, 114)}">${END_ICO.replay}<b>Rejouer</b></button>`
-    + `<button class="ebtn p" ${back} style="${fxAt(503, 553, 838, 106)}">${c.defi || surv ? '' : END_ICO.map}<b>${backTxt}</b></button>`), true);
+  const sub = surv ? `Tu as tenu ${Math.max(0, S.wave - 1)} vague${S.wave > 2 ? 's' : ''}.<br>Record : ${best} vague${best > 1 ? 's' : ''}.`
+    : c.defi ? 'Réessaie, tu peux recommencer<br>autant de fois que tu veux !' : 'Les ombres sont entrées dans la maison.<br>Essaie de placer tes plantes autrement !';
+  show(`<div class="wcard lose" role="dialog" aria-label="${title}">
+    ${END_TITLE(title)}
+    <div class="lomb"><div class="esi"><img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt=""></div></div>
+    <svg class="lspark" viewBox="0 0 66 80" aria-hidden="true"><path d="M10 8 L18 40 M52 26 L30 50 M34 68 L59 72" stroke="#ffd52e" stroke-width="10" stroke-linecap="round"/></svg>
+    <p class="lsub">${sub}</p>
+    ${gain ? `<div class="wgain"><img src="assets/img/icone-graine.png" alt=""><b>${gain}</b></div>` : ''}
+    <button class="wbtn y" data-act="restart">${END_IMG.replay2}<b>Rejouer</b></button>
+    <button class="wbtn d" ${back}>${c.defi || surv ? '' : END_IMG.map}<b>${backTxt}</b></button>
+  </div>`, false, true);
 }
-// place des personnages tristes (calée sur la maquette une fois leurs images détourées) : x, y, largeur
-const END_POS = { luc:[153, 406, 243], ron:[1444, 247, 250], lan:[1388, 425, 307] };
+// titre des panneaux de fin, entre deux petites feuilles
+const END_TITLE = t => `<div class="wtrow"><img src="assets/img/fin-feuilles-v1.webp" alt=""><h2 class="wtit">${t}</h2><img class="r" src="assets/img/fin-feuilles-v1.webp" alt=""></div>`;
 function playLevel(g, l){
   const scenes = [];
   if (l === 0 && !save.seen[g]){ save.seen[g] = 1; scenes.push(...STORY[`${g}-intro`]); }
