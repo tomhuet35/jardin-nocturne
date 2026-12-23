@@ -346,7 +346,7 @@ function dropImgs(){
   for (const i of document.querySelectorAll('.drop')) Object.assign(i.style, {background:`url(assets/img/${rs}.png) center/contain no-repeat`, transform:'none', borderRadius:'0', width:'18px', height:'18px'});
 }
 
-const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre', 'bulle-verte-pierre', 'bulle-verrou'];
+const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre'];
 const ICONS = ['da-ico-coeur', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
@@ -1868,15 +1868,15 @@ const CAMP_ICO = [['icone-fleur-v2', '🌼'], ['luciole-1-v2', '✨'], ['icone-l
 const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le Jardin<br>d’Eau', 'La Serre<br>de Cristal', 'Le Jardin<br>de la Lune'];
 // points des niveaux sur la carte de la campagne, en % de l'illustration (5403 x 852, faite d'après les 4 maquettes)
 // le point de chaque bulle est le centre de son dôme ; la Lune (15) et le château (30) sont eux-mêmes les boutons
-const MAP_W = 5403, MAP_H = 852, PM = (x, y) => [x/MAP_W*100, y/MAP_H*100];
+const MAP_W = 5361, MAP_H = 852, PM = (x, y) => [x/MAP_W*100, y/MAP_H*100];
 const MOON_I = 14, CASTLE_I = 29;
-const WORLD = [[244,403],[269,525],[427,526],[491,409],[609,329],[767,325],[924,342],[1004,471],[1156,496],[1301,452],[1443,381],[1596,343],[1752,352],[1894,292],[1955,200],[2323,455],[2449,535],[2612,518],[2743,419],[2964,518],[3234,473],[3592,372],[3788,459],[4035,510],[4342,422],[4508,328],[4622,185],[4844,304],[5016,336],[5169,295]].map(([x, y]) => PM(x, y));
+const WORLD = [[300,425],[195,522],[380,585],[475,440],[581,385],[785,377],[900,405],[965,500],[1108,535],[1312,517],[1451,434],[1570,385],[1783,355],[1898,298],[1905,205],[2274,451],[2420,566],[2603,521],[2692,471],[2938,546],[3196,497],[3590,416],[3736,485],[3992,548],[4295,449],[4423,363],[4609,200],[4828,348],[4938,379],[5155,300]].map(([x, y]) => PM(x, y));
 let worldPick = null, worldAnim = 0;
 // ouverture de la campagne : l'écran de chargement habituel (logo et barre) pendant que la grande carte se charge
 function openCampaign(){
   showLoader(LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)]);
   const t0 = performance.now(), one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
-  Promise.race([Promise.all([one('assets/img/campagne-v5.jpg'), needImages(['bulle-verte-pierre', 'bulle-verrou', 'cadenas-or', 'lumi'], .1, .95)]), new Promise(r => setTimeout(r, 12000))]).then(() => {
+  Promise.race([Promise.all([one('assets/img/campagne-v6.jpg'), needImages(['da-bulle-verte', 'da-bulle-verrou', 'cadenas-or', 'luciole-1-v2'], .1, .95)]), new Promise(r => setTimeout(r, 12000))]).then(() => {
     setLoader(1);
     setTimeout(() => { showCampaign(); requestAnimationFrame(() => requestAnimationFrame(hideLoader)); }, Math.max(150, 700 - (performance.now() - t0)));
   });
@@ -1890,17 +1890,17 @@ function showCampaign(){
   const total = nodes.reduce((a, n) => a + starsOf(n.g, n.l), 0);
   show(`<div class="wmap">
     <div class="wscroll"><div class="wbox">
-      <img class="wbg" src="assets/img/campagne-v5.jpg" alt="">
+      <img class="wbg" src="assets/img/campagne-v6.jpg" alt="">
       ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l);
         if (n.i === MOON_I || n.i === CASTLE_I)   // pas de bulle au sol : on touche la Lune ou la porte du château, avec le numéro du niveau (un cadenas tant qu'il est fermé)
           return `<button class="wnode moon${n.i === CASTLE_I ? ' castle' : ''}${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%" aria-label="Niveau ${n.i + 1}"${o ? '' : ' disabled'}><b class="wnum">${o ? n.i + 1 : ic('cadenas-or', '🔒', 'wlock')}</b>${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`;
         return `<button class="wnode${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%;--c:${CAMP_COL[n.g]}"${o ? '' : ' disabled'}>
           <span class="wdome">${o ? `<i>${n.i + 1}</i>` : ic('icone-cadenas', '🔒', 'lockico')}</span>
           ${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`; }).join('')}
-      <img class="wlumi" src="assets/img/lumi.png" alt="">
+      <img class="wlumi" src="assets/img/luciole-1-v2.png" alt="">
     </div></div>
-    <div class="chead"><button class="cback" data-act="menu" aria-label="Retour"><img class="bico" src="assets/img/icone-retour-v2.png" alt=""></button><h2 class="ctitle">Campagne</h2></div>
-    <div class="wstars">${ic('icone-etoile', '★', 'ico')}<span>${total} / ${nodes.length*3}</span><i class="wsep"></i>${ic('icone-graine', '✦', 'ico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>
+    <div class="chead"><button class="cback" data-act="menu" aria-label="Retour"><img class="bico" src="assets/img/da-retour.png" alt=""></button><h2 class="ctitle">Campagne</h2></div>
+    <div class="wstars"><img class="ico" src="assets/img/da-ico-etoile.png" alt=""><span>${total} / ${nodes.length*3}</span><i class="wsep"></i><img class="ico" src="assets/img/da-ico-graine.png" alt=""><span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>
     <div class="wbar"></div>
   </div>`, true);
   const sc = screen.querySelector('.wscroll'), lumi = screen.querySelector('.wlumi');
@@ -1964,10 +1964,10 @@ let worldGarden = () => {};
 
 // ——— vie de la carte du monde : lumières, eau, feuilles, lucioles, étoiles ———
 const WFX = {
-  lights:[[75,320,22,'#ffcf6a'],[222,329,26,'#ffcf6a'],[334,311,22,'#ffcf6a'],[841,311,22,'#ffcf6a'],[684,587,30,'#ffcf6a'],[1138,444,24,'#ffcf6a'],[1075,284,40,'#ffcf6a'],[1271,293,22,'#ffcf6a'],[1194,355,26,'#e0a8ff'],[1426,300,22,'#ffcf6a'],[1614,241,14,'#ffcf6a'],[1783,188,20,'#ffcf6a'],[1955,206,50,'#ffcf6a'],[2320,401,62,'#ffcf6a'],[2334,624,26,'#ffcf6a'],[1458,579,30,'#e0a8ff'],[3345,411,20,'#ffcf6a'],[3502,367,20,'#ffcf6a'],[5169,289,46,'#ffcf6a'],[4963,440,24,'#ffcf6a'],[5141,440,24,'#ffcf6a'],[5240,386,28,'#e0a8ff'],[4853,655,28,'#e0a8ff'],[5173,164,14,'#ffcf6a']]
+  lights:[[89,330,22,'#ffcf6a'],[322,298,26,'#ffcf6a'],[669,580,30,'#ffcf6a'],[1065,258,46,'#ffcf6a'],[1279,287,20,'#ffcf6a'],[1416,287,20,'#ffcf6a'],[1729,197,26,'#ffd86a'],[1185,387,22,'#e0a8ff'],[1460,580,26,'#e0a8ff'],[1905,205,40,'#ffcf6a'],[2242,573,30,'#ffcf6a'],[3344,387,24,'#ffcf6a'],[3500,374,24,'#ffcf6a'],[5155,169,22,'#ffcf6a'],[5155,306,40,'#ffcf6a'],[4929,435,26,'#ffcf6a'],[5122,427,26,'#ffcf6a'],[4816,605,26,'#e0a8ff'],[5236,427,26,'#e0a8ff']]
     .map(([x, y, r, c]) => [...PM(x, y), r/8.52, c]),
-  moons:[[966,108,48],[2935,165,37],[4195,144,52]].map(([x, y, r]) => [...PM(x, y), r/8.52]),
-  smoke:[105, 112],   // sortie de la cheminée de la maison, en pixels de l'image
+  moons:[[968,80,48],[2887,153,36],[4171,105,52]].map(([x, y, r]) => [...PM(x, y), r/8.52]),
+  smoke:[92, 158],   // sortie de la cheminée de la maison, en pixels de l'image
 };
 function startWorldFX(box){
   const cv = document.createElement('canvas'); cv.className = 'wfx'; box.insertBefore(cv, box.querySelector('.wnode'));
@@ -1979,7 +1979,7 @@ function startWorldFX(box){
   const leaves = Array.from({length:26}, () => ({x:R()*100, y:R()*100, s:.6 + R()*.8, r:R()*6, v:.6 + R()*.8, ph:R()*6, c:['#7fd65a','#a8e26a','#ff9ad6','#c89cff','#f7c96a'][R()*5|0]}));
   const flies = Array.from({length:34}, () => ({x:R()*100, y:20 + R()*60, ph:R()*6, sp:.4 + R()*.6}));
   let shoot = null, nextShoot = 1.5;
-  const leafImg = new Image(), leafBg = new Image(); leafImg.src = 'assets/img/campagne-feuilles-v1.webp'; leafBg.src = 'assets/img/campagne-feuilles-fond-v1.webp';
+  const leafImg = new Image(), leafBg = new Image(); if (CAMP_LEAVES.length){ leafImg.src = 'assets/img/campagne-feuilles-v1.webp'; leafBg.src = 'assets/img/campagne-feuilles-fond-v1.webp'; }
   const glow = (cx, cy, r, col, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = a; x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); };
   let last = t0;
   const frame = now => {

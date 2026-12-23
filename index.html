@@ -706,7 +706,7 @@ body:has(#screen.over:not([hidden])) #toast{visibility:hidden}
 .wscroll.drag{cursor:grabbing;user-select:none}
 .wscroll.drag *{pointer-events:none}
 .wscroll::-webkit-scrollbar{display:none}
-.wbox{position:relative;height:100%;aspect-ratio:5403/852;min-width:100%}
+.wbox{position:relative;height:100%;aspect-ratio:5361/852;min-width:100%}
 .wbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
 .wfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .chead{position:absolute;z-index:4;top:max(calc(1.5*var(--vh,1vh)),env(safe-area-inset-top));left:max(6.8%,env(safe-area-inset-left));display:flex;align-items:center;gap:calc(1.6*var(--vh,1vh))}
@@ -786,9 +786,9 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo.png" alt="Jardin Nocturne" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo.png" alt="Jardin Nocturne" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261223-225030"></script>
-<script src="js/data.js?v=20261223-225030"></script>
-<script src="js/game.js?v=20261223-225030"></script>
+<script src="js/version.js?v=20261223-230252"></script>
+<script src="js/data.js?v=20261223-230252"></script>
+<script src="js/game.js?v=20261223-230252"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 <style>
 /* ——— nouvelle DA (peinte) : écran de jeu d'après la maquette du niveau 1 (1846 × 852) ———
@@ -891,6 +891,40 @@ body.da .sellb{min-height:calc(70*var(--k));border:calc(4*var(--k)) solid #e1c08
 .fxhome .dabtn.plus{border-radius:50%}
 .fxhome .dadot{position:absolute;border-radius:50%;background:radial-gradient(circle at 42% 38%,#ff6a5a,#e3242b 62%);box-shadow:0 0 0 calc(var(--u)*4) #f4ddb0,0 0 0 calc(var(--u)*6) #2a1a3a;pointer-events:none;animation:dadot 1.8s ease-in-out infinite}
 @keyframes dadot{0%,100%{scale:1}50%{scale:1.12}}
+</style>
+<style>
+/* ——— carte de campagne peinte (maquettes 1846 × 852) ——— */
+body.da .wnode:not(.moon){width:calc(110*var(--u));height:calc(100*var(--u));min-width:44px;min-height:40px;transform:translate(-50%,-50%);background:center/contain no-repeat!important}
+body.da .wnode:not(.moon)::before{display:none}
+body.da .wnode:not(.moon):not(.off){background-image:url(assets/img/da-bulle-verte.png)!important}
+body.da .wnode.off:not(.moon){background-image:url(assets/img/da-bulle-verrou.png)!important}
+body.da .wnode:not(.moon) .wdome{position:absolute;left:0;right:0;top:4%;height:58%;display:grid;place-items:center;background:none!important;border:0!important;box-shadow:none!important;animation:none}
+body.da .wnode.off:not(.moon) .wdome{display:none}
+body.da .wnode:not(.moon) .wdome i{font-size:calc(50*var(--u));font-weight:700;color:#17300d;text-shadow:0 calc(2*var(--u)) 0 rgba(255,255,220,.45);margin:0}
+body.da .wnode:not(.moon) .wst{bottom:calc(-14*var(--u))}
+body.da .wnode .wst .sico{width:calc(30*var(--u))!important;height:calc(30*var(--u))!important;min-width:10px;min-height:10px}
+body.da .wnode .wst .sico+.sico{margin-left:calc(-4*var(--u))}
+body.da .wnode.sel:not(.moon){animation:dasel 1.4s ease-in-out infinite}
+@keyframes dasel{0%,100%{filter:drop-shadow(0 0 calc(6*var(--u)) rgba(255,230,140,.75))}50%{filter:drop-shadow(0 0 calc(16*var(--u)) rgba(255,230,140,1))}}
+body.da .wlumi{width:calc(84*var(--u));min-width:30px;transform:translate(-100%,-115%);filter:drop-shadow(0 0 calc(10*var(--u)) rgba(255,224,120,.7))}
+/* barre du haut */
+body.da .chead{top:max(calc(14*var(--u)),env(safe-area-inset-top));left:max(calc(100*var(--u)),env(safe-area-inset-left));gap:calc(16*var(--u))}
+body.da .cback{width:calc(84*var(--u));height:calc(84*var(--u));min-width:36px;min-height:36px;border:0;background:none;box-shadow:none;filter:drop-shadow(0 calc(3*var(--u)) calc(4*var(--u)) rgba(0,0,0,.4))}
+body.da .cback:active{transform:scale(.94)}
+body.da .ctitle{height:calc(72*var(--u));min-height:32px;padding:0 calc(46*var(--u));border-radius:999px;border:calc(5*var(--u)) solid #e3c48f;background:var(--grain),#3b2a56;box-shadow:0 0 0 calc(2*var(--u)) #1b1430,0 calc(4*var(--u)) calc(6*var(--u)) rgba(0,0,0,.35);color:#f7ead4;font-size:clamp(15px,calc(34*var(--u)),28px);font-weight:700;text-shadow:0 calc(2*var(--u)) 0 rgba(20,8,35,.45);-webkit-text-stroke:0}
+body.da .wstars{top:max(calc(14*var(--u)),env(safe-area-inset-top));right:max(calc(100*var(--u)),env(safe-area-inset-right));height:calc(72*var(--u));min-height:32px;box-sizing:border-box;padding:0 calc(40*var(--u));gap:calc(16*var(--u));border-radius:999px;border:calc(5*var(--u)) solid #e3c48f;background:var(--grain),#3b2a56;box-shadow:0 0 0 calc(2*var(--u)) #1b1430,0 calc(4*var(--u)) calc(6*var(--u)) rgba(0,0,0,.35);color:#f7ead4;font-size:clamp(14px,calc(32*var(--u)),26px);font-weight:700;-webkit-text-stroke:0}
+body.da .wstars .ico{width:calc(46*var(--u));height:calc(46*var(--u));transform:none;object-fit:contain}
+body.da .wstars .wsep{width:0;margin:0 calc(16*var(--u));background:none}
+/* bandeau du bas */
+body.da .wbar{left:max(7.6%,env(safe-area-inset-left));right:max(7.9%,env(safe-area-inset-right));bottom:max(calc(42*var(--u)),env(safe-area-inset-bottom));height:calc(100*var(--u));min-height:44px;gap:calc(22*var(--u));padding:0 calc(16*var(--u)) 0 calc(22*var(--u));border:calc(5*var(--u)) solid #e3c48f;background:var(--grain),#3b2a56;box-shadow:0 0 0 calc(2*var(--u)) #1b1430,0 calc(6*var(--u)) calc(10*var(--u)) rgba(0,0,0,.4)}
+body.da .wico{width:calc(60*var(--u));height:calc(60*var(--u));min-width:26px;min-height:26px;background:none;opacity:1}
+body.da .wico .nico{width:100%;height:100%}
+body.da .wname{color:#f7ead4;font-size:clamp(14px,min(calc(36*var(--u)),2.5vw),28px);font-weight:700;-webkit-text-stroke:0;text-shadow:0 calc(2*var(--u)) 0 rgba(20,8,35,.45)}
+body.da .wst.big{gap:calc(10*var(--u));flex:none;margin-right:calc(30*var(--u))}
+body.da .wst.big .sico{width:min(calc(58*var(--u)),3.6vw)!important;height:min(calc(58*var(--u)),3.6vw)!important}
+body.da .wbar .wsep{width:calc(3*var(--u));height:58%;background:rgba(240,220,180,.55)}
+body.da .wplay{padding:0 min(calc(76*var(--u)),4.6vw);height:calc(70*var(--u));min-height:32px;border:calc(4*var(--u)) solid #f6dc8c;background:var(--grain),linear-gradient(#ffd45a,#f2ae2e);color:#2b1a2c;font-size:clamp(15px,calc(40*var(--u)),30px);font-weight:700;box-shadow:0 0 0 calc(2*var(--u)) #2a1a3a,0 calc(4*var(--u)) 0 rgba(0,0,0,.3);-webkit-text-stroke:0}
+body.da .wplay:active{transform:translateY(calc(2*var(--u)))}
 </style>
 </body>
 </html>
