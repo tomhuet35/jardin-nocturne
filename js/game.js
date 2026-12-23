@@ -697,7 +697,7 @@ function endGame(win){
     if (win){
       const st = S.lives >= S.maxLives*.9 ? 3 : S.lives >= S.maxLives*.5 ? 2 : 1;
       const key = `${c.g}-${c.l}`, first = !save.camp[key], before = save.camp[key] || 0;
-      S.gain = 3 + 5*Math.max(0, st - before);   // graines d'étoile : 3 par victoire, +5 par nouvelle étoile
+      S.gain = 5 + 5*Math.max(0, st - before);   // graines d'étoile : 5 par victoire, +5 par nouvelle étoile
       save.graines = (save.graines || 0) + S.gain;
       save.camp[key] = Math.max(before, st); stat('wins'); persist();
       const after = () => showEnd(true, st);
