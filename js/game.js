@@ -398,7 +398,7 @@ function startGameNow(cfg){
   if (cfg.mode === 'campaign'){
     const L = levelDef(cfg.g, cfg.l);
     S = {...base, gold:L.gold, lives:L.lives, maxLives:L.lives, total:L.waves, startN:L.startN, allowed:L.plants,
-      maxLevel:L.maxLevel, pool:L.pool, boss:L.boss, hp:L.hp, ramp:!!L.ramp, seed:cfg.g*10 + cfg.l};
+      maxLevel:L.maxLevel, pool:L.pool, boss:L.boss, hp:L.hp, rw:L.rw || 1, ramp:!!L.ramp, seed:cfg.g*10 + cfg.l};
   } else if (cfg.sandbox){
     // bac à sable : rosée et cœurs infinis, toutes les plantes, on envoie les ombres qu'on veut
     S = {...base, gold:Infinity, lives:Infinity, maxLives:Infinity, total:Infinity, startN:1, sandbox:true,
@@ -445,7 +445,7 @@ function startWave(){
   const n = waveN(), surv = S.cfg.mode === 'survival';
   const colosses = surv ? (n >= 10 && n % 5 === 0 ? 1 + Math.floor((n-10)/20) : 0)
                         : (S.pool.includes('colosse') && S.wave % 3 === 0 ? 1 + Math.floor(S.cfg.l/2) : 0);
-  const groups = makeWave(n, S.pool, S.seed, colosses, surv);
+  const groups = makeWave(n, S.pool, S.seed, colosses, surv, surv ? 0 : S.wave);
   if (surv){ const r = rng(n*389 + S.seed*7 + 3); for (const gr of groups) gr[4] = pickTier(n, r); }
   if ((surv && n % 25 === 0) || (S.boss && S.wave === S.total)) groups.push([S.boss === true ? 'eclipse' : S.boss, 1, 1, 6]);
   if (S.cfg.defi === 'givre' && !groups.some(g => g[0] === 'givree')) groups.push(['givree', 1 + Math.floor(S.wave/4), 3, 2]);
@@ -471,14 +471,14 @@ function spawn(type, force, tier = 1, at = null){
   const d0 = at ? at.d : MAP.G.inside ? 0 : -extLen(), [sx, sy, si] = posAt(d0, route);
   S.enemies.push({type, tier, n, hp, max:hp, d:d0, x:sx, y:sy, si, route, speed:d.speed*(1 + Math.min(.5, (n-1)*.01))*T.sp*(S.spdMul || 1), phase:0, digT:Math.random()*2, frzT:2 + Math.random()*2,
     bark: d.bark ? Math.round(d.bark*hp/d.hp*10)/10 : 0, barkMax: d.bark ? Math.round(d.bark*hp/d.hp*10)/10 : 0,
-    reward:Math.round(d.reward*(1 + (n-1)*.03)*T.rw), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
+    reward:Math.round(d.reward*(1 + (n-1)*.03)*T.rw*(S.rw || 1)), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
     seed:Math.random()*6.28, dead:false, dimCd:5});
 }
 function damage(e, v){
   if (e.dead) return;
-  // Ombre Écorce : tant que la carapace tient, elle prend les coups ; un petit tir (1 ou 2) ne l'égratigne qu'à peine
+  // Ombre Écorce : tant que la carapace tient, elle prend les coups ; un petit tir (1 ou 2) l'entame moitié moins
   if (e.bark > 0){
-    const b = Math.max(v*.2, v - 1.5); e.hit = .1;
+    const b = Math.max(v*.5, v - 1); e.hit = .1;
     if (b < e.bark){ e.bark -= b; return; }
     v = (b - e.bark)*v/b; e.bark = 0; barkBreak(e);
     if (v <= 0) return;
@@ -737,7 +737,7 @@ function waveDone(){
   for (const p of S.plants){ p.frozen = 0; p.thaw = 0; p.gelBy = null; }   // fin de vague : les plantes gelées dégèlent
   S.state = 'build'; S.shots = []; S.dim = 0;
   if (S.sandbox) return;
-  const n = waveN(), bonus = 30 + n*4;
+  const n = waveN(), bonus = Math.round((30 + n*4)*(S.rw || 1));
   S.gold += bonus;
   for (const p of S.plants) if (p.type === 'tournesol'){
     const L = lv(p);
@@ -2339,5 +2339,10 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {setDay:n => { DAY_OFF = n; }, spawn:(t, n) => spawn(t, n || 1, 1), posAt:(d, r) => posAt(d, r), endGame:w => endGame(w), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
+window.JN = {setDay:n => { DAY_OFF = n; }, spawn:(t, n) => spawn(t, n || 1, 1), posAt:(d, r) => posAt(d, r), endGame:w => endGame(w), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel,
+  // pour les tests automatiques (robot joueur) : avancer le temps, planter, améliorer
+  step:dt => update(dt), get W(){ return W; }, get H(){ return H; }, plantCost,
+  place:(t, x, y) => { const n = S.plants.length; S.placing = t; tryPlace(x, y, false); S.placing = null; S.ghost = null; return S.plants.length > n; },
+  up:(p, i) => { const g = S.gold; S.sel = p; upgrade(i); S.sel = null; return S.gold < g; },
+  cards:p => cardsFor(p).map(o => o && {state:o.state, L:o.L, br:o.br})};
 }

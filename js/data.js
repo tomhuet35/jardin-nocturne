@@ -275,7 +275,7 @@ const SURVIVAL_MAP = { name:'Le Grand Jardin', color:'#7df0b4', ground:['#1f5a52
 
 /* ---------- Niveaux de campagne : 5 jardins × 3 niveaux ---------- */
 // réglages à la main pour les niveaux jugés trop durs (clé : jardin-niveau)
-const EASE = { '2-2': {waves:-2, gold:120} };   // niveau 9
+const EASE = { '2-2': {waves:-2, gold:120}, '8-1': {hp:.8}, '9-0': {hp:.8} };   // niveaux 9, 26 et 28
 function levelDef(g, l){
   const startN = 1 + g*3 + l*2, E = EASE[`${g}-${l}`] || {};
   return {
@@ -283,8 +283,9 @@ function levelDef(g, l){
     waves: (g === 0 ? 6 + l*2 : g >= 5 ? 14 + (g-5) + l*2 : 8 + g*2 + l*2) + (E.waves || 0),
     gold: g >= 5 ? 1200 : g >= 3 ? 1000 : Math.round(250 + (startN-1)*40) + (g === 0 ? 60 : 0) + (E.gold || 0),   // à partir du niveau 10 : 1000 de départ, Monde 2 : 1200
     ramp: g >= 3,   // à partir du niveau 10 : les 5 premières vagues montent en douceur
-    hp: (g === 0 ? .7 : 1) * (E.hp || 1),
+    hp: (g === 0 ? .7 : g >= 5 ? .8 : 1) * (E.hp || 1),   // Monde 2 : ombres un peu moins solides
     lives: 20,
+    rw: g >= 8 ? 1.5 : g >= 5 ? 1.25 : 1,   // Monde 2 : les ombres, plus solides, rapportent plus de rosée
     plants: Object.keys(PLANTS).filter(t => g*3 + l >= (PLANT_UNLOCK[t] || 0)),
     maxLevel: g === 0 ? 1 : 3,
     pool: GARDENS[g].pool,
@@ -301,19 +302,25 @@ const DIFFS = {
 
 /* ---------- Génération des vagues ---------- */
 function rng(seed){ let s = seed % 2147483647 || 1; return () => (s = s*16807 % 2147483647) / 2147483647; }
-const COST = {brume:1, furtive:1.4, nuee:.35, voilee:2.4, ecorce:2, givree:2.2, mere:3.4, volante:1.6};
-const GAP  = {brume:.6, furtive:.45, nuee:.14, voilee:.9, ecorce:.75, givree:.85, mere:1.2, volante:.6};
+const COST = {brume:1, furtive:1.4, nuee:.5, voilee:2.4, ecorce:2.6, givree:2.2, mere:3.4, volante:1.6};
+const GAP  = {brume:.6, furtive:.45, nuee:.2, voilee:.9, ecorce:.75, givree:.85, mere:1.2, volante:.6};
 // n : numéro de difficulté de la vague. gate : n'autorise un type qu'à partir de son numéro (Survie).
-function makeWave(n, pool, seed, colosses, gate){
+// w : numéro de la vague dans le niveau (campagne) : les 2 premières vagues n'ont que des ombres déjà connues,
+// les plus nouvelles du jardin arrivent à partir de la 3e vague
+const MAXN = {nuee:30, volante:8, voilee:8, mere:6};   // nombre maximal par vague
+function makeWave(n, pool, seed, colosses, gate, w){
   const r = rng(n*7919 + seed*131 + 17);
   let avail = pool.filter(t => t !== 'colosse' && (!gate || n >= UNLOCK[t]));
+  if (w && w <= 2 && avail.length > 1) avail = avail.slice(0, Math.max(1, avail.length - 2));
   if (!avail.length) avail = ['brume'];
   const groups = [];
   const budget = 6 + n*2.5;
   const parts = 1 + Math.min(4, Math.floor(n/6));
   let start = 0, gelDone = false;
+  const used = {}, room = t => (MAXN[t] || 99) - (used[t] || 0);
   for (let i = 0; i < parts; i++){
     let type = i === 0 ? avail[avail.length-1 - Math.floor(r()*Math.min(2, avail.length))] : avail[Math.floor(r()*avail.length)];
+    if (room(type) < 3){ const o = avail.filter(t => t !== 'givree' && room(t) >= 3); type = o.length ? o[Math.floor(r()*o.length)] : 'brume'; }
     if (type === 'givree' && gelDone){ const o = avail.filter(t => t !== 'givree'); type = o.length ? o[Math.floor(r()*o.length)] : 'brume'; }   // un seul petit groupe de Givrées par vague
     if (type === 'givree'){
       gelDone = true;
@@ -321,12 +328,12 @@ function makeWave(n, pool, seed, colosses, gate){
       const gc = Math.min(3, 1 + Math.floor(Math.max(0, n - 14)/12));
       groups.push(['givree', gc, 3.2, start + 1.5]);
       const others = avail.filter(t => t !== 'givree'), esc = others.length ? others[Math.floor(r()*others.length)] : 'brume';
-      const ec = Math.max(3, Math.round(budget/parts/COST[esc]));
+      const ec = Math.max(3, Math.min(room(esc), Math.round(budget/parts/COST[esc]))); used[esc] = (used[esc] || 0) + ec;
       groups.push([esc, ec, GAP[esc]*Math.max(.4, 1 - n*.006), start]);
       start += Math.max(gc*3.2, ec*GAP[esc]*.55) + 1;
       continue;
     }
-    const count = Math.max(3, Math.round(budget/parts/COST[type]));
+    const count = Math.max(3, Math.min(room(type), Math.round(budget/parts/COST[type]))); used[type] = (used[type] || 0) + count;
     const gap = GAP[type]*Math.max(.4, 1 - n*.006);
     groups.push([type, count, gap, start]);
     start += count*gap*.55 + 1;
