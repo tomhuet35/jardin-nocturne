@@ -298,7 +298,7 @@ const mkPat = (im, sc, c = ctx) => { const p = c.createPattern(im, 'repeat'); p.
 const IMGP = {};
 function onImg(n, im){
   IMG[n] = im;
-  if (n === 'rosee') dropImgs();
+  if (n === 'rosee' || n === 'da-ico-rosee') dropImgs();
   if (ICONS.includes(n) || UIIMG.includes(n)){ staticIcons(); if (UIIMG.includes(n)) document.body.classList.add('ui-' + n); }
   if (n === 'logo' && curScreen === showMenu) showMenu();
   if (MAP && n === MAP.G.art) layout(true);
@@ -340,17 +340,18 @@ function loadImages(){
 }
 
 function dropImgs(){
-  if (!IMG.rosee) return;
-  for (const i of document.querySelectorAll('.drop')) Object.assign(i.style, {background:'url(assets/img/rosee.png) center/contain no-repeat', transform:'none', borderRadius:'0', width:'18px', height:'18px'});
+  if (!IMG.rosee && !IMG['da-ico-rosee']) return;
+  const rs = IMG['da-ico-rosee'] ? 'da-ico-rosee' : 'rosee';
+  for (const i of document.querySelectorAll('.drop')) Object.assign(i.style, {background:`url(assets/img/${rs}.png) center/contain no-repeat`, transform:'none', borderRadius:'0', width:'18px', height:'18px'});
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre', 'bulle-verte-pierre', 'bulle-verrou'];
-const ICONS = ['icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['da-ico-coeur', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
-  const sw = (pill, n) => { const i = $(pill).querySelector('i'); if (IMG[n] && i) i.outerHTML = ic(n, '', 'hico'); };
-  sw('hLives', 'icone-coeur'); sw('hWave', 'icone-lune'); sw('hGold', 'rosee');
+  const sw = (pill, n, d) => { if (IMG[d]) n = d; const i = $(pill).querySelector('i, img.hico'); if (IMG[n] && i && !i.src?.endsWith('/' + n + '.png')) i.outerHTML = ic(n, '', 'hico'); };
+  sw('hLives', 'icone-coeur', 'da-ico-coeur'); sw('hWave', 'icone-lune', 'da-ico-lune'); sw('hGold', 'rosee', 'da-ico-rosee');
   if (IMG['btn-pause']) $('pauseBtn').innerHTML = ''; else if (IMG['icone-pause']) $('pauseBtn').innerHTML = ic('icone-pause', 'II', 'bico');
   cache.waveBtn = null;
 }
@@ -1502,7 +1503,7 @@ function buildShop(){
       const U = UNLOCK_AT[type] || 'Plus tard';
       b.className = 'card locked'; b.setAttribute('aria-label', `${D.name}, se débloque : ${U}`);
       const lc = document.createElement('canvas'); lc.width = 96; lc.height = 96; lc.dataset.type = type; icons.push(lc);
-      const lk = document.createElement('span'); lk.className = 'lockb'; lk.innerHTML = ic('icone-cadenas', '🔒');
+      const lk = document.createElement('span'); lk.className = 'lockb'; lk.innerHTML = IMG['da-cadenas'] ? ic('da-cadenas', '🔒') : ic('icone-cadenas', '🔒');
       const tx = document.createElement('span'); tx.className = 'unl'; tx.textContent = U;
       b.append(lc, lk);
       b.onclick = () => toast(`${D.name} : se débloque au ${U.toLowerCase()} de la campagne`, 2.4);
