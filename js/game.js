@@ -1014,14 +1014,14 @@ function drawWater(c){
 }
 
 // fumée de cheminée animée (niveaux avec smoke:[x, y]) : des bouffées qui montent en ondulant, grossissent et s'effacent
-function drawSmoke(c){
-  const sm = MAP.G.smoke; if (!sm) return;
-  const [x0, y0] = sm, N = 11, life = 5, t = performance.now()/1000;
-  c.save();
+// une cheminée qui fume : (x0, y0) = sortie de la cheminée, u = taille d'une unité, rise = hauteur de montée
+function smokePuffs(c, x0, y0, u, rise = 72, drift = 1){
+  const N = 11, life = 5, t = performance.now()/1000;
+  c.save(); c.globalCompositeOperation = 'source-over';
   for (let i = N - 1; i >= 0; i--){
     const k = (t/life + i/N) % 1;                         // âge de la bouffée, de 0 (sortie) à 1 (disparue)
-    const y = y0 - k*72, x = x0 + Math.sin(k*5.5 + i*1.9)*4.5*k + k*k*26;
-    const r = 4 + k*12, a = Math.min(1, k/.07)*Math.pow(1 - k, 1.2)*.8, sp = i*2.4;
+    const y = y0 - k*rise*u, x = x0 + (Math.sin(k*5.5 + i*1.9)*4.5*k + k*k*26*drift)*u;
+    const r = (4 + k*12)*u, a = Math.min(1, k/.07)*Math.pow(1 - k, 1.2)*.8, sp = i*2.4;
     for (let j = 0; j < 3; j++){                           // chaque bouffée : trois boules qui tournent doucement, comme un petit nuage
       const q = sp + j*2.1 + k*2, bx = x + Math.cos(q)*r*.38, by = y + Math.sin(q)*r*.3, br = r*(.62 + .1*j);
       const g = c.createRadialGradient(bx - br*.3, by - br*.35, 0, bx, by, br);
@@ -1031,6 +1031,7 @@ function drawSmoke(c){
   }
   c.restore();
 }
+function drawSmoke(c){ const sm = MAP.G.smoke; if (sm) smokePuffs(c, sm[0], sm[1], 1); }
 
 function draw(){
   const k = scale*dpr, t = S.time;
@@ -1619,6 +1620,7 @@ const WFX = {
   lights:[[75,320,22,'#ffcf6a'],[222,329,26,'#ffcf6a'],[334,311,22,'#ffcf6a'],[841,311,22,'#ffcf6a'],[684,587,30,'#ffcf6a'],[1138,444,24,'#ffcf6a'],[1075,284,40,'#ffcf6a'],[1271,293,22,'#ffcf6a'],[1194,355,26,'#e0a8ff'],[1426,300,22,'#ffcf6a'],[1614,241,14,'#ffcf6a'],[1783,188,20,'#ffcf6a'],[1955,206,50,'#ffcf6a'],[2320,401,62,'#ffcf6a'],[2334,624,26,'#ffcf6a'],[1458,579,30,'#e0a8ff'],[3345,411,20,'#ffcf6a'],[3502,367,20,'#ffcf6a'],[5169,289,46,'#ffcf6a'],[4963,440,24,'#ffcf6a'],[5141,440,24,'#ffcf6a'],[5240,386,28,'#e0a8ff'],[4853,655,28,'#e0a8ff'],[5173,164,14,'#ffcf6a']]
     .map(([x, y, r, c]) => [...PM(x, y), r/8.52, c]),
   moons:[[966,108,48],[2935,165,37],[4195,144,52]].map(([x, y, r]) => [...PM(x, y), r/8.52]),
+  smoke:[105, 112],   // sortie de la cheminée de la maison, en pixels de l'image
 };
 function startWorldFX(box){
   const cv = document.createElement('canvas'); cv.className = 'wfx'; box.insertBefore(cv, box.querySelector('.wnode'));
@@ -1640,6 +1642,8 @@ function startWorldFX(box){
     x.globalCompositeOperation = 'lighter';
     // lune qui respire
     WFX.moons.forEach(([mx, my, mr], k) => glow(X(mx), Y(my), Y(mr)*2.2, 'rgba(200,220,255,.55)', .55 + .2*Math.sin(t*.8 + k*2)));
+    // fumée de la cheminée de la maison
+    { const u = w/MAP_W; smokePuffs(x, WFX.smoke[0]*u, WFX.smoke[1]*u, 3*u, 36, -.4); x.globalCompositeOperation = 'lighter'; x.globalAlpha = 1; }
     // étoile filante
     nextShoot -= dt;
     if (!shoot && nextShoot <= 0){ shoot = {x:10 + R()*70, y:1 + R()*6, vx:(R() < .5 ? -1 : 1)*(28 + R()*18), vy:9 + R()*6, life:0}; nextShoot = 3 + R()*5; }
