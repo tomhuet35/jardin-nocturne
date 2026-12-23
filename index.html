@@ -383,6 +383,7 @@ body.sandbox #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + clamp(44p
 .gcard.big{border-color:#e9b0ff;box-shadow:0 0 calc(var(--u)*26) calc(var(--u)*4) rgba(220,140,255,.5)}
 .gcard.big.now{border-color:#ffd44d}
 .gcard.got{filter:saturate(.5) brightness(.65)}.gchk{position:absolute;right:calc(var(--u)*12);top:calc(var(--u)*56);font-style:normal;font-weight:900;font-size:calc(var(--u)*46);color:#7df0b4;text-shadow:0 2px 0 #134}
+.mscroll{filter:drop-shadow(0 calc(var(--u)*6) calc(var(--u)*8) rgba(0,0,0,.4));animation:bob 3.2s ease-in-out infinite}
 .micon{object-fit:contain;filter:drop-shadow(0 calc(var(--u)*6) calc(var(--u)*8) rgba(0,0,0,.35))}.micon.got{filter:grayscale(.6) brightness(.7)}
 .mdiv{background:linear-gradient(transparent,rgba(196,150,255,.55),transparent);border-radius:2px}
 .mtit{font-size:calc(var(--u)*46);font-weight:700;color:#fff6e4;white-space:nowrap;text-shadow:0 calc(var(--u)*3) 0 rgba(0,0,0,.35)}
@@ -664,9 +665,9 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo.png" alt="Jardin Nocturne" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo.png" alt="Jardin Nocturne" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261223-141655"></script>
-<script src="js/data.js?v=20261223-141655"></script>
-<script src="js/game.js?v=20261223-141655"></script>
+<script src="js/version.js?v=20261223-142533"></script>
+<script src="js/data.js?v=20261223-142533"></script>
+<script src="js/game.js?v=20261223-142533"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 </body>
 </html>

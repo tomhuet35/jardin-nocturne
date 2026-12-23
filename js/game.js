@@ -345,7 +345,7 @@ function dropImgs(){
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre', 'bulle-verte-pierre', 'bulle-verrou'];
-const ICONS = ['icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
@@ -1725,7 +1725,7 @@ function showGift(){
     : `<div class="fxbtn off" style="${fxAt(400, 668, 1040, 122)}"><b>Cadeau récupéré ! Reviens demain pour le suivant.</b></div>`;
   show(fxScene('fond-cadeau-v1.jpg', 'fxgift', fxBack(122, 96, 106) + fxCount(1528, 103, 214, 96) + fxLuc(392, 18, 158) + fxOmb(1258, 50, 106) + cards + btn), true);
 }
-const MIS_ICON = {kill:'icone-mis-ombres', survWave:'icone-infini', win:'icone-mis-etoile', win3:'icone-mis-3etoiles', winNoLuc:'icone-mis-dodo', winFew:'icone-mis-petit', plant:'icone-mis-planter', upgrade:'icone-ameliorer', defi:'icone-defi'};
+const MIS_ICON = {kill:'icone-mis-ombres', survWave:'icone-infini', win:'icone-mis-etoile-v2', win3:'icone-mis-3etoiles', winNoLuc:'icone-mis-dodo', winFew:'icone-mis-petit', plant:'icone-mis-planter', upgrade:'icone-ameliorer', defi:'icone-defi'};
 function showMissions(){
   curScreen = showMissions;
   const list = missions().map((m, i) => {
@@ -1738,7 +1738,7 @@ function showMissions(){
       <div class="mtrack" style="${fxAt(430, y0 + 88, 935, 30)}"><i style="width:${Math.max(m.p ? 3 : 0, Math.round(m.p/m.n*100))}%"></i></div>
       <span class="mcnt" style="${fxAt(430, y0 + 124, 935)}">${m.p.toLocaleString('fr-FR')} / ${m.n.toLocaleString('fr-FR')}</span>${rew}`;
   }).join('');
-  show(fxScene('fond-missions-v1.jpg', 'fxmis', fxBack(124, 44, 112) + fxCount(1488, 48, 230, 106) + fxLuc(1262, 4, 150) + list), true);
+  show(fxScene('fond-missions-v2.jpg', 'fxmis', fxBack(124, 44, 112) + `<img class="mscroll" src="assets/img/icone-missions.png" alt="" style="${fxAt(412, -8, 201, 201)}">` + fxCount(1488, 48, 230, 106) + fxLuc(1262, 4, 150) + list), true);
 }
 // icône de chaque règle du défi
 const DEFI_ICO = {
