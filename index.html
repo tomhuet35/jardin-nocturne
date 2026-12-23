@@ -358,7 +358,7 @@ body.sandbox #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + clamp(44p
 .fxs{--W:min(100vw,calc(100*var(--vh,1vh)*1846/852));--u:calc(var(--W)/1846);position:absolute;left:50%;top:50%;width:var(--W);height:calc(var(--W)*852/1846);translate:-50% -50%;color:#fff}
 .fxs>*{position:absolute}
 .fxbg{left:0;top:0;width:100%;height:100%;display:block}
-.fxback{border:0;border-radius:50%;background:transparent;padding:0}.fxback:active{background:rgba(255,255,255,.12)}
+.fxback{display:grid;place-items:center;border:0;border-radius:50%;background:transparent;padding:0}.fxback img{width:88%;height:88%;border-radius:50%;display:block}.fxback:active img{transform:scale(.94)}
 .fxcount{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);border-radius:999px;border:calc(var(--u)*6) solid #e8a33a;background:linear-gradient(#3b1b74,#200d4a);box-shadow:0 calc(var(--u)*6) 0 rgba(0,0,0,.35),inset 0 calc(var(--u)*3) 0 rgba(255,255,255,.12);box-sizing:border-box}
 .fxci{height:72%;width:auto}.fxcount b{font-size:calc(var(--u)*46);font-weight:700}
 .fxluc{animation:hluc 3.4s ease-in-out infinite;transform-origin:60% 50%;pointer-events:none}.fxluc img{display:block;width:100%;height:auto;position:relative}
@@ -406,6 +406,29 @@ body.sandbox #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + clamp(44p
 .drw{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*12);box-sizing:border-box;border-radius:999px;border:calc(var(--u)*4) solid #8a5ad6;background:linear-gradient(#3e1c7a,#2a1058);font-size:calc(var(--u)*42);font-weight:700;color:#e9dcff}
 .drw b{color:#ffd84a}.dri{height:90%;width:auto}.drw.won{color:#7df0b4;border-color:#4fbf7a}
 .dgo b{font-size:calc(var(--u)*60)}.dplay{height:52%;width:auto}
+/* écran Améliorations : cartes de plantes comme la maquette, qui défilent */
+.pscroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 calc(var(--u)*14),#000 calc(100% - var(--u)*26),transparent);mask-image:linear-gradient(transparent,#000 calc(var(--u)*14),#000 calc(100% - var(--u)*26),transparent)}
+.pscroll::-webkit-scrollbar{display:none}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*22) calc(var(--u)*26);padding:calc(var(--u)*14) calc(var(--u)*14) calc(var(--u)*40)}
+.pcard{position:relative;height:calc(var(--u)*250);border-radius:calc(var(--u)*40);border:calc(var(--u)*6) solid #f0a93a;background:radial-gradient(ellipse at 20% 30%,#6a35b0,#45198a 55%,#30105f);box-shadow:0 0 calc(var(--u)*18) rgba(255,170,60,.45),inset 0 0 calc(var(--u)*26) rgba(255,255,255,.08);box-sizing:border-box}
+.ppic{position:absolute;left:calc(var(--u)*10);top:calc(var(--u)*24);width:calc(var(--u)*200);height:calc(var(--u)*200);display:grid;place-items:center;animation:bob 3.2s ease-in-out infinite}
+.ppic img{grid-area:1/1;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*10) rgba(0,0,0,.4))}
+.ppic.p-luciole{animation:hluc 3.4s ease-in-out infinite}.ppic.p-lanterne{transform-origin:30% 97%;animation:hlan 4.2s ease-in-out infinite}
+.ppic.p-ronce{transform-origin:50% 100%;animation:hron 3.8s ease-in-out infinite}.ppic .yeux{transform-origin:47.6% 50%;animation:hblink 5s infinite 1s}
+.pname{position:absolute;left:calc(var(--u)*205);top:calc(var(--u)*-2);padding:calc(var(--u)*4) calc(var(--u)*56);border-radius:999px;background:linear-gradient(#ffe56b,#ffc928 50%,#f5a20c);border:calc(var(--u)*3) solid #d98a0b;box-shadow:0 calc(var(--u)*5) 0 #9a5806;font-size:calc(var(--u)*38);font-weight:700;color:#3b1155;white-space:nowrap;translate:0 calc(var(--u)*12)}
+.prow{position:absolute;left:calc(var(--u)*204);right:calc(var(--u)*16);height:calc(var(--u)*76);display:flex;align-items:center;gap:calc(var(--u)*12);padding:0 calc(var(--u)*6) 0 calc(var(--u)*16);border-radius:calc(var(--u)*30);background:rgba(24,8,52,.55);box-shadow:inset 0 calc(var(--u)*3) calc(var(--u)*6) rgba(0,0,0,.35)}
+.prow.r1{top:calc(var(--u)*76)}.prow.r2{top:calc(var(--u)*160)}
+.pri{width:calc(var(--u)*60);height:calc(var(--u)*60);object-fit:contain;flex:none}
+.ptx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1}.ptx b{font-size:calc(var(--u)*29);font-weight:700;color:#fff}.ptx span{font-size:calc(var(--u)*20);color:#e2d4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppips{display:flex;gap:calc(var(--u)*8);flex:none}.ppips i{width:calc(var(--u)*26);height:calc(var(--u)*26);border-radius:50%;border:calc(var(--u)*3) solid rgba(220,200,255,.55);background:rgba(10,0,30,.35)}
+.ppips i.on{background:radial-gradient(circle at 35% 30%,#fff3a0,#ffc928 60%,#e08f00);border-color:#ffe48a;box-shadow:0 0 calc(var(--u)*8) rgba(255,200,60,.8)}
+.pbuy{flex:none;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6);width:calc(var(--u)*150);height:calc(var(--u)*66);padding:0;border-radius:calc(var(--u)*24);border:calc(var(--u)*3) solid #d98a0b;background:linear-gradient(#ffe56b,#ffc928 50%,#f5a20c);box-shadow:0 calc(var(--u)*6) 0 #9a5806,inset 0 calc(var(--u)*3) 0 rgba(255,255,255,.6);color:#3b1155}
+.pbuy b{font-size:calc(var(--u)*36);font-weight:700}.pbi{height:86%;width:auto}
+.pbuy:active{translate:0 calc(var(--u)*4);box-shadow:0 calc(var(--u)*2) 0 #9a5806}
+.pbuy.poor{background:linear-gradient(#f4ead2,#d7c7a3);border-color:#a8956c;box-shadow:0 calc(var(--u)*6) 0 #6d5f45}
+.pmax{flex:none;width:calc(var(--u)*150);text-align:center;font-size:calc(var(--u)*34);font-weight:800;color:#7df0b4}
+.pcard.locked{filter:saturate(.35) brightness(.7)}.pcard.locked .ppic img{filter:grayscale(1) brightness(.45)}
+.plock{position:absolute;left:calc(var(--u)*214);top:calc(var(--u)*110);display:flex;align-items:center;gap:calc(var(--u)*14);font-size:calc(var(--u)*34);font-weight:700;color:#efe6ff}.pli{width:calc(var(--u)*50);height:calc(var(--u)*50)}
 /* compteurs en haut à droite, comme la maquette */
 .htop{position:absolute;z-index:3;top:max(8px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;gap:10px}
 .hpill{display:flex;align-items:center;height:clamp(34px,calc(10.5*var(--vh,1vh)),48px);padding:0 4px 0 6px;gap:6px;border-radius:99px;border:3px solid #e0a645;background:linear-gradient(#3a1c72,#22104d);box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12)}
@@ -665,9 +688,9 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo.png" alt="Jardin Nocturne" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo.png" alt="Jardin Nocturne" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261223-142649"></script>
-<script src="js/data.js?v=20261223-142649"></script>
-<script src="js/game.js?v=20261223-142649"></script>
+<script src="js/version.js?v=20261223-143303"></script>
+<script src="js/data.js?v=20261223-143303"></script>
+<script src="js/game.js?v=20261223-143303"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 </body>
 </html>

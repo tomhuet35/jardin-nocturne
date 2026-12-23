@@ -345,7 +345,7 @@ function dropImgs(){
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre', 'bulle-verte-pierre', 'bulle-verrou'];
-const ICONS = ['icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
@@ -1706,7 +1706,8 @@ const backBtn = () => `<button class="back" data-act="menu" aria-label="Retour">
 // ——— écrans décorés (maquettes 1846×852) : le décor est une image, le contenu vivant est posé dessus en unités de la maquette ———
 const fxAt = (x, y, w, h) => `left:calc(var(--u)*${x});top:calc(var(--u)*${y});width:calc(var(--u)*${w})${h != null ? `;height:calc(var(--u)*${h})` : ''}`;
 const fxScene = (bg, cls, inner) => `<div class="fx ${cls}"><img class="fxblur" src="assets/img/${bg}" alt=""><div class="fxs"><img class="fxbg" src="assets/img/${bg}" alt="">${inner}</div></div>`;
-const fxBack = (x, y, d) => `<button class="fxback" data-act="menu" aria-label="Retour" style="${fxAt(x, y, d, d)}"></button>`;
+// bouton retour : le bouton rond du jeu remplit tout l'anneau doré peint (cx, cy = centre de l'anneau, d = son diamètre extérieur)
+const fxBack = (cx, cy, d) => `<button class="fxback" data-act="menu" aria-label="Retour" style="${fxAt(cx - d/2, cy - d/2, d, d)}"><img src="assets/img/icone-retour-v2.png" alt=""></button>`;
 const fxCount = (x, y, w, h) => `<div class="fxcount" style="${fxAt(x, y, w, h)}">${ic('icone-graine', '✦', 'fxci')}<b>${save.graines || 0}</b></div>`;
 const fxLuc = (x, y, w) => `<div class="fxluc" style="${fxAt(x, y, w)}"><i class="hglow"></i><img src="assets/img/acc-luciole.webp" alt=""></div>`;
 const fxOmb = (x, y, w) => `<div class="fxomb" style="${fxAt(x, y, w)}"><div class="fxob"><img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt=""></div></div>`;
@@ -1723,7 +1724,7 @@ function showGift(){
   }).join('');
   const btn = ready ? `<button class="fxbtn" data-act="giftTake" style="${fxAt(400, 668, 1040, 122)}">${ic('icone-graine', '✦', 'fxbi')}<b>Ouvrir le cadeau : +${GIFTS[cur]} graines</b></button>`
     : `<div class="fxbtn off" style="${fxAt(400, 668, 1040, 122)}"><b>Cadeau récupéré ! Reviens demain pour le suivant.</b></div>`;
-  show(fxScene('fond-cadeau-v1.jpg', 'fxgift', fxBack(122, 96, 106) + fxCount(1528, 103, 214, 96) + fxLuc(392, 18, 158) + fxOmb(1258, 50, 106) + cards + btn), true);
+  show(fxScene('fond-cadeau-v1.jpg', 'fxgift', fxBack(176, 151.5, 93) + fxCount(1528, 103, 214, 96) + fxLuc(392, 18, 158) + fxOmb(1258, 50, 106) + cards + btn), true);
 }
 const MIS_ICON = {kill:'icone-mis-ombres', survWave:'icone-infini', win:'icone-mis-etoile-v2', win3:'icone-mis-3etoiles', winNoLuc:'icone-mis-dodo', winFew:'icone-mis-petit', plant:'icone-mis-planter', upgrade:'icone-ameliorer', defi:'icone-defi'};
 function showMissions(){
@@ -1738,7 +1739,7 @@ function showMissions(){
       <div class="mtrack" style="${fxAt(430, y0 + 88, 935, 30)}"><i style="width:${Math.max(m.p ? 3 : 0, Math.round(m.p/m.n*100))}%"></i></div>
       <span class="mcnt" style="${fxAt(430, y0 + 124, 935)}">${m.p.toLocaleString('fr-FR')} / ${m.n.toLocaleString('fr-FR')}</span>${rew}`;
   }).join('');
-  show(fxScene('fond-missions-v2.jpg', 'fxmis', fxBack(124, 44, 112) + `<img class="mscroll" src="assets/img/icone-missions.png" alt="" style="${fxAt(412, -8, 201, 201)}">` + fxCount(1488, 48, 230, 106) + fxLuc(1262, 4, 150) + list), true);
+  show(fxScene('fond-missions-v2.jpg', 'fxmis', fxBack(180.5, 98, 106) + `<img class="mscroll" src="assets/img/icone-missions.png" alt="" style="${fxAt(412, -8, 201, 201)}">` + fxCount(1488, 48, 230, 106) + fxLuc(1262, 4, 150) + list), true);
 }
 // icône de chaque règle du défi
 const DEFI_ICO = {
@@ -1753,7 +1754,7 @@ function showDefi(){
   curScreen = showDefi;
   const D = defiToday(), M = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${D.g}-${D.l}`], art = M && M.art;
   const play = '<svg class="dplay" viewBox="0 0 40 44" aria-hidden="true"><path d="M8 5 L35 22 L8 39 Z" fill="#ffd23f" stroke="#3b1155" stroke-width="5" stroke-linejoin="round"/></svg>';
-  show(fxScene('fond-defi-v1.jpg', 'fxdefi', fxBack(103, 62, 100) + fxCount(1548, 66, 208, 98) + fxLuc(366, 6, 152)
+  show(fxScene('fond-defi-v1.jpg', 'fxdefi', fxBack(153.5, 115.5, 101) + fxCount(1548, 66, 208, 98) + fxLuc(366, 6, 152)
     + (art ? `<img class="dmap" src="assets/img/${art}.jpg" alt="" style="${fxAt(113, 203, 741, 476)}">` : '')
     + `<span class="dchip" style="left:calc(var(--u)*918);top:calc(var(--u)*212)">${esc(GARDENS[D.g].name)} · niveau ${D.g*3 + D.l + 1}</span>`
     + `<b class="dtit" style="${fxAt(924, 276, 600)}">${esc(D.rule.name)}</b>`
@@ -1765,38 +1766,38 @@ function showDefi(){
 let giftShown = '';
 
 // ——— écran des améliorations des plantes (Graines d'étoile) ———
+const UP_ICO = {prix:'icone-up-prix', ronce:'icone-up-ralentit', tournesol:'icone-up-recolte', lanterne:'icone-up-brille', nuage:'icone-up-souffle', def:'icone-up-vite'};
+const UP_PIC = {luciole:'<img src="assets/img/acc-luciole.webp" alt="">', lanterne:'<img src="assets/img/acc-lanterne.webp" alt="">',
+  ronce:'<img src="assets/img/acc-ronce-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ronce-yeux.webp" alt="">'};
 function showUpgrades(){
   curScreen = showUpgrades;
   const order = Object.keys(PLANT_UNLOCK).sort((a, b) => PLANT_UNLOCK[a] - PLANT_UNLOCK[b]);
   const pips = k => [0, 1, 2].map(i => `<i class="${i < k ? 'on' : ''}"></i>`).join('');
-  const row = (t, key, U) => {
+  const row = (t, key, U, ico, r) => {
     const k = upLv(t, key), max = k >= 3, price = UPG_PRICE[k];
     const txt = max ? `${U.v(3)} ${U.u} · maximum` : k ? `${U.v(k)} → ${U.v(k + 1)} ${U.u}` : `${U.v(1)} ${U.u}`;
-    return `<div class="urow"><div class="utx"><b>${U.name}</b><span>${txt}</span></div>
-      <span class="pips">${pips(k)}</span>
-      ${max ? '<span class="umax">Max</span>' : `<button class="ubuy${(save.graines || 0) < price ? ' poor' : ''}" data-act="upBuy" data-t="${t}" data-k="${key}">${price}${ic('icone-graine', '✦', 'gico')}</button>`}</div>`;
+    return `<div class="prow ${r}"><img class="pri" src="assets/img/${ico}.png" alt=""><div class="ptx"><b>${U.name}</b><span>${txt}</span></div>
+      <span class="ppips">${pips(k)}</span>
+      ${max ? '<span class="pmax">Max</span>' : `<button class="pbuy${(save.graines || 0) < price ? ' poor' : ''}" data-act="upBuy" data-t="${t}" data-k="${key}">${ic('icone-graine', '✦', 'pbi')}<b>${price}</b></button>`}</div>`;
   };
-  const cards = order.map(t => {
-    const P = PLANTS[t], open = unlockAll() || plantOpen(t), img = P.base[0].img;
-    const pic = IMG[img] ? `<img class="upic" src="assets/img/${img}.png" alt="">` : '<span class="upic"></span>';
-    if (!open) return `<div class="ucard locked">${pic}<div class="ubody"><h4>${esc(P.name)}</h4><span class="ulock">${ic('icone-cadenas', '🔒', 'lico')} Arrive au niveau ${PLANT_UNLOCK[t] + 1}</span></div></div>`;
-    const V = upVite(t);
-    return `<div class="ucard">${pic}<div class="ubody"><h4>${esc(P.name)}</h4>
-      ${row(t, 'prix', UPG_PRIX)}${row(t, 'vite', V)}</div></div>`;
+  const cards = order.map((t, i) => {
+    const P = PLANTS[t], open = unlockAll() || plantOpen(t);
+    const pic = `<div class="ppic p-${t}" style="animation-delay:${(-i*.7).toFixed(1)}s">${UP_PIC[t] || `<img src="assets/img/${P.base[0].img}.png" alt="">`}</div>`;
+    if (!open) return `<div class="pcard locked">${pic}<span class="pname">${esc(P.name)}</span>
+      <div class="plock">${ic('icone-cadenas', '🔒', 'pli')}<span>Arrive au niveau ${PLANT_UNLOCK[t] + 1}</span></div></div>`;
+    return `<div class="pcard">${pic}<span class="pname">${esc(P.name)}</span>
+      ${row(t, 'prix', UPG_PRIX, UP_ICO.prix, 'r1')}${row(t, 'vite', upVite(t), UP_ICO[t] || UP_ICO.def, 'r2')}</div>`;
   }).join('');
-  show(`<div class="panel wide upg">
-    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Améliorations</h2>
-      <div class="gpill">${ic('icone-graine', '✦', 'gico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div></div>
-    <p class="sub small">Gagne des graines d’étoile en finissant des niveaux (+5 par nouvelle étoile), en Survie et avec les trophées. Les améliorations sont gardées pour toujours.</p>
-    <div class="ugrid">${cards}</div></div>`);
+  show(fxScene('fond-amelio-v1.jpg', 'fxupg', fxBack(174.5, 90, 102) + fxLuc(372, 0, 150) + fxCount(1548, 44, 204, 94)
+    + `<div class="pscroll" style="${fxAt(54, 240, 1738, 572)}"><div class="pgrid">${cards}</div></div>`), true);
 }
 function buyUp(t, key){
   const k = upLv(t, key), price = UPG_PRICE[k];
   if (k >= 3) return;
   if ((save.graines || 0) < price) return toast('Pas assez de graines d’étoile', 2);
   save.graines -= price; (save.up[t] ||= {})[key] = k + 1; persist();
-  const scr = document.querySelector('.upg'), y = scr ? scr.scrollTop : 0;
-  showUpgrades(); const n = document.querySelector('.upg'); if (n) n.scrollTop = y;
+  const scr = document.querySelector('.pscroll'), y = scr ? scr.scrollTop : 0;
+  showUpgrades(); const n = document.querySelector('.pscroll'); if (n) n.scrollTop = y;
   toast(`${PLANTS[t].name} améliorée !`, 1.6);
 }
 let resetArmed = false;
