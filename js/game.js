@@ -1644,25 +1644,21 @@ function startWorldFX(box){
     WFX.moons.forEach(([mx, my, mr], k) => glow(X(mx), Y(my), Y(mr)*2.2, 'rgba(200,220,255,.55)', .55 + .2*Math.sin(t*.8 + k*2)));
     // eau : cascades qui coulent, écume au pied, reflets qui scintillent, petits ronds
     { const u = w/MAP_W, Wd = CAMP_WATER; x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
-      for (let i = 0; i < Wd.f.length; i += 3){
-        const fx = Wd.f[i]*u, top = Wd.f[i+1]*u, bot = Wd.f[i+2]*u, hh = bot - top;
-        for (let j = 0; j < 2; j++){
-          const k = (t*.9 + ((i*7.31 + j*.5) % 1)) % 1, y1 = top + k*hh, len = hh*.22;
-          x.globalAlpha = Math.sin(k*Math.PI)*.45; x.strokeStyle = '#f4fdff'; x.lineWidth = Math.max(1, 2.6*u);
-          x.beginPath(); x.moveTo(fx, Math.max(top, y1 - len)); x.lineTo(fx, Math.min(bot, y1)); x.stroke();
+      // cascades : de fins filets de lumière qui descendent, seulement à l'intérieur de chaque nappe d'eau
+      for (let i = 0; i < Wd.c.length; i += 6){
+        const [tl, tr, ty, bl, br, by] = Wd.c.slice(i, i + 6).map(v => v*u), hh = by - ty, n = Math.max(4, Math.round((tr - tl)/(7*u)));
+        x.save(); x.beginPath(); x.moveTo(tl, ty); x.lineTo(tr, ty); x.lineTo(br, by); x.lineTo(bl, by); x.closePath(); x.clip();
+        x.lineWidth = Math.max(1, 2.2*u); x.lineCap = 'butt';
+        for (let k = 0; k < n; k++){
+          const f = (k + .5)/n, xt = tl + (tr - tl)*f, xb = bl + (br - bl)*f, sd = Math.sin(k*12.9898 + i*78.233)*43758.5453, rnd = sd - Math.floor(sd);
+          const pr = (t*(.55 + rnd*.35) + rnd) % 1, len = .35 + rnd*.25;
+          const p1 = pr*(1 + len) - len, p0 = p1 + len;
+          const y1 = ty + p1*hh, y0 = ty + p0*hh, x1 = xt + (xb - xt)*p1, x0 = xt + (xb - xt)*p0;
+          const g = x.createLinearGradient(x1, y1, x0, y0);
+          g.addColorStop(0, 'rgba(235,250,255,0)'); g.addColorStop(.7, 'rgba(235,250,255,.32)'); g.addColorStop(1, 'rgba(235,250,255,0)');
+          x.globalAlpha = 1; x.strokeStyle = g; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x0, y0); x.stroke();
         }
-      }
-      for (let i = 0; i < Wd.b.length; i += 3){
-        const bx = Wd.b[i]*u, by = Wd.b[i+1]*u, bw = Wd.b[i+2]*u;
-        for (let j = 0; j < 3; j++){
-          const k = (t*.55 + j/3 + i*.13) % 1;
-          x.globalAlpha = (1 - k)*.5; x.strokeStyle = '#dff6ff'; x.lineWidth = Math.max(1, 2*u);
-          x.beginPath(); x.ellipse(bx, by + 6*u, bw*(.8 + k*.9), bw*(.8 + k*.9)*.22, 0, 0, 7); x.stroke();
-        }
-        for (let j = 0; j < 5; j++){
-          const k = (t*1.3 + j*.37 + i*.11) % 1, ox = Math.sin(j*2.3 + i)*bw*.7;
-          glow(bx + ox, by + (2 - k*10)*u, (5 + k*6)*u, 'rgba(240,252,255,1)', (1 - k)*.45);
-        }
+        x.restore(); x.globalCompositeOperation = 'lighter';
       }
       for (let i = 0; i < Wd.g.length; i += 2){
         const ph = i*1.618, a = Math.pow(Math.max(0, Math.sin(t*(.7 + (i % 7)*.13) + ph)), 2)*.85; if (a < .03) continue;
