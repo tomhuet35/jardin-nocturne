@@ -329,7 +329,8 @@ function loadImages(){
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
-  const home = new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = 'assets/img/accueil-fond-v2.jpg'; });
+  const one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
+  const home = Promise.all(['assets/img/accueil-da-fond-v1.jpg', ...['luciole', 'lanterne', 'ronce', 'ombre1', 'ombre2', 'ombre3'].map(n => `assets/img/da-acc-${n}.png`)].map(one));
   Promise.race([Promise.all([needImages(names, 0, .95), fonts, home]), new Promise(r => setTimeout(r, 20000))]).then(() => {
     setLoader(1, 'C’est prêt !');
     setTimeout(hideLoader, Math.max(250, 900 - (performance.now() - t0)));
@@ -1680,39 +1681,31 @@ function showMenu(){
   if (pendingUpdate){ pendingUpdate = false; forceUpdate(false); }
   curScreen = showMenu;
   if (S){ S = null; }
-  const ff = Array.from({length:16}, () => { const v = Math.random;
-    return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(v()*100).toFixed(1)}%;--mx:${((v()-.5)*160).toFixed(0)}px;--my:${((v()-.5)*120).toFixed(0)}px;--d:${(6 + v()*8).toFixed(1)}s;--b:${(1.5 + v()*2.5).toFixed(1)}s"></i>`; }).join('');
-  show(`<div class="home">
-    <div class="hscene"><div class="hsin">
-      <img class="hbg" src="assets/img/accueil-fond-v2.jpg" alt="" onerror="this.onerror=null;this.src='assets/img/accueil-fond.jpg'">
-      ${hspr('h-luc', 360, 250, 140, '<i class="hglow"></i><img src="assets/img/acc-luciole.webp" alt="">')}
-      ${hspr('h-lan', 1140, 272, 190, '<i class="hglow"></i><img src="assets/img/acc-lanterne.webp" alt="">')}
-      <div class="h-ombs"></div>
-      ${hspr('h-ron', 1335, 598, 305, '<img src="assets/img/acc-ronce-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ronce-yeux.webp" alt="">')}
-    </div></div>
-    <div class="hshade"></div>
-    ${ff}
-    <div class="htop">
-      <div class="hpill">${ic('icone-graine', '✦', 'hpi')}<b>${save.graines || 0}</b><button class="hplus" data-act="missions" aria-label="Gagner des graines">+</button></div>
-      <div class="hpill">${ic('icone-etoile', '★', 'hpi')}<b>${Object.values(save.camp).reduce((a, b) => a + (+b || 0), 0)} / 90</b><button class="hplus" data-act="campaign" aria-label="Gagner des étoiles">+</button></div>
-    </div>
-    <div class="hside">
-      ${[['gift', 'Cadeau', 'icone-cadeau', '🎁', giftReady()], ['missions', 'Missions', 'icone-missions', '📜', misReady()], ['defi', 'Défi', 'icone-defi', '🏅', !defiToday().won]].map(([a, l, n, f, dot]) =>
-        `<button class="hround" data-act="${a}" aria-label="${l}"><span class="hrc">${ic(n, f, 'hri')}${dot ? '<i class="hdot"></i>' : ''}</span><b>${l}</b></button>`).join('')}
-    </div>
-    <div class="hcenter">
-      ${IMG.logo ? '<h1 class="hlogo"><img src="assets/img/logo.png" alt="Jardin Nocturne"></h1>'
-        : `<h1 class="logo"><span class="l1">Jardin</span><span class="l2">Nocturne</span></h1>`}
-      <button class="hbtn camp" data-act="campaign"><img class="bbg" src="assets/img/bouton-campagne.png" alt="" onerror="this.parentNode.classList.add('plain');this.remove()"><span class="bin">${ic('icone-carte', '<i></i>')}<b>Campagne</b></span></button>
-      <button class="hbtn surv" data-act="survival"><img class="bbg" src="assets/img/bouton-survie.png" alt="" onerror="this.parentNode.classList.add('plain');this.remove()"><span class="bin">${ic('icone-infini', '<i></i>')}<b>Survie</b></span></button>
-      <div class="hsmall">
-        ${[['upgrades', 'Améliorations', 'icone-ameliorer', '⬆'], ['settings', 'Réglages', 'icone-reglages', '⚙'], ['stats', 'Statistiques', 'icone-stats', '▮'], ['trophies', 'Trophées', 'icone-trophee', '★']].map(([a, l, n, f]) =>
-          `<button data-act="${a}" aria-label="${l}"><img class="bbg" src="assets/img/bouton-petit.png" alt="" onerror="this.parentNode.classList.add('plain');this.remove()"><span class="bin">${ic(n, f)}</span></button>`).join('')}
-      </div>
-    </div>
-    ${canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''}
-  </div>`, true);
-  homeShadows();
+  // nouvel accueil peint (maquette 1846 × 852) : décor sans les textes, personnages animés, tout le texte écrit par le jeu
+  const ff = Array.from({length:14}, () => { const v = Math.random;
+    return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(10 + v()*80).toFixed(1)}%;--mx:${((v()-.5)*160).toFixed(0)}px;--my:${((v()-.5)*120).toFixed(0)}px;--d:${(6 + v()*8).toFixed(1)}s;--b:${(1.5 + v()*2.5).toFixed(1)}s"></i>`; }).join('');
+  const stars = Object.values(save.camp).reduce((a, b) => a + (+b || 0), 0);
+  const spr = (cls, n, x, y, w, h, extra = '') => `<div class="dah ${cls}" style="${fxAt(x, y, w, h)}">${extra}<img src="assets/img/da-acc-${n}.png" alt=""></div>`;
+  const dot = (cx, cy) => `<i class="dadot" style="${fxAt(cx - 21, cy - 21, 42, 42)}"></i>`;
+  const round = (a, l, x, y, w, h, cx, cy, ty, on) => `<button class="dabtn round" data-act="${a}" aria-label="${l}" style="${fxAt(x, y, w, h)}"><i class="dapress" style="${fxAt(cx - x - 64, cy - y - 64, 128, 128)}"></i><b style="left:50%;top:calc(var(--u)*${ty - y})">${l}</b></button>${on ? dot(cx + 52, cy - 46) : ''}`;
+  show(fxScene('accueil-da-fond-v1.jpg', 'fxhome', `
+    ${spr('d-luc', 'luciole', 364, 236, 155, 174, '<i class="daglow" style="left:62%;top:58%"></i>')}
+    ${spr('d-lan', 'lanterne', 1248, 219, 228, 232, '<i class="daglow" style="left:59%;top:55%"></i>')}
+    ${spr('d-omb o1', 'ombre1', 1526, 399, 89, 116)}${spr('d-omb o2', 'ombre2', 1343, 460, 97, 132)}${spr('d-omb o3', 'ombre3', 1237, 584, 103, 134)}
+    ${spr('d-ron', 'ronce', 1490, 531, 319, 264)}
+    <div class="daff">${ff}</div>
+    <b class="dacnt" style="left:calc(var(--u)*1227);top:calc(var(--u)*62)">${(save.graines || 0).toLocaleString('fr-FR')}</b>
+    <b class="dacnt" style="left:calc(var(--u)*1597);top:calc(var(--u)*62)">${stars} / 90</b>
+    <button class="dabtn plus" data-act="missions" aria-label="Gagner des graines" style="${fxAt(1312, 28, 68, 68)}"></button>
+    <button class="dabtn plus" data-act="campaign" aria-label="Gagner des étoiles" style="${fxAt(1682, 28, 68, 68)}"></button>
+    ${round('gift', 'Cadeau', 72, 172, 186, 176, 157, 239, 320, giftReady())}
+    ${round('missions', 'Missions', 70, 356, 190, 170, 158, 422, 497, misReady())}
+    ${round('defi', 'Défi', 76, 543, 168, 176, 158, 614, 689, !defiToday().won)}
+    <button class="dabtn big camp" data-act="campaign" style="${fxAt(626, 331, 558, 152)}"><b style="left:calc(var(--u)*361);top:50%">Campagne</b></button>
+    <button class="dabtn big surv" data-act="survival" style="${fxAt(636, 509, 540, 140)}"><b style="left:calc(var(--u)*360);top:50%">Survie</b></button>
+    ${[['upgrades', 'Améliorations', 634], ['settings', 'Réglages', 779], ['stats', 'Statistiques', 924], ['trophies', 'Trophées', 1067]].map(([a, l, x]) =>
+      `<button class="dabtn small" data-act="${a}" aria-label="${l}" style="${fxAt(x, 689, 114, 106)}"></button>`).join('')}
+  `) + (canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''), true);
   if (giftReady() && Object.keys(save.camp).length && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 700); }
 }
 // ——— écrans : cadeau du jour, missions, défi du jour ———
@@ -1835,7 +1828,7 @@ function showSettings(){
 function showStats(){
   curScreen = showStats;
   const st = save.stats, stars = Object.values(save.camp).reduce((a, b) => a + b, 0), fr = v => (v || 0).toLocaleString('fr-FR');
-  const tiles = [['ombre-brume', fr(st.kills), 'Ombres dissipées'], ['icone-mis-planter', fr(st.plants), 'Plantes plantées'],
+  const tiles = [['ombre-brume-v2', fr(st.kills), 'Ombres dissipées'], ['icone-mis-planter', fr(st.plants), 'Plantes plantées'],
     ['icone-ameliorer', fr(st.upgrades), 'Améliorations'], ['icone-mis-ombres', fr(st.waves), 'Vagues repoussées'],
     ['icone-trophee', fr(st.wins), 'Niveaux gagnés'], ['icone-mis-3etoiles', `${stars} / ${GARDENS.length*9}`, 'Étoiles'],
     ['ombre-eclipse', fr(st.bosses), 'Éclipses vaincues'], ['icone-infini', fr(maxBest()), 'Record Survie']];
@@ -1870,7 +1863,7 @@ function showTrophies(){
   </div>`);
 }
 const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5', '#c8a26a', '#9fe3ff', '#5fd8a8', '#ff9ad6', '#d040ff'];
-const CAMP_ICO = [['icone-fleur-v2', '🌼'], ['luciole-1', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
+const CAMP_ICO = [['icone-fleur-v2', '🌼'], ['luciole-1-v2', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
   ['icone-feuille', '🍃'], ['icone-etoile', '❄️'], ['icone-lotus', '🪷'], ['nuage-1', '☁️'], ['ombre-roi', '👑']];
 const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le Jardin<br>d’Eau', 'La Serre<br>de Cristal', 'Le Jardin<br>de la Lune'];
 // points des niveaux sur la carte de la campagne, en % de l'illustration (5403 x 852, faite d'après les 4 maquettes)

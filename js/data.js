@@ -155,9 +155,9 @@ const DEFIS = [
 const DEFI_GAIN = 30;
 
 const IMGS = {
-  luciole:  {base:['luciole-1','luciole-2'], a:['luciole-etoile','luciole-comete'], b:['luciole-feu','luciole-essaim']},
-  lanterne: {base:['lanterne-1','lanterne-2'], a:['lanterne-soleil','lanterne-aurore-v2'], b:['lanterne-lune','lanterne-pleine-lune-v2']},
-  ronce:    {base:['ronce-1','ronce-2'], a:['ronce-givree','ronce-glacier'], b:['ronce-epineuse','ronce-royale']},
+  luciole:  {base:['luciole-1-v2','luciole-2'], a:['luciole-etoile','luciole-comete'], b:['luciole-feu','luciole-essaim']},
+  lanterne: {base:['lanterne-1-v2','lanterne-2'], a:['lanterne-soleil','lanterne-aurore-v2'], b:['lanterne-lune','lanterne-pleine-lune-v2']},
+  ronce:    {base:['ronce-1-v2','ronce-2'], a:['ronce-givree','ronce-glacier'], b:['ronce-epineuse','ronce-royale']},
   lotus:    {base:['lotus-1','lotus-2'], a:['lotus-geant','lotus-royal'], b:['lotus-tourbillon','lotus-maelstrom']},
   tournesol:{base:['tournesol-1','tournesol-p1-2'], a:['tournesol-p1-soleil','tournesol-p1-astre'], b:['tournesol-p1-gueri','tournesol-p1-coeur']},
   prisme:   {base:['prisme-1','prisme-2'], a:['prisme-arcenciel','prisme-aurore'], b:['prisme-eclats','prisme-diamant']},
@@ -178,7 +178,7 @@ for (const P of Object.values(PLANTS)) for (const br of ['a', 'b']) if (P[br]){
 for (const P of Object.values(PLANTS)) for (const L of [P.base[1], ...P.a, ...P.b]) L.cost = Math.round(L.cost*1.1/10)*10;
 
 const SHADOWS = {
-  brume:   {name:'Brume',   hp:3,   speed:40, reward:4,   r:12, eye:'#ffffff', body:'#5b4bb8'},
+  brume:   {name:'Brume',   hp:3,   speed:40, reward:4,   r:12, eye:'#ffffff', body:'#5b4bb8', img2:'ombre-brume-v2'},
   furtive: {name:'Furtive', hp:3,   speed:85, reward:5,   r:10, eye:'#8fffe9', body:'#3d7fb8'},
   nuee:    {name:'Nuée',    hp:1,   speed:58, reward:1,   r:7,  eye:'#ffd6f0', body:'#9a4bb8'},
   voilee:  {name:'Voilée',  hp:7,   speed:44, reward:9,   r:13, eye:'#fff3a8', body:'#4b4b7a'},
@@ -219,7 +219,7 @@ const TIERS = [
   {f:'rouge',    m:'rouge',  c:'#ff4040', hp:5.2, sp:1.16, rw:2.8, lives:4},
   {f:'noire',    m:'noir',   c:'#4a4458', hp:7,   sp:1.2,  rw:3.4, lives:5},
 ];
-const TIER_IMGS = ['brume', 'furtive', 'nuee', 'voilee', 'colosse'].flatMap(t => [2, 3, 4, 5, 6].map(k => `ombre-${t}-${k}`));
+const TIER_IMGS = ['brume', 'furtive', 'nuee', 'voilee', 'colosse'].flatMap(t => [2, 3, 4, 5, 6].map(k => `${SHADOWS[t].img}-${k}`));
 const shadowName = (type, tier = 1) => tier > 1 && !SHADOWS[type].boss ? `${SHADOWS[type].name} ${type === 'colosse' ? TIERS[tier-1].m : TIERS[tier-1].f}` : SHADOWS[type].name;
 const NEW_TIER = {
   2:'Des ombres bleues ! Elles sont plus costaudes que les violettes.',
@@ -361,9 +361,9 @@ const STORY = {
       a:[L(30), {i:'icone-etoile', x:70, y:22, h:9, e:'pop', l:'pulse', d:.6}, {i:'icone-etoile', x:86, y:34, h:6, e:'pop', l:'pulse', d:.9}]},
     {t:'Cette nuit, la Grande Éclipse a avalé la lumière de la Lune… et ses petites ombres envahissent nos jardins !', bg:'histoire-lune', dark:true,
       a:[{i:'ombre-eclipse', x:52, y:24, h:40, e:'grow', l:'float'}, L(14, 'shake', .2),
-         {i:'ombre-brume', x:40, y:74, h:16, e:'top', l:'bob', d:.8}, {i:'ombre-brume', x:62, y:78, h:14, e:'top', l:'bob', d:1.1}, {i:'ombre-furtive', x:82, y:72, h:16, e:'right', l:'shake', d:1.4}]},
+         {i:'ombre-brume-v2', x:40, y:74, h:16, e:'top', l:'bob', d:.8}, {i:'ombre-brume-v2', x:62, y:78, h:14, e:'top', l:'bob', d:1.1}, {i:'ombre-furtive', x:82, y:72, h:16, e:'right', l:'shake', d:1.4}]},
     {t:'Les ombres détestent la lumière. Aide-moi à planter des lumières pour protéger la maison de Mamie !', bg:'histoire-1',
-      a:[L(16, 'jump'), {i:'luciole-1', x:42, y:70, h:22, e:'pop', l:'float', d:.5}, {i:'ronce-1', x:60, y:76, h:22, e:'pop', l:'sway', d:.8}, {i:'lanterne-1', x:78, y:70, h:26, e:'pop', l:'sway', d:1.1}]},
+      a:[L(16, 'jump'), {i:'luciole-1-v2', x:42, y:70, h:22, e:'pop', l:'float', d:.5}, {i:'ronce-1-v2', x:60, y:76, h:22, e:'pop', l:'sway', d:.8}, {i:'lanterne-1-v2', x:78, y:70, h:26, e:'pop', l:'sway', d:1.1}]},
   ],
   '0-outro': [
     {t:'Le potager est sauvé ! Regarde : une ombre a laissé tomber un éclat de lune.', bg:'histoire-1',
@@ -382,7 +382,7 @@ const STORY = {
   '1-outro': [
     {t:'Deuxième éclat de lune ! Les lucioles du Verger brillent de nouveau.', bg:'histoire-2',
       a:[L(18, 'jump'), ...[0, 1].map(k => ({i:'icone-eclat', x:52 + k*16, y:46, h:22, e:'top', l:'pulse', d:.3 + k*.3, glow:true})),
-         {i:'luciole-1', x:86, y:26, h:14, e:'right', l:'fly', d:.9}]},
+         {i:'luciole-1-v2', x:86, y:26, h:14, e:'right', l:'fly', d:.9}]},
   ],
   '2-intro': [
     {t:'Bienvenue au Jardin d’Eau ! Voici le Lotus : il ne pousse que dans les mares, et ses bulles repoussent les ombres en arrière.', bg:'histoire-3',
@@ -417,7 +417,7 @@ const STORY = {
     {t:'Tu as réussi ! La Grande Éclipse s’est dissipée et la Lune brille de nouveau !', bg:'histoire-fin',
       a:[L(18, 'jump'), ...[0, 1, 2, 3, 4].map(k => ({i:'icone-eclat', x:36 + k*12, y:76, h:14, e:'fade', l:'up', d:.2 + k*.2, glow:true}))]},
     {t:'Tous les jardins sont sauvés. Merci, petit jardinier de la nuit !', bg:'histoire-fin',
-      a:[L(10, 'jump'), {i:'luciole-1', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'ronce-1', x:46, y:72, h:18, e:'pop', l:'jump', d:.5},
+      a:[L(10, 'jump'), {i:'luciole-1-v2', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-v2', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'ronce-1-v2', x:46, y:72, h:18, e:'pop', l:'jump', d:.5},
          {i:'tournesol-1', x:57, y:68, h:22, e:'pop', l:'jump', d:.6}, {i:'prisme-1', x:68, y:66, h:24, e:'pop', l:'jump', d:.7}, {i:'fleur-etoile-1', x:79, y:64, h:28, e:'pop', l:'jump', d:.8}, {i:'maison-v2', x:92, y:62, h:30, e:'rise', l:'bob', d:1}]},
     {t:'Mais… tout au bout du ciel, une voix ricane. C’est le Roi Cauchemar ! Notre voyage ne fait que commencer…', bg:'histoire-fin', dark:true, quake:true,
       a:[L(16, 'shake'), {i:'ombre-roi', x:68, y:48, h:46, e:'top', l:'float', d:.4}]},
@@ -427,7 +427,7 @@ const STORY = {
     {t:'La Grande Éclipse n’était qu’une servante… Son maître, le Roi Cauchemar, veut éteindre toutes les étoiles !', bg:'histoire-m2-1', dark:true,
       a:[L(16, 'shake'), {i:'ombre-roi', x:68, y:46, h:44, e:'top', l:'float', d:.4}]},
     {t:'Pour l’arrêter, il faut aller jusqu’à son palais. Première étape : la Forêt des Racines !', bg:'histoire-m2-1',
-      a:[L(20, 'jump'), {i:'luciole-1', x:52, y:66, h:20, e:'left', l:'jump', d:.3}, {i:'lanterne-1', x:66, y:64, h:24, e:'left', l:'jump', d:.45}, {i:'ronce-1', x:80, y:70, h:20, e:'left', l:'jump', d:.6}]},
+      a:[L(20, 'jump'), {i:'luciole-1-v2', x:52, y:66, h:20, e:'left', l:'jump', d:.3}, {i:'lanterne-1-v2', x:66, y:64, h:24, e:'left', l:'jump', d:.45}, {i:'ronce-1-v2', x:80, y:70, h:20, e:'left', l:'jump', d:.6}]},
     {t:'Attention aux Ombres Écorces : leur carapace d’écorce encaisse les petits tirs. Quand elle casse, elles courent plus vite !', bg:'histoire-m2-1',
       a:[L(16), {i:'ombre-ecorce', x:62, y:66, h:26, e:'rise', l:'bob', d:.4}]},
   ],
@@ -471,7 +471,7 @@ const STORY = {
     {t:'Le Roi Cauchemar s’est dissipé ! Les étoiles brillent à nouveau dans tout le ciel !', bg:'histoire-m2-fin',
       a:[L(18, 'jump'), ...[0, 1, 2, 3, 4].map(k => ({i:'icone-etoile', x:36 + k*12, y:30 + (k % 2)*8, h:12, e:'top', l:'spin', d:.2 + k*.2}))]},
     {t:'Grâce à toi, la nuit est redevenue douce et lumineuse. Bravo, grand jardinier !', bg:'histoire-m2-fin',
-      a:[L(10, 'jump'), {i:'luciole-1', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'gland-1', x:46, y:70, h:20, e:'pop', l:'jump', d:.5},
+      a:[L(10, 'jump'), {i:'luciole-1-v2', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-v2', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'gland-1', x:46, y:70, h:20, e:'pop', l:'jump', d:.5},
          {i:'sniper-b-1', x:57, y:66, h:24, e:'pop', l:'jump', d:.6}, {i:'nuage-1', x:68, y:66, h:22, e:'pop', l:'jump', d:.7}, {i:'fleur-etoile-1', x:80, y:62, h:28, e:'pop', l:'jump', d:.8}]},
     {t:'Si tu veux encore jouer, le mode Survie t’attend…', bg:'histoire-m2-fin',
       a:[L(30, 'bob'), {i:'icone-lune', x:70, y:46, h:26, e:'pop', l:'spin', d:.4, glow:true}]},
@@ -507,7 +507,7 @@ const STORY = {
     {t:'Chut… Au fond de la Serre dort un gardien : le Prisme de Cristal.', bg:'histoire-4', dark:true,
       a:[L(16, 'shake'), {i:'prisme-1', x:64, y:62, h:48, e:'rise', l:'pulse', d:.4}]},
     {t:'Son rayon traverse toutes les ombres alignées. Place-le face à une longue ligne droite du chemin !', bg:'histoire-4',
-      a:[L(14), {i:'prisme-2', x:42, y:62, h:42, e:'pop', l:'pulse', d:.3}, {i:'ombre-brume', x:64, y:72, h:15, e:'right', l:'bob', d:.6}, {i:'ombre-brume', x:76, y:72, h:15, e:'right', l:'bob', d:.8}, {i:'ombre-furtive', x:88, y:70, h:15, e:'right', l:'bob', d:1}]},
+      a:[L(14), {i:'prisme-2', x:42, y:62, h:42, e:'pop', l:'pulse', d:.3}, {i:'ombre-brume-v2', x:64, y:72, h:15, e:'right', l:'bob', d:.6}, {i:'ombre-brume-v2', x:76, y:72, h:15, e:'right', l:'bob', d:.8}, {i:'ombre-furtive', x:88, y:70, h:15, e:'right', l:'bob', d:1}]},
     {t:'En Arc-en-ciel, il voit même les Voilées. En Éclats, son rayon se divise en trois !', bg:'histoire-4',
       a:[L(14), {i:'prisme-aurore', x:50, y:60, h:46, e:'pop', l:'pulse', d:.3}, {i:'prisme-diamant', x:78, y:62, h:44, e:'pop', l:'pulse', d:.6}]},
   ],
