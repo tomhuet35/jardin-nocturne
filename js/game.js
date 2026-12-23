@@ -334,7 +334,8 @@ function loadImages(){
     setLoader(1, 'C’est prêt !');
     setTimeout(hideLoader, Math.max(250, 900 - (performance.now() - t0)));
     // les grandes cartes se chargent ensuite, une par une, sans gêner
-    maps.reduce((p, n) => p.then(() => loadOne(n)).then(() => loadOne('mask-' + n)), Promise.resolve());
+    const mk = Object.fromEntries((typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS) : []).filter(M => M.art).map(M => [M.art, M.mask || 'mask-' + M.art]));
+    maps.reduce((p, n) => p.then(() => loadOne(n)).then(() => loadOne(mk[n] || 'mask-' + n)), Promise.resolve());
   });
 }
 
