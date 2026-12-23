@@ -127,6 +127,33 @@ const UPG_VITE = {
   def:      {name:'Tire plus vite', v:k => `+${SPD[k]} %`, u:'de tirs'},
 };
 
+// ——— revenir chaque jour : cadeau, missions, défi ———
+// cadeau quotidien : 7 cases, une par jour où l'on vient (rater un jour ne fait rien perdre)
+const GIFTS = [5, 10, 10, 15, 15, 20, 50];
+// missions du jour : 3 tirées chaque jour dans cette liste
+const MISSIONS = [
+  {id:'kill100', txt:'Dissipe 100 ombres', ev:'kill', n:100, r:15},
+  {id:'kill250', txt:'Dissipe 250 ombres', ev:'kill', n:250, r:25},
+  {id:'win2', txt:'Gagne 2 niveaux', ev:'win', n:2, r:15},
+  {id:'win3s', txt:'Gagne un niveau avec 3 étoiles', ev:'win3', n:1, r:15},
+  {id:'noluc', txt:'Gagne un niveau sans planter de Luciole', ev:'winNoLuc', n:1, r:20},
+  {id:'few', txt:'Gagne un niveau avec 5 plantes ou moins', ev:'winFew', n:1, r:20},
+  {id:'plant15', txt:'Plante 15 plantes', ev:'plant', n:15, r:10},
+  {id:'up8', txt:'Améliore tes plantes 8 fois en jouant', ev:'upgrade', n:8, r:10},
+  {id:'surv15', txt:'Tiens 15 vagues en Survie', ev:'survWave', n:15, r:20, max:true},
+  {id:'defi', txt:'Réussis le défi du jour', ev:'defi', n:1, r:15},
+];
+// défi du jour : un niveau déjà débloqué avec une règle amusante
+const DEFIS = [
+  {id:'vite',   name:'Ombres pressées', desc:'Les ombres vont deux fois plus vite, mais elles sont un peu plus fragiles.'},
+  {id:'ronces', name:'Jardin de ronces', desc:'Seulement des Ronces et des Lucioles pour défendre le jardin.'},
+  {id:'riche',  name:'Pluie de rosée', desc:'Tu commences avec deux fois plus de rosée, mais les ombres sont plus solides.'},
+  {id:'petit',  name:'Petit jardin', desc:'Pas plus de 5 plantes en même temps.'},
+  {id:'coeurs', name:'Trois cœurs', desc:'Tu n’as que 3 cœurs : aucune ombre ne doit passer !'},
+  {id:'givre',  name:'Nuit glacée', desc:'Des Givrées arrivent à chaque vague. Protège tes meilleures plantes !'},
+];
+const DEFI_GAIN = 30;
+
 const IMGS = {
   luciole:  {base:['luciole-1','luciole-2'], a:['luciole-etoile','luciole-comete'], b:['luciole-feu','luciole-essaim']},
   lanterne: {base:['lanterne-1','lanterne-2'], a:['lanterne-soleil','lanterne-aurore-v2'], b:['lanterne-lune','lanterne-pleine-lune-v2']},

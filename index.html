@@ -402,6 +402,33 @@ body.sandbox #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + clamp(44p
 .ubuy.poor{filter:grayscale(.8) brightness(.75)}
 .umax{min-width:72px;text-align:center;font-weight:800;color:var(--mint)}
 .gain{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:18px;color:#ffe9b8}.gain .gico{width:34px;height:34px}
+/* revenir chaque jour : boutons ronds de l'accueil, cadeau, missions, défi */
+.hside{position:absolute;z-index:3;left:max(10px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:calc(1.6*var(--vh,1vh))}
+.hround{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;color:#fff;animation:pop .6s cubic-bezier(.2,1.4,.4,1) .3s both}
+.hround:active{transform:translateY(2px) scale(.96)}
+.hrc{display:grid;place-items:center;width:clamp(46px,calc(15*var(--vh,1vh)),70px);aspect-ratio:1;border-radius:50%;border:3px solid #e0a645;background:radial-gradient(circle at 35% 30%,#6a44b8,#2a1560);box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 14px rgba(255,210,63,.25)}
+.hri{width:78%;height:78%;object-fit:contain;font-size:24px;font-style:normal}
+.hround b{font-size:clamp(11px,calc(3.4*var(--vh,1vh)),14px);-webkit-text-stroke:3px #1b0f40;paint-order:stroke fill}
+.hdot{position:absolute;top:0;right:-2px;width:14px;height:14px;border-radius:50%;background:#ff4f7a;border:2px solid #fff;box-shadow:0 0 8px rgba(255,79,122,.8);animation:hdot 1.4s ease-in-out infinite}
+@keyframes hdot{50%{transform:scale(1.25)}}
+.sub.center{text-align:center}
+.gdays{display:grid;grid-template-columns:repeat(6,1fr) 1.6fr;gap:8px}
+.gday{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;background:var(--night2);border:2px solid var(--line)}
+.gday .gd{font-size:12px;color:var(--muted);font-weight:700}.gday b{font-size:16px;color:#ffe9b8}.gday .gico{width:34px;height:34px}
+.gday.big .gbig{width:58px;height:58px;object-fit:contain;font-size:40px;font-style:normal}
+.gday.now{border-color:var(--gold);box-shadow:0 0 14px rgba(255,210,63,.55);animation:bob 2s ease-in-out infinite}
+.gday.got{opacity:.55}.gok{position:absolute;top:4px;right:6px;font-style:normal;color:var(--mint);font-weight:900}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mis{display:flex;align-items:center;gap:10px;background:var(--night2);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
+.mis.ok{border-color:var(--gold)}.mis.got{opacity:.6}
+.mtx{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}.mtx b{font-size:15px}.mtx span{font-size:12px;color:var(--muted)}
+.mbar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.mbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7df0b4,#ffd23f)}
+.mrew{display:flex;align-items:center;gap:3px;font-weight:800;color:#ffe9b8;min-width:72px;justify-content:center}.mrew .gico{width:22px;height:22px}
+.mgot{font-weight:800;color:var(--mint)}
+.dbox{display:flex;gap:14px;align-items:center}
+.dpic{width:min(42%,320px);aspect-ratio:3/2;object-fit:cover;border-radius:14px;border:3px solid var(--line)}
+.dtx{flex:1;display:flex;flex-direction:column;gap:6px}.dtx h3{margin:0;font-size:22px}.dlv{font-size:13px;color:var(--muted);font-weight:700}
+.drew{display:flex;align-items:center;gap:6px;font-weight:700}.drew b{color:#ffe9b8}
 .wsep{width:2px;align-self:stretch;margin:0 calc(.6*var(--vh,1vh));background:rgba(255,233,184,.35);border-radius:2px}
 </style>
 <style>
@@ -554,9 +581,9 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo.png" alt="Jardin Nocturne" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Jardin Nocturne se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo.png" alt="Jardin Nocturne" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261223-113120"></script>
-<script src="js/data.js?v=20261223-113120"></script>
-<script src="js/game.js?v=20261223-113120"></script>
+<script src="js/version.js?v=20261223-113714"></script>
+<script src="js/data.js?v=20261223-113714"></script>
+<script src="js/game.js?v=20261223-113714"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 </body>
 </html>

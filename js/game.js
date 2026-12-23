@@ -8,10 +8,10 @@ let scale = 1, dpr = 1, OX = 0, OY = 0, CW = 1, CH = 1, tScale = 1, tOX = 0, tOY
 
 /* ================= Sauvegarde ================= */
 const SAVE_KEY = 'jardin-nocturne-v1';
-let save = {camp:{}, best:{}, seen:{}, stats:{}, trophies:{}, opts:{}, graines:0, up:{}};
+let save = {camp:{}, best:{}, seen:{}, stats:{}, trophies:{}, opts:{}, graines:0, up:{}, gift:{n:0, last:''}, mis:null, defi:{}};
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}, graines:+s.graines || 0, up:s.up || {}};
+  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}, graines:+s.graines || 0, up:s.up || {}, gift:s.gift || {n:0, last:''}, mis:s.mis || null, defi:s.defi || {}};
 } catch (e) {}
 function persist(){ checkTrophies(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 const stat = (k, n = 1) => { if (S && S.sandbox) return; save.stats[k] = (save.stats[k] || 0) + n; };
@@ -30,6 +30,47 @@ const TROPHIES = [
   {id:'survie25', name:'Tenace', desc:'Tiens 25 vagues en Survie', ok:() => maxBest() >= 25},
   {id:'survie100', name:'Légende du jardin', desc:'Tiens 100 vagues en Survie', ok:() => maxBest() >= 100},
 ];
+// ——— revenir chaque jour : date du jour, cadeau, missions, défi ———
+let DAY_OFF = 0;   // pour les tests : décale la date d'autant de jours
+const today = () => { const d = new Date(Date.now() + DAY_OFF*864e5); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const dayHash = (k, salt = 0) => { let h = 2166136261 ^ salt; for (const c of k) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const addGraines = n => { save.graines = (save.graines || 0) + n; };
+const giftReady = () => save.gift.last !== today();
+function takeGift(){
+  if (!giftReady()) return 0;
+  const g = GIFTS[(save.gift.n || 0) % 7];
+  save.gift.n = (save.gift.n || 0) + 1; save.gift.last = today(); addGraines(g); persist();
+  return g;
+}
+function missions(){
+  const d = today();
+  if (!save.mis || save.mis.day !== d){
+    const r = rng(dayHash(d, 7)), pool = MISSIONS.slice(), ids = [], evs = new Set();
+    while (ids.length < 3 && pool.length){ const m = pool.splice(Math.floor(r()*pool.length), 1)[0]; if (evs.has(m.ev) || (m.ev === 'win' && evs.has('win3'))) continue; evs.add(m.ev); ids.push(m.id); }
+    save.mis = {day:d, ids, prog:{}, got:{}};
+  }
+  return save.mis.ids.map(id => { const m = MISSIONS.find(x => x.id === id); return {...m, p:Math.min(m.n, save.mis.prog[id] || 0), got:!!save.mis.got[id]}; });
+}
+const misReady = () => missions().some(m => m.p >= m.n && !m.got);
+function misEv(ev, n = 1){
+  if (S && S.sandbox) return;
+  for (const m of missions()) if (m.ev === ev && !m.got && m.p < m.n){
+    save.mis.prog[m.id] = m.max ? Math.max(save.mis.prog[m.id] || 0, n) : (save.mis.prog[m.id] || 0) + n;
+    if (save.mis.prog[m.id] >= m.n) toast('Mission réussie : ' + m.txt + ' !', 3);
+  }
+}
+function takeMission(id){
+  const m = missions().find(x => x.id === id); if (!m || m.got || m.p < m.n) return;
+  save.mis.got[id] = 1; addGraines(m.r); persist(); toast(`+${m.r} graines d’étoile`, 1.8);
+}
+// défi : un niveau parmi ceux déjà gagnés (et le suivant), une règle, choisis par la date
+function defiToday(){
+  const d = today(), open = [];
+  for (let i = 0; i < GARDENS.length*3; i++){ const g = Math.floor(i/3), l = i % 3; if (save.camp[`${g}-${l}`]) open.push([g, l]); else { open.push([g, l]); break; } }
+  const [g, l] = open[dayHash(d, 3) % open.length], rule = DEFIS[dayHash(d, 11) % DEFIS.length];
+  return {g, l, rule, won:save.defi.won === d};
+}
+
 // ——— améliorations permanentes (Graines d'étoile) ———
 const upLv = (t, k) => (save.up[t] && save.up[t][k]) || 0;
 const plantCost = t => { const c = PLANTS[t].cost, k = upLv(t, 'prix'); return k ? Math.round(c*(1 - .08*k)/5)*5 : c; };
@@ -303,7 +344,7 @@ function dropImgs(){
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre', 'bulle-verte-pierre', 'bulle-verrou'];
-const ICONS = ['icone-graine', 'icone-ameliorer', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
@@ -366,8 +407,19 @@ function startGameNow(cfg){
     S = {...base, gold:Math.round(350*D.gold), lives:D.lives, maxLives:D.lives, total:Infinity, startN:1,
       allowed:['luciole','ronce','lanterne','lotus', ...NEW_PLANTS.filter(plantOpen)], maxLevel:3, pool:['brume','furtive','nuee','voilee','colosse'], boss:false, hp:D.hp, seed:cfg.g + 50};
   }
+  S.used = {}; S.placedN = 0;
+  if (cfg.defi){   // défi du jour : la règle change la partie
+    const R = cfg.defi;
+    if (R === 'vite'){ S.spdMul = 2; S.hpMul = .7; }
+    else if (R === 'ronces') S.allowed = ['luciole', 'ronce'];
+    else if (R === 'riche'){ S.gold *= 2; S.hpMul = 1.5; }
+    else if (R === 'petit') S.maxPlants = 5;
+    else if (R === 'coeurs'){ S.lives = S.maxLives = 3; }
+    else if (R === 'givre' && !S.pool.includes('givree')) S.pool = [...S.pool, 'givree'];
+  }
   buildShop(); buildSandbox(); hideScreen(); resize(); openDrawer();
   if (cfg.mode === 'campaign' && cfg.g === 0 && cfg.l === 0) toast('Fais glisser la Luciole depuis le panneau jusque sur l’herbe !', 5);
+  else if (cfg.defi){ const R = DEFIS.find(x => x.id === cfg.defi); toast(`Défi du jour : ${R.name} — ${R.desc}`, 5); }
   else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.g*3 + cfg.l + 1}` : cfg.sandbox ? 'Bac à sable : envoie les ombres de ton choix en bas de l’écran' : `Survie · ${SURVIVAL_MAP.name}`, cfg.sandbox ? 4 : 2.5);
 }
 
@@ -395,6 +447,7 @@ function startWave(){
   const groups = makeWave(n, S.pool, S.seed, colosses, surv);
   if (surv){ const r = rng(n*389 + S.seed*7 + 3); for (const gr of groups) gr[4] = pickTier(n, r); }
   if ((surv && n % 25 === 0) || (S.boss && S.wave === S.total)) groups.push([S.boss === true ? 'eclipse' : S.boss, 1, 1, 6]);
+  if (S.cfg.defi === 'givre' && !groups.some(g => g[0] === 'givree')) groups.push(['givree', 1 + Math.floor(S.wave/4), 3, 2]);
   for (const [type, count, gap, delay, k] of groups) for (let i = 0; i < count; i++) S.queue.push({t:off + delay + i*gap, type, k});
   S.queue.sort((a, b) => a.t - b.t);
   if (S.queue.some(q => SHADOWS[q.type].freeze)) loadGel();   // images des plantes gelées, chargées avant l arrivée des Givrées
@@ -411,11 +464,11 @@ function spawn(type, force, tier = 1, at = null){
     if (!S.seenTypes.has(type)){ S.seenTypes.add(type); if (NEW_SHADOW[type] && tip('o-' + type)) toast(NEW_SHADOW[type], 4.5); }
     else if (!S.seenTiers.has(tier)){ S.seenTiers.add(tier); if (NEW_TIER[tier] && tip('t-' + tier)) toast(NEW_TIER[tier], 4.5); }
   }
-  const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*(surv ? .1 : .06) : surv ? hpMultS(n)*T.hp : hpMult(n))*S.hp*10)/10);
+  const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*(surv ? .1 : .06) : surv ? hpMultS(n)*T.hp : hpMult(n))*S.hp*(S.hpMul || 1)*10)/10);
   const p0 = MAP.G.pts[0];
   const route = at ? at.route : d.fly ? MAP.airI : (S.routeN = (S.routeN || 0) + 1) % MAP.nRoutes;
   const d0 = at ? at.d : MAP.G.inside ? 0 : -extLen(), [sx, sy, si] = posAt(d0, route);
-  S.enemies.push({type, tier, n, hp, max:hp, d:d0, x:sx, y:sy, si, route, speed:d.speed*(1 + Math.min(.5, (n-1)*.01))*T.sp, phase:0, digT:Math.random()*2, frzT:2 + Math.random()*2,
+  S.enemies.push({type, tier, n, hp, max:hp, d:d0, x:sx, y:sy, si, route, speed:d.speed*(1 + Math.min(.5, (n-1)*.01))*T.sp*(S.spdMul || 1), phase:0, digT:Math.random()*2, frzT:2 + Math.random()*2,
     bark: d.bark ? Math.round(d.bark*hp/d.hp*10)/10 : 0, barkMax: d.bark ? Math.round(d.bark*hp/d.hp*10)/10 : 0,
     reward:Math.round(d.reward*(1 + (n-1)*.03)*T.rw), r:d.r, slow:0, slowT:0, slowAmt:0, stun:0, hit:0,
     seed:Math.random()*6.28, dead:false, dimCd:5});
@@ -433,7 +486,7 @@ function damage(e, v){
   const D = SHADOWS[e.type];
   // le Roi Cauchemar lâche des Ombres Mères à 2/3 et à 1/3 de sa vie
   if (D.boss && D.split && !(e.hp <= 0)) while (e.phase < 2 && e.hp < e.max*(1 - (e.phase + 1)/3)){ e.phase++; splitOf(e); }
-  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; stat('kills'); if (D.boss){ stat('bosses'); persist(); } burst(e.x, e.y, e.r > 20 ? 30 : 10, ['#fff3a8','#ffd6f0','#c9f7ff']); if (D.split) splitOf(e); }
+  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; stat('kills'); misEv('kill'); if (D.boss){ stat('bosses'); persist(); } burst(e.x, e.y, e.r > 20 ? 30 : 10, ['#fff3a8','#ffd6f0','#c9f7ff']); if (D.split) splitOf(e); }
 }
 // l'écorce casse : les morceaux tombent et l'ombre, plus légère, court plus vite
 function barkBreak(e){
@@ -681,7 +734,7 @@ function waveDone(){
     burst(p.x, p.y - 10, 8, ['#8fe8ff', '#ffffff', '#ffd23f']);
     if (L.heal && S.lives < S.maxLives){ const h = Math.min(L.heal, S.maxLives - S.lives); S.lives += h; S.pops.push({x:p.x, y:p.y - 16, txt:'+' + h + ' ♥', c:'#ff9fc7', t:-.35, life:1.4}); }
   }
-  stat('waves'); persist();
+  stat('waves'); if (S.cfg.mode === 'survival') misEv('survWave', S.wave); persist();
   if (S.cfg.mode === 'survival'){
     const key = `grand-${S.cfg.diff}`;
     if (S.wave > (save.best[key] || 0)){ save.best[key] = S.wave; persist(); }
@@ -693,12 +746,21 @@ function waveDone(){
 function endGame(win){
   S.over = true; S.state = 'build';
   const c = S.cfg;
+  if (c.defi){   // défi du jour : pas d'étoiles de campagne, une récompense par jour
+    if (win){
+      misEv('win'); misEv('defi'); if (!S.used.luciole) misEv('winNoLuc'); if (S.placedN <= 5) misEv('winFew');
+      const d = today(); if (save.defi.won !== d){ save.defi.won = d; S.gain = DEFI_GAIN; addGraines(DEFI_GAIN); }
+      persist();
+    }
+    return showEnd(win, win ? 3 : 0);
+  }
   if (c.mode === 'campaign'){
     if (win){
       const st = S.lives >= S.maxLives*.9 ? 3 : S.lives >= S.maxLives*.5 ? 2 : 1;
       const key = `${c.g}-${c.l}`, first = !save.camp[key], before = save.camp[key] || 0;
       S.gain = 5 + 5*Math.max(0, st - before);   // graines d'étoile : 5 par victoire, +5 par nouvelle étoile
       save.graines = (save.graines || 0) + S.gain;
+      misEv('win'); if (st === 3) misEv('win3'); if (!S.used.luciole) misEv('winNoLuc'); if (S.placedN <= 5) misEv('winFew');
       save.camp[key] = Math.max(before, st); stat('wins'); persist();
       const after = () => showEnd(true, st);
       if (c.l === 2 && first && STORY[`${c.g}-outro`]) showStory(STORY[`${c.g}-outro`], after); else after();
@@ -1353,6 +1415,7 @@ function toLocal(ev){ const r = cv.getBoundingClientRect(); return {x:(ev.client
 function dragPos(ev){ const p = toLocal(ev); if (ev.pointerType === 'touch') p.y -= 38/scale; return p; }
 function tryPlace(x, y, fromDrag){
   const D = PLANTS[S.placing], cost = plantCost(S.placing), why = invalid(x, y, null, S.placing);
+  if (S.maxPlants && S.plants.length >= S.maxPlants){ toast(`Pas plus de ${S.maxPlants} plantes dans ce défi`, 2.2); if (fromDrag){ S.placing = null; S.ghost = null; } return; }
   if (why || S.gold < cost){
     toast(why || 'Pas assez de rosée');
     if (fromDrag){ S.placing = null; S.ghost = null; } else S.ghost = {x, y};
@@ -1362,7 +1425,7 @@ function tryPlace(x, y, fromDrag){
   const hill = onHill(x, y);
   S.plants.push({type:S.placing, x, y, hill, level:0, branch:null, cd:0, spent:cost, flash:0, face:posAt(60)[0] < x ? -1 : 1});
   if (hill) toast('Sur la colline : portée +20 % !', 2);
-  stat('plants'); if (hill) stat('hills');
+  stat('plants'); if (hill) stat('hills'); S.used[S.placing] = 1; S.placedN++; misEv('plant');
   burst(x, y, 10, ['#7df0b4', '#ffd23f', '#ffffff']);
   S.placing = null; S.ghost = null; S.sel = null;
 }
@@ -1491,7 +1554,7 @@ function upgrade(i){
   const o = cardsFor(p)[i]; if (!o || o.state !== 'buy') return;
   if (S.gold < o.L.cost) return toast('Pas assez de rosée');
   S.gold -= o.L.cost; p.spent += o.L.cost; p.level++;
-  stat('upgrades'); if (p.level === 3) stat('max'); persist();
+  stat('upgrades'); misEv('upgrade'); if (p.level === 3) stat('max'); persist();
   if (o.br) p.branch = o.br;
   burst(p.x, p.y, 16, [o.L.col, o.L.acc, '#ffd23f']); toast(o.L.name + ' !', 1.5);
 }
@@ -1578,6 +1641,10 @@ function showMenu(){
     <img class="hbg" src="assets/img/accueil-fond.jpg" alt="" onerror="this.onerror=null;this.src='assets/accueil-hd.jpg'">
     <div class="hshade"></div>
     ${ff}
+    <div class="hside">
+      ${[['gift', 'Cadeau', 'icone-cadeau', '🎁', giftReady()], ['missions', 'Missions', 'icone-missions', '📜', misReady()], ['defi', 'Défi', 'icone-defi', '🏅', !defiToday().won]].map(([a, l, n, f, dot]) =>
+        `<button class="hround" data-act="${a}" aria-label="${l}"><span class="hrc">${ic(n, f, 'hri')}</span><b>${l}</b>${dot ? '<i class="hdot"></i>' : ''}</button>`).join('')}
+    </div>
     <div class="hcenter">
       ${IMG.logo ? '<h1 class="hlogo"><img src="assets/img/logo.png" alt="Jardin Nocturne"></h1>'
         : `<h1 class="logo"><span class="l1">Jardin</span><span class="l2">Nocturne</span></h1>`}
@@ -1590,7 +1657,57 @@ function showMenu(){
     </div>
     ${canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''}
   </div>`, true);
+  if (giftReady() && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 700); }
 }
+// ——— écrans : cadeau du jour, missions, défi du jour ———
+const gpill = () => `<div class="gpill">${ic('icone-graine', '✦', 'gico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>`;
+const backBtn = () => `<button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button>`;
+function showGift(){
+  curScreen = showGift;
+  const ready = giftReady(), cur = (save.gift.n || 0) % 7, round = Math.floor((save.gift.n || 0)/7);
+  const done = i => ready ? i < cur : i < (cur === 0 ? 7 : cur);   // cases déjà ouvertes dans ce tour de 7 jours
+  const today_ = i => ready && i === cur;
+  const days = GIFTS.map((g, i) => `<div class="gday${done(i) ? ' got' : ''}${today_(i) ? ' now' : ''}${i === 6 ? ' big' : ''}">
+      <span class="gd">Jour ${i + 1}</span>${i === 6 ? ic('icone-cadeau', '🎁', 'gbig') : ic('icone-graine', '✦', 'gico')}<b>+${g}</b>${done(i) ? '<i class="gok">✓</i>' : ''}</div>`).join('');
+  show(`<div class="panel wide daily">
+    <div class="top">${backBtn()}<h2>Cadeau du jour</h2>${gpill()}</div>
+    <p class="sub">Reviens chaque jour pour ouvrir la case suivante. Le 7<sup>e</sup> jour, un gros cadeau t’attend !</p>
+    <div class="gdays">${days}</div>
+    ${ready ? `<button class="btn go" data-act="giftTake">Ouvrir le cadeau : +${GIFTS[cur]} graines</button>` : '<p class="sub center">Cadeau récupéré ! Reviens demain pour le suivant.</p>'}
+  </div>`);
+}
+function showMissions(){
+  curScreen = showMissions;
+  const list = missions().map(m => `<div class="mis${m.got ? ' got' : m.p >= m.n ? ' ok' : ''}">
+      <div class="mtx"><b>${esc(m.txt)}</b><div class="mbar"><i style="width:${Math.round(m.p/m.n*100)}%"></i></div><span>${m.p.toLocaleString('fr-FR')} / ${m.n.toLocaleString('fr-FR')}</span></div>
+      ${m.got ? '<span class="mgot">✓ Récupérée</span>' : m.p >= m.n ? `<button class="ubuy" data-act="misTake" data-id="${m.id}">+${m.r}${ic('icone-graine', '✦', 'gico')}</button>`
+        : `<span class="mrew">+${m.r}${ic('icone-graine', '✦', 'gico')}</span>`}</div>`).join('');
+  show(`<div class="panel wide missions">
+    <div class="top">${backBtn()}<h2>Missions du jour</h2>${gpill()}</div>
+    <div class="mlist">${list}</div>
+    <p class="sub small center">De nouvelles missions arrivent chaque jour.</p>
+  </div>`);
+}
+function showDefi(){
+  curScreen = showDefi;
+  const D = defiToday(), M = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${D.g}-${D.l}`], art = M && M.art;
+  show(`<div class="panel wide defi">
+    <div class="top">${backBtn()}<h2>Défi du jour</h2>${gpill()}</div>
+    <div class="dbox">
+      ${art ? `<img class="dpic" src="assets/img/${art}.jpg" alt="">` : ''}
+      <div class="dtx">
+        <span class="dlv">${esc(GARDENS[D.g].name)} · niveau ${D.g*3 + D.l + 1}</span>
+        <h3>${esc(D.rule.name)}</h3>
+        <p class="sub">${esc(D.rule.desc)}</p>
+        <div class="drew">${D.won ? '<span class="mgot">✓ Défi réussi aujourd’hui</span>' : `Récompense : <b>+${DEFI_GAIN}</b>${ic('icone-graine', '✦', 'gico')}`}</div>
+        <button class="btn go" data-act="defiPlay">${D.won ? 'Rejouer le défi' : 'Relever le défi'}</button>
+      </div>
+    </div>
+    <p class="sub small center">Un nouveau défi chaque jour. Tu peux réessayer autant de fois que tu veux.</p>
+  </div>`);
+}
+let giftShown = '';
+
 // ——— écran des améliorations des plantes (Graines d'étoile) ———
 function showUpgrades(){
   curScreen = showUpgrades;
@@ -1984,18 +2101,19 @@ function show100(){
 function showEnd(win, st){
   curScreen = null;
   const c = S.cfg, surv = c.mode === 'survival';
-  const hasNext = !surv && !(c.g === 4 && c.l === 2);
+  const hasNext = !surv && !c.defi && !(c.g === 4 && c.l === 2);
   const best = surv ? save.best[`grand-${c.diff}`] || 0 : 0;
   show(`<div class="panel">
-    <h2>${win ? 'Jardin sauvé !' : surv ? 'Fin de la partie' : 'Oh non…'}</h2>
-    ${win ? `<div class="bigstars">${starTxt(st)}</div>` : ''}
+    <h2>${c.defi ? (win ? 'Défi réussi !' : 'Défi raté…') : win ? 'Jardin sauvé !' : surv ? 'Fin de la partie' : 'Oh non…'}</h2>
+    ${win && !c.defi ? `<div class="bigstars">${starTxt(st)}</div>` : ''}
     <p class="sub">${surv ? `Tu as tenu ${Math.max(0, S.wave - 1)} vague${S.wave > 2 ? 's' : ''}. Record : ${best}.`
+      : c.defi ? (win ? (S.gain ? 'Bravo ! Reviens demain pour un nouveau défi.' : 'Bravo ! Tu as déjà gagné la récompense du jour.') : 'Réessaie, tu peux recommencer autant que tu veux !')
       : win ? (st < 3 ? 'Garde plus de cœurs pour gagner 3 étoiles !' : 'Parfait, aucune ombre n’est passée !')
       : 'Les ombres sont entrées dans la maison. Essaie de placer tes plantes autrement !'}</p>
     ${S.gain ? `<div class="gain">${ic('icone-graine', '✦', 'gico')}<span>+${S.gain} graine${S.gain > 1 ? 's' : ''} d’étoile</span></div>` : ''}
     ${win && hasNext ? '<button class="btn go" data-act="next">Niveau suivant</button>' : ''}
     <button class="btn${win && hasNext ? '' : ' go'}" data-act="restart">Rejouer</button>
-    <button class="btn ghost" data-act="${surv ? 'survival' : 'campaign'}">${surv ? 'Survie' : 'Carte des jardins'}</button></div>`);
+    <button class="btn ghost" data-act="${c.defi ? 'menu' : surv ? 'survival' : 'campaign'}">${c.defi ? 'Accueil' : surv ? 'Survie' : 'Carte des jardins'}</button></div>`);
 }
 function playLevel(g, l){
   const scenes = [];
@@ -2010,12 +2128,15 @@ const ACT = {
   stats: showStats,
   trophies: showTrophies,
   upgrades: showUpgrades, upBuy: d => buyUp(d.t, d.k),
+  gift: showGift, giftTake: () => { const g = takeGift(); if (g) toast(`+${g} graines d’étoile !`, 2); showGift(); },
+  missions: showMissions, misTake: d => { takeMission(d.id); showMissions(); },
+  defi: showDefi, defiPlay: () => { const D = defiToday(); startGame({mode:'campaign', g:D.g, l:D.l, defi:D.rule.id}); },
   optShake: () => { save.opts.shake = save.opts.shake === false; persist(); showSettings(); },
   optUnlock: () => { save.opts.unlockAll = !unlockAll(); persist(); showSettings(); },
   replayStory: () => { save.seen = {}; save.tips = {}; persist(); toast('L’histoire sera racontée de nouveau', 2.5); },
   reset: () => {
     if (!resetArmed){ resetArmed = true; const b = $('resetBtn'); b.textContent = 'Touche encore pour tout effacer'; return; }
-    save.camp = {}; save.best = {}; save.seen = {}; save.tips = {}; save.stats = {}; save.trophies = {}; save.graines = 0; save.up = {}; persist(); toast('Progression effacée', 2.5); showSettings();
+    save.camp = {}; save.best = {}; save.seen = {}; save.tips = {}; save.stats = {}; save.trophies = {}; save.graines = 0; save.up = {}; save.gift = {n:0, last:''}; save.mis = null; save.defi = {}; persist(); toast('Progression effacée', 2.5); showSettings();
   },
   campaign: openCampaign,
   survival: showSurvival,
@@ -2150,5 +2271,5 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {spawn:(t, n) => spawn(t, n || 1, 1), posAt:(d, r) => posAt(d, r), endGame:w => endGame(w), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
+window.JN = {setDay:n => { DAY_OFF = n; }, spawn:(t, n) => spawn(t, n || 1, 1), posAt:(d, r) => posAt(d, r), endGame:w => endGame(w), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel};
 }
