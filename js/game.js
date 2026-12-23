@@ -973,14 +973,20 @@ function waterSpots(){
   const vd = vx.getImageData(0, 0, vw, vh).data;
   const blue = (x, y) => { const px = Math.floor((x - x0)/aw*vw), py = Math.floor((y - y0)/ah*vh); if (px < 0 || py < 0 || px >= vw || py >= vh) return false;
     const i = (py*vw + px)*4, r = vd[i], g = vd[i+1], b = vd[i+2]; return b > 90 && b > r + 40 && b > g + 10; };
+  // pas de reflets ni de ronds sur une cascade (l'eau y tombe) : on écarte ses nappes, avec une marge
+  const fq = MAP.G.falls || [], fu = sc*art.width/1536;
+  const onFall = (x, y) => { for (let i = 0; i < fq.length; i += 6){
+    const ty = y0 + fq[i+2]*fu - 6, by = y0 + fq[i+5]*fu + 16; if (y < ty || y > by) continue;
+    const f = Math.min(1, Math.max(0, (y - ty)/(by - ty))), l = x0 + (fq[i] + (fq[i+3] - fq[i])*f)*fu - 10, r = x0 + (fq[i+1] + (fq[i+4] - fq[i+1])*f)*fu + 10;
+    if (x > l && x < r) return true; } return false; };
   const cells = [];   // cases d'eau entourées d'eau : les reflets ne débordent pas sur les bords
   for (let gy = 1; gy < m.h - 1; gy++) for (let gx = 1; gx < m.w - 1; gx++)
-    if (wet(gx, gy) && (wet(gx + 1, gy) + wet(gx - 1, gy) + wet(gx, gy + 1) + wet(gx, gy - 1)) >= 3){ const cx = x0 + (gx + .5)*cw, cy = y0 + (gy + .5)*chh; if (blue(cx, cy)) cells.push([cx, cy]); }
+    if (wet(gx, gy) && (wet(gx + 1, gy) + wet(gx - 1, gy) + wet(gx, gy + 1) + wet(gx, gy - 1)) >= 3){ const cx = x0 + (gx + .5)*cw, cy = y0 + (gy + .5)*chh; if (blue(cx, cy) && !onFall(cx, cy)) cells.push([cx, cy]); }
   let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647)/2147483647;
   const glints = [];
   for (let i = 0, n = Math.min(90, Math.round(cells.length/2.5)); i < n; i++){
     const c = cells[Math.floor(rnd()*cells.length)], gx = c[0] + (rnd() - .5)*cw*.6, gy = c[1] + (rnd() - .5)*chh*.6;
-    if (!blue(gx, gy)) continue;
+    if (!blue(gx, gy) || onFall(gx, gy)) continue;
     glints.push({x:gx, y:gy, ph:rnd()*6.28, sp:.7 + rnd()*1.1, w:2 + rnd()*3});
   }
   WATERFX = {mk:m.art, W, H, cells, glints, rings:[], next:0};
@@ -1013,6 +1019,33 @@ function drawWater(c){
   c.restore();
 }
 
+// cascades : de fins filets de lumière qui descendent, seulement à l'intérieur de chaque nappe d'eau
+// q = suite de [x haut gauche, x haut droite, y haut, x bas gauche, x bas droite, y bas] en pixels de l'image ; position = o + pixel*u
+function drawFalls(c, q, u, ox, oy){
+  const t = performance.now()/1000;
+  for (let i = 0; i < q.length; i += 6){
+    const tl = ox + q[i]*u, tr = ox + q[i+1]*u, ty = oy + q[i+2]*u, bl = ox + q[i+3]*u, br = ox + q[i+4]*u, by = oy + q[i+5]*u;
+    const hh = by - ty, n = Math.max(4, Math.round((q[i+1] - q[i])/7));
+    c.save(); c.beginPath(); c.moveTo(tl, ty); c.lineTo(tr, ty); c.lineTo(br, by); c.lineTo(bl, by); c.closePath(); c.clip();
+    c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1; c.lineWidth = Math.max(.5, 2.2*u); c.lineCap = 'butt';
+    for (let k = 0; k < n; k++){
+      const f = (k + .5)/n, xt = tl + (tr - tl)*f, xb = bl + (br - bl)*f, sd = Math.sin(k*12.9898 + i*78.233)*43758.5453, rnd = sd - Math.floor(sd);
+      const pr = (t*(.55 + rnd*.35) + rnd) % 1, len = .35 + rnd*.25;
+      const p1 = pr*(1 + len) - len, p0 = p1 + len;
+      const y1 = ty + p1*hh, y0 = ty + p0*hh, x1 = xt + (xb - xt)*p1, x0 = xt + (xb - xt)*p0;
+      const g = c.createLinearGradient(x1, y1, x0, y0);
+      g.addColorStop(0, 'rgba(235,250,255,0)'); g.addColorStop(.7, 'rgba(235,250,255,.32)'); g.addColorStop(1, 'rgba(235,250,255,0)');
+      c.strokeStyle = g; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x0, y0); c.stroke();
+    }
+    c.restore();
+  }
+}
+function drawLevelFalls(c){
+  const q = MAP.G.falls, art = q && MAP.G.art && IMG[MAP.G.art]; if (!art) return;
+  const sc = Math.max(W/art.width, H/art.height);
+  drawFalls(c, q, sc*art.width/1536, (W - art.width*sc)/2, (H - art.height*sc)/2);
+}
+
 // fumée de cheminée animée (niveaux avec smoke:[x, y]) : des bouffées qui montent en ondulant, grossissent et s'effacent
 // une cheminée qui fume : (x0, y0) = sortie de la cheminée, u = taille d'une unité, rise = hauteur de montée
 function smokePuffs(c, x0, y0, u, rise = 72, drift = 1){
@@ -1039,6 +1072,7 @@ function draw(){
   drawGround(ctx);
   drawHouse(ctx);
   drawWater(ctx);
+  drawLevelFalls(ctx);
   drawSmoke(ctx);
 
   // la nuit, percée par la lumière des plantes
@@ -1644,22 +1678,7 @@ function startWorldFX(box){
     WFX.moons.forEach(([mx, my, mr], k) => glow(X(mx), Y(my), Y(mr)*2.2, 'rgba(200,220,255,.55)', .55 + .2*Math.sin(t*.8 + k*2)));
     // eau : cascades qui coulent, écume au pied, reflets qui scintillent, petits ronds
     { const u = w/MAP_W, Wd = CAMP_WATER; x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
-      // cascades : de fins filets de lumière qui descendent, seulement à l'intérieur de chaque nappe d'eau
-      for (let i = 0; i < Wd.c.length; i += 6){
-        const [tl, tr, ty, bl, br, by] = Wd.c.slice(i, i + 6).map(v => v*u), hh = by - ty, n = Math.max(4, Math.round((tr - tl)/(7*u)));
-        x.save(); x.beginPath(); x.moveTo(tl, ty); x.lineTo(tr, ty); x.lineTo(br, by); x.lineTo(bl, by); x.closePath(); x.clip();
-        x.lineWidth = Math.max(1, 2.2*u); x.lineCap = 'butt';
-        for (let k = 0; k < n; k++){
-          const f = (k + .5)/n, xt = tl + (tr - tl)*f, xb = bl + (br - bl)*f, sd = Math.sin(k*12.9898 + i*78.233)*43758.5453, rnd = sd - Math.floor(sd);
-          const pr = (t*(.55 + rnd*.35) + rnd) % 1, len = .35 + rnd*.25;
-          const p1 = pr*(1 + len) - len, p0 = p1 + len;
-          const y1 = ty + p1*hh, y0 = ty + p0*hh, x1 = xt + (xb - xt)*p1, x0 = xt + (xb - xt)*p0;
-          const g = x.createLinearGradient(x1, y1, x0, y0);
-          g.addColorStop(0, 'rgba(235,250,255,0)'); g.addColorStop(.7, 'rgba(235,250,255,.32)'); g.addColorStop(1, 'rgba(235,250,255,0)');
-          x.globalAlpha = 1; x.strokeStyle = g; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x0, y0); x.stroke();
-        }
-        x.restore(); x.globalCompositeOperation = 'lighter';
-      }
+      drawFalls(x, Wd.c, u, 0, 0); x.globalCompositeOperation = 'lighter';
       for (let i = 0; i < Wd.g.length; i += 2){
         const ph = i*1.618, a = Math.pow(Math.max(0, Math.sin(t*(.7 + (i % 7)*.13) + ph)), 2)*.85; if (a < .03) continue;
         const gx = Wd.g[i]*u + Math.sin(t*.6 + ph)*2*u, gy = Wd.g[i+1]*u, gw = (4 + (i % 5)*1.2)*u*(.7 + .3*a);
