@@ -959,11 +959,31 @@ function drawBridge(c, b){
 const drawBridges = c => { for (const b of MAP.bridges) drawBridge(c, b); };
 const drawTunnels = c => { for (const d of MAP.deco) if (d.k === 'tunnel') drawDeco(c, d); };
 
+// fumée de cheminée animée (niveaux avec smoke:[x, y]) : des bouffées qui montent en ondulant, grossissent et s'effacent
+function drawSmoke(c){
+  const sm = MAP.G.smoke; if (!sm) return;
+  const [x0, y0] = sm, N = 11, life = 5, t = performance.now()/1000;
+  c.save();
+  for (let i = N - 1; i >= 0; i--){
+    const k = (t/life + i/N) % 1;                         // âge de la bouffée, de 0 (sortie) à 1 (disparue)
+    const y = y0 - k*72, x = x0 + Math.sin(k*5.5 + i*1.9)*4.5*k + k*k*26;
+    const r = 4 + k*12, a = Math.min(1, k/.07)*Math.pow(1 - k, 1.2)*.8, sp = i*2.4;
+    for (let j = 0; j < 3; j++){                           // chaque bouffée : trois boules qui tournent doucement, comme un petit nuage
+      const q = sp + j*2.1 + k*2, bx = x + Math.cos(q)*r*.38, by = y + Math.sin(q)*r*.3, br = r*(.62 + .1*j);
+      const g = c.createRadialGradient(bx - br*.3, by - br*.35, 0, bx, by, br);
+      g.addColorStop(0, `rgba(250,246,255,${a})`); g.addColorStop(.5, `rgba(212,192,246,${a*.85})`); g.addColorStop(1, 'rgba(176,146,228,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(bx, by, br, 0, 7); c.fill();
+    }
+  }
+  c.restore();
+}
+
 function draw(){
   const k = scale*dpr, t = S.time;
   ctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
   drawGround(ctx);
   drawHouse(ctx);
+  drawSmoke(ctx);
 
   // la nuit, percée par la lumière des plantes
   dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.clearRect(0, 0, dark.width, dark.height);
