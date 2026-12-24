@@ -10,6 +10,8 @@ sift = cv2.SIFT_create(6000); k1, d1 = sift.detectAndCompute(g1, None); k2, d2 =
 m = cv2.BFMatcher().knnMatch(d1, d2, k=2); good = [a for a, b in m if a.distance < .72*b.distance]
 p1 = np.float32([k1[a.queryIdx].pt for a in good]); p2 = np.float32([k2[a.trainIdx].pt for a in good])
 A, inl = cv2.estimateAffinePartial2D(p1, p2, method=cv2.RANSAC, ransacReprojThreshold=3)
+if cfg.get('A'): A = np.float32(cfg['A']); inl = np.ones((len(p1), 1), np.uint8)
+np.save(out + '.A.npy', A)
 print('points', len(good), 'retenus', int(inl.sum()), 'échelle', round(float(np.hypot(A[0, 0], A[0, 1])), 4))
 warp = cv2.warpAffine(new, A, (W, H), flags=cv2.INTER_LANCZOS4)
 srcm = np.zeros(new.shape[:2], np.uint8); srcm[:, :right - 2] = 255
