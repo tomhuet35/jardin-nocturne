@@ -2295,8 +2295,15 @@ function layout(snap){
   const art = MAP && MAP.G.art && IMG[MAP.G.art];
   // si l'illustration ne remplit pas la hauteur, on agrandit un peu quitte à rogner les bords gauche et droit
   // (au plus 48 unités de chaque côté : seuls le début et la fin du chemin y passent)
-  if (art){ const ah = W*art.height/art.width, fill = CH/ah, cw = aw/W; tScale = Math.max(.2, fill > cw ? Math.min(fill, aw/(W - 96)) : Math.min(cw, CH/H)); }
+  if (art){ const ah = W*art.height/art.width, fill = CH/ah, cw = aw/W; tScale = Math.max(.2, fill > cw ? Math.min(fill, aw/(W - 96)) : Math.min(cw, CH/H));
+    // on cache aussi 40 unités de chaque côté quand la place le permet (les bords de l'illustration ne sont pas peints),
+    // sans jamais rogner la carte elle-même en hauteur
+    tScale = Math.max(tScale, Math.min(aw/(W - 80), CH/H));
+    // partie peinte de la carte (view) : on ne montre que celle-là, quitte à rogner un peu le haut et le bas (au plus 20 unités)
+    const vw = MAP.G.view; if (vw) tScale = Math.max(tScale, Math.min(aw/(vw[1] - vw[0]), CH/(H - 40))); }
   tOX = (aw - W*tScale)/2; tOY = (CH - H*tScale)/2;
+  const vw = art && MAP.G.view;
+  if (vw && W*tScale > aw){ tOX = aw/2 - (vw[0] + vw[1])/2*tScale; tOX = Math.min(0, Math.max(aw - W*tScale, tOX)); }
   if (snap){ scale = tScale; OX = tOX; OY = tOY; }
 }
 // longueur de chemin hors carte, jusqu'au bord de l'écran
