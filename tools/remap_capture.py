@@ -53,7 +53,8 @@ if cfg.get('local'):
     num = cv2.GaussianBlur(dd, (0, 0), sg); den = cv2.GaussianBlur(okm, (0, 0), sg)[..., None]
     corr = num/np.maximum(den, 1e-3)*np.clip(den/.08, 0, 1)
     artm = np.clip(artm.astype(np.float32) + corr, 0, 255).astype(np.uint8)
-w = cv2.GaussianBlur(cv2.erode(good.astype(np.uint8), np.ones((25, 25), np.uint8)).astype(np.float32), (0, 0), 14)[..., None]
+ek, bk = cfg.get('erode', 25), cfg.get('blur', 14)
+w = cv2.GaussianBlur(cv2.erode(good.astype(np.uint8), np.ones((ek, ek), np.uint8)).astype(np.float32), (0, 0), bk)[..., None]
 res = (warp*w + artm*(1 - w)).astype(np.uint8)
 cv2.imwrite(out, res, [cv2.IMWRITE_JPEG_QUALITY, 92])
 print('couverture de la capture', round(100*float((valid > 0).mean()), 1), '%')
