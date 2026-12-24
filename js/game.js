@@ -324,7 +324,7 @@ function needImages(names, from = 0, to = 1){
   return Promise.all(names.map(n => loadOne(n).then(() => { done++; setLoader(from + (to - from)*done/names.length); })));
 }
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-nue', 'maison-v2', 'fleche-entree', 'lumi', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-da2-nue', 'maison-v2', 'fleche-entree', 'lumi', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
@@ -1831,7 +1831,7 @@ function showStats(){
   const tiles = [['ombre-brume-v2', fr(st.kills), 'Ombres dissipées'], ['icone-mis-planter', fr(st.plants), 'Plantes plantées'],
     ['icone-ameliorer', fr(st.upgrades), 'Améliorations'], ['icone-mis-ombres', fr(st.waves), 'Vagues repoussées'],
     ['icone-trophee', fr(st.wins), 'Niveaux gagnés'], ['icone-mis-3etoiles', `${stars} / ${GARDENS.length*9}`, 'Étoiles'],
-    ['ombre-eclipse', fr(st.bosses), 'Éclipses vaincues'], ['icone-infini', fr(maxBest()), 'Record Survie']];
+    ['ombre-eclipse-da2', fr(st.bosses), 'Éclipses vaincues'], ['icone-infini', fr(maxBest()), 'Record Survie']];
   const CX = [180, 560, 932, 1308], CY = [185, 325];
   const cards = tiles.map(([img, v, k], i) => {
     const x = CX[i % 4], y = CY[i >> 2];
@@ -1864,7 +1864,7 @@ function showTrophies(){
 }
 const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5', '#c8a26a', '#9fe3ff', '#5fd8a8', '#ff9ad6', '#d040ff'];
 const CAMP_ICO = [['icone-fleur-v2', '🌼'], ['luciole-1-v2', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
-  ['icone-feuille', '🍃'], ['ico2-etoile', '❄️'], ['icone-lotus', '🪷'], ['nuage-1', '☁️'], ['ombre-roi', '👑']];
+  ['icone-feuille', '🍃'], ['ico2-etoile', '❄️'], ['icone-lotus', '🪷'], ['nuage-1-da2', '☁️'], ['ombre-roi-da2', '👑']];
 const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le Jardin<br>d’Eau', 'La Serre<br>de Cristal', 'Le Jardin<br>de la Lune'];
 // points des niveaux sur la carte de la campagne, en % de l'illustration (5403 x 852, faite d'après les 4 maquettes)
 // le point de chaque bulle est le centre de son dôme ; la Lune (15) et le château (30) sont eux-mêmes les boutons
