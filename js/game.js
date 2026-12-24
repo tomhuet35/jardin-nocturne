@@ -329,7 +329,7 @@ function loadImages(){
   const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
   const one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
-  const home = Promise.all(['assets/img/accueil-da-fond-v2.jpg', ...['luciole', 'lanterne', 'ronce', 'ombre1', 'ombre2', 'ombre3'].map(n => `assets/img/da-acc8-${n}.png`)].map(one));
+  const home = Promise.all(['assets/img/accueil-da-fond-v3.jpg', 'assets/img/ico2-graine.png', 'assets/img/ico2-etoile.png', ...['luciole', 'lanterne', 'ronce', 'ombre1', 'ombre2', 'ombre3'].map(n => `assets/img/da-acc8-${n}.png`)].map(one));
   Promise.race([Promise.all([needImages(names, 0, .95), fonts, home]), new Promise(r => setTimeout(r, 20000))]).then(() => {
     setLoader(1, 'C’est prêt !');
     setTimeout(hideLoader, Math.max(250, 900 - (performance.now() - t0)));
@@ -346,12 +346,12 @@ function dropImgs(){
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre'];
-const ICONS = ['da-ico-graine-v2', 'da-ico-coeur', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['ico2-graine', 'ico2-coeur', 'ico2-etoile', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
   const sw = (pill, n, d) => { if (IMG[d]) n = d; const i = $(pill).querySelector('i, img.hico'); if (IMG[n] && i && !i.src?.endsWith('/' + n + '.png')) i.outerHTML = ic(n, '', 'hico'); };
-  sw('hLives', 'icone-coeur', 'da-ico-coeur'); sw('hWave', 'icone-lune', 'da-ico-lune'); sw('hGold', 'rosee', 'da-ico-rosee');
+  sw('hLives', 'icone-coeur', 'ico2-coeur'); sw('hWave', 'icone-lune', 'da-ico-lune'); sw('hGold', 'rosee', 'da-ico-rosee');
   if (IMG['btn-pause']) $('pauseBtn').innerHTML = ''; else if (IMG['icone-pause']) $('pauseBtn').innerHTML = ic('icone-pause', 'II', 'bico');
   cache.waveBtn = null;
 }
@@ -1645,7 +1645,7 @@ const screen = $('screen');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function show(html, full = false, over = false){ screen.innerHTML = html; screen.hidden = false; screen.classList.toggle('full', full); screen.classList.toggle('over', over); }
 function hideScreen(){ curScreen = null; screen.hidden = true; screen.innerHTML = ''; }
-const starTxt = n => IMG['icone-etoile'] ? [0, 1, 2].map(i => `<img class="sico${i < n ? '' : ' off'}" src="assets/img/icone-etoile.png" alt="">`).join('') : '★'.repeat(n) + '☆'.repeat(3-n);
+const starTxt = n => IMG['ico2-etoile'] ? [0, 1, 2].map(i => `<img class="sico${i < n ? '' : ' off'}" src="assets/img/ico2-etoile.png" alt="">`).join('') : '★'.repeat(n) + '☆'.repeat(3-n);
 
 // ——— accueil : personnages posés sur le fond (coordonnées en pixels de accueil-fond-v2, 1672×941) ———
 const HB_W = 1672, HB_H = 941;
@@ -1687,12 +1687,13 @@ function showMenu(){
   const spr = (cls, n, x, y, w, h, extra = '') => `<div class="dah ${cls}" style="${fxAt(x, y, w, h)}">${extra}<img src="assets/img/da-acc8-${n}.png" alt=""></div>`;
   const dot = (cx, cy) => `<i class="dadot" style="${fxAt(cx - 21, cy - 21, 42, 42)}"></i>`;
   const round = (a, l, x, y, w, h, cx, cy, ty, on) => `<button class="dabtn round" data-act="${a}" aria-label="${l}" style="${fxAt(x, y, w, h)}"><i class="dapress" style="${fxAt(cx - x - 64, cy - y - 64, 128, 128)}"></i><b style="left:50%;top:calc(var(--u)*${ty - y})">${l}</b></button>${on ? dot(cx + 52, cy - 46) : ''}`;
-  show(fxScene('accueil-da-fond-v2.jpg', 'fxhome', `
+  show(fxScene('accueil-da-fond-v3.jpg', 'fxhome', `
     ${spr('d-luc', 'luciole', 371, 238, 168, 182, '<i class="daglow" style="left:62%;top:60%"></i>')}
     ${spr('d-lan', 'lanterne', 1253, 219, 230, 228, '<i class="daglow" style="left:57%;top:62%"></i>')}
     ${spr('d-omb o1', 'ombre1', 1524, 401, 91, 115)}${spr('d-omb o2', 'ombre2', 1350, 452, 100, 138)}${spr('d-omb o3', 'ombre3', 1243, 578, 107, 152)}
     ${spr('d-ron', 'ronce', 1476, 528, 324, 254)}
     <div class="daff">${ff}</div>
+    <img class="daico" src="assets/img/ico2-graine.png" alt="" style="${fxAt(1114, 21, 72, 72)}"><img class="daico" src="assets/img/ico2-etoile.png" alt="" style="${fxAt(1457, 21, 72, 72)}">
     <b class="dacnt" style="left:calc(var(--u)*1252);top:calc(var(--u)*58)">${(save.graines || 0).toLocaleString('fr-FR')}</b>
     <b class="dacnt" style="left:calc(var(--u)*1630);top:calc(var(--u)*58)">${stars} / 90</b>
     <button class="dabtn plus" data-act="missions" aria-label="Gagner des graines" style="${fxAt(1334, 19, 76, 76)}"></button>
@@ -1708,7 +1709,7 @@ function showMenu(){
   if (giftReady() && Object.keys(save.camp).length && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 700); }
 }
 // ——— écrans : cadeau du jour, missions, défi du jour ———
-const gpill = () => `<div class="gpill">${ic('da-ico-graine-v2', '✦', 'gico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>`;
+const gpill = () => `<div class="gpill">${ic('ico2-graine', '✦', 'gico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>`;
 const backBtn = () => `<button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button>`;
 // ——— écrans décorés (maquettes 1846×852) : le décor est une image, le contenu vivant est posé dessus en unités de la maquette ———
 const fxAt = (x, y, w, h) => `left:calc(var(--u)*${x});top:calc(var(--u)*${y});width:calc(var(--u)*${w})${h != null ? `;height:calc(var(--u)*${h})` : ''}`;
@@ -1718,7 +1719,7 @@ const fxBack = (cx, cy, d) => `<button class="fxback" data-act="menu" aria-label
 // texte écrit en direct sur les décors (centre cx, cy en unités de maquette ; taille de police en unités)
 const fxTitle = (cx, cy, size, txt) => `<b class="fxtit" style="left:calc(var(--u)*${cx});top:calc(var(--u)*${cy});font-size:calc(var(--u)*${size})">${txt}</b>`;
 const fxText = (cx, cy, w, size, html, cls = '') => `<p class="fxtxt ${cls}" style="left:calc(var(--u)*${cx - w/2});top:calc(var(--u)*${cy});width:calc(var(--u)*${w});font-size:calc(var(--u)*${size})">${html}</p>`;
-const fxCount = (x, y, w, h) => `<div class="fxcount" style="${fxAt(x, y, w, h)}">${ic('da-ico-graine-v2', '✦', 'fxci')}<b>${save.graines || 0}</b></div>`;
+const fxCount = (x, y, w, h) => `<div class="fxcount" style="${fxAt(x, y, w, h)}">${ic('ico2-graine', '✦', 'fxci')}<b>${save.graines || 0}</b></div>`;
 const fxLuc = (x, y, w) => `<div class="fxluc" style="${fxAt(x, y, w)}"><i class="hglow"></i><img src="assets/img/perso-luciole.png" alt=""></div>`;
 const fxOmb = (x, y, w) => `<div class="fxomb" style="${fxAt(x, y, w)}"><div class="fxob"><img src="assets/img/perso-ombre.png" alt=""></div></div>`;
 function showGift(){
@@ -1729,10 +1730,10 @@ function showGift(){
   const cards = GIFTS.map((g, i) => {
     const big = i === 6, w = big ? 262 : 204, h = big ? 308 : 278, top = big ? 322 : 336, now = ready && i === cur;
     return `<div class="gcard${big ? ' big' : ''}${now ? ' now' : ''}${done(i) ? ' got' : ''}" style="${fxAt(CX[i] - w/2, top, w, h)}">
-      <span class="glab">Jour ${i + 1}</span>${big ? `<i class="grays"></i>${ic('icone-cadeau', '🎁', 'gimg')}` : ic('da-ico-graine-v2', '✦', 'gimg')}
+      <span class="glab">Jour ${i + 1}</span>${big ? `<i class="grays"></i>${ic('icone-cadeau', '🎁', 'gimg')}` : ic('ico2-graine', '✦', 'gimg')}
       <span class="gval">+${g}</span><img class="gleaf" src="assets/img/deco-feuilles-carte.png" alt="">${done(i) ? '<i class="gchk">✓</i>' : ''}</div>`;
   }).join('');
-  const btn = ready ? `<button class="fxbtn" data-act="giftTake" style="${fxAt(400, 668, 1040, 122)}">${ic('da-ico-graine-v2', '✦', 'fxbi')}<b>Ouvrir le cadeau : +${GIFTS[cur]} graines</b></button>`
+  const btn = ready ? `<button class="fxbtn" data-act="giftTake" style="${fxAt(400, 668, 1040, 122)}">${ic('ico2-graine', '✦', 'fxbi')}<b>Ouvrir le cadeau : +${GIFTS[cur]} graines</b></button>`
     : `<div class="fxbtn off" style="${fxAt(400, 668, 1040, 122)}"><b>Cadeau récupéré ! Reviens demain pour le suivant.</b></div>`;
   show(fxScene('fond-cadeau-v2.jpg', 'fxgift', fxTitle(918, 150, 70, 'Cadeau du jour') + fxText(921, 262, 1000, 38, 'Reviens chaque jour pour ouvrir la case suivante.<br>Le <em>7<sup>e</sup></em> jour, un gros <em>cadeau</em> t’attend !', 'big') + fxBack(176, 151.5, 93) + fxCount(1528, 103, 214, 96) + fxLuc(392, 18, 158) + fxOmb(1258, 50, 106) + cards + btn), true);
 }
@@ -1742,7 +1743,7 @@ function showMissions(){
   const list = missions().map((m, i) => {
     const y0 = 200 + i*210, ok = m.p >= m.n && !m.got, ico = IMG[MIS_ICON[m.ev]] ? MIS_ICON[m.ev] : 'icone-missions';
     const rew = m.got ? `<span class="mrw got" style="${fxAt(1432, y0 + 36, 255, 118)}">✓</span>`
-      : `<${ok ? `button data-act="misTake" data-id="${m.id}"` : 'span'} class="mrw${ok ? ' ready' : ''}" style="${fxAt(1432, y0 + 36, 255, 118)}"><b>+${m.r}</b>${ic('da-ico-graine-v2', '✦', 'mri')}</${ok ? 'button' : 'span'}>`;
+      : `<${ok ? `button data-act="misTake" data-id="${m.id}"` : 'span'} class="mrw${ok ? ' ready' : ''}" style="${fxAt(1432, y0 + 36, 255, 118)}"><b>+${m.r}</b>${ic('ico2-graine', '✦', 'mri')}</${ok ? 'button' : 'span'}>`;
     return `${ok ? `<i class="mglow" style="${fxAt(100, y0 - 4, 1652, 196)}"></i>` : ''}
       <img class="micon${m.got ? ' got' : ''}" src="assets/img/${ico}.png" alt="" style="${fxAt(190, y0 + 18, 168, 156)}"><i class="mdiv" style="${fxAt(395, y0 + 30, 4, 132)}"></i>
       <b class="mtit" style="${fxAt(430, y0 + 24, 980)}">${esc(m.txt)}</b>
@@ -1753,7 +1754,7 @@ function showMissions(){
 }
 // icône de chaque règle du défi
 const DEFI_ICO = {
-  coeurs:() => '<span class="dhearts">' + '<img src="assets/img/icone-coeur.png" alt="">'.repeat(3) + '</span>',
+  coeurs:() => '<span class="dhearts">' + '<img src="assets/img/ico2-coeur.png" alt="">'.repeat(3) + '</span>',
   vite:() => '<img class="dico" src="assets/img/icone-defi-vite.png" alt="">',
   ronces:() => '<span class="dico dron"><img src="assets/img/perso-ronce.png" alt=""></span>',
   riche:() => '<span class="dhearts">' + '<img src="assets/img/rosee.png" alt="">'.repeat(3) + '</span>',
@@ -1770,7 +1771,7 @@ function showDefi(){
     + `<b class="dtit" style="${fxAt(924, 276, 600)}">${esc(D.rule.name)}</b>`
     + `<div class="dicon" style="${fxAt(1470, 262, 240, 100)}">${(DEFI_ICO[D.rule.id] || DEFI_ICO.coeurs)()}</div>`
     + `<p class="ddesc" style="${fxAt(924, 346, 800)}">${esc(D.rule.desc)}</p>`
-    + `<div class="drw${D.won ? ' won' : ''}" style="${fxAt(1058, 456, 505, 82)}">${D.won ? '✓ Défi réussi aujourd’hui' : `Récompense : <b>+${DEFI_GAIN}</b>${ic('da-ico-graine-v2', '✦', 'dri')}`}</div>`
+    + `<div class="drw${D.won ? ' won' : ''}" style="${fxAt(1058, 456, 505, 82)}">${D.won ? '✓ Défi réussi aujourd’hui' : `Récompense : <b>+${DEFI_GAIN}</b>${ic('ico2-graine', '✦', 'dri')}`}</div>`
     + `<button class="fxbtn dgo" data-act="defiPlay" style="${fxAt(948, 562, 722, 118)}">${play}<b>${D.won ? 'Rejouer le défi' : 'Relever le défi'}</b></button>`), true);
 }
 let giftShown = '';
@@ -1788,7 +1789,7 @@ function showUpgrades(){
     const txt = max ? `${U.v(3)} ${U.u} · maximum` : k ? `${U.v(k)} → ${U.v(k + 1)} ${U.u}` : `${U.v(1)} ${U.u}`;
     return `<div class="prow ${r}"><img class="pri" src="assets/img/${ico}.png" alt=""><div class="ptx"><b>${U.name}</b><span>${txt}</span></div>
       <span class="ppips">${pips(k)}</span>
-      ${max ? '<span class="pmax">Max</span>' : `<button class="pbuy${(save.graines || 0) < price ? ' poor' : ''}" data-act="upBuy" data-t="${t}" data-k="${key}">${ic('da-ico-graine-v2', '✦', 'pbi')}<b>${price}</b></button>`}</div>`;
+      ${max ? '<span class="pmax">Max</span>' : `<button class="pbuy${(save.graines || 0) < price ? ' poor' : ''}" data-act="upBuy" data-t="${t}" data-k="${key}">${ic('ico2-graine', '✦', 'pbi')}<b>${price}</b></button>`}</div>`;
   };
   const cards = order.map((t, i) => {
     const P = PLANTS[t], open = unlockAll() || plantOpen(t);
@@ -1863,7 +1864,7 @@ function showTrophies(){
 }
 const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5', '#c8a26a', '#9fe3ff', '#5fd8a8', '#ff9ad6', '#d040ff'];
 const CAMP_ICO = [['icone-fleur-v2', '🌼'], ['luciole-1-v2', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
-  ['icone-feuille', '🍃'], ['icone-etoile', '❄️'], ['icone-lotus', '🪷'], ['nuage-1', '☁️'], ['ombre-roi', '👑']];
+  ['icone-feuille', '🍃'], ['ico2-etoile', '❄️'], ['icone-lotus', '🪷'], ['nuage-1', '☁️'], ['ombre-roi', '👑']];
 const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le Jardin<br>d’Eau', 'La Serre<br>de Cristal', 'Le Jardin<br>de la Lune'];
 // points des niveaux sur la carte de la campagne, en % de l'illustration (5403 x 852, faite d'après les 4 maquettes)
 // le point de chaque bulle est le centre de son dôme ; la Lune (15) et le château (30) sont eux-mêmes les boutons
@@ -1899,7 +1900,7 @@ function showCampaign(){
       <img class="wlumi" src="assets/img/luciole-1-v2.png" alt="">
     </div></div>
     <div class="chead"><button class="cback" data-act="menu" aria-label="Retour"><img class="bico" src="assets/img/da-retour.png" alt=""></button><h2 class="ctitle">Campagne</h2></div>
-    <div class="wstars"><img class="ico" src="assets/img/da-ico-etoile.png" alt=""><span>${total} / ${nodes.length*3}</span><i class="wsep"></i><img class="ico" src="assets/img/da-ico-graine-v2.png" alt=""><span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>
+    <div class="wstars"><img class="ico" src="assets/img/ico2-etoile.png" alt=""><span>${total} / ${nodes.length*3}</span><i class="wsep"></i><img class="ico" src="assets/img/ico2-graine.png" alt=""><span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>
     <div class="wbar"></div>
   </div>`, true);
   const sc = screen.querySelector('.wscroll'), lumi = screen.querySelector('.wlumi');
@@ -2206,14 +2207,14 @@ function showEnd(win, st){
     // petit panneau posé sur le niveau (maquette « Jardin sauvé ! ») ; le jardin reste visible derrière
     const sub = c.defi ? (S.gain ? 'Bravo ! Reviens demain pour un nouveau défi.' : 'Bravo ! Tu as déjà gagné la récompense du jour.')
       : st < 3 ? 'Garde plus de cœurs pour gagner 3 étoiles !' : 'Parfait, aucune ombre n’est passée !';
-    const stars = c.defi ? '' : `<div class="vstars">${[0, 1, 2].map(i => `<span class="vst" style="--d:${.25 + i*.28}s"><img src="assets/img/${i < st ? 'etoile-joie' : 'etoile-grise'}.png" alt=""${i < st ? '' : ' class="off"'}>${i === 0 && st ? '<svg class="vspark" viewBox="0 0 72 76" aria-hidden="true"><path d="M48 8 L56 34 M16 26 L42 48 M6 62 L36 62" stroke="#ffd52e" stroke-width="9" stroke-linecap="round"/></svg>' : ''}</span>`).join('')}</div>`;
+    const stars = c.defi ? '' : `<div class="vstars">${[0, 1, 2].map(i => `<span class="vst" style="--d:${.25 + i*.28}s"><img src="assets/img/${i < st ? 'ico2-etoile-grande' : 'ico2-etoile-grise'}.png" alt=""${i < st ? '' : ' class="off"'}>${i === 0 && st ? '<svg class="vspark" viewBox="0 0 72 76" aria-hidden="true"><path d="M48 8 L56 34 M16 26 L42 48 M6 62 L36 62" stroke="#ffd52e" stroke-width="9" stroke-linecap="round"/></svg>' : ''}</span>`).join('')}</div>`;
     const btns = hasNext
       ? [['y', 'next', END_IMG.play, 'Niveau suivant'], ['l', 'restart', END_IMG.replay, 'Rejouer'], ['d', null, END_IMG.map, backTxt]]
       : [['y', 'restart', END_IMG.replay2, 'Rejouer'], ['d', null, c.defi || surv ? '' : END_IMG.map, backTxt]];
     show(`<div class="wcard" role="dialog" aria-label="${c.defi ? 'Défi réussi' : 'Jardin sauvé'}">
       ${END_TITLE(c.defi ? 'Défi réussi !' : 'Jardin sauvé !')}${stars}
       <p class="wsub">${sub}</p>
-      ${gain ? `<div class="wgain"><img src="assets/img/da-ico-graine-v2.png" alt=""><b>${gain}</b></div>` : ''}
+      ${gain ? `<div class="wgain"><img src="assets/img/ico2-graine.png" alt=""><b>${gain}</b></div>` : ''}
       ${btns.map(([k, act, ico, txt]) => `<button class="wbtn ${k}" ${act ? `data-act="${act}"` : back}>${ico}<b>${txt}</b></button>`).join('')}
     </div>`, false, true);
     return;
@@ -2226,7 +2227,7 @@ function showEnd(win, st){
     <div class="lomb"><div class="esi"><img src="assets/img/perso-ombre.png" alt=""></div></div>
     <svg class="lspark" viewBox="0 0 66 80" aria-hidden="true"><path d="M10 8 L18 40 M52 26 L30 50 M34 68 L59 72" stroke="#ffd52e" stroke-width="10" stroke-linecap="round"/></svg>
     <p class="lsub">${sub}</p>
-    ${gain ? `<div class="wgain"><img src="assets/img/da-ico-graine-v2.png" alt=""><b>${gain}</b></div>` : ''}
+    ${gain ? `<div class="wgain"><img src="assets/img/ico2-graine.png" alt=""><b>${gain}</b></div>` : ''}
     <button class="wbtn y" data-act="restart">${END_IMG.replay2}<b>Rejouer</b></button>
     <button class="wbtn d" ${back}>${c.defi || surv ? '' : END_IMG.map}<b>${backTxt}</b></button>
   </div>`, false, true);

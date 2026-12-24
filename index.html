@@ -786,9 +786,9 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo-lumi-v1.png" alt="Lumi TD" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Lumi TD se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo-lumi-v1.png" alt="Lumi TD" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261224-232931"></script>
-<script src="js/data.js?v=20261224-232931"></script>
-<script src="js/game.js?v=20261224-232931"></script>
+<script src="js/version.js?v=20261224-234607"></script>
+<script src="js/data.js?v=20261224-234607"></script>
+<script src="js/game.js?v=20261224-234607"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 <style>
 /* ——— nouvelle DA (peinte) : écran de jeu d'après la maquette du niveau 1 (1846 × 852) ———
@@ -860,6 +860,7 @@ body.da .sellb{min-height:calc(70*var(--k));border:calc(4*var(--k)) solid #e1c08
 <style>
 /* ——— nouvel accueil peint ——— */
 .fxhome .dah{position:absolute;pointer-events:none}
+.fxhome .daico{position:absolute;object-fit:contain;pointer-events:none;filter:drop-shadow(0 calc(var(--u)*3) calc(var(--u)*3) rgba(20,8,30,.45))}
 .fxhome .dah img{position:relative;display:block;width:100%;height:100%}
 .fxhome .daglow{position:absolute;width:calc(var(--u)*150);height:calc(var(--u)*150);translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,226,120,.55),rgba(255,210,90,0) 68%);animation:daglow 2.6s ease-in-out infinite}
 .fxhome .d-luc{animation:daluc 3.4s ease-in-out infinite}
@@ -929,7 +930,7 @@ body.da .wplay:active{transform:translateY(calc(2*var(--u)))}
 <style>
 /* ——— nouvelle DA : écrans en panneau (Réglages, Trophées, Survie, Pause), écrans décorés et fins de niveau ——— */
 body.da #screen:not(.full):not(.over){background:#120a2c}
-body.da #screen:not(.full):not(.over)::before{content:"";position:fixed;inset:-30px;background:url(assets/img/accueil-da-fond-v2.jpg) center/cover;filter:blur(14px) brightness(.42) saturate(1.15);pointer-events:none;z-index:-1}
+body.da #screen:not(.full):not(.over)::before{content:"";position:fixed;inset:-30px;background:url(assets/img/accueil-da-fond-v3.jpg) center/cover;filter:blur(14px) brightness(.42) saturate(1.15);pointer-events:none;z-index:-1}
 body.da #screen.over:has(> .panel){background:rgba(14,8,38,.6)}
 body.da .panel{position:relative;padding:16px 20px 16px;gap:11px;color:#f7ead4;background:var(--grain),#44376f;border:4px solid #e1c089;border-radius:30px;box-shadow:0 0 0 2px #1b1430,0 12px 30px rgba(0,0,0,.5)}
 body.da .panel .sub{color:#d9cbe6}
