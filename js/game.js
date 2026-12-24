@@ -346,7 +346,7 @@ function dropImgs(){
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre'];
-const ICONS = ['da-ico-coeur', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['da-ico-graine-v2', 'da-ico-coeur', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
@@ -1708,19 +1708,19 @@ function showMenu(){
   if (giftReady() && Object.keys(save.camp).length && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 700); }
 }
 // ——— écrans : cadeau du jour, missions, défi du jour ———
-const gpill = () => `<div class="gpill">${ic('icone-graine', '✦', 'gico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>`;
+const gpill = () => `<div class="gpill">${ic('da-ico-graine-v2', '✦', 'gico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>`;
 const backBtn = () => `<button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button>`;
 // ——— écrans décorés (maquettes 1846×852) : le décor est une image, le contenu vivant est posé dessus en unités de la maquette ———
 const fxAt = (x, y, w, h) => `left:calc(var(--u)*${x});top:calc(var(--u)*${y});width:calc(var(--u)*${w})${h != null ? `;height:calc(var(--u)*${h})` : ''}`;
 const fxScene = (bg, cls, inner) => `<div class="fx ${cls}"><img class="fxblur" src="assets/img/${bg}" alt=""><div class="fxs"><img class="fxbg" src="assets/img/${bg}" alt="">${inner}</div></div>`;
 // bouton retour : le bouton rond du jeu remplit tout l'anneau doré peint (cx, cy = centre de l'anneau, d = son diamètre extérieur)
-const fxBack = (cx, cy, d) => `<button class="fxback" data-act="menu" aria-label="Retour" style="${fxAt(cx - d/2, cy - d/2, d, d)}"><img src="assets/img/icone-retour-v2.png" alt=""></button>`;
+const fxBack = (cx, cy, d) => `<button class="fxback" data-act="menu" aria-label="Retour" style="${fxAt(cx - d/2, cy - d/2, d, d)}"><img src="assets/img/da-retour.png" alt=""></button>`;
 // texte écrit en direct sur les décors (centre cx, cy en unités de maquette ; taille de police en unités)
 const fxTitle = (cx, cy, size, txt) => `<b class="fxtit" style="left:calc(var(--u)*${cx});top:calc(var(--u)*${cy});font-size:calc(var(--u)*${size})">${txt}</b>`;
 const fxText = (cx, cy, w, size, html, cls = '') => `<p class="fxtxt ${cls}" style="left:calc(var(--u)*${cx - w/2});top:calc(var(--u)*${cy});width:calc(var(--u)*${w});font-size:calc(var(--u)*${size})">${html}</p>`;
-const fxCount = (x, y, w, h) => `<div class="fxcount" style="${fxAt(x, y, w, h)}">${ic('icone-graine', '✦', 'fxci')}<b>${save.graines || 0}</b></div>`;
-const fxLuc = (x, y, w) => `<div class="fxluc" style="${fxAt(x, y, w)}"><i class="hglow"></i><img src="assets/img/acc-luciole.webp" alt=""></div>`;
-const fxOmb = (x, y, w) => `<div class="fxomb" style="${fxAt(x, y, w)}"><div class="fxob"><img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt=""></div></div>`;
+const fxCount = (x, y, w, h) => `<div class="fxcount" style="${fxAt(x, y, w, h)}">${ic('da-ico-graine-v2', '✦', 'fxci')}<b>${save.graines || 0}</b></div>`;
+const fxLuc = (x, y, w) => `<div class="fxluc" style="${fxAt(x, y, w)}"><i class="hglow"></i><img src="assets/img/perso-luciole.png" alt=""></div>`;
+const fxOmb = (x, y, w) => `<div class="fxomb" style="${fxAt(x, y, w)}"><div class="fxob"><img src="assets/img/perso-ombre.png" alt=""></div></div>`;
 function showGift(){
   curScreen = showGift;
   const ready = giftReady(), cur = (save.gift.n || 0) % 7;
@@ -1729,10 +1729,10 @@ function showGift(){
   const cards = GIFTS.map((g, i) => {
     const big = i === 6, w = big ? 262 : 204, h = big ? 308 : 278, top = big ? 322 : 336, now = ready && i === cur;
     return `<div class="gcard${big ? ' big' : ''}${now ? ' now' : ''}${done(i) ? ' got' : ''}" style="${fxAt(CX[i] - w/2, top, w, h)}">
-      <span class="glab">Jour ${i + 1}</span>${big ? `<i class="grays"></i>${ic('icone-cadeau', '🎁', 'gimg')}` : ic('icone-graine', '✦', 'gimg')}
+      <span class="glab">Jour ${i + 1}</span>${big ? `<i class="grays"></i>${ic('icone-cadeau', '🎁', 'gimg')}` : ic('da-ico-graine-v2', '✦', 'gimg')}
       <span class="gval">+${g}</span><img class="gleaf" src="assets/img/deco-feuilles-carte.png" alt="">${done(i) ? '<i class="gchk">✓</i>' : ''}</div>`;
   }).join('');
-  const btn = ready ? `<button class="fxbtn" data-act="giftTake" style="${fxAt(400, 668, 1040, 122)}">${ic('icone-graine', '✦', 'fxbi')}<b>Ouvrir le cadeau : +${GIFTS[cur]} graines</b></button>`
+  const btn = ready ? `<button class="fxbtn" data-act="giftTake" style="${fxAt(400, 668, 1040, 122)}">${ic('da-ico-graine-v2', '✦', 'fxbi')}<b>Ouvrir le cadeau : +${GIFTS[cur]} graines</b></button>`
     : `<div class="fxbtn off" style="${fxAt(400, 668, 1040, 122)}"><b>Cadeau récupéré ! Reviens demain pour le suivant.</b></div>`;
   show(fxScene('fond-cadeau-v2.jpg', 'fxgift', fxTitle(918, 150, 70, 'Cadeau du jour') + fxText(921, 262, 1000, 38, 'Reviens chaque jour pour ouvrir la case suivante.<br>Le <em>7<sup>e</sup></em> jour, un gros <em>cadeau</em> t’attend !', 'big') + fxBack(176, 151.5, 93) + fxCount(1528, 103, 214, 96) + fxLuc(392, 18, 158) + fxOmb(1258, 50, 106) + cards + btn), true);
 }
@@ -1742,7 +1742,7 @@ function showMissions(){
   const list = missions().map((m, i) => {
     const y0 = 200 + i*210, ok = m.p >= m.n && !m.got, ico = IMG[MIS_ICON[m.ev]] ? MIS_ICON[m.ev] : 'icone-missions';
     const rew = m.got ? `<span class="mrw got" style="${fxAt(1432, y0 + 36, 255, 118)}">✓</span>`
-      : `<${ok ? `button data-act="misTake" data-id="${m.id}"` : 'span'} class="mrw${ok ? ' ready' : ''}" style="${fxAt(1432, y0 + 36, 255, 118)}"><b>+${m.r}</b>${ic('icone-graine', '✦', 'mri')}</${ok ? 'button' : 'span'}>`;
+      : `<${ok ? `button data-act="misTake" data-id="${m.id}"` : 'span'} class="mrw${ok ? ' ready' : ''}" style="${fxAt(1432, y0 + 36, 255, 118)}"><b>+${m.r}</b>${ic('da-ico-graine-v2', '✦', 'mri')}</${ok ? 'button' : 'span'}>`;
     return `${ok ? `<i class="mglow" style="${fxAt(100, y0 - 4, 1652, 196)}"></i>` : ''}
       <img class="micon${m.got ? ' got' : ''}" src="assets/img/${ico}.png" alt="" style="${fxAt(190, y0 + 18, 168, 156)}"><i class="mdiv" style="${fxAt(395, y0 + 30, 4, 132)}"></i>
       <b class="mtit" style="${fxAt(430, y0 + 24, 980)}">${esc(m.txt)}</b>
@@ -1755,7 +1755,7 @@ function showMissions(){
 const DEFI_ICO = {
   coeurs:() => '<span class="dhearts">' + '<img src="assets/img/icone-coeur.png" alt="">'.repeat(3) + '</span>',
   vite:() => '<img class="dico" src="assets/img/icone-defi-vite.png" alt="">',
-  ronces:() => '<span class="dico dron"><img src="assets/img/acc-ronce-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ronce-yeux.webp" alt=""></span>',
+  ronces:() => '<span class="dico dron"><img src="assets/img/perso-ronce.png" alt=""></span>',
   riche:() => '<span class="dhearts">' + '<img src="assets/img/rosee.png" alt="">'.repeat(3) + '</span>',
   petit:() => '<img class="dico" src="assets/img/icone-mis-petit.png" alt="">',
   givre:() => '<img class="dico" src="assets/img/icone-defi-givre.png" alt="">',
@@ -1770,15 +1770,15 @@ function showDefi(){
     + `<b class="dtit" style="${fxAt(924, 276, 600)}">${esc(D.rule.name)}</b>`
     + `<div class="dicon" style="${fxAt(1470, 262, 240, 100)}">${(DEFI_ICO[D.rule.id] || DEFI_ICO.coeurs)()}</div>`
     + `<p class="ddesc" style="${fxAt(924, 346, 800)}">${esc(D.rule.desc)}</p>`
-    + `<div class="drw${D.won ? ' won' : ''}" style="${fxAt(1058, 456, 505, 82)}">${D.won ? '✓ Défi réussi aujourd’hui' : `Récompense : <b>+${DEFI_GAIN}</b>${ic('icone-graine', '✦', 'dri')}`}</div>`
+    + `<div class="drw${D.won ? ' won' : ''}" style="${fxAt(1058, 456, 505, 82)}">${D.won ? '✓ Défi réussi aujourd’hui' : `Récompense : <b>+${DEFI_GAIN}</b>${ic('da-ico-graine-v2', '✦', 'dri')}`}</div>`
     + `<button class="fxbtn dgo" data-act="defiPlay" style="${fxAt(948, 562, 722, 118)}">${play}<b>${D.won ? 'Rejouer le défi' : 'Relever le défi'}</b></button>`), true);
 }
 let giftShown = '';
 
 // ——— écran des améliorations des plantes (Graines d'étoile) ———
 const UP_ICO = {prix:'icone-up-prix', ronce:'icone-up-ralentit', tournesol:'icone-up-recolte', lanterne:'icone-up-brille', nuage:'icone-up-souffle', def:'icone-up-vite'};
-const UP_PIC = {luciole:'<img src="assets/img/acc-luciole.webp" alt="">', lanterne:'<img src="assets/img/acc-lanterne.webp" alt="">',
-  ronce:'<img src="assets/img/acc-ronce-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ronce-yeux.webp" alt="">'};
+const UP_PIC = {luciole:'<img src="assets/img/perso-luciole.png" alt="">', lanterne:'<img src="assets/img/perso-lanterne.png" alt="">',
+  ronce:'<img src="assets/img/perso-ronce.png" alt="">'};
 function showUpgrades(){
   curScreen = showUpgrades;
   const order = Object.keys(PLANT_UNLOCK).sort((a, b) => PLANT_UNLOCK[a] - PLANT_UNLOCK[b]);
@@ -1788,7 +1788,7 @@ function showUpgrades(){
     const txt = max ? `${U.v(3)} ${U.u} · maximum` : k ? `${U.v(k)} → ${U.v(k + 1)} ${U.u}` : `${U.v(1)} ${U.u}`;
     return `<div class="prow ${r}"><img class="pri" src="assets/img/${ico}.png" alt=""><div class="ptx"><b>${U.name}</b><span>${txt}</span></div>
       <span class="ppips">${pips(k)}</span>
-      ${max ? '<span class="pmax">Max</span>' : `<button class="pbuy${(save.graines || 0) < price ? ' poor' : ''}" data-act="upBuy" data-t="${t}" data-k="${key}">${ic('icone-graine', '✦', 'pbi')}<b>${price}</b></button>`}</div>`;
+      ${max ? '<span class="pmax">Max</span>' : `<button class="pbuy${(save.graines || 0) < price ? ' poor' : ''}" data-act="upBuy" data-t="${t}" data-k="${key}">${ic('da-ico-graine-v2', '✦', 'pbi')}<b>${price}</b></button>`}</div>`;
   };
   const cards = order.map((t, i) => {
     const P = PLANTS[t], open = unlockAll() || plantOpen(t);
@@ -1847,10 +1847,10 @@ function showStats(){
       return `<span class="sval${b ? '' : ' none'}" style="left:calc(var(--u)*${COLX[i]});top:calc(var(--u)*669)">${b ? `${b} <small>vague${b > 1 ? 's' : ''}</small>` : '—'}</span>`; }).join('');
   show(fxScene('stats-v1.jpg', 'fxstats', fxBack(205, 104, 92)
     + `<b class="stit" style="left:calc(var(--u)*290);top:calc(var(--u)*102)">Statistiques</b>`
-    + endSpr('e-luc', 1000, 6, 152, '<i class="hglow"></i><img src="assets/img/acc-luciole.webp" alt="">')
-    + endSpr('e-lan', 1170, 14, 168, '<img src="assets/img/acc-lanterne.webp" alt="">')
-    + endSpr('e-ron', 1326, 24, 156, '<img src="assets/img/acc-ronce-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ronce-yeux.webp" alt="">')
-    + endSpr('e-omb', 1490, 0, 108, '<img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt="">')
+    + endSpr('e-luc', 1000, 6, 152, '<i class="hglow"></i><img src="assets/img/perso-luciole.png" alt="">')
+    + endSpr('e-lan', 1170, 14, 168, '<img src="assets/img/perso-lanterne.png" alt="">')
+    + endSpr('e-ron', 1326, 24, 156, '<img src="assets/img/perso-ronce.png" alt="">')
+    + endSpr('e-omb', 1490, 0, 108, '<img src="assets/img/perso-ombre.png" alt="">')
     + cards + `<b class="sban" style="left:calc(var(--u)*922);top:calc(var(--u)*496)">Records de Survie</b>` + head + `<i class="sline" style="${fxAt(226, 585, 1394, 3)}"></i>` + row), true);
 }
 function showTrophies(){
@@ -1899,7 +1899,7 @@ function showCampaign(){
       <img class="wlumi" src="assets/img/luciole-1-v2.png" alt="">
     </div></div>
     <div class="chead"><button class="cback" data-act="menu" aria-label="Retour"><img class="bico" src="assets/img/da-retour.png" alt=""></button><h2 class="ctitle">Campagne</h2></div>
-    <div class="wstars"><img class="ico" src="assets/img/da-ico-etoile.png" alt=""><span>${total} / ${nodes.length*3}</span><i class="wsep"></i><img class="ico" src="assets/img/da-ico-graine.png" alt=""><span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>
+    <div class="wstars"><img class="ico" src="assets/img/da-ico-etoile.png" alt=""><span>${total} / ${nodes.length*3}</span><i class="wsep"></i><img class="ico" src="assets/img/da-ico-graine-v2.png" alt=""><span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>
     <div class="wbar"></div>
   </div>`, true);
   const sc = screen.querySelector('.wscroll'), lumi = screen.querySelector('.wlumi');
@@ -2172,7 +2172,7 @@ function showPause(){
     <h2>Pause</h2>
     <button class="btn go" data-act="resume">Reprendre</button>
     <button class="btn" data-act="restart">Recommencer</button>
-    <button class="btn ghost" data-act="quit">Quitter</button></div>`);
+    <button class="btn ghost" data-act="quit">Quitter</button></div>`, false, true);
 }
 function show100(){
   curScreen = null;
@@ -2180,7 +2180,7 @@ function show100(){
     <h2>100 vagues !</h2>
     <p class="sub">Incroyable, tu as tenu 100 vagues. Tu veux continuer en mode infini pour battre ton record ?</p>
     <button class="btn go" data-act="endless">Continuer</button>
-    <button class="btn ghost" data-act="quit">Terminer</button></div>`);
+    <button class="btn ghost" data-act="quit">Terminer</button></div>`, false, true);
 }
 // Écrans de fin, d'après les maquettes : « Oh non… » (1846 × 852) et « Jardin sauvé ! » (1702 × 924)
 const END_ICO = {
@@ -2213,7 +2213,7 @@ function showEnd(win, st){
     show(`<div class="wcard" role="dialog" aria-label="${c.defi ? 'Défi réussi' : 'Jardin sauvé'}">
       ${END_TITLE(c.defi ? 'Défi réussi !' : 'Jardin sauvé !')}${stars}
       <p class="wsub">${sub}</p>
-      ${gain ? `<div class="wgain"><img src="assets/img/icone-graine.png" alt=""><b>${gain}</b></div>` : ''}
+      ${gain ? `<div class="wgain"><img src="assets/img/da-ico-graine-v2.png" alt=""><b>${gain}</b></div>` : ''}
       ${btns.map(([k, act, ico, txt]) => `<button class="wbtn ${k}" ${act ? `data-act="${act}"` : back}>${ico}<b>${txt}</b></button>`).join('')}
     </div>`, false, true);
     return;
@@ -2223,10 +2223,10 @@ function showEnd(win, st){
     : c.defi ? 'Réessaie, tu peux recommencer<br>autant de fois que tu veux !' : 'Les ombres sont entrées dans la maison.<br>Essaie de placer tes plantes autrement !';
   show(`<div class="wcard lose" role="dialog" aria-label="${title}">
     ${END_TITLE(title)}
-    <div class="lomb"><div class="esi"><img src="assets/img/acc-ombre-corps.webp" alt=""><img class="yeux" src="assets/img/acc-ombre-yeux.webp" alt=""></div></div>
+    <div class="lomb"><div class="esi"><img src="assets/img/perso-ombre.png" alt=""></div></div>
     <svg class="lspark" viewBox="0 0 66 80" aria-hidden="true"><path d="M10 8 L18 40 M52 26 L30 50 M34 68 L59 72" stroke="#ffd52e" stroke-width="10" stroke-linecap="round"/></svg>
     <p class="lsub">${sub}</p>
-    ${gain ? `<div class="wgain"><img src="assets/img/icone-graine.png" alt=""><b>${gain}</b></div>` : ''}
+    ${gain ? `<div class="wgain"><img src="assets/img/da-ico-graine-v2.png" alt=""><b>${gain}</b></div>` : ''}
     <button class="wbtn y" data-act="restart">${END_IMG.replay2}<b>Rejouer</b></button>
     <button class="wbtn d" ${back}>${c.defi || surv ? '' : END_IMG.map}<b>${backTxt}</b></button>
   </div>`, false, true);

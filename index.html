@@ -298,7 +298,7 @@ body.sandbox #toast{bottom:calc(max(6px,env(safe-area-inset-bottom)) + clamp(44p
 body:has(#screen.over:not([hidden])) #toast{visibility:hidden}
 .wcard{--K:min(calc(var(--vh,1vh)*92/1042),calc(64vw/1255),.5px);position:relative;box-sizing:border-box;width:calc(var(--K)*1255);min-height:calc(var(--K)*460);
   padding:calc(var(--K)*52) calc(var(--K)*165) calc(var(--K)*77) calc(var(--K)*163);display:flex;flex-direction:column;align-items:center;
-  background:url(assets/img/fin-cadre-haut-v2.webp) 0 0/100% auto no-repeat,url(assets/img/fin-cadre-bas-v1.webp) 0 100%/100% auto no-repeat,url(assets/img/fin-cadre-milieu-v1.webp) 0 calc(var(--K)*239)/100% calc(100% - var(--K)*457) no-repeat;
+  background:url(assets/img/fin-cadre-haut-v3.webp) 0 0/100% auto no-repeat,url(assets/img/fin-cadre-bas-v2.webp) 0 100%/100% auto no-repeat,url(assets/img/fin-cadre-milieu-v2.webp) 0 calc(var(--K)*239)/100% calc(100% - var(--K)*457) no-repeat;
   filter:drop-shadow(0 calc(var(--K)*20) calc(var(--K)*40) rgba(8,2,24,.55));animation:wcard .45s cubic-bezier(.3,1.4,.5,1)}
 @keyframes wcard{0%{opacity:0;transform:scale(.8) translateY(4%)}100%{opacity:1;transform:none}}
 .wtrow{display:flex;align-items:center;gap:calc(var(--K)*40);height:calc(var(--K)*100)}.wtrow img{width:calc(var(--K)*70);height:auto}.wtrow img.r{transform:scaleX(-1)}
@@ -786,9 +786,9 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo-lumi-v1.png" alt="Lumi TD" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Lumi TD se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo-lumi-v1.png" alt="Lumi TD" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261223-232712"></script>
-<script src="js/data.js?v=20261223-232712"></script>
-<script src="js/game.js?v=20261223-232712"></script>
+<script src="js/version.js?v=20261224-174401"></script>
+<script src="js/data.js?v=20261224-174401"></script>
+<script src="js/game.js?v=20261224-174401"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 <style>
 /* ——— nouvelle DA (peinte) : écran de jeu d'après la maquette du niveau 1 (1846 × 852) ———
@@ -925,6 +925,70 @@ body.da .wst.big .sico{width:min(calc(58*var(--u)),3.6vw)!important;height:min(c
 body.da .wbar .wsep{width:calc(3*var(--u));height:58%;background:rgba(240,220,180,.55)}
 body.da .wplay{padding:0 min(calc(76*var(--u)),4.6vw);height:calc(70*var(--u));min-height:32px;border:calc(4*var(--u)) solid #f6dc8c;background:var(--grain),linear-gradient(#ffd45a,#f2ae2e);color:#2b1a2c;font-size:clamp(15px,calc(40*var(--u)),30px);font-weight:700;box-shadow:0 0 0 calc(2*var(--u)) #2a1a3a,0 calc(4*var(--u)) 0 rgba(0,0,0,.3);-webkit-text-stroke:0}
 body.da .wplay:active{transform:translateY(calc(2*var(--u)))}
+</style>
+<style>
+/* ——— nouvelle DA : écrans en panneau (Réglages, Trophées, Survie, Pause), écrans décorés et fins de niveau ——— */
+body.da #screen:not(.full):not(.over){background:#120a2c}
+body.da #screen:not(.full):not(.over)::before{content:"";position:fixed;inset:-30px;background:url(assets/img/accueil-da-fond-v2.jpg) center/cover;filter:blur(14px) brightness(.42) saturate(1.15);pointer-events:none;z-index:-1}
+body.da #screen.over:has(> .panel){background:rgba(14,8,38,.6)}
+body.da .panel{position:relative;padding:16px 20px 16px;gap:11px;color:#f7ead4;background:var(--grain),#342752;border:4px solid #e1c089;border-radius:30px;box-shadow:0 0 0 2px #1b1430,0 12px 30px rgba(0,0,0,.5)}
+body.da .panel .sub{color:#d9cbe6}
+body.da .panel h2,body.da .panel h3{color:#f7ead4}
+body.da .panel h2{position:relative;isolation:isolate;align-self:center;justify-self:center;display:grid;place-items:center;height:46px;margin:0 34px;padding:0 30px;border:3px solid #c99a50;border-radius:999px;background:var(--grain),linear-gradient(#f8dd98,#efc674);box-shadow:0 0 0 2px #2a1a3a,0 4px 0 rgba(0,0,0,.25);color:#3a2550;font-size:25px;font-weight:700;white-space:nowrap}
+body.da .panel h2::before,body.da .panel h2::after{content:"";position:absolute;top:-15px;width:50px;height:50px;background:url(assets/img/da-titre-fleurs-g.png) center/contain no-repeat;z-index:-1}
+body.da .panel h2::before{left:-38px}
+body.da .panel h2::after{right:-42px;background-image:url(assets/img/da-titre-fleurs-d.png)}
+body.da .panel .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:4px}
+body.da .panel .top>:first-child{justify-self:start}
+body.da .panel .top>:nth-child(3){justify-self:end;margin-left:0}
+body.da .panel .back{width:50px;height:50px;border:0;background:url(assets/img/da-retour.png) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+body.da .panel .back>*{display:none}
+body.da .panel .back:active{transform:scale(.94)}
+body.da .panel .btn{min-height:46px;border:3px solid #ddb77f;border-radius:999px;background:var(--grain),#483164;color:#f7ead4;font-weight:700;font-size:16px;box-shadow:0 0 0 2px #1b1430,0 4px 0 rgba(0,0,0,.3)}
+body.da .panel .btn:active{transform:translateY(2px);box-shadow:0 0 0 2px #1b1430,0 2px 0 rgba(0,0,0,.3)}
+body.da .panel .btn.go,body.da .panel .diffs .btn.on{border-color:#f6dc8c;background:var(--grain),linear-gradient(#ffd45a,#f2ae2e);color:#2b1a2c}
+body.da .panel .btn.opt.on,body.da .panel .btn.mint{border-color:#d6eea6;background:var(--grain),linear-gradient(#9ad85a,#5aa62c);color:#14300c}
+body.da .panel .btn.danger{border-color:#f7c8d4;background:var(--grain),linear-gradient(#f28aa6,#d9567c);color:#fff6f2;text-shadow:0 1px 0 rgba(90,20,45,.5)}
+body.da .panel .btn.ghost{background:transparent;border-color:#8c74b4;color:#e9dcc8;box-shadow:none}
+/* trophées */
+body.da .tcount{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:999px;border:3px solid #e3c48f;background:var(--grain),#3b2a56;box-shadow:0 0 0 2px #1b1430;color:#f7ead4;font-size:18px}
+body.da .tcount::before{content:"";width:26px;height:26px;background:url(assets/img/icone-trophee.png) center/contain no-repeat}
+body.da .trophs{gap:12px;padding:4px 2px 6px}
+body.da .troph{opacity:1;padding:8px 12px;gap:12px;border:3px solid #5b4479;border-radius:20px;background:var(--grain),#2c2149;box-shadow:0 0 0 2px #1b1430}
+body.da .troph .tico{width:48px;height:48px;filter:grayscale(1) brightness(.5);opacity:.85}
+body.da .troph b{color:#cbbbe0}body.da .troph span{color:#9f8cbe}
+body.da .troph.got{border-color:#ddb77f;background:var(--grain),#483164}
+body.da .troph.got b{color:#f7ead4}body.da .troph.got span{color:#d9cbe6}
+body.da .troph.got .tico{filter:drop-shadow(0 0 8px rgba(255,210,63,.7));opacity:1}
+/* survie */
+body.da .panel .tabs{background:#211839;border:3px solid #e3c48f;box-shadow:0 0 0 2px #1b1430;padding:3px}
+body.da .panel .tab{color:#e9dcc8}
+body.da .panel .tab.on{background:linear-gradient(#ffd45a,#f2ae2e);color:#2b1a2c}
+body.da .smap img{border:4px solid #ddb77f;border-radius:22px;box-shadow:0 0 0 2px #1b1430,0 6px 14px rgba(0,0,0,.4)}
+body.da .smap b{color:#ffd45a;font-size:22px}
+body.da .tiers i{border-color:#f7ead4;box-shadow:0 0 0 2px #1b1430}
+body.da .best{color:#e9dcc8;font-weight:600}
+/* écrans décorés : compteur de graines comme sur l'accueil */
+body.da .fxcount{border-color:#e3c48f;border-width:calc(var(--u)*5);background:var(--grain),#3b2a56;box-shadow:0 0 0 calc(var(--u)*3) #1b1430,0 calc(var(--u)*6) calc(var(--u)*8) rgba(0,0,0,.35);color:#f7ead4}
+body.da .fxcount .fxci{height:66%}
+body.da .gpill{border-color:#e3c48f;background:var(--grain),#3b2a56;box-shadow:0 0 0 2px #1b1430;color:#f7ead4}
+body.da .fxback img{width:100%;height:100%;filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*4) rgba(0,0,0,.4))}
+/* fins de niveau : cadre crème et or, boutons de la nouvelle DA */
+body.da .wgain{border:calc(var(--K)*5) solid #e3c48f;background:var(--grain),#3b2a56;box-shadow:0 0 0 calc(var(--K)*3) #1b1430}
+body.da .wgain b{color:#ffd45a}
+body.da .wbtn.y{color:#2b1a2c;border:calc(var(--K)*5) solid #f6dc8c;background:var(--grain),linear-gradient(#ffd45a,#f2ae2e);box-shadow:0 0 0 calc(var(--K)*3) #2a1a3a,0 calc(var(--K)*8) 0 rgba(0,0,0,.3)}
+body.da .wbtn.l{color:#fbf1e2;border:calc(var(--K)*5) solid #e3c48f;background:var(--grain),linear-gradient(#a96ae2,#7b3dc1);box-shadow:0 0 0 calc(var(--K)*3) #2a1a3a,0 calc(var(--K)*8) 0 rgba(0,0,0,.3);text-shadow:0 calc(var(--K)*3) 0 rgba(40,10,60,.35)}
+body.da .wbtn.d{color:#f7ead4;border:calc(var(--K)*5) solid #e3c48f;background:var(--grain),#3b2a56;box-shadow:0 0 0 calc(var(--K)*3) #1b1430}
+</style>
+<style>
+body.da #screen:not(.full){align-items:flex-start}
+body.da #screen:not(.full)>.panel{margin:auto}
+@media (max-height:440px){
+  body.da .panel{gap:8px;padding:12px 16px}
+  body.da .panel .btn{min-height:40px;font-size:15px}
+  body.da .panel h2{height:40px;font-size:22px}
+  body.da .panel .back{width:44px;height:44px}
+}
 </style>
 </body>
 </html>
