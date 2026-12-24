@@ -1869,13 +1869,13 @@ const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le J
 // le point de chaque bulle est le centre de son dôme ; la Lune (15) et le château (30) sont eux-mêmes les boutons
 const MAP_W = 5361, MAP_H = 852, PM = (x, y) => [x/MAP_W*100, y/MAP_H*100];
 const MOON_I = 14, CASTLE_I = 29;
-const WORLD = [[300,425],[195,522],[380,585],[475,440],[581,385],[785,377],[900,405],[965,500],[1108,535],[1312,517],[1451,434],[1570,385],[1783,355],[1898,298],[1905,205],[2274,451],[2420,566],[2603,521],[2692,471],[2938,546],[3196,497],[3590,416],[3736,485],[3992,548],[4295,449],[4423,363],[4609,200],[4828,348],[4938,379],[5155,300]].map(([x, y]) => PM(x, y));
+const WORLD = [[300,425],[195,522],[380,585],[475,440],[581,385],[785,377],[900,405],[965,500],[1108,535],[1312,517],[1451,434],[1570,385],[1783,355],[2060,408],[1905,205],[2274,451],[2420,566],[2603,521],[2692,471],[2938,546],[3196,497],[3590,416],[3736,485],[3992,548],[4295,449],[4423,363],[4609,200],[4828,348],[4938,379],[5155,300]].map(([x, y]) => PM(x, y));
 let worldPick = null, worldAnim = 0;
 // ouverture de la campagne : l'écran de chargement habituel (logo et barre) pendant que la grande carte se charge
 function openCampaign(){
   showLoader(LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)]);
   const t0 = performance.now(), one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
-  Promise.race([Promise.all([one('assets/img/campagne-v6.jpg'), needImages(['da-bulle-verte', 'da-bulle-verrou', 'cadenas-or', 'luciole-1-v2'], .1, .95)]), new Promise(r => setTimeout(r, 12000))]).then(() => {
+  Promise.race([Promise.all([one('assets/img/campagne-v7.jpg'), needImages(['da-bulle-verte-v2', 'da-bulle-verrou', 'cadenas-or', 'luciole-1-v2'], .1, .95)]), new Promise(r => setTimeout(r, 12000))]).then(() => {
     setLoader(1);
     setTimeout(() => { showCampaign(); requestAnimationFrame(() => requestAnimationFrame(hideLoader)); }, Math.max(150, 700 - (performance.now() - t0)));
   });
@@ -1889,7 +1889,7 @@ function showCampaign(){
   const total = nodes.reduce((a, n) => a + starsOf(n.g, n.l), 0);
   show(`<div class="wmap">
     <div class="wscroll"><div class="wbox">
-      <img class="wbg" src="assets/img/campagne-v6.jpg" alt="">
+      <img class="wbg" src="assets/img/campagne-v7.jpg" alt="">
       ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l);
         if (n.i === MOON_I || n.i === CASTLE_I)   // pas de bulle au sol : on touche la Lune ou la porte du château, avec le numéro du niveau (un cadenas tant qu'il est fermé)
           return `<button class="wnode moon${n.i === CASTLE_I ? ' castle' : ''}${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%" aria-label="Niveau ${n.i + 1}"${o ? '' : ' disabled'}><b class="wnum">${o ? n.i + 1 : ic('cadenas-or', '🔒', 'wlock')}</b>${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`;

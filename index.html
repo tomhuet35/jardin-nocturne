@@ -786,14 +786,14 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo-lumi-v1.png" alt="Lumi TD" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Lumi TD se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo-lumi-v1.png" alt="Lumi TD" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261224-190449"></script>
-<script src="js/data.js?v=20261224-190449"></script>
-<script src="js/game.js?v=20261224-190449"></script>
+<script src="js/version.js?v=20261224-195307"></script>
+<script src="js/data.js?v=20261224-195307"></script>
+<script src="js/game.js?v=20261224-195307"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 <style>
 /* ——— nouvelle DA (peinte) : écran de jeu d'après la maquette du niveau 1 (1846 × 852) ———
    --u = 1 pixel de la maquette par rapport à la hauteur de l'écran ; dans le panneau, --k suit aussi sa largeur */
-body.da #app{--pw:calc(max(176px,min(33.5vw,calc(72.5*var(--vh,1vh)),max(27vw,calc(100vw - 130*var(--vh,1vh))))) + env(safe-area-inset-right))}
+body.da #app{--pw:max(176px,min(33.5vw,calc(72.5*var(--vh,1vh)),max(27vw,calc(100vw - 130*var(--vh,1vh)))))}
 body.da{--u:calc(var(--vh,1vh)/8.52);--grain:url(assets/img/da-grain.png)}
 /* compteurs */
 body.da #hud{--sh:clamp(28px,calc(66*var(--u)),48px);top:max(calc(15*var(--u)),env(safe-area-inset-top));gap:calc(var(--sh)*.22)}
@@ -805,7 +805,7 @@ body.da #hud .stat b{color:#f6e8d2}
 body.da #rbtns{right:calc(var(--pw) + 38*var(--u));top:max(calc(26*var(--u)),env(safe-area-inset-top));gap:calc(12*var(--u))}
 body.da .rb,body.da #waveBtn,body.da #speedBtn,body.da #pauseBtn,body.da #autoBtn{width:clamp(44px,calc(104*var(--u)),82px);height:clamp(44px,calc(104*var(--u)),82px);border:0;border-radius:50%;box-shadow:none;background:center/contain no-repeat;filter:drop-shadow(0 calc(4*var(--u)) calc(4*var(--u)) rgba(10,5,25,.5));animation:none}
 body.da #waveBtn{width:clamp(52px,calc(122*var(--u)),96px);height:clamp(52px,calc(122*var(--u)),96px);background-image:url(assets/img/da-btn-play.png)}
-body.da #speedBtn{background-image:url(assets/img/da-btn-vitesse-v2.png)}
+body.da #speedBtn{background-image:url(assets/img/da-btn-vitesse-v3.png)}
 body.da #pauseBtn{background-image:url(assets/img/da-btn-pause.png)}
 body.da #autoBtn{background-image:url(assets/img/da-btn-vide.png)}
 body.da #waveBtn>*,body.da #pauseBtn>*,body.da #autoBtn>*,body.da #speedBtn>:not(small){display:none}
@@ -818,13 +818,13 @@ body.da .rb small{right:-14%;bottom:-12%;padding:0 calc(12*var(--u));min-width:c
 /* bulle d'aide (« Fais glisser la Luciole… ») */
 body.da #toast{bottom:max(calc(46*var(--u)),env(safe-area-inset-bottom));text-wrap:balance;max-width:calc((100% - var(--pw))*.86);padding:calc(16*var(--u)) calc(46*var(--u));border-radius:999px;background:var(--grain),#f4e8cf;color:#2d1c42;font-weight:700;font-size:clamp(13px,calc(29*var(--u)),22px);line-height:1.25;box-shadow:0 calc(5*var(--u)) 0 rgba(30,15,40,.28),0 calc(8*var(--u)) calc(18*var(--u)) rgba(0,0,0,.3)}
 /* panneau des plantes */
-body.da #drawer{container-type:inline-size;--k:min(calc(100cqw/618),calc(var(--vh,1vh)/8.52));padding:0;gap:0;border-left:0;background:var(--grain),#241d40;box-shadow:calc(-4*var(--u)) 0 calc(14*var(--u)) rgba(0,0,0,.35);border-left:calc(3*var(--u)) solid #1a1430}
-body.da #drawer::before{content:"";position:absolute;display:block;left:calc(22*var(--k));right:calc(22*var(--k) + env(safe-area-inset-right));top:calc(max(0px,env(safe-area-inset-top)) + 72*var(--k));bottom:calc(max(0px,env(safe-area-inset-bottom)) + 34*var(--k));border:calc(5*var(--k)) solid #e1c089;border-radius:calc(36*var(--k));background:var(--grain),#342752;box-shadow:0 0 0 calc(2*var(--k)) #1b1430,inset 0 0 0 calc(2*var(--k)) #1b1430}
-body.da #drawer .dtitle{position:relative;align-self:center;width:calc(305*var(--k));margin:calc(max(0px,env(safe-area-inset-top)) + 35*var(--k)) 0 0;margin-right:env(safe-area-inset-right);padding:0;height:calc(63*var(--k));display:grid;place-items:center;border:calc(3*var(--k)) solid #c99a50;border-radius:999px;background:var(--grain),linear-gradient(#f8dd98,#efc674);box-shadow:0 0 0 calc(2*var(--k)) #2a1a3a,0 calc(4*var(--k)) 0 rgba(0,0,0,.25);color:#3a2550;font-size:calc(44*var(--k));font-weight:700;text-shadow:none;-webkit-text-stroke:0;z-index:4}
+body.da #drawer{container-type:inline-size;--k:min(calc(100cqw/618),calc(var(--vh,1vh)/8.52));padding:0;gap:0;border-left:0;background:#1a1444;box-shadow:calc(-4*var(--u)) 0 calc(14*var(--u)) rgba(0,0,0,.35);border-left:calc(3*var(--u)) solid #1a1430}
+body.da #drawer::before{content:"";position:absolute;display:block;left:calc(22*var(--k));right:calc(22*var(--k));top:calc(max(0px,env(safe-area-inset-top)) + 72*var(--k));bottom:calc(max(0px,env(safe-area-inset-bottom)) + 34*var(--k));border:calc(5*var(--k)) solid #e1c089;border-radius:calc(36*var(--k));background:var(--grain),#342752;box-shadow:0 0 0 calc(2*var(--k)) #1b1430,inset 0 0 0 calc(2*var(--k)) #1b1430}
+body.da #drawer .dtitle{position:relative;align-self:center;width:calc(305*var(--k));margin:calc(max(0px,env(safe-area-inset-top)) + 35*var(--k)) 0 0;padding:0;height:calc(63*var(--k));display:grid;place-items:center;border:calc(3*var(--k)) solid #c99a50;border-radius:999px;background:var(--grain),linear-gradient(#f8dd98,#efc674);box-shadow:0 0 0 calc(2*var(--k)) #2a1a3a,0 calc(4*var(--k)) 0 rgba(0,0,0,.25);color:#3a2550;font-size:calc(44*var(--k));font-weight:700;text-shadow:none;-webkit-text-stroke:0;z-index:4}
 body.da #drawer .dtitle::before,body.da #drawer .dtitle::after{content:"";display:block;position:absolute;top:calc(-28*var(--k));margin:0;width:calc(98*var(--k));height:calc(98*var(--k));background:url(assets/img/da-titre-fleurs-g.png) center/contain no-repeat;z-index:-1;transform:none}
 body.da #drawer .dtitle::before{left:calc(-82*var(--k))}
 body.da #drawer .dtitle::after{right:calc(-90*var(--k));background-image:url(assets/img/da-titre-fleurs-d.png)}
-body.da #dyn{flex:1;margin:calc(28*var(--k)) calc(66*var(--k) + env(safe-area-inset-right)) 0 calc(66*var(--k))}
+body.da #dyn{flex:1;margin:calc(28*var(--k)) calc(66*var(--k)) 0 calc(66*var(--k))}
 body.da #shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(22*var(--k)) calc(27*var(--k));padding:calc(10*var(--k)) calc(3*var(--k)) calc(30*var(--k))}
 body.da .card{aspect-ratio:208/165;padding:0;justify-content:flex-start;border:calc(5*var(--k)) solid #ddb77f;border-radius:calc(28*var(--k));background:var(--grain),#483164;box-shadow:0 0 0 calc(2*var(--k)) #1b1430,0 calc(4*var(--k)) 0 rgba(0,0,0,.22)}
 body.da .card canvas{width:auto;height:68%;margin-top:3%}
@@ -837,8 +837,8 @@ body.da .card .lockb{width:auto;height:62%;aspect-ratio:82/101}
 body.da #dyn.more::after{color:#f7c14e;font-size:calc(34*var(--k));height:calc(50*var(--k));background:linear-gradient(180deg,rgba(52,39,82,0),rgba(52,39,82,.92) 70%);text-shadow:0 calc(2*var(--k)) 0 rgba(40,20,10,.5)}
 body.da #drawer>.liane{bottom:calc(max(0px,env(safe-area-inset-bottom)) + 192*var(--k));width:auto;height:calc(262*var(--k));max-height:none;filter:none;z-index:1}
 body.da #drawer>.liane.l{left:calc(10*var(--k))}
-body.da #drawer>.liane.r{right:calc(6*var(--k) + env(safe-area-inset-right));transform:none}
-body.da .ptip{margin:calc(14*var(--k)) calc(42*var(--k) + env(safe-area-inset-right)) calc(max(0px,env(safe-area-inset-bottom)) + 61*var(--k)) calc(42*var(--k));min-height:calc(117*var(--k));padding:calc(10*var(--k)) calc(24*var(--k));gap:calc(22*var(--k));border:calc(4*var(--k)) solid #ddb77f;border-radius:calc(26*var(--k));background:var(--grain),#392756;box-shadow:0 0 0 calc(2*var(--k)) #1b1430;color:#f2e5d3;font-size:calc(27*var(--k));line-height:1.3;font-weight:500}
+body.da #drawer>.liane.r{right:calc(6*var(--k));transform:none}
+body.da .ptip{margin:calc(14*var(--k)) calc(42*var(--k)) calc(max(0px,env(safe-area-inset-bottom)) + 61*var(--k)) calc(42*var(--k));min-height:calc(117*var(--k));padding:calc(10*var(--k)) calc(24*var(--k));gap:calc(22*var(--k));border:calc(4*var(--k)) solid #ddb77f;border-radius:calc(26*var(--k));background:var(--grain),#392756;box-shadow:0 0 0 calc(2*var(--k)) #1b1430;color:#f2e5d3;font-size:calc(27*var(--k));line-height:1.3;font-weight:500}
 body.da .ptip::before{width:calc(52*var(--k));height:calc(52*var(--k));background:radial-gradient(circle at 45% 35%,#b39ad8,#8c6cbd);color:#f6ecf6;font-size:calc(32*var(--k));box-shadow:0 0 0 calc(2*var(--k)) #2a1a3a}
 body.da #info{padding:calc(10*var(--k)) calc(6*var(--k))}
 body.da #drawer.sel>.liane{display:none}
@@ -896,7 +896,7 @@ body.da .sellb{min-height:calc(70*var(--k));border:calc(4*var(--k)) solid #e1c08
 /* ——— carte de campagne peinte (maquettes 1846 × 852) ——— */
 body.da .wnode:not(.moon){width:calc(110*var(--u));height:calc(100*var(--u));min-width:44px;min-height:40px;transform:translate(-50%,-50%);background:center/contain no-repeat!important}
 body.da .wnode:not(.moon)::before{display:none}
-body.da .wnode:not(.moon):not(.off){background-image:url(assets/img/da-bulle-verte.png)!important}
+body.da .wnode:not(.moon):not(.off){background-image:url(assets/img/da-bulle-verte-v2.png)!important}
 body.da .wnode.off:not(.moon){background-image:url(assets/img/da-bulle-verrou.png)!important}
 body.da .wnode:not(.moon) .wdome{position:absolute;left:0;right:0;top:4%;height:58%;display:grid;place-items:center;background:none!important;border:0!important;box-shadow:none!important;animation:none}
 body.da .wnode.off:not(.moon) .wdome{display:none}
