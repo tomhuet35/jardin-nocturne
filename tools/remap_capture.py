@@ -46,6 +46,13 @@ if cfg.get('lut'):
         lab[..., c] = la[..., c] + wpx*dp + (1 - wpx)*(out_l[..., c].astype(np.float32) - la[..., c])
     out_l = np.clip(lab, 0, 255).astype(np.uint8)
 artm = cv2.cvtColor(out_l, cv2.COLOR_LAB2BGR)
+if cfg.get('local'):
+    # correction lente et locale : autour de chaque zone reprise de l'ancienne carte, ses couleurs rejoignent la nouvelle
+    okm = ov.astype(np.float32); sg = cfg.get('local_sigma', 40)
+    dd = (warp.astype(np.float32) - artm.astype(np.float32))*okm[..., None]
+    num = cv2.GaussianBlur(dd, (0, 0), sg); den = cv2.GaussianBlur(okm, (0, 0), sg)[..., None]
+    corr = num/np.maximum(den, 1e-3)*np.clip(den/.08, 0, 1)
+    artm = np.clip(artm.astype(np.float32) + corr, 0, 255).astype(np.uint8)
 w = cv2.GaussianBlur(cv2.erode(good.astype(np.uint8), np.ones((25, 25), np.uint8)).astype(np.float32), (0, 0), 14)[..., None]
 res = (warp*w + artm*(1 - w)).astype(np.uint8)
 cv2.imwrite(out, res, [cv2.IMWRITE_JPEG_QUALITY, 92])
