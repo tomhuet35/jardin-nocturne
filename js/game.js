@@ -13,7 +13,11 @@ try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
   if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}, graines:+s.graines || 0, up:s.up || {}, gift:s.gift || {n:0, last:''}, mis:s.mis || null, defi:s.defi || {}};
 } catch (e) {}
+SND.setOpts({sfx:save.opts.sfx !== false, music:save.opts.music !== false});   // réglages Bruitages / Musique
 function persist(){ checkTrophies(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+// sons : position gauche/droite d'après la place sur la carte, et musique du niveau en cours
+const sPan = x => (x/(W || 720) - .5)*1.2;
+const levelMusic = () => S && S.cfg && S.cfg.mode === 'campaign' && S.cfg.g >= 5 ? 'etoiles' : 'jardin';
 const stat = (k, n = 1) => { if (S && S.sandbox) return; save.stats[k] = (save.stats[k] || 0) + n; };
 addEventListener('visibilitychange', () => { if (document.hidden) persist(); });
 const maxBest = () => Math.max(0, ...Object.values(save.best));
@@ -56,7 +60,7 @@ function misEv(ev, n = 1){
   if (S && S.sandbox) return;
   for (const m of missions()) if (m.ev === ev && !m.got && m.p < m.n){
     save.mis.prog[m.id] = m.max ? Math.max(save.mis.prog[m.id] || 0, n) : (save.mis.prog[m.id] || 0) + n;
-    if (save.mis.prog[m.id] >= m.n) toast('Mission réussie : ' + m.txt + ' !', 3);
+    if (save.mis.prog[m.id] >= m.n){ toast('Mission réussie : ' + m.txt + ' !', 3); SND.play('mission', {delay:.2}); }
   }
 }
 function takeMission(id){
@@ -80,7 +84,7 @@ function checkTrophies(){
   for (const t of TROPHIES) if (!save.trophies[t.id] && t.ok()){
     save.trophies[t.id] = Date.now();
     save.graines = (save.graines || 0) + 10;
-    setTimeout(() => toast('Trophée gagné : ' + t.name + ' ! +10 graines d’étoile', 3.5), 300);
+    setTimeout(() => { toast('Trophée gagné : ' + t.name + ' ! +10 graines d’étoile', 3.5); SND.play('trophy'); }, 300);
   }
 }
 const starsOf = (g, l) => save.camp[`${g}-${l}`] || 0;
@@ -421,6 +425,7 @@ function startGameNow(cfg){
     else if (R === 'givre' && !S.pool.includes('givree')) S.pool = [...S.pool, 'givree'];
   }
   buildShop(); buildSandbox(); hideScreen(); resize(); openDrawer();
+  SND.duck(false); SND.music(levelMusic()); if (S.boss) SND.preload('boss');
   if (cfg.mode === 'campaign' && cfg.g === 0 && cfg.l === 0) toast('Fais glisser la Luciole depuis le panneau jusque sur l’herbe !', 5);
   else if (cfg.defi){ const R = DEFIS.find(x => x.id === cfg.defi); toast(`Défi du jour : ${R.name} — ${R.desc}`, 5); }
   else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.g*3 + cfg.l + 1}` : cfg.sandbox ? 'Bac à sable : envoie les ombres de ton choix en bas de l’écran' : `Survie · ${SURVIVAL_MAP.name}`, cfg.sandbox ? 4 : 2.5);
@@ -443,7 +448,7 @@ function startWave(){
   if (!S || S.over || (S.state !== 'build' && !S.sandbox)) return;
   const off = S.state === 'wave' ? S.waveT + .5 : 0;
   if (S.state !== 'wave'){ S.state = 'wave'; S.waveT = 0; S.queue = []; }
-  S.wave++; S.autoT = 0;
+  S.wave++; S.autoT = 0; SND.play('waveStart');
   const n = waveN(), surv = S.cfg.mode === 'survival';
   const colosses = surv ? (n >= 10 && n % 5 === 0 ? 1 + Math.floor((n-10)/20) : 0)
                         : (S.pool.includes('colosse') && S.wave % 3 === 0 ? 1 + Math.floor(S.cfg.l/2) : 0);
@@ -460,7 +465,7 @@ function startWave(){
 function spawn(type, force, tier = 1, at = null){
   const d = SHADOWS[type], n = force || waveN(), surv = S.cfg.mode === 'survival';
   if (d.freeze) loadGel();
-  if (d.boss) tier = 1;
+  if (d.boss){ tier = 1; SND.play('bossAppear'); SND.music('boss'); }
   const T = TIERS[tier - 1];
   if (!S.sandbox){
     // chaque conseil n'est donné qu'une fois (il reste en mémoire d'une partie à l'autre)
@@ -490,17 +495,18 @@ function damage(e, v){
   const D = SHADOWS[e.type];
   // le Roi Cauchemar lâche des Ombres Mères à 2/3 et à 1/3 de sa vie
   if (D.boss && D.split && !(e.hp <= 0)) while (e.phase < 2 && e.hp < e.max*(1 - (e.phase + 1)/3)){ e.phase++; splitOf(e); }
-  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; stat('kills'); misEv('kill'); if (D.boss){ stat('bosses'); persist(); } burst(e.x, e.y, e.r > 20 ? 30 : 10, ['#fff3a8','#ffd6f0','#c9f7ff']); if (D.split) splitOf(e); }
+  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; stat('kills'); misEv('kill'); SND.play(D.boss ? 'bossDie' : e.r > 20 ? 'popBig' : 'pop', {pan:sPan(e.x)});
+    if (D.boss){ stat('bosses'); persist(); if (!S.enemies.some(x => !x.dead && SHADOWS[x.type].boss)) SND.music(levelMusic()); } burst(e.x, e.y, e.r > 20 ? 30 : 10, ['#fff3a8','#ffd6f0','#c9f7ff']); if (D.split) splitOf(e); }
 }
 // l'écorce casse : les morceaux tombent et l'ombre, plus légère, court plus vite
 function barkBreak(e){
-  e.bare = true; e.speed *= 1.5;
+  e.bare = true; e.speed *= 1.5; SND.play('bark', {pan:sPan(e.x)});
   burst(e.x, e.y, 14, ['#8a5a32', '#6b4a2e', '#b07a45', '#7bbf4a']);
   for (let i = 0; i < 6; i++){ const a = -Math.PI*(.15 + .7*Math.random()), v = 50 + Math.random()*50; S.parts.push({x:e.x, y:e.y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:.8, c:i % 3 ? '#7a4f2c' : '#9bd25a', s:3.5 + Math.random()*2}); }
 }
 // une ombre qui se divise : ses petites ombres repartent du même endroit du chemin
 function splitOf(e){
-  const [type, k] = SHADOWS[e.type].split, route = e.route === MAP.airI ? 0 : e.route;
+  const [type, k] = SHADOWS[e.type].split, route = e.route === MAP.airI ? 0 : e.route; SND.play('split', {pan:sPan(e.x)});
   for (let i = 0; i < k; i++) spawn(type, e.n, e.tier || 1, {d:Math.max(0, e.d - 6 - i*9), route});
   burst(e.x, e.y, 12, ['#ffc2e8', '#c9a8ff', '#ffffff']);
 }
@@ -573,7 +579,7 @@ function update(dt){
         if (e.d > 20){
           let best = null, bd = GEL_JUMP;
           for (const p of S.plants){ const k = dist(p, e); if (k < bd && !(p.frozen > 0) && !(p.thaw > 0) && !(p.gelBy && !p.gelBy.dead)){ bd = k; best = p; } }
-          if (best){ best.gelBy = e; e.jump = {p:best, t:0, dur:.55, x0:e.x, y0:e.y}; }
+          if (best){ best.gelBy = e; e.jump = {p:best, t:0, dur:.55, x0:e.x, y0:e.y}; SND.play('gel', {pan:sPan(e.x)}); }
         }
       }
       if (e.slowT > 0){ e.slowT -= dt; slow = Math.max(slow, e.slowAmt); }
@@ -584,8 +590,8 @@ function update(dt){
       [e.x, e.y, e.si] = posAt(e.d, e.route);
       faceAlong(e, dt);
       if (e.hit > 0) e.hit -= dt;
-      if (D.dim){ e.dimCd -= dt; if (e.dimCd <= 0){ S.dim = 3; e.dimCd = 8; } }
-      if (e.d >= MAP.routes[e.route || 0].len && !e.dead){ e.dead = true; if (!S.sandbox) S.lives -= (SHADOWS[e.type].lives || 1) + TIERS[(e.tier || 1) - 1].lives; burst(MAP.house.x, MAP.house.y, 6, ['#7a6bd8']); }
+      if (D.dim){ e.dimCd -= dt; if (e.dimCd <= 0){ S.dim = 3; e.dimCd = 8; SND.play('dim'); } }
+      if (e.d >= MAP.routes[e.route || 0].len && !e.dead){ e.dead = true; SND.play('leak'); if (!S.sandbox) S.lives -= (SHADOWS[e.type].lives || 1) + TIERS[(e.tier || 1) - 1].lives; burst(MAP.house.x, MAP.house.y, 6, ['#7a6bd8']); }
     }
 
     const inRange = (p, r, lit) => S.enemies.filter(e => !e.dead && (!lit || targetable(e)) && dist(p, e) <= r + e.r);
@@ -602,7 +608,7 @@ function update(dt){
         p.fcd = (p.fcd ?? L.every) - dt;
         if (p.fcd <= 0){
           const ts = inRange(p, r);
-          if (ts.length){ ts.forEach(e => stunFor(e, L.freeze)); S.fx.push({x:p.x, y:p.y, r, t:0, life:.6, c:'#c8ecff', k:'frost'}); p.flash = .3; }
+          if (ts.length){ ts.forEach(e => stunFor(e, L.freeze)); S.fx.push({x:p.x, y:p.y, r, t:0, life:.6, c:'#c8ecff', k:'frost'}); p.flash = .3; SND.play('frost', {pan:sPan(p.x)}); }
           p.fcd = L.every;
         }
       }
@@ -611,6 +617,7 @@ function update(dt){
         const ts = inRange(p, r, true).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
           for (let i = 0; i < L.shots; i++) S.shots.push({x:p.x, y:p.y-8, t:ts[i % ts.length], dmg:L.dmg, chain:L.chain || 0, hitSet:[], col:L.col});
+          SND.play('luciole', {pan:sPan(p.x)});
           p.cd = L.rate*rateMul(p.type); p.flash = .12;
         }
       } else if (p.type === 'lanterne'){
@@ -621,11 +628,12 @@ function update(dt){
             if (L.slow){ e.slowAmt = Math.max(e.slowT > 0 ? e.slowAmt : 0, L.slow); e.slowT = L.slowT; }
             if (L.stun) stunFor(e, L.stun);
           }
-          S.fx.push({x:p.x, y:p.y, r, t:0, life:.55, c:L.col, k:'light'}); p.cd = L.rate*rateMul(p.type); p.flash = .2;
+          S.fx.push({x:p.x, y:p.y, r, t:0, life:.55, c:L.col, k:'light'}); p.cd = L.rate*rateMul(p.type); p.flash = .2; SND.play('lanterne', {pan:sPan(p.x)});
         }
       } else if (p.type === 'lotus'){
         const ts = inRange(p, r, true).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
+          SND.play('lotus', {pan:sPan(p.x)});
           S.shots.push({x:p.x, y:p.y-6, t:ts[0], dmg:L.dmg, chain:0, hitSet:[], col:'#8fd8ff', bubble:true, knock:L.knock, splash:L.splash || 0, slow:L.slow || 0, slowT:L.slowT || 0});
           p.cd = L.rate*rateMul(p.type); p.flash = .12;
         }
@@ -635,7 +643,7 @@ function update(dt){
           const ts = S.enemies.filter(e => !e.dead && !inTunnel(e) && !SHADOWS[e.type].fly && dist(p, e) <= r + e.r);
           if (ts.length){
             for (const e of ts){ if (L.root) stunFor(e, L.root); if (L.dmg) damage(e, L.dmg); }
-            S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.root ? '#8a6440' : L.acc, k:'roots'}); p.cd = L.rate*rateMul(p.type); p.flash = .12;
+            S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.root ? '#8a6440' : L.acc, k:'roots'}); p.cd = L.rate*rateMul(p.type); p.flash = .12; SND.play('gland', {pan:sPan(p.x)});
           }
         }
       } else if (p.type === 'sniper'){
@@ -643,7 +651,7 @@ function update(dt){
         const ts = S.enemies.filter(e => !e.dead && targetable(e) && dist(p, e) - e.r >= L.minR).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
           const e = ts[0], sz = (50 + p.level*3)*(PLANTS.sniper.sz || 1); p.face = e.x < p.x ? -1 : 1;
-          S.shots.push({x:p.x + p.face*sz*.42, y:p.y - 6 - sz*.08, t:e, dmg:L.dmg, chain:0, hitSet:[], col:L.acc, seed:true, spd:900, stun:L.stun || 0});
+          S.shots.push({x:p.x + p.face*sz*.42, y:p.y - 6 - sz*.08, t:e, dmg:L.dmg, chain:0, hitSet:[], col:L.acc, seed:true, spd:900, stun:L.stun || 0}); SND.play('sniper', {pan:sPan(p.x)});
           p.cd = L.rate*rateMul(p.type); p.flash = .1;
         }
       } else if (p.type === 'nuage'){
@@ -656,7 +664,7 @@ function update(dt){
             if (L.stun && !e.dead) stunFor(e, L.stun);
             if (L.slowA){ e.slowT = Math.max(e.slowT, L.slowT); e.slowAmt = Math.max(e.slowAmt, L.slowA); }
           }
-          S.fx.push({x:p.x, y:p.y, r, t:0, life:.55, c:L.dmg ? '#ffe14d' : '#e6f4ff', k:'wind'}); p.cd = L.rate*rateMul(p.type); p.flash = .15;
+          S.fx.push({x:p.x, y:p.y, r, t:0, life:.55, c:L.dmg ? '#ffe14d' : '#e6f4ff', k:'wind'}); p.cd = L.rate*rateMul(p.type); p.flash = .15; SND.play('nuage', {pan:sPan(p.x)});
         }
       } else if (p.type === 'prisme'){
         // rayon perçant : il touche toutes les ombres sur sa ligne
@@ -669,6 +677,7 @@ function update(dt){
             for (const e of S.enemies) if (!hit.has(e) && see(e) && distSeg(e.x, e.y, b) <= e.r + 5){ hit.add(e); damage(e, L.dmg); if (hit.size <= 3) burst(e.x, e.y, 2, [L.col, '#ffffff']); }
             S.beams.push({...b, c:L.col, rb:!!L.rainbow, t:0, life:.24});
           }
+          SND.play('prisme', {pan:sPan(p.x)});
           p.cd = L.rate*rateMul(p.type); p.flash = .12;
         }
       } else if (p.type === 'etoile'){
@@ -677,12 +686,14 @@ function update(dt){
         if (ts.length){
           for (let i = 0; i < L.stars; i++) S.shots.push({x:p.x + (i - (L.stars - 1)/2)*7, y:p.y - 20, t:ts[i % ts.length], dmg:L.dmg, chain:0, hitSet:[], col:L.col, acc:L.acc,
             star:true, spd:640, big:L.stars > 1 ? .8 : 1 + Math.min(1, L.dmg/90), splash:L.splash || 0, stun:L.stun || 0});
+          SND.play('etoile', {pan:sPan(p.x)});
           p.cd = L.rate*rateMul(p.type); p.flash = .15;
         }
       } else if (p.type === 'ronce' && L.thorn){
         const ts = inRange(p, r, true).sort((a, b) => prog(b) - prog(a));
         if (ts.length){
           for (let i = 0; i < Math.min(L.thorns, ts.length); i++) S.shots.push({x:p.x, y:p.y-4, t:ts[i], dmg:L.thorn, chain:0, hitSet:[], col:L.acc, thorn:true});
+          SND.play('thorn', {pan:sPan(p.x)});
           p.cd = L.rate*rateMul(p.type); p.flash = .12;
         }
       }
@@ -693,7 +704,7 @@ function update(dt){
     const t = s.t; if (t.dead){ s.done = true; continue; }
     const dx = t.x - s.x, dy = t.y - s.y, dd = Math.hypot(dx, dy), step = (s.spd || 360)*dt;
     if (dd <= step + t.r*.5){
-      damage(t, s.dmg); s.done = true;
+      damage(t, s.dmg); s.done = true; SND.play(s.seed ? 'seedHit' : s.star ? 'starHit' : s.bubble ? 'bubble' : 'hit', {pan:sPan(t.x), vol:s.thorn ? .8 : 1});
       if (s.seed){ if (s.stun && !t.dead) stunFor(t, s.stun); burst(t.x, t.y, 6, [s.col, '#ffffff']); }
       else if (!s.star && !s.bubble) burst(t.x, t.y, 3, [s.col || '#fff3a8', '#ffffff']);
       if (s.star){
@@ -746,7 +757,7 @@ function waveDone(){
     const L = lv(p);
     const dew = Math.round(L.dew*(1 + .15*upLv('tournesol', 'vite'))); S.gold += dew; S.pops.push({x:p.x, y:p.y, txt:'+' + dew, c:'#bff3ff', t:0, life:1.4});
     burst(p.x, p.y - 10, 8, ['#8fe8ff', '#ffffff', '#ffd23f']);
-    if (L.heal && S.lives < S.maxLives){ const h = Math.min(L.heal, S.maxLives - S.lives); S.lives += h; S.pops.push({x:p.x, y:p.y - 16, txt:'+' + h + ' ♥', c:'#ff9fc7', t:-.35, life:1.4}); }
+    if (L.heal && S.lives < S.maxLives){ const h = Math.min(L.heal, S.maxLives - S.lives); S.lives += h; SND.play('heal', {delay:.8}); S.pops.push({x:p.x, y:p.y - 16, txt:'+' + h + ' ♥', c:'#ff9fc7', t:-.35, life:1.4}); }
   }
   stat('waves'); if (S.cfg.mode === 'survival') misEv('survWave', S.wave); persist();
   if (S.cfg.mode === 'survival'){
@@ -754,11 +765,12 @@ function waveDone(){
     if (S.wave > (save.best[key] || 0)){ save.best[key] = S.wave; persist(); }
     if (S.wave === 100 && !S.endless){ S.paused = true; return show100(); }
   } else if (S.wave >= S.total) return endGame(true);
-  toast(`Vague ${S.wave} repoussée ! +${bonus}`, 1.8);
+  toast(`Vague ${S.wave} repoussée ! +${bonus}`, 1.8); SND.play('waveDone');
+  if (S.plants.some(p => p.type === 'tournesol')) SND.play('dew', {delay:.5});
 }
 
 function endGame(win){
-  S.over = true; S.state = 'build';
+  S.over = true; S.state = 'build'; SND.music(null);
   const c = S.cfg;
   if (c.defi){   // défi du jour : pas d'étoiles de campagne, une récompense par jour
     if (win){
@@ -1430,9 +1442,9 @@ function toLocal(ev){ const r = cv.getBoundingClientRect(); return {x:(ev.client
 function dragPos(ev){ const p = toLocal(ev); if (ev.pointerType === 'touch') p.y -= 38/scale; return p; }
 function tryPlace(x, y, fromDrag){
   const D = PLANTS[S.placing], cost = plantCost(S.placing), why = invalid(x, y, null, S.placing);
-  if (S.maxPlants && S.plants.length >= S.maxPlants){ toast(`Pas plus de ${S.maxPlants} plantes dans ce défi`, 2.2); if (fromDrag){ S.placing = null; S.ghost = null; } return; }
+  if (S.maxPlants && S.plants.length >= S.maxPlants){ toast(`Pas plus de ${S.maxPlants} plantes dans ce défi`, 2.2); SND.play('error'); if (fromDrag){ S.placing = null; S.ghost = null; } return; }
   if (why || S.gold < cost){
-    toast(why || 'Pas assez de rosée');
+    toast(why || 'Pas assez de rosée'); SND.play('error');
     S.placing = null; S.ghost = null;   // on lâche : soit la plante est posée, soit elle retourne dans le panneau
     return;
   }
@@ -1441,7 +1453,7 @@ function tryPlace(x, y, fromDrag){
   S.plants.push({type:S.placing, x, y, hill, level:0, branch:null, cd:0, spent:cost, flash:0, face:posAt(60)[0] < x ? -1 : 1});
   if (hill) toast('Sur la colline : portée +20 % !', 2);
   stat('plants'); if (hill) stat('hills'); S.used[S.placing] = 1; S.placedN++; misEv('plant');
-  burst(x, y, 10, ['#7df0b4', '#ffd23f', '#ffffff']);
+  burst(x, y, 10, ['#7df0b4', '#ffd23f', '#ffffff']); SND.play('plant', {pan:sPan(x)});
   S.placing = null; S.ghost = null; S.sel = null;
 }
 let press = null;
@@ -1458,7 +1470,7 @@ cv.addEventListener('pointermove', ev => {
   if (!S) return;
   if (press){
     if (!press.moved && Math.hypot(ev.clientX - press.sx, ev.clientY - press.sy) > 10){
-      if (S.state !== 'build' && !S.sandbox){ toast('Tu peux déplacer tes plantes entre les vagues', 2); press = null; return; }
+      if (S.state !== 'build' && !S.sandbox){ toast('Tu peux déplacer tes plantes entre les vagues', 2); SND.play('error'); press = null; return; }
       press.moved = true; S.moving = press.p; S.sel = null; closeDrawer();
     }
     if (press.moved) S.ghost = dragPos(ev);
@@ -1469,12 +1481,12 @@ cv.addEventListener('pointermove', ev => {
 cv.addEventListener('pointerup', () => {
   if (!press || !S) return;
   const pr = press; press = null;
-  if (!pr.moved){ S.sel = pr.p; openDrawer(); return; }
+  if (!pr.moved){ S.sel = pr.p; openDrawer(); SND.play('tap'); return; }
   const g = S.ghost; S.moving = null; S.ghost = null;
   if (!g) return;
   const why = invalid(g.x, g.y, pr.p, pr.p.type);
-  if (why) return toast(why);
-  pr.p.x = g.x; pr.p.y = g.y; pr.p.hill = onHill(g.x, g.y);
+  if (why){ SND.play('error'); return toast(why); }
+  pr.p.x = g.x; pr.p.y = g.y; pr.p.hill = onHill(g.x, g.y); SND.play('move', {pan:sPan(g.x)});
   if (pr.p.hill) toast('Sur la colline : portée +20 % !', 2);
   burst(g.x, g.y, 8, ['#7df0b4', '#ffffff']);
 });
@@ -1507,7 +1519,7 @@ function buildShop(){
       const lk = document.createElement('span'); lk.className = 'lockb'; lk.innerHTML = IMG['da-cadenas'] ? ic('da-cadenas', '🔒') : ic('icone-cadenas', '🔒');
       const tx = document.createElement('span'); tx.className = 'unl'; tx.textContent = U;
       b.append(lc, lk);
-      b.onclick = () => toast(`${D.name} : se débloque au ${U.toLowerCase()} de la campagne`, 2.4);
+      b.onclick = () => { SND.play('error'); toast(`${D.name} : se débloque au ${U.toLowerCase()} de la campagne`, 2.4); };
       shop.append(b); continue;
     }
     b.className = 'card'; b.dataset.type = type; b.setAttribute('aria-label', D.name);
@@ -1517,8 +1529,8 @@ function buildShop(){
     // glisser la carte sur la carte du jardin, ou la toucher puis toucher l'herbe
     b.addEventListener('pointerdown', ev => {
       if (!S || S.over || S.paused) return;
-      if (S.gold < plantCost(type)) return toast('Pas assez de rosée');
-      ev.preventDefault();
+      if (S.gold < plantCost(type)){ SND.play('error'); return toast('Pas assez de rosée'); }
+      ev.preventDefault(); SND.play('pick');
       const drag = {sx:ev.clientX, sy:ev.clientY, moved:false, id:ev.pointerId};
       S.sel = null;
       const mv = e => {
@@ -1569,20 +1581,20 @@ function cardsFor(p){
 function upgrade(i){
   const p = S.sel; if (!p) return;
   const o = cardsFor(p)[i]; if (!o || o.state !== 'buy') return;
-  if (S.gold < o.L.cost) return toast('Pas assez de rosée');
-  S.gold -= o.L.cost; p.spent += o.L.cost; p.level++;
+  if (S.gold < o.L.cost){ SND.play('error'); return toast('Pas assez de rosée'); }
+  S.gold -= o.L.cost; p.spent += o.L.cost; p.level++; SND.play(p.level === 3 ? 'upgradeMax' : 'upgrade', {pan:sPan(p.x)});
   stat('upgrades'); misEv('upgrade'); if (p.level === 3) stat('max'); persist();
   if (o.br) p.branch = o.br;
   burst(p.x, p.y, 16, [o.L.col, o.L.acc, '#ffd23f']); toast(o.L.name + ' !', 1.5);
 }
 $('iUp').onclick = () => upgrade(0);
 $('iUp2').onclick = () => upgrade(1);
-$('iSell').onclick = () => { const p = S.sel; if (!p) return; S.gold += Math.floor(p.spent*.7); S.plants = S.plants.filter(q => q !== p); S.sel = null; };
-$('iClose').onclick = () => { S.sel = null; };
+$('iSell').onclick = () => { const p = S.sel; if (!p) return; SND.play('sell', {pan:sPan(p.x)}); S.gold += Math.floor(p.spent*.7); S.plants = S.plants.filter(q => q !== p); S.sel = null; };
+$('iClose').onclick = () => { S.sel = null; SND.play('back'); };
 $('waveBtn').onclick = startWave;
-$('speedBtn').onclick = () => { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 3 : 1; };
-$('autoBtn').onclick = () => { S.auto = !S.auto; S.autoT = 0; };
-$('pauseBtn').onclick = () => { if (S && !S.over){ S.paused = true; showPause(); } };
+$('speedBtn').onclick = () => { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 3 : 1; SND.play('toggle'); };
+$('autoBtn').onclick = () => { S.auto = !S.auto; S.autoT = 0; SND.play('toggle'); };
+$('pauseBtn').onclick = () => { if (S && !S.over){ S.paused = true; SND.play('tap'); showPause(); } };
 
 const cache = {};
 function setText(id, v){ if (cache[id] !== v){ cache[id] = v; $(id).textContent = v; } }
@@ -1679,7 +1691,7 @@ function homeShadows(){
 }
 function showMenu(){
   if (pendingUpdate){ pendingUpdate = false; forceUpdate(false); }
-  curScreen = showMenu;
+  curScreen = showMenu; SND.music('menu');
   if (S){ S = null; }
   // nouvel accueil peint (maquette 1846 × 852) : décor sans les textes, personnages animés, tout le texte écrit par le jeu
   const ff = Array.from({length:14}, () => { const v = Math.random;
@@ -1724,7 +1736,7 @@ const fxCount = (x, y, w, h) => `<div class="fxcount" style="${fxAt(x, y, w, h)}
 const fxLuc = (x, y, w) => `<div class="fxluc" style="${fxAt(x, y, w)}"><i class="hglow"></i><img src="assets/img/perso-luciole-v2.png" alt=""></div>`;
 const fxOmb = (x, y, w) => `<div class="fxomb" style="${fxAt(x, y, w)}"><div class="fxob"><img src="assets/img/perso-ombre.png" alt=""></div></div>`;
 function showGift(){
-  curScreen = showGift;
+  curScreen = showGift; SND.music('menu');
   const ready = giftReady(), cur = (save.gift.n || 0) % 7;
   const done = i => ready ? i < cur : i < (cur === 0 ? 7 : cur);   // cases déjà ouvertes dans ce tour de 7 jours
   const CX = [243, 465, 687, 909, 1131, 1353, 1605];
@@ -1740,7 +1752,7 @@ function showGift(){
 }
 const MIS_ICON = {kill:'icone-mis-ombres', survWave:'icone-infini', win:'icone-mis-etoile-v2', win3:'icone-mis-3etoiles', winNoLuc:'icone-mis-dodo', winFew:'icone-mis-petit', plant:'icone-mis-planter', upgrade:'icone-ameliorer', defi:'icone-defi'};
 function showMissions(){
-  curScreen = showMissions;
+  curScreen = showMissions; SND.music('menu');
   const list = missions().map((m, i) => {
     const y0 = 200 + i*210, ok = m.p >= m.n && !m.got, ico = IMG[MIS_ICON[m.ev]] ? MIS_ICON[m.ev] : 'icone-missions';
     const rew = m.got ? `<span class="mrw got" style="${fxAt(1432, y0 + 36, 255, 118)}">✓</span>`
@@ -1763,7 +1775,7 @@ const DEFI_ICO = {
   givre:() => '<img class="dico" src="assets/img/icone-defi-givre.png" alt="">',
 };
 function showDefi(){
-  curScreen = showDefi;
+  curScreen = showDefi; SND.music('menu');
   const D = defiToday(), M = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${D.g}-${D.l}`], art = M && M.art;
   const play = '<svg class="dplay" viewBox="0 0 40 44" aria-hidden="true"><path d="M8 5 L35 22 L8 39 Z" fill="#ffd23f" stroke="#3b1155" stroke-width="5" stroke-linejoin="round"/></svg>';
   show(fxScene('fond-defi-v2.jpg', 'fxdefi', fxTitle(958, 88, 74, 'Défi du jour') + fxText(987, 757, 990, 27, 'Un nouveau défi chaque jour. Tu peux réessayer autant de fois que tu veux.', 'left') + fxBack(153.5, 115.5, 101) + fxCount(1548, 66, 208, 98) + fxLuc(366, 6, 152)
@@ -1782,7 +1794,7 @@ const UP_ICO = {prix:'icone-up-prix', ronce:'icone-up-ralentit', tournesol:'icon
 const UP_PIC = {luciole:'<img src="assets/img/perso-luciole-v2.png" alt="">', lanterne:'<img src="assets/img/perso-lanterne.png" alt="">',
   ronce:'<img src="assets/img/perso-ronce.png" alt="">'};
 function showUpgrades(){
-  curScreen = showUpgrades;
+  curScreen = showUpgrades; SND.music('menu');
   const order = Object.keys(PLANT_UNLOCK).sort((a, b) => PLANT_UNLOCK[a] - PLANT_UNLOCK[b]);
   const pips = k => [0, 1, 2].map(i => `<i class="${i < k ? 'on' : ''}"></i>`).join('');
   const row = (t, key, U, ico, r) => {
@@ -1806,17 +1818,19 @@ function showUpgrades(){
 function buyUp(t, key){
   const k = upLv(t, key), price = UPG_PRICE[k];
   if (k >= 3) return;
-  if ((save.graines || 0) < price) return toast('Pas assez de graines d’étoile', 2);
-  save.graines -= price; (save.up[t] ||= {})[key] = k + 1; persist();
+  if ((save.graines || 0) < price){ SND.play('error'); return toast('Pas assez de graines d’étoile', 2); }
+  SND.play('buy'); save.graines -= price; (save.up[t] ||= {})[key] = k + 1; persist();
   const scr = document.querySelector('.pscroll'), y = scr ? scr.scrollTop : 0;
   showUpgrades(); const n = document.querySelector('.pscroll'); if (n) n.scrollTop = y;
   toast(`${PLANTS[t].name} améliorée !`, 1.6);
 }
 let resetArmed = false;
 function showSettings(){
-  curScreen = showSettings; resetArmed = false;
+  curScreen = showSettings; SND.music('menu'); resetArmed = false;
   show(`<div class="panel">
     <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Réglages</h2></div>
+    <button class="btn opt${save.opts.sfx !== false ? ' on' : ''}" data-act="optSfx">Bruitages : ${save.opts.sfx !== false ? 'oui' : 'non'}</button>
+    <button class="btn opt${save.opts.music !== false ? ' on' : ''}" data-act="optMusic">Musique : ${save.opts.music !== false ? 'oui' : 'non'}</button>
     <button class="btn opt${save.opts.shake !== false ? ' on' : ''}" data-act="optShake">Tremblements de l’écran : ${save.opts.shake !== false ? 'oui' : 'non'}</button>
     <button class="btn opt${unlockAll() ? ' on' : ''}" data-act="optUnlock">Tous les niveaux ouverts (pour tester) : ${unlockAll() ? 'oui' : 'non'}</button>
     <button class="btn" data-act="replayStory">Revoir l’histoire depuis le début</button>
@@ -1827,7 +1841,7 @@ function showSettings(){
 }
 // Statistiques, d'après la maquette (1846 × 852) : 8 cases, puis les records de la Survie (Le Grand Jardin, par difficulté)
 function showStats(){
-  curScreen = showStats;
+  curScreen = showStats; SND.music('menu');
   const st = save.stats, stars = Object.values(save.camp).reduce((a, b) => a + b, 0), fr = v => (v || 0).toLocaleString('fr-FR');
   const tiles = [['ombre-brume-v2', fr(st.kills), 'Ombres dissipées'], ['icone-mis-planter', fr(st.plants), 'Plantes plantées'],
     ['icone-ameliorer', fr(st.upgrades), 'Améliorations'], ['icone-mis-ombres', fr(st.waves), 'Vagues repoussées'],
@@ -1856,7 +1870,7 @@ function showStats(){
     + cards + `<b class="sban" style="left:calc(var(--u)*922);top:calc(var(--u)*496)">Records de Survie</b>` + head + `<i class="sline" style="${fxAt(226, 585, 1394, 3)}"></i>` + row), true);
 }
 function showTrophies(){
-  curScreen = showTrophies;
+  curScreen = showTrophies; SND.music('menu');
   const n = TROPHIES.filter(t => save.trophies[t.id]).length;
   show(`<div class="panel wide">
     <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Trophées</h2><span class="tcount">${n} / ${TROPHIES.length}</span></div>
@@ -1883,7 +1897,7 @@ function openCampaign(){
   });
 }
 function showCampaign(){
-  curScreen = showCampaign;
+  curScreen = showCampaign; SND.music('menu');
   const nodes = WORLD.map(([x, y], i) => ({x, y, g:Math.floor(i/3), l:i%3, i}));
   const open = n => levelOpen(n.g, n.l);
   let last = 0; nodes.forEach(n => { if (levelReached(n.g, n.l)) last = n.i; });   // la luciole reste à ta vraie progression
@@ -2076,7 +2090,7 @@ function drawThumb(c, g){
 }
 let survPick = {g:0, diff:'normal', sandbox:false};
 function showSurvival(){
-  curScreen = showSurvival;
+  curScreen = showSurvival; SND.music('menu');
   const sbx = survPick.sandbox, best = save.best[`grand-${survPick.diff}`] || 0;
   show(`<div class="panel wide">
     <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Survie</h2>
@@ -2137,7 +2151,7 @@ $('sbClear').onclick = () => {
 };
 let story = null;
 function showStory(lines, done){
-  curScreen = null;
+  curScreen = null; SND.music('histoire');
   story = {lines, i:0, done};
   // les personnages des scènes sont chargés juste avant (2,5 s au plus), pour ne pas alourdir le démarrage
   const need = [...new Set(lines.flatMap(s => [...(s.a || []).map(a => a.i), ...fxNeed(s.fx)]))].filter(n => !IMG[n]);
@@ -2222,14 +2236,21 @@ function renderStory(){
   const me = story;
   const type = () => { typer = setInterval(() => {
     if (story !== me){ clearInterval(typer); return; }   // histoire passée ou fermée pendant le grand moment
-    n += 2; el.textContent = txt.slice(0, n);
+    n += 2; el.textContent = txt.slice(0, n); if (n % 6 === 2 && txt[n - 1] && txt[n - 1] !== ' ') SND.play('blip', {rate:.9 + Math.random()*.25});
     if (n >= txt.length){ clearInterval(typer); story.typed = true; }
   }, 28); };
   if (sc.fx) story.wait = setTimeout(type, FX_WAIT[sc.fx.k]*1000); else type();
+  // sons des grands moments, calés sur les animations
+  if (sc.fx){
+    const k = sc.fx.k;
+    if (k === 'rise'){ SND.play('rise'); }
+    else if (k === 'boss'){ SND.play('dim'); SND.play('thunder', {delay:.45}); SND.play('bossAppear', {delay:.9, vol:.8}); }
+    else if (k === 'finale'){ SND.play('smoke'); SND.play('flash', {delay:1.1}); SND.play('joy', {delay:1.6}); }
+  }
   story.finish = () => { clearTimeout(story.wait); clearInterval(typer); el.textContent = txt; story.typed = true; };
 }
 function showPause(){
-  curScreen = null;
+  curScreen = null; SND.duck(true);
   show(`<div class="panel">
     <h2>Pause</h2>
     <button class="btn go" data-act="resume">Reprendre</button>
@@ -2237,7 +2258,7 @@ function showPause(){
     <button class="btn ghost" data-act="quit">Quitter</button></div>`, false, true);
 }
 function show100(){
-  curScreen = null;
+  curScreen = null; SND.play('win');
   show(`<div class="panel">
     <h2>100 vagues !</h2>
     <p class="sub">Incroyable, tu as tenu 100 vagues. Tu veux continuer en mode infini pour battre ton record ?</p>
@@ -2258,7 +2279,10 @@ const END_IMG = {
 };
 const endSpr = (cls, x, y, w, inner) => `<div class="esp ${cls}" style="${fxAt(x, y, w)}"><div class="esi">${inner}</div></div>`;
 function showEnd(win, st){
-  curScreen = null;
+  curScreen = null; SND.music(null);
+  if (win){ SND.play('win'); for (let i = 0; i < (S.cfg.defi ? 0 : st); i++) SND.play('star', {delay:.55 + i*.28, rate:[1, 1.26, 1.5][i]}); }
+  else SND.play('lose');
+  if (S.gain) SND.play('reward', {delay:win ? 1.6 : 1.2});
   const c = S.cfg, surv = c.mode === 'survival';
   const hasNext = !surv && !c.defi && !(c.g === GARDENS.length - 1 && c.l === 2);
   const best = surv ? save.best[`grand-${c.diff}`] || 0 : 0;
@@ -2309,10 +2333,12 @@ const ACT = {
   stats: showStats,
   trophies: showTrophies,
   upgrades: showUpgrades, upBuy: d => buyUp(d.t, d.k),
-  gift: showGift, giftTake: () => { const g = takeGift(); if (g) toast(`+${g} graines d’étoile !`, 2); showGift(); },
-  missions: showMissions, misTake: d => { takeMission(d.id); showMissions(); },
+  gift: showGift, giftTake: () => { const g = takeGift(); if (g){ toast(`+${g} graines d’étoile !`, 2); SND.play('gift'); } else SND.play('error'); showGift(); },
+  missions: showMissions, misTake: d => { takeMission(d.id); SND.play('mission'); showMissions(); },
   defi: showDefi, defiPlay: () => { const D = defiToday(); startGame({mode:'campaign', g:D.g, l:D.l, defi:D.rule.id}); },
   optShake: () => { save.opts.shake = save.opts.shake === false; persist(); showSettings(); },
+  optSfx: () => { save.opts.sfx = save.opts.sfx === false; persist(); SND.setOpts({sfx:save.opts.sfx !== false}); SND.play('toggle'); showSettings(); },
+  optMusic: () => { save.opts.music = save.opts.music === false; persist(); SND.setOpts({music:save.opts.music !== false}); showSettings(); },
   optUnlock: () => { save.opts.unlockAll = !unlockAll(); persist(); showSettings(); },
   replayStory: () => { save.seen = {}; save.tips = {}; persist(); toast('L’histoire sera racontée de nouveau', 2.5); },
   reset: () => {
@@ -2328,15 +2354,22 @@ const ACT = {
   splay: () => startGame({mode:'survival', g:survPick.g, diff:survPick.diff, sandbox:survPick.sandbox}),
   snext: () => { if (!story) return; if (!story.typed) return story.finish(); if (story.i < story.lines.length - 1){ story.i++; renderStory(); } else { const f = story.done; story = null; f(); } },
   sskip: () => { if (!story) return; clearInterval(typer); const f = story.done; story = null; f(); },
-  resume: () => { S.paused = false; hideScreen(); },
+  resume: () => { S.paused = false; SND.duck(false); hideScreen(); },
   restart: () => startGame(S.cfg),
-  quit: () => (S && S.cfg.mode === 'survival' ? showSurvival() : showCampaign()),
+  quit: () => { SND.duck(false); return S && S.cfg.mode === 'survival' ? showSurvival() : showCampaign(); },
   next: () => { const c = S.cfg; playLevel(c.l === 2 ? c.g + 1 : c.g, c.l === 2 ? 0 : c.l + 1); },
   endless: () => { S.endless = true; S.paused = false; hideScreen(); toast('Mode infini ! Jusqu’où iras-tu ?', 3); },
 };
+// petit son de bouton ; certaines actions ont le leur
+const ACT_SND = {menu:'back', campaign:'open', level:'open', defiPlay:'open', splay:'open', next:'open', restart:'open', snext:'tap',
+  giftTake:null, misTake:null, upBuy:null, optSfx:null, optShake:'toggle', optUnlock:'toggle', optMusic:'toggle', sd:'toggle', smode:'toggle', sg:'toggle'};
 screen.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
-  if (b && !b.disabled && ACT[b.dataset.act]) ACT[b.dataset.act](b.dataset);
+  if (b && !b.disabled && ACT[b.dataset.act]){
+    const k = b.dataset.act, sn = k in ACT_SND ? ACT_SND[k] : b.classList.contains('back') ? 'back' : 'tap';
+    if (sn) SND.play(sn, k === 'snext' ? {vol:.6} : undefined);
+    ACT[k](b.dataset);
+  }
 });
 
 /* ================= Taille et boucle ================= */
