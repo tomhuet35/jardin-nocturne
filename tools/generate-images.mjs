@@ -660,6 +660,12 @@ const ASSETS = [
   ["etoile-gardienne-brumes", "The first image shows a Guardian Star, a character of a children game. Draw another Guardian Star with exactly the same shape, size, proportions, face and art style (soft painted cartoon look, smooth gradients, glossy highlights, soft outlines in a darker shade of each colour, never black outlines). Only its colours and its tiara change: soft mint and teal, and a tiara of small water drops with a tiny pink lotus flower. One single character, centered, full body, front view, transparent background, no ground, no cast shadow, no sparkles or particles floating around it, no text.", "da2", "assets/originals/etoile-gardienne-lune.png|assets/mq-da2/persos-da.png"],
   ["etoile-gardienne-nuages", "The first image shows a Guardian Star, a character of a children game. Draw another Guardian Star with exactly the same shape, size, proportions, face and art style (soft painted cartoon look, smooth gradients, glossy highlights, soft outlines in a darker shade of each colour, never black outlines). Only its colours and its tiara change: soft pink and lavender, and a tiara of small fluffy clouds with a tiny rainbow. One single character, centered, full body, front view, transparent background, no ground, no cast shadow, no sparkles or particles floating around it, no text.", "da2", "assets/originals/etoile-gardienne-lune.png|assets/mq-da2/persos-da.png"],
   ["roi-transformation", "The first image is the Nightmare King, a big dark purple shadow creature of a children game. The second image is the little star character. Draw the magical moment when the Nightmare King turns back into the little star: the big dark shadow body is breaking apart into soft purple wisps of smoke that float away, and in its center the little star from the second image appears, glowing warm gold, its eyes opening with surprise and a shy smile. Same soft painted cartoon art style as the images, soft outlines in a darker shade of each colour (never black outlines). Magical and gentle, not scary. One single subject, centered, transparent background, no ground, no text.", "da2", "assets/originals/ombre-roi-da2.png|assets/originals/petite-etoile-joie.png"],
+  // Histoire du monde 2 : effets des grands moments (traînée de lumière, éclair, flash, fumée) et Roi qui se fissure
+  ["fx-eclair", "A visual effect for a children game: one big magical lightning bolt going from the very top to the very bottom of the image, perfectly centered horizontally, jagged, with a bright white core, a glowing violet and electric blue halo and two or three thin side branches. Soft painted cartoon style of a cozy mobile game, smooth soft glow. Only the effect and its glow on a pure solid black background (#000000), nothing else, no ground, no characters, no text.", "fx", "assets/originals/ombre-roi-da2.png"],
+  ["fx-trainee", "A visual effect for a children game: a vertical trail of magical golden light, like the tail of a shooting star flying straight up, perfectly centered horizontally and running the full height of the image: brightest and widest at the top, warm white-gold glow, slowly narrowing and fading to nothing toward the bottom, with a few tiny golden sparkles along it. Soft painted cartoon style of a cozy mobile game, smooth soft glow, no star at the top. Only the effect and its glow on a pure solid black background (#000000), nothing else, no ground, no characters, no text.", "fx", "assets/originals/etoile-gardienne-racines.png"],
+  ["fx-flash", "A visual effect for a children game: a magical burst of light seen from the front, perfectly centered: a bright white-gold core, soft glowing rays of light shooting out in all directions like a starburst, a soft golden and lilac halo, a few tiny sparkles. The rays fade to black well before the edges of the image. Soft painted cartoon style of a cozy mobile game, smooth soft glow. Only the effect and its glow on a pure solid black background (#000000), nothing else, no ground, no characters, no text.", "fx", "assets/originals/etoile-gardienne-lune.png"],
+  ["fx-fumee", "A visual effect element for a children game: one single soft puff of magical purple smoke, round and fluffy with a few swirls, deep violet and lilac like the creature in the input image, soft highlights, wispy semi transparent edges. Soft painted cartoon style of a cozy mobile game, soft outlines in a darker shade of violet (never black outlines). One single smoke puff, centered, transparent background, no face, no sparkles, no text.", "da2", "assets/originals/ombre-roi-da2.png"],
+  ["roi-fissure", "The input image is the Nightmare King, a big dark purple shadow creature of a children game. Draw exactly the same creature, with the same shape, the same pose, the same size and at the same place in the frame, in exactly the same art style, at the moment it starts to break apart: glowing cracks of warm golden light run all over its dark body, bright rays of golden light burst out of the cracks, its crown is cracking, its eyes are wide with surprise. Magical, not scary. One single character, centered, transparent background, no ground, no text.", "da2", "assets/originals/ombre-roi-da2.png"],
 ];
 
 // taille demandée à OpenAI et largeur finale des éléments d'interface
@@ -724,6 +730,12 @@ async function removeMagenta(buf){
 }
 
 async function generate(name, desc, kind, input) {
+  if (kind === 'fx'){   // effet de lumière sur fond noir, posé en jeu en mode « screen » : le noir disparaît
+    const buf = await callApi(desc, false, '1024x1024', input || 'assets/reference.png');
+    await fs.writeFile(path.join('assets/originals', `${name}.png`), buf);
+    await sharp(buf).resize(512, 512).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join('assets/img', `${name}.jpg`));
+    return;
+  }
   if (kind === 'da2'){
     const p = noTransparent ? desc.replace('transparent background', 'solid flat pure magenta #FF00FF background, no magenta anywhere on the subject') : desc;
     let buf = await callApi(p, true, '1024x1024', input);
@@ -777,7 +789,7 @@ let ok = 0, skipped = 0;
 const failed = [], todo = [];
 for (const [name, desc, kind, input] of ASSETS){
   if (ONLY.length && !ONLY.includes(name)) continue;
-  const exists = await fs.access(path.join('assets/img', `${name}.${['texture', 'scene', 'home', 'mapedit'].includes(kind) ? 'jpg' : 'png'}`)).then(() => true, () => false);
+  const exists = await fs.access(path.join('assets/img', `${name}.${['texture', 'scene', 'home', 'mapedit', 'fx'].includes(kind) ? 'jpg' : 'png'}`)).then(() => true, () => false);
   if (exists && !FORCE){ skipped++; continue; }
   todo.push([name, desc, kind, input]);
 }
