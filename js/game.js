@@ -260,7 +260,7 @@ function entryArrows(V){
     const L = MAP.routes[r].len; let d = 0;
     while (d < L*.5 && !inside(...posAt(d, r))) d += 4;
     d += 6;
-    const [x, y] = posAt(d, r), [x2, y2] = posAt(d + 14, r), [x0, y0] = posAt(Math.max(0, d - 14), r);
+    const [x, y] = posAt(d, r), [x2, y2] = posAt(d + 40, r), [x0, y0] = posAt(Math.max(0, d - 14), r);
     const ang = Math.atan2(y2 - y0, x2 - x0), [cx, cy] = centerOnPath(x, y, ang);
     if (!out.some(o => Math.hypot(o.x - cx, o.y - cy) < 44)) out.push({x:cx, y:cy, a:ang});
   }
@@ -274,7 +274,8 @@ function drawArrows(c, t){
   const im = IMG['fleche-entree'], h = (MAP.G.pathW || 44)*.52;
   for (const o of entryArrows(view(c))){
     // le triangle est presque équilatéral : penché, il semble pointer ailleurs ; on le tourne donc par quarts de tour
-    const k = Math.sin(t*3), q = Math.round(o.a/(Math.PI/2))*(Math.PI/2);
+    // sens général : à plat (vers la droite ou la gauche) sauf si le chemin monte ou descend franchement
+    const k = Math.sin(t*3), q = Math.abs(Math.sin(o.a)) > .92 ? (Math.sin(o.a) > 0 ? Math.PI/2 : -Math.PI/2) : (Math.cos(o.a) >= 0 ? 0 : Math.PI);
     c.save(); c.translate(o.x + Math.cos(q)*k*2, o.y + Math.sin(q)*k*2); c.rotate(q);
     if (im){
       const w = h*im.width/im.height;
