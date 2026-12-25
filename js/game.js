@@ -1720,7 +1720,7 @@ const fxBack = (cx, cy, d) => `<button class="fxback" data-act="menu" aria-label
 const fxTitle = (cx, cy, size, txt) => `<b class="fxtit" style="left:calc(var(--u)*${cx});top:calc(var(--u)*${cy});font-size:calc(var(--u)*${size})">${txt}</b>`;
 const fxText = (cx, cy, w, size, html, cls = '') => `<p class="fxtxt ${cls}" style="left:calc(var(--u)*${cx - w/2});top:calc(var(--u)*${cy});width:calc(var(--u)*${w});font-size:calc(var(--u)*${size})">${html}</p>`;
 const fxCount = (x, y, w, h) => `<div class="fxcount" style="${fxAt(x, y, w, h)}">${ic('ico2-graine', '✦', 'fxci')}<b>${save.graines || 0}</b></div>`;
-const fxLuc = (x, y, w) => `<div class="fxluc" style="${fxAt(x, y, w)}"><i class="hglow"></i><img src="assets/img/perso-luciole.png" alt=""></div>`;
+const fxLuc = (x, y, w) => `<div class="fxluc" style="${fxAt(x, y, w)}"><i class="hglow"></i><img src="assets/img/perso-luciole-v2.png" alt=""></div>`;
 const fxOmb = (x, y, w) => `<div class="fxomb" style="${fxAt(x, y, w)}"><div class="fxob"><img src="assets/img/perso-ombre.png" alt=""></div></div>`;
 function showGift(){
   curScreen = showGift;
@@ -1778,7 +1778,7 @@ let giftShown = '';
 
 // ——— écran des améliorations des plantes (Graines d'étoile) ———
 const UP_ICO = {prix:'icone-up-prix', ronce:'icone-up-ralentit', tournesol:'icone-up-recolte', lanterne:'icone-up-brille', nuage:'icone-up-souffle', def:'icone-up-vite'};
-const UP_PIC = {luciole:'<img src="assets/img/perso-luciole.png" alt="">', lanterne:'<img src="assets/img/perso-lanterne.png" alt="">',
+const UP_PIC = {luciole:'<img src="assets/img/perso-luciole-v2.png" alt="">', lanterne:'<img src="assets/img/perso-lanterne.png" alt="">',
   ronce:'<img src="assets/img/perso-ronce.png" alt="">'};
 function showUpgrades(){
   curScreen = showUpgrades;
@@ -1848,7 +1848,7 @@ function showStats(){
       return `<span class="sval${b ? '' : ' none'}" style="left:calc(var(--u)*${COLX[i]});top:calc(var(--u)*669)">${b ? `${b} <small>vague${b > 1 ? 's' : ''}</small>` : '—'}</span>`; }).join('');
   show(fxScene('stats-v1.jpg', 'fxstats', fxBack(205, 104, 92)
     + `<b class="stit" style="left:calc(var(--u)*290);top:calc(var(--u)*102)">Statistiques</b>`
-    + endSpr('e-luc', 1000, 6, 152, '<i class="hglow"></i><img src="assets/img/perso-luciole.png" alt="">')
+    + endSpr('e-luc', 1000, 6, 152, '<i class="hglow"></i><img src="assets/img/perso-luciole-v2.png" alt="">')
     + endSpr('e-lan', 1170, 14, 168, '<img src="assets/img/perso-lanterne.png" alt="">')
     + endSpr('e-ron', 1326, 24, 156, '<img src="assets/img/perso-ronce.png" alt="">')
     + endSpr('e-omb', 1490, 0, 108, '<img src="assets/img/perso-ombre.png" alt="">')
@@ -1863,7 +1863,7 @@ function showTrophies(){
   </div>`);
 }
 const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5', '#c8a26a', '#9fe3ff', '#5fd8a8', '#ff9ad6', '#d040ff'];
-const CAMP_ICO = [['icone-fleur-v2', '🌼'], ['luciole-1-v2', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
+const CAMP_ICO = [['icone-fleur-v2', '🌼'], ['luciole-1-v3', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
   ['icone-feuille', '🍃'], ['ico2-etoile', '❄️'], ['icone-lotus', '🪷'], ['nuage-1-da2', '☁️'], ['ombre-roi-da2', '👑']];
 const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le Jardin<br>d’Eau', 'La Serre<br>de Cristal', 'Le Jardin<br>de la Lune'];
 // points des niveaux sur la carte de la campagne, en % de l'illustration (5403 x 852, faite d'après les 4 maquettes)
@@ -1876,7 +1876,7 @@ let worldPick = null, worldAnim = 0;
 function openCampaign(){
   showLoader(LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)]);
   const t0 = performance.now(), one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
-  Promise.race([Promise.all([one('assets/img/campagne-v7.jpg'), needImages(['da-bulle-verte-v2', 'da-bulle-verrou', 'cadenas-or', 'luciole-1-v2'], .1, .95)]), new Promise(r => setTimeout(r, 12000))]).then(() => {
+  Promise.race([Promise.all([one('assets/img/campagne-v8.jpg'), needImages(['da-bulle-verte-v2', 'da-bulle-verrou', 'cadenas-or', 'luciole-1-v3'], .1, .95)]), new Promise(r => setTimeout(r, 12000))]).then(() => {
     setLoader(1);
     setTimeout(() => { showCampaign(); requestAnimationFrame(() => requestAnimationFrame(hideLoader)); }, Math.max(150, 700 - (performance.now() - t0)));
   });
@@ -1890,14 +1890,14 @@ function showCampaign(){
   const total = nodes.reduce((a, n) => a + starsOf(n.g, n.l), 0);
   show(`<div class="wmap">
     <div class="wscroll"><div class="wbox">
-      <img class="wbg" src="assets/img/campagne-v7.jpg" alt="">
+      <img class="wbg" src="assets/img/campagne-v8.jpg" alt="">
       ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l);
         if (n.i === MOON_I || n.i === CASTLE_I)   // pas de bulle au sol : on touche la Lune ou la porte du château, avec le numéro du niveau (un cadenas tant qu'il est fermé)
           return `<button class="wnode moon${n.i === CASTLE_I ? ' castle' : ''}${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%" aria-label="Niveau ${n.i + 1}"${o ? '' : ' disabled'}><b class="wnum">${o ? n.i + 1 : ic('cadenas-or', '🔒', 'wlock')}</b>${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`;
         return `<button class="wnode${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%;--c:${CAMP_COL[n.g]}"${o ? '' : ' disabled'}>
           <span class="wdome">${o ? `<i>${n.i + 1}</i>` : ic('icone-cadenas', '🔒', 'lockico')}</span>
           ${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`; }).join('')}
-      <img class="wlumi" src="assets/img/luciole-1-v2.png" alt="">
+      <img class="wlumi" src="assets/img/luciole-1-v3.png" alt="">
     </div></div>
     <div class="chead"><button class="cback" data-act="menu" aria-label="Retour"><img class="bico" src="assets/img/da-retour.png" alt=""></button><h2 class="ctitle">Campagne</h2></div>
     <div class="wstars"><img class="ico" src="assets/img/ico2-etoile.png" alt=""><span>${total} / ${nodes.length*3}</span><i class="wsep"></i><img class="ico" src="assets/img/ico2-graine.png" alt=""><span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>

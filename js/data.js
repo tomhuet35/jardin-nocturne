@@ -155,7 +155,7 @@ const DEFIS = [
 const DEFI_GAIN = 30;
 
 const IMGS = {
-  luciole:  {base:['luciole-1-v2','luciole-2-da2'], a:['luciole-etoile-da2','luciole-comete-da2'], b:['luciole-feu-da2','luciole-essaim-da2']},
+  luciole:  {base:['luciole-1-v3','luciole-2-da2'], a:['luciole-etoile-da2','luciole-comete-da2'], b:['luciole-feu-da2','luciole-essaim-da2']},
   lanterne: {base:['lanterne-1-v2','lanterne-2-da2'], a:['lanterne-soleil-da2','lanterne-aurore-da2'], b:['lanterne-lune-da2','lanterne-pleine-lune-da2']},
   ronce:    {base:['ronce-1-v2','ronce-2-da2'], a:['ronce-givree-da2','ronce-glacier-da2'], b:['ronce-epineuse-da2','ronce-royale-da2']},
   lotus:    {base:['lotus-1-da2','lotus-2-da2'], a:['lotus-geant-da2','lotus-royal-da2'], b:['lotus-tourbillon-da2','lotus-maelstrom-da2']},
@@ -363,7 +363,7 @@ const STORY = {
       a:[{i:'ombre-eclipse-da2', x:52, y:24, h:40, e:'grow', l:'float'}, L(14, 'shake', .2),
          {i:'ombre-brume-v2', x:40, y:74, h:16, e:'top', l:'bob', d:.8}, {i:'ombre-brume-v2', x:62, y:78, h:14, e:'top', l:'bob', d:1.1}, {i:'ombre-furtive-da2', x:82, y:72, h:16, e:'right', l:'shake', d:1.4}]},
     {t:'Les ombres détestent la lumière. Aide-moi à planter des lumières pour protéger la maison de Mamie !', bg:'histoire-1-da2',
-      a:[L(16, 'jump'), {i:'luciole-1-v2', x:42, y:70, h:22, e:'pop', l:'float', d:.5}, {i:'ronce-1-v2', x:60, y:76, h:22, e:'pop', l:'sway', d:.8}, {i:'lanterne-1-v2', x:78, y:70, h:26, e:'pop', l:'sway', d:1.1}]},
+      a:[L(16, 'jump'), {i:'luciole-1-v3', x:42, y:70, h:22, e:'pop', l:'float', d:.5}, {i:'ronce-1-v2', x:60, y:76, h:22, e:'pop', l:'sway', d:.8}, {i:'lanterne-1-v2', x:78, y:70, h:26, e:'pop', l:'sway', d:1.1}]},
   ],
   '0-outro': [
     {t:'Le potager est sauvé ! Regarde : une ombre a laissé tomber un éclat de lune.', bg:'histoire-1-da2',
@@ -382,7 +382,7 @@ const STORY = {
   '1-outro': [
     {t:'Deuxième éclat de lune ! Les lucioles du Verger brillent de nouveau.', bg:'histoire-2-da2',
       a:[L(18, 'jump'), ...[0, 1].map(k => ({i:'icone-eclat', x:52 + k*16, y:46, h:22, e:'top', l:'pulse', d:.3 + k*.3, glow:true})),
-         {i:'luciole-1-v2', x:86, y:26, h:14, e:'right', l:'fly', d:.9}]},
+         {i:'luciole-1-v3', x:86, y:26, h:14, e:'right', l:'fly', d:.9}]},
   ],
   '2-intro': [
     {t:'Bienvenue au Jardin d’Eau ! Voici le Lotus : il ne pousse que dans les mares, et ses bulles repoussent les ombres en arrière.', bg:'histoire-3-da2',
@@ -417,7 +417,7 @@ const STORY = {
     {t:'Tu as réussi ! La Grande Éclipse s’est dissipée et la Lune brille de nouveau !', bg:'histoire-fin-da2',
       a:[L(18, 'jump'), ...[0, 1, 2, 3, 4].map(k => ({i:'icone-eclat', x:36 + k*12, y:76, h:14, e:'fade', l:'up', d:.2 + k*.2, glow:true}))]},
     {t:'Tous les jardins sont sauvés. Merci, petit jardinier de la nuit !', bg:'histoire-fin-da2',
-      a:[L(10, 'jump'), {i:'luciole-1-v2', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-v2', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'ronce-1-v2', x:46, y:72, h:18, e:'pop', l:'jump', d:.5},
+      a:[L(10, 'jump'), {i:'luciole-1-v3', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-v2', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'ronce-1-v2', x:46, y:72, h:18, e:'pop', l:'jump', d:.5},
          {i:'tournesol-1-da2', x:57, y:68, h:22, e:'pop', l:'jump', d:.6}, {i:'prisme-1-da2', x:68, y:66, h:24, e:'pop', l:'jump', d:.7}, {i:'fleur-etoile-1-da2', x:79, y:64, h:28, e:'pop', l:'jump', d:.8}, {i:'maison-v2', x:92, y:62, h:30, e:'rise', l:'bob', d:1}]},
     {t:'Mais… tout au bout du ciel, une voix ricane. Le Roi Cauchemar vient de voler les étoiles ! Notre voyage ne fait que commencer…', bg:'histoire-fin-da2', dark:true, quake:true,
       a:[L(16, 'shake'), {i:'ombre-roi-da2', x:68, y:48, h:46, e:'top', l:'float', d:.4}]},
@@ -510,7 +510,7 @@ const STORY = {
     {t:'« Pardon… J’avais si peur d’être oubliée. » Les cinq Étoiles-Gardiennes l’emmènent avec elles dans le ciel.', bg:'histoire-m2-fin-da2', fx:{k:'rise', s:[{i:'etoile-gardienne-lune', x:84, y:26, h:24, d:.1}, {i:'petite-etoile-joie', x:62, y:40, h:24, d:.6}]},
       a:[L(18, 'float'), ...['racines', 'givre', 'brumes', 'nuages'].map((n, k) => ({i:'etoile-gardienne-' + n, x:30 + k*12, y:22 + (k % 2)*6, h:20, e:'fade', l:'float', d:.1 + k*.1, glow:true}))]},
     {t:'Désormais, chaque nuit, elle clignote au-dessus du jardin pour te dire merci. Bravo, grand jardinier !', bg:'histoire-m2-fin-da2',
-      a:[L(10, 'jump'), {i:'petite-etoile-joie', x:52, y:20, h:14, e:'fade', l:'pulse', d:.2, glow:true}, {i:'luciole-1-v2', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-v2', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'gland-1-da2', x:46, y:70, h:20, e:'pop', l:'jump', d:.5},
+      a:[L(10, 'jump'), {i:'petite-etoile-joie', x:52, y:20, h:14, e:'fade', l:'pulse', d:.2, glow:true}, {i:'luciole-1-v3', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-v2', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'gland-1-da2', x:46, y:70, h:20, e:'pop', l:'jump', d:.5},
          {i:'sniper-1-da2', x:57, y:66, h:24, e:'pop', l:'jump', d:.6}, {i:'nuage-1-da2', x:68, y:66, h:22, e:'pop', l:'jump', d:.7}, {i:'fleur-etoile-1-da2', x:80, y:62, h:28, e:'pop', l:'jump', d:.8}]},
     {t:'Si tu veux encore jouer, le mode Survie t’attend…', bg:'histoire-m2-fin-da2',
       a:[L(30, 'bob'), {i:'icone-lune', x:70, y:46, h:26, e:'pop', l:'spin', d:.4, glow:true}]},
