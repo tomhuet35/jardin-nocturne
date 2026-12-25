@@ -160,11 +160,11 @@ const IMGS = {
   ronce:    {base:['ronce-1-v2','ronce-2-da2'], a:['ronce-givree-da2','ronce-glacier-da2'], b:['ronce-epineuse-da2','ronce-royale-da2']},
   lotus:    {base:['lotus-1-da2','lotus-2-da2'], a:['lotus-geant-da2','lotus-royal-da2'], b:['lotus-tourbillon-da2','lotus-maelstrom-da2']},
   tournesol:{base:['tournesol-1-da2','tournesol-p1-2-da2'], a:['tournesol-p1-soleil-da2','tournesol-p1-astre-da2'], b:['tournesol-p1-gueri-da2','tournesol-p1-coeur-da2']},
-  prisme:   {base:['prisme-1-da2','prisme-2'], a:['prisme-arcenciel','prisme-aurore'], b:['prisme-eclats','prisme-diamant']},
+  prisme:   {base:['prisme-1-da2','prisme-2-da2'], a:['prisme-arcenciel-da2','prisme-aurore-da2'], b:['prisme-eclats-da2','prisme-diamant-da2']},
   gland:    {base:['gland-1-da2','gland-q1-2-da2'], a:['gland-q1-a1-da2','gland-q1-a2-da2'], b:['gland-q1-b1-da2','gland-q1-b2-da2']},
   sniper:   {base:['sniper-1-da2','sniper-2-da2'], a:['sniper-percant-da2','sniper-royal-da2'], b:['sniper-rafale-da2','sniper-eclair-da2']},
   nuage:    {base:['nuage-1-da2','nuage-2-da2'], a:['nuage-orage-da2','nuage-tempete-da2'], b:['nuage-doux-da2','nuage-arcenciel-da2']},
-  etoile:   {base:['fleur-etoile-1-da2','fleur-etoile-2'], a:['fleur-etoile-pluie','fleur-etoile-meteore'], b:['fleur-etoile-nova','fleur-etoile-supernova']},
+  etoile:   {base:['fleur-etoile-1-da2','fleur-etoile-2-da2'], a:['fleur-etoile-pluie-da2','fleur-etoile-meteore-da2'], b:['fleur-etoile-nova-da2','fleur-etoile-supernova-da2']},
 };
 for (const t in IMGS) for (const k in IMGS[t]) IMGS[t][k].forEach((n, i) => PLANTS[t][k][i].img = n);
 
@@ -507,9 +507,9 @@ const STORY = {
     {t:'Chut… Au fond de la Serre dort un gardien : le Prisme de Cristal.', bg:'histoire-4', dark:true,
       a:[L(16, 'shake'), {i:'prisme-1-da2', x:64, y:62, h:48, e:'rise', l:'pulse', d:.4}]},
     {t:'Son rayon traverse toutes les ombres alignées. Place-le face à une longue ligne droite du chemin !', bg:'histoire-4',
-      a:[L(14), {i:'prisme-2', x:42, y:62, h:42, e:'pop', l:'pulse', d:.3}, {i:'ombre-brume-v2', x:64, y:72, h:15, e:'right', l:'bob', d:.6}, {i:'ombre-brume-v2', x:76, y:72, h:15, e:'right', l:'bob', d:.8}, {i:'ombre-furtive-da2', x:88, y:70, h:15, e:'right', l:'bob', d:1}]},
+      a:[L(14), {i:'prisme-2-da2', x:42, y:62, h:42, e:'pop', l:'pulse', d:.3}, {i:'ombre-brume-v2', x:64, y:72, h:15, e:'right', l:'bob', d:.6}, {i:'ombre-brume-v2', x:76, y:72, h:15, e:'right', l:'bob', d:.8}, {i:'ombre-furtive-da2', x:88, y:70, h:15, e:'right', l:'bob', d:1}]},
     {t:'En Arc-en-ciel, il voit même les Voilées. En Éclats, son rayon se divise en trois !', bg:'histoire-4',
-      a:[L(14), {i:'prisme-aurore', x:50, y:60, h:46, e:'pop', l:'pulse', d:.3}, {i:'prisme-diamant', x:78, y:62, h:44, e:'pop', l:'pulse', d:.6}]},
+      a:[L(14), {i:'prisme-aurore-da2', x:50, y:60, h:46, e:'pop', l:'pulse', d:.3}, {i:'prisme-diamant-da2', x:78, y:62, h:44, e:'pop', l:'pulse', d:.6}]},
   ],
   'p-etoile': [
     {t:'Regarde là-haut ! Une étoile est tombée dans le Jardin de la Lune…', bg:'histoire-5', dark:true,
@@ -517,7 +517,7 @@ const STORY = {
     {t:'C’est la Fleur d’Étoile, la plus puissante de toutes les plantes. Elle tire de très loin et vise toujours l’ombre la plus forte.', bg:'histoire-5', quake:true,
       a:[L(12, 'jump'), {i:'fleur-etoile-1-da2', x:60, y:58, h:60, e:'grow', l:'pulse', d:.3}]},
     {t:'Elle coûte cher… mais en Météores ou en Supernova, même la Grande Éclipse va trembler !', bg:'histoire-5',
-      a:[L(12), {i:'fleur-etoile-meteore', x:46, y:60, h:46, e:'pop', l:'pulse', d:.3}, {i:'fleur-etoile-supernova', x:75, y:58, h:50, e:'pop', l:'pulse', d:.6}]},
+      a:[L(12), {i:'fleur-etoile-meteore-da2', x:46, y:60, h:46, e:'pop', l:'pulse', d:.3}, {i:'fleur-etoile-supernova-da2', x:75, y:58, h:50, e:'pop', l:'pulse', d:.6}]},
   ],
 };
 
