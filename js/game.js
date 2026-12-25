@@ -2292,8 +2292,8 @@ function showEnd(win, st){
     <button class="wbtn d" ${back}>${c.defi || surv ? '' : END_IMG.map}<b>${backTxt}</b></button>
   </div>`, false, true);
 }
-// titre des panneaux de fin, entre deux petites feuilles
-const END_TITLE = t => `<div class="wtrow"><img src="assets/img/fin-feuilles-v1.webp" alt=""><h2 class="wtit">${t}</h2><img class="r" src="assets/img/fin-feuilles-v1.webp" alt=""></div>`;
+// titre des panneaux de fin : bannière crème posée sur le bord du panneau, fleurs de chaque côté (en CSS)
+const END_TITLE = t => `<div class="wtrow"><h2 class="wtit">${t}</h2></div>`;
 function playLevel(g, l){
   const scenes = [];
   if (l === 0 && !save.seen[g]){ save.seen[g] = 1; scenes.push(...STORY[`${g}-intro`]); }
