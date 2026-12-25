@@ -346,7 +346,7 @@ function dropImgs(){
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre'];
-const ICONS = ['ico2-graine', 'ico2-coeur', 'ico2-etoile', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['ico2-graine', 'ico2-coeur', 'ico2-etoile', 'ico2-etoile-grande', 'ico2-etoile-grise', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
@@ -2238,6 +2238,7 @@ function playLevel(g, l){
   const scenes = [];
   if (l === 0 && !save.seen[g]){ save.seen[g] = 1; scenes.push(...STORY[`${g}-intro`]); }
   for (const t of NEW_PLANTS) if (g*3 + l >= PLANT_UNLOCK[t] && !save.seen['p-' + t]){ save.seen['p-' + t] = 1; scenes.push(...STORY['p-' + t]); }
+  if (l === 2 && STORY[`${g}-boss`] && !save.seen[`${g}-boss`]){ save.seen[`${g}-boss`] = 1; scenes.push(...STORY[`${g}-boss`]); }   // petite scène juste avant le boss
   const go = () => startGame({mode:'campaign', g, l});
   if (scenes.length){ persist(); showStory(scenes, go); } else go();
 }
