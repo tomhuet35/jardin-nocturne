@@ -2138,14 +2138,17 @@ let story = null;
 function showStory(lines, done){
   curScreen = null;
   story = {lines, i:0, done};
-  renderStory();
+  // les personnages des scènes sont chargés juste avant (2,5 s au plus), pour ne pas alourdir le démarrage
+  const need = [...new Set(lines.flatMap(s => (s.a || []).map(a => a.i)))].filter(n => !IMG[n]);
+  if (!need.length) return renderStory();
+  Promise.race([Promise.all(need.map(loadOne)), new Promise(r => setTimeout(r, 2500))]).then(() => { if (story && story.lines === lines) renderStory(); });
 }
 let typer = 0;
 function renderStory(){
   const {lines, i} = story, sc = lines[i], last = i === lines.length - 1;
   story.typed = false;
   const actor = (a, k) => IMG[a.i] ? `<div class="actor e-${a.e || 'fade'}" style="left:${a.x}%;top:${a.y}%;height:${a.h}%;--d:${a.d || 0}s">
-      <img class="l-${a.l || 'bob'}${a.g ? ' grey' : ''}${a.glow ? ' glow' : ''}${a.f ? ' flip' : ''}" src="assets/img/${a.i}.png" alt="" style="--o:${(k*.37) % 1}s"></div>` : '';
+      <img class="l-${a.l || 'bob'}${a.g ? (a.g === 'pale' ? ' pale' : ' grey') : ''}${a.glow ? ' glow' : ''}${a.f ? ' flip' : ''}" src="assets/img/${a.i}.png" alt="" style="--o:${(k*.37) % 1}s"></div>` : '';
   const ff = Array.from({length:10}, () => { const v = Math.random;
     return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(v()*70).toFixed(1)}%;--mx:${((v()-.5)*120).toFixed(0)}px;--my:${((v()-.5)*90).toFixed(0)}px;--d:${(5 + v()*6).toFixed(1)}s;--b:${(1.5 + v()*2).toFixed(1)}s"></i>`; }).join('');
   show(`<div class="scene${sc.dark ? ' dark' : ''}${sc.quake && save.opts.shake !== false ? ' quake' : ''}" data-act="snext">
