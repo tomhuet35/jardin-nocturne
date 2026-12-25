@@ -432,12 +432,12 @@ const STORY = {
       a:[L(16), {i:'ombre-ecorce-da2', x:62, y:66, h:26, e:'rise', l:'bob', d:.4}]},
   ],
   '5-boss': [
-    {t:'Le sol tremble… L’Éclipse des Racines arrive, et elle tient la première étoile !', bg:'histoire-m2-1-da2', dark:true, quake:true,
-      a:[L(16, 'shake'), {i:'ombre-eclipse-racines-da2', x:66, y:52, h:46, e:'right', l:'float', d:.3}, {i:'etoile-gardienne-racines', x:84, y:28, h:20, e:'pop', l:'pulse', d:0.8, g:'pale'}]},
+    {t:'Le sol tremble… L’Éclipse des Racines arrive, et elle tient la première étoile !', bg:'histoire-m2-1-da2', fx:{k:'boss', i:'ombre-eclipse-racines-da2-hd', x:66, y:52, h:46, star:{i:'etoile-gardienne-racines', x:84, y:28, h:20}},
+      a:[L(16, 'shake')]},
   ],
   '5-outro': [
-    {t:'L’Éclipse des Racines s’est dissipée… et la première étoile remonte dans le ciel ! Plus que quatre.', bg:'histoire-m2-1-da2',
-      a:[L(20, 'jump'), {i:'etoile-gardienne-racines', x:64, y:26, h:32, e:'rise', l:'float', d:0.3, glow:true}]},
+    {t:'L’Éclipse des Racines s’est dissipée… et la première étoile remonte dans le ciel ! Plus que quatre.', bg:'histoire-m2-1-da2', fx:{k:'rise', s:[{i:'etoile-gardienne-racines', x:64, y:26, h:32}]},
+      a:[L(20, 'jump')]},
     {t:'Avant de disparaître, elle a murmuré : « Le Roi n’a pas toujours été un cauchemar… » Au loin, il commence à neiger.', bg:'histoire-m2-2-da2', a:[L(20, 'float')]},
   ],
   '6-intro': [
@@ -447,12 +447,12 @@ const STORY = {
       a:[L(16), {i:'ombre-givree-da2', x:64, y:64, h:26, e:'right', l:'bob', d:.4}]},
   ],
   '6-boss': [
-    {t:'Tout gèle d’un coup… Voici l’Éclipse de Givre ! C’est elle qui garde la deuxième étoile.', bg:'histoire-m2-2-da2', dark:true, quake:true,
-      a:[L(16, 'shake'), {i:'ombre-eclipse-givre-da2', x:66, y:52, h:46, e:'right', l:'float', d:.3}, {i:'etoile-gardienne-givre', x:84, y:28, h:20, e:'pop', l:'pulse', d:0.8, g:'pale'}]},
+    {t:'Tout gèle d’un coup… Voici l’Éclipse de Givre ! C’est elle qui garde la deuxième étoile.', bg:'histoire-m2-2-da2', fx:{k:'boss', i:'ombre-eclipse-givre-da2-hd', x:66, y:52, h:46, star:{i:'etoile-gardienne-givre', x:84, y:28, h:20}},
+      a:[L(16, 'shake')]},
   ],
   '6-outro': [
-    {t:'Deuxième étoile ! Elle file rejoindre la première dans le ciel.', bg:'histoire-m2-2-da2',
-      a:[L(20, 'jump'), {i:'etoile-gardienne-givre', x:58, y:24, h:30, e:'rise', l:'float', d:0.3, glow:true}, {i:'etoile-gardienne-racines', x:78, y:30, h:18, e:'fade', l:'float', d:0.6, glow:true}]},
+    {t:'Deuxième étoile ! Elle file rejoindre la première dans le ciel.', bg:'histoire-m2-2-da2', fx:{k:'rise', s:[{i:'etoile-gardienne-givre', x:58, y:24, h:30}]},
+      a:[L(20, 'jump'), {i:'etoile-gardienne-racines', x:80, y:28, h:20, e:'fade', l:'float', d:.2, glow:true}]},
     {t:'Dans la glace, j’ai trouvé un vieux dessin : une toute petite étoile, toute seule au bout du ciel…', bg:'histoire-m2-2-da2',
       a:[L(18), {i:'vieux-dessin-etoile', x:64, y:56, h:46, e:'pop', l:'bob', d:.4}]},
     {t:'La neige fond… et un grand marais apparaît dans la brume.', bg:'histoire-m2-3-da2', a:[L(20, 'float')]},
@@ -466,12 +466,12 @@ const STORY = {
       a:[L(16), {i:'ombre-mere-da2', x:64, y:64, h:30, e:'right', l:'bob', d:.4}]},
   ],
   '7-boss': [
-    {t:'Le brouillard s’épaissit… L’Éclipse des Brumes sort du marais avec la troisième étoile !', bg:'histoire-m2-3-da2', dark:true, quake:true,
-      a:[L(16, 'shake'), {i:'ombre-eclipse-brume-da2', x:66, y:52, h:46, e:'rise', l:'float', d:.3}, {i:'etoile-gardienne-brumes', x:84, y:28, h:20, e:'pop', l:'pulse', d:0.8, g:'pale'}]},
+    {t:'Le brouillard s’épaissit… L’Éclipse des Brumes sort du marais avec la troisième étoile !', bg:'histoire-m2-3-da2', fx:{k:'boss', i:'ombre-eclipse-brume-da2-hd', x:66, y:52, h:46, star:{i:'etoile-gardienne-brumes', x:84, y:28, h:20}},
+      a:[L(16, 'shake')]},
   ],
   '7-outro': [
-    {t:'Troisième étoile ! Les grenouilles du marais chantent de joie.', bg:'histoire-m2-3-da2',
-      a:[L(20, 'jump'), {i:'etoile-gardienne-brumes', x:64, y:26, h:32, e:'rise', l:'float', d:0.3, glow:true}]},
+    {t:'Troisième étoile ! Les grenouilles du marais chantent de joie.', bg:'histoire-m2-3-da2', fx:{k:'rise', s:[{i:'etoile-gardienne-brumes', x:56, y:26, h:30}]},
+      a:[L(20, 'jump'), {i:'etoile-gardienne-racines', x:76, y:22, h:18, e:'fade', l:'float', d:.2, glow:true}, {i:'etoile-gardienne-givre', x:88, y:32, h:18, e:'fade', l:'float', d:.3, glow:true}]},
     {t:'Elles racontent une légende : il y a très longtemps, la plus petite étoile du ciel est tombée… et personne n’est venu la chercher.', bg:'histoire-m2-3-da2',
       a:[L(18), {i:'petite-etoile-triste', x:68, y:40, h:20, e:'top', l:'float', d:.5}]},
     {t:'Maintenant, il faut grimper tout là-haut, dans les nuages…', bg:'histoire-m2-4-da2', a:[L(20, 'float')]},
@@ -484,12 +484,12 @@ const STORY = {
       a:[L(16), {i:'ombre-volante-da2', x:66, y:40, h:24, e:'right', l:'float', d:.4}]},
   ],
   '8-boss': [
-    {t:'Le vent se lève… L’Éclipse des Nuages fonce sur nous avec la quatrième étoile !', bg:'histoire-m2-4-da2', dark:true, quake:true,
-      a:[L(16, 'shake'), {i:'ombre-eclipse-nuage-da2', x:66, y:46, h:46, e:'top', l:'float', d:.3}, {i:'etoile-gardienne-nuages', x:84, y:24, h:20, e:'pop', l:'pulse', d:0.8, g:'pale'}]},
+    {t:'Le vent se lève… L’Éclipse des Nuages fonce sur nous avec la quatrième étoile !', bg:'histoire-m2-4-da2', fx:{k:'boss', i:'ombre-eclipse-nuage-da2-hd', x:66, y:46, h:46, star:{i:'etoile-gardienne-nuages', x:84, y:24, h:20}},
+      a:[L(16, 'shake')]},
   ],
   '8-outro': [
-    {t:'Quatrième étoile ! Il n’en manque plus qu’une.', bg:'histoire-m2-4-da2',
-      a:[L(20, 'jump'), ...['racines', 'givre', 'brumes', 'nuages'].map((n, k) => ({i:'etoile-gardienne-' + n, x:44 + k*13, y:24 + (k % 2)*8, h:22, e:'top', l:'float', d:.2 + k*.2, glow:true}))]},
+    {t:'Quatrième étoile ! Il n’en manque plus qu’une.', bg:'histoire-m2-4-da2', fx:{k:'rise', s:[{i:'etoile-gardienne-nuages', x:52, y:26, h:30}]},
+      a:[L(20, 'jump'), ...['racines', 'givre', 'brumes'].map((n, k) => ({i:'etoile-gardienne-' + n, x:68 + k*11, y:22 + (k % 2)*9, h:18, e:'fade', l:'float', d:.2 + k*.1, glow:true}))]},
     {t:'Regarde, au loin : le Palais de la Nuit. La dernière étoile est entre les mains du Roi Cauchemar…', bg:'histoire-m2-5-da2', dark:true, a:[L(20, 'shake')]},
   ],
   '9-intro': [
@@ -501,14 +501,14 @@ const STORY = {
       a:[L(14, 'jump'), {i:'fleur-etoile-1-da2', x:46, y:62, h:30, e:'pop', l:'pulse', d:.3}, {i:'sniper-1-da2', x:64, y:62, h:30, e:'pop', l:'pulse', d:.5}, {i:'nuage-1-da2', x:82, y:64, h:28, e:'pop', l:'pulse', d:.7}]},
   ],
   '9-boss': [
-    {t:'Le Palais tremble… Le Roi Cauchemar sort en personne, avec la dernière étoile !', bg:'histoire-m2-5-da2', dark:true, quake:true,
-      a:[L(16, 'shake'), {i:'ombre-roi-da2', x:66, y:48, h:50, e:'top', l:'float', d:.3}, {i:'etoile-gardienne-lune', x:86, y:24, h:20, e:'pop', l:'pulse', d:0.8, g:'pale'}]},
+    {t:'Le Palais tremble… Le Roi Cauchemar sort en personne, avec la dernière étoile !', bg:'histoire-m2-5-da2', fx:{k:'boss', i:'ombre-roi-da2-hd', x:66, y:48, h:50, star:{i:'etoile-gardienne-lune', x:86, y:24, h:20}},
+      a:[L(16, 'shake')]},
   ],
   '9-outro': [
-    {t:'Le Roi Cauchemar s’est dissipé… et regarde : à sa place, une toute petite étoile brille !', bg:'histoire-m2-fin-da2',
-      a:[L(18, 'jump'), {i:'roi-transformation', x:64, y:50, h:56, e:'fade', l:'bob', d:.3}]},
-    {t:'« Pardon… J’avais si peur d’être oubliée. » Les cinq Étoiles-Gardiennes l’emmènent avec elles dans le ciel.', bg:'histoire-m2-fin-da2',
-      a:[L(18, 'float'), ...['racines', 'givre', 'brumes', 'nuages', 'lune'].map((n, k) => ({i:'etoile-gardienne-' + n, x:36 + k*12, y:22 + (k % 2)*6, h:22, e:'top', l:'float', d:.2 + k*.2, glow:true})), {i:'petite-etoile-joie', x:62, y:52, h:26, e:'rise', l:'pulse', d:1.3, glow:true}]},
+    {t:'Le Roi Cauchemar s’est dissipé… et regarde : à sa place, une toute petite étoile brille !', bg:'histoire-m2-fin-da2', fx:{k:'finale', x:62, y:50, h:62},
+      a:[L(16, 'bob')]},
+    {t:'« Pardon… J’avais si peur d’être oubliée. » Les cinq Étoiles-Gardiennes l’emmènent avec elles dans le ciel.', bg:'histoire-m2-fin-da2', fx:{k:'rise', s:[{i:'etoile-gardienne-lune', x:84, y:26, h:24, d:.1}, {i:'petite-etoile-joie', x:62, y:40, h:24, d:.6}]},
+      a:[L(18, 'float'), ...['racines', 'givre', 'brumes', 'nuages'].map((n, k) => ({i:'etoile-gardienne-' + n, x:30 + k*12, y:22 + (k % 2)*6, h:20, e:'fade', l:'float', d:.1 + k*.1, glow:true}))]},
     {t:'Désormais, chaque nuit, elle clignote au-dessus du jardin pour te dire merci. Bravo, grand jardinier !', bg:'histoire-m2-fin-da2',
       a:[L(10, 'jump'), {i:'petite-etoile-joie', x:52, y:20, h:14, e:'fade', l:'pulse', d:.2, glow:true}, {i:'luciole-1-v2', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-v2', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'gland-1-da2', x:46, y:70, h:20, e:'pop', l:'jump', d:.5},
          {i:'sniper-1-da2', x:57, y:66, h:24, e:'pop', l:'jump', d:.6}, {i:'nuage-1-da2', x:68, y:66, h:22, e:'pop', l:'jump', d:.7}, {i:'fleur-etoile-1-da2', x:80, y:62, h:28, e:'pop', l:'jump', d:.8}]},

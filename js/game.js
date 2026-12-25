@@ -2139,10 +2139,62 @@ function showStory(lines, done){
   curScreen = null;
   story = {lines, i:0, done};
   // les personnages des scènes sont chargés juste avant (2,5 s au plus), pour ne pas alourdir le démarrage
-  const need = [...new Set(lines.flatMap(s => (s.a || []).map(a => a.i)))].filter(n => !IMG[n]);
+  const need = [...new Set(lines.flatMap(s => [...(s.a || []).map(a => a.i), ...fxNeed(s.fx)]))].filter(n => !IMG[n]);
   if (!need.length) return renderStory();
   Promise.race([Promise.all(need.map(loadOne)), new Promise(r => setTimeout(r, 2500))]).then(() => { if (story && story.lines === lines) renderStory(); });
 }
+// ——— grands moments des histoires : étoile qui remonte, arrivée d'un boss, fin du Roi Cauchemar ———
+// chaque séquence est réglée à la milliseconde par des animations CSS ; le texte attend la fin du moment fort
+const FX_WAIT = {rise:1.5, boss:1.7, finale:2.7};
+const fxImg = (n, cls, st = '') => `<img class="${cls}" src="assets/img/${n}.png" alt="" style="${st}">`;
+function fxSparks(x, y, t, n = 14, r = 90, hot = false){
+  return `<div class="fsp" style="left:${x}%;top:${y}%;--t:${t}s">${Array.from({length:n}, (_, k) =>
+    `<i class="${hot ? 'hot' : ''}" style="--a:${(k*360/n + Math.random()*14).toFixed(0)}deg;--r:${(r*(.6 + Math.random()*.6)).toFixed(0)}px;--w:${(.75 + Math.random()*.5).toFixed(2)}"></i>`).join('')}</div>`;
+}
+function storyFx(fx){
+  if (!fx) return '';
+  if (fx.k === 'rise'){
+    // l'étoile part du bas, pâle, file vers sa place avec une traînée de lumière, puis s'allume dans un éclat
+    return `<div class="sfxw"><div class="fzone">${fx.s.map(s => {
+      const d = s.d || 0, dy = ((92 - s.y)/s.h*100).toFixed(0), arrive = d + 1.35;
+      return `<div class="frise" style="left:${s.x}%;top:${s.y}%;height:${s.h}%;--d:${d}s;--dy:${dy}%">
+          <i class="fglow"></i>${fxImg('fx-trainee', 'ftrail')}${fxImg(s.i, 'fstar on')}${fxImg(s.i, 'fstar off')}</div>
+        ${fxImg('fx-flash', 'fburst', `left:${s.x}%;top:${s.y}%;height:${s.h*2.6}%;--t:${arrive}s`)}
+        ${fxSparks(s.x, s.y, arrive)}`;
+    }).join('')}</div></div>`;
+  }
+  if (fx.k === 'boss'){
+    // la scène s'assombrit, deux éclairs, un flash, une onde de choc… et le boss apparaît
+    return `<div class="sfxw fboss-on" style="--x:${fx.x}%;--y:${fx.y}%">
+      <div class="fdark"></div>
+      <div class="fzone">
+        ${fxImg('fx-eclair', 'fbolt b1', `left:${fx.x}%`)}${fxImg('fx-eclair', 'fbolt b2', `left:${fx.x - 13}%`)}
+        <div class="fring" style="left:${fx.x}%;top:${fx.y}%"></div>
+        <div class="fboss" style="left:${fx.x}%;top:${fx.y}%;height:${fx.h}%">${fxImg(fx.i, 'fbimg')}</div>
+        ${fxSparks(fx.x, fx.y, 1.47, 16, 150, true)}
+        ${fx.star ? `<div class="fbstar" style="left:${fx.star.x}%;top:${fx.star.y}%;height:${fx.star.h}%">${fxImg(fx.star.i, 'pale')}</div>` : ''}
+      </div>
+      <div class="fflash" style="--t:1.33s"></div></div>`;
+  }
+  if (fx.k === 'finale'){
+    // 1. le Roi se fissure et se défait en fumée — 2. un grand flash — 3. la petite étoile s'ouvre au milieu
+    // 14 bouffées qui partent de tout le corps du Roi et s'envolent en s'étalant
+    const smoke = Array.from({length:14}, (_, k) => { const a = k*360/14 + Math.random()*16, r = 120 + Math.random()*80, rad = a*Math.PI/180;
+      const sx = Math.cos(rad)*22 + (Math.random() - .5)*16, sy = Math.sin(rad)*26 + (Math.random() - .5)*16;
+      return fxImg('fx-fumee-v2', 'fsmoke', `--sx:${sx.toFixed(0)}%;--sy:${sy.toFixed(0)}%;--tx:${(sx + Math.cos(rad)*r).toFixed(0)}%;--ty:${(sy + Math.sin(rad)*r - 45).toFixed(0)}%;--rot:${(Math.random()*200 - 100).toFixed(0)}deg;--s:${(1.3 + Math.random()*.6).toFixed(2)};--d:${(1.4 + (k % 7)*.07 + Math.random()*.05).toFixed(2)}s`); }).join('');
+    return `<div class="sfxw ffin-on" style="--x:${fx.x}%;--y:${fx.y}%">
+      <div class="fdark fin"></div>
+      <div class="fzone"><div class="ffin" style="left:${fx.x}%;top:${fx.y}%;height:${fx.h}%">
+        ${fxImg('fx-flash', 'frays')}${fxImg('ombre-roi-da2-hd', 'froi')}${fxImg('roi-fissure-v2', 'ffis')}${smoke}
+        ${fxImg('roi-transformation', 'ftrans')}${fxImg('petite-etoile-joie', 'fjoie')}
+        ${fxImg('fx-flash', 'fburst big', '--t:2s')}<div class="fring gold"></div>
+      </div>${fxSparks(fx.x, fx.y, 2.02, 22, 220, true)}${fxSparks(fx.x, fx.y - 4, 3.7, 14, 110)}</div>
+      <div class="fflash fin" style="--t:1.98s"></div></div>`;
+  }
+  return '';
+}
+const fxNeed = fx => !fx ? [] : fx.k === 'rise' ? ['fx-trainee', 'fx-flash', ...fx.s.map(s => s.i)] : fx.k === 'boss' ? ['fx-eclair', fx.i, fx.star && fx.star.i]
+  : ['fx-flash', 'fx-fumee-v2', 'ombre-roi-da2-hd', 'roi-fissure-v2', 'roi-transformation', 'petite-etoile-joie'];
 let typer = 0;
 function renderStory(){
   const {lines, i} = story, sc = lines[i], last = i === lines.length - 1;
@@ -2151,11 +2203,13 @@ function renderStory(){
       <img class="l-${a.l || 'bob'}${a.g ? (a.g === 'pale' ? ' pale' : ' grey') : ''}${a.glow ? ' glow' : ''}${a.f ? ' flip' : ''}" src="assets/img/${a.i}.png" alt="" style="--o:${(k*.37) % 1}s"></div>` : '';
   const ff = Array.from({length:10}, () => { const v = Math.random;
     return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(v()*70).toFixed(1)}%;--mx:${((v()-.5)*120).toFixed(0)}px;--my:${((v()-.5)*90).toFixed(0)}px;--d:${(5 + v()*6).toFixed(1)}s;--b:${(1.5 + v()*2).toFixed(1)}s"></i>`; }).join('');
-  show(`<div class="scene${sc.dark ? ' dark' : ''}${sc.quake && save.opts.shake !== false ? ' quake' : ''}" data-act="snext">
+  const calm = save.opts.shake === false;   // réglage « tremblements » coupé : pas de secousse et des flashs adoucis
+  show(`<div class="scene${sc.dark ? ' dark' : ''}${sc.quake && !calm ? ' quake' : ''}${sc.fx ? ' fx-' + sc.fx.k : ''}${calm ? ' calm' : ''}" data-act="snext">
     <div class="sbg" style="background-image:url(assets/img/${sc.bg}.jpg)"></div>
     <div class="svig"></div>
     ${ff}
     <div class="sarea">${sc.a.map(actor).join('')}</div>
+    ${storyFx(sc.fx)}
     <div class="sdots">${lines.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('')}</div>
     <div class="sfoot"><div class="bubble"><b>Lumi</b><p id="stxt"></p>
       <div class="row"><button class="btn ghost" data-act="sskip">Passer</button><button class="btn go" data-act="snext">${last ? 'C’est parti !' : 'Suivant'}</button></div>
@@ -2163,12 +2217,15 @@ function renderStory(){
   </div>`, true);
   // le texte s'écrit lettre par lettre
   const el = $('stxt'), txt = sc.t; let n = 0;
-  clearInterval(typer);
-  typer = setInterval(() => {
+  clearInterval(typer); clearTimeout(story.wait);
+  const me = story;
+  const type = () => { typer = setInterval(() => {
+    if (story !== me){ clearInterval(typer); return; }   // histoire passée ou fermée pendant le grand moment
     n += 2; el.textContent = txt.slice(0, n);
     if (n >= txt.length){ clearInterval(typer); story.typed = true; }
-  }, 28);
-  story.finish = () => { clearInterval(typer); el.textContent = txt; story.typed = true; };
+  }, 28); };
+  if (sc.fx) story.wait = setTimeout(type, FX_WAIT[sc.fx.k]*1000); else type();
+  story.finish = () => { clearTimeout(story.wait); clearInterval(typer); el.textContent = txt; story.typed = true; };
 }
 function showPause(){
   curScreen = null;
