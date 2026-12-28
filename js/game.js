@@ -1704,7 +1704,7 @@ const VIL = [
   {k:'lampe', a:null, n:'Lampadaire', z:[2133, 342, 2308, 804], l:[2248, 306], need:7, sg:'none'},
   {k:'vitrine', a:'trophies', n:'Trophées', z:[2284, 568, 2552, 925], l:[2421, 531], need:15, sg:'post', s:[2654, 1001]},
 ];
-const VIL_STARS = [[1405, 204], [1492, 135], [1580, 207], [1667, 138], [1751, 207]];   // les 5 Étoiles-Gardiennes, quand elles sont libérées
+const VIL_STARS = [[1114, 175], [1205, 240], [1405, 226], [1511, 160], [1609, 233]];   // les 5 Étoiles-Gardiennes, quand elles sont libérées
 const VIL_GARD = ['racines', 'givre', 'brumes', 'nuages', 'lune'];
 const vp = (x, y) => `left:${(x/VIL_W*100).toFixed(3)}%;top:${(y/VIL_H*100).toFixed(3)}%`;
 const vbox = (x, y, w, h) => `${vp(x, y)};width:${(w/VIL_W*100).toFixed(3)}%;height:${(h/VIL_H*100).toFixed(3)}%`;
@@ -1748,7 +1748,7 @@ function showMenu(){
   const tw = Array.from({length:Math.round(6 + amb*40)}, () => `<i class="vtw" style="${vp(R()*VIL_W, 8 + R()*230)};--d:${(2 + R()*3).toFixed(1)}s;--o:${(-R()*4).toFixed(1)}s"></i>`).join('');
   const gard = VIL_STARS.map(([x, y], i) => (save.camp[`${5 + i}-2`] || save.opts.unlockAll) ? `<div class="vgs" style="${vp(x, y)};--o:${-i*.7}s"><i></i><img src="assets/img/etoile-gardienne-${VIL_GARD[i]}.png" alt=""></div>` : '').join('');
   const lay = VIL.filter(v => ok.includes(v.k)).map(v => { const [x, y, w, h] = VIL_LAYER[v.k];
-    return `<img class="vlay${fresh.includes(v.k) ? ' nw' : ''}" src="assets/img/village2-${v.k}.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
+    return `<img class="vlay${fresh.includes(v.k) ? ' nw' : ''}" src="assets/img/village3-${v.k}.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
   // pas de texte : les lieux réparés et jamais visités brillent, avec une petite flèche qui sautille ; une bulle signale cadeau, mission ou défi
   const vu = save.vilVu || [], open = v => v.a && ok.includes(v.k);
   const hot = VIL.filter(open).map(v => { const [x0, y0, x1, y1] = v.z;
@@ -1761,12 +1761,13 @@ function showMenu(){
     const dot = v.dot && v.dot() ? `<button class="vnotif" data-vgo="${v.a}" data-k="${v.k}" aria-label="${v.n}" style="${vp(...(v.k === 'cadeau' ? v.s : [cx, y0 + (y1 - y0)*.1]))}"><img src="assets/img/${NOTIF[v.k]}.png" alt=""></button>` : '';
     return glow + (fresh ? '' : dot); }).join('');
   const done = save.camp['9-2'] > 0;
-  show(`<div class="vwrap"><img class="vblur" src="assets/img/village2-ambiance.jpg" alt="">
+  show(`<div class="vwrap"><img class="vblur" src="assets/img/village3-ambiance.jpg" alt="">
     <div class="vil" id="vil">
-      <img class="vbase" src="assets/img/village2-abime.jpg" alt="">
-      <img class="vbase" src="assets/img/village2-ambiance.jpg" alt="" style="opacity:${amb.toFixed(3)}">
-      <div class="vsky">${tw}${gard}</div>
+      <img class="vbase" src="assets/img/village3-abime.jpg" alt="">
+      <img class="vbase" src="assets/img/village3-ambiance.jpg" alt="" style="opacity:${amb.toFixed(3)}">
+      <div class="vsky">${tw}</div>
       ${lay}
+      <div class="vsky">${gard}</div>
       ${plants}
       <div class="vff">${ff}</div>
       ${hot}${lab}
