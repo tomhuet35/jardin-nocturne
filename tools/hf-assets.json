@@ -3157,5 +3157,15 @@
   "aspect": "3:2",
   "res": "2k",
   "prompt": "Edit the reference image, a top-down tower defense level map at night. Keep the whole image EXACTLY the same: same greenhouse, path, pond, fire, crystal, grass, colours and brightness, everything at the same place. Change ONLY the top of the image: replace the grass along the very top edge with a band of night sky (about the top 13% of the image height) behind a soft line of dark trees and bushes on the horizon, with a few stars and small clouds, and a bright full moon in the sky on the right side, above the bonfire, its centre at about 12% of the image height so that it is fully visible. The greenhouse dome stays in front of the sky. No text."
+ },
+ {
+  "name": "ciel2-map-n10-da3-v4",
+  "model": "grok",
+  "refs": [
+   "assets/hf/ciel-map-n10-da3-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "prompt": "Edit the reference image. Keep the whole image EXACTLY the same, everything at the same place, same colours and brightness. Change ONLY the moon: move the full moon lower, so that it is rising just above the line of dark trees on the right side of the sky, its bottom slightly hidden behind the tree tops, its centre at about 14% of the image height. Nothing left at its old place: only stars and sky there. No text."
  }
 ]
