@@ -597,5 +597,15 @@
   ],
   "aspect": "2:1",
   "res": "2k"
+ },
+ {
+  "name": "da3-village-v4-abime",
+  "model": "grok",
+  "prompt": "Keep this exact image: same village, same composition, same places in the same positions, same paths, same style. Only change its state to a sad abandoned version at the start of the game: all lanterns, the street lamp and the windows are switched off and dark, no warm light anywhere, the greenhouse has some broken glass panes and empty dark planters, the mailbox is tilted, the notice board is empty and cracked, the wishing well roof is damaged, the trophy cabinet is empty, the crystals are dull grey, the flowers are gone, the grass is a bit duller, fewer stars in the sky. Still cute and calm, not scary. Crisp clean hand-painted 2D game art. No text, no characters.",
+  "refs": [
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k"
  }
 ]
