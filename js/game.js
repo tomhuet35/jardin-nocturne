@@ -11,7 +11,7 @@ const SAVE_KEY = 'jardin-nocturne-v1';
 let save = {camp:{}, best:{}, seen:{}, stats:{}, trophies:{}, opts:{}, graines:0, up:{}, gift:{n:0, last:''}, mis:null, defi:{}};
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}, graines:+s.graines || 0, up:s.up || {}, gift:s.gift || {n:0, last:''}, mis:s.mis || null, defi:s.defi || {}, vil:Array.isArray(s.vil) ? s.vil : null, vilP:Array.isArray(s.vilP) ? s.vilP : null};
+  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}, graines:+s.graines || 0, up:s.up || {}, gift:s.gift || {n:0, last:''}, mis:s.mis || null, defi:s.defi || {}, vil:Array.isArray(s.vil) ? s.vil : null, vilP:Array.isArray(s.vilP) ? s.vilP : null, vilVu:Array.isArray(s.vilVu) ? s.vilVu : []};
 } catch (e) {}
 SND.setOpts({sfx:save.opts.sfx !== false, music:save.opts.music !== false});   // réglages Bruitages / Musique
 function persist(){ checkTrophies(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
@@ -1696,7 +1696,7 @@ const VIL_PL = {"gland":{"fanee":[481,493,139,150],"vivante":[481,485,139,158]},
 // lieu : action, nom, zone à toucher (x0, y0, x1, y1), étiquette (x, y), niveaux gagnés pour qu'il soit réparé
 const VIL = [
   {k:'maison', a:'campaign', n:'Campagne', z:[1274, 300, 1784, 810], l:[1529, 855], need:0, big:true, sg:'post', s:[1383, 834]},
-  {k:'arbre', a:'survival', n:'Survie', z:[546, 73, 1201, 673], l:[877, 546], need:10, big:true, sg:'post', s:[1030, 692]},
+  {k:'arbre', a:'survival', n:'Survie', z:[546, 73, 1201, 673], l:[877, 546], need:10, big:true, sg:'post', s:[1030, 692], ar:[895, 528]},
   {k:'serre', a:'upgrades', n:'Améliorations', z:[500, 692, 919, 1128], l:[710, 1165], need:5, sg:'post', s:[677, 1187]},
   {k:'cadeau', a:'gift', n:'Cadeau', z:[1502, 983, 1684, 1283], l:[1592, 1318], need:1, dot:() => giftReady(), sg:'notif', s:[1594, 997]},
   {k:'missions', a:'missions', n:'Missions', z:[2084, 888, 2393, 1325], l:[2239, 859], need:2, dot:() => misReady(), sg:'roof', s:[2239, 994]},
@@ -1749,13 +1749,17 @@ function showMenu(){
   const gard = VIL_STARS.map(([x, y], i) => (save.camp[`${5 + i}-2`] || save.opts.unlockAll) ? `<div class="vgs" style="${vp(x, y)};--o:${-i*.7}s"><i></i><img src="assets/img/etoile-gardienne-${VIL_GARD[i]}.png" alt=""></div>` : '').join('');
   const lay = VIL.filter(v => ok.includes(v.k)).map(v => { const [x, y, w, h] = VIL_LAYER[v.k];
     return `<img class="vlay${fresh.includes(v.k) ? ' nw' : ''}" src="assets/img/village2-${v.k}.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
-  const hot = VIL.filter(v => v.a).map(v => { const [x0, y0, x1, y1] = v.z;
+  // pas de texte : les lieux réparés et jamais visités brillent, avec une petite flèche qui sautille ; une bulle signale cadeau, mission ou défi
+  const vu = save.vilVu || [], open = v => v.a && ok.includes(v.k);
+  const hot = VIL.filter(open).map(v => { const [x0, y0, x1, y1] = v.z;
     return `<button class="vhot" data-vgo="${v.a}" data-k="${v.k}" aria-label="${v.n}" style="${vbox(x0, y0, x1 - x0, y1 - y0)}"></button>`; }).join('');
-  // panneaux en bois plantés dans le sol (le nom est écrit par le jeu), un panneau sur le toit des missions, une simple bulle sur la boîte aux lettres
-  const lab = VIL.filter(v => v.a && v.s).map(v => {
-    const dot = v.dot && v.dot() ? '<i class="vdot"></i>' : '';
-    if (v.sg === 'notif') return dot ? `<button class="vnotif" data-vgo="${v.a}" data-k="${v.k}" aria-label="${v.n}" style="${vp(...v.s)}"><img src="assets/img/icone-cadeau.png" alt=""></button>` : '';
-    return `<button class="vsign ${v.sg}${v.big ? ' big' : ''}${ok.includes(v.k) ? '' : ' off'}" data-vgo="${v.a}" data-k="${v.k}" style="${vp(...v.s)}"><span>${v.n}${dot}</span>${v.sg === 'post' ? '<img src="assets/img/ui-piquet.png" alt="">' : ''}</button>`; }).join('');
+  const ARROW = '<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 41 L4 21 H13 V5 Q13 2 16 2 H24 Q27 2 27 5 V21 H36 Z" fill="#ffd56b" stroke="#5a2e0e" stroke-width="3" stroke-linejoin="round"/><path d="M17 7 V22" stroke="#fff6d0" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>';
+  const NOTIF = {cadeau:'icone-cadeau', missions:'icone-missions', puits:'icone-defi'};
+  const lab = VIL.filter(open).map(v => { const [x0, y0, x1, y1] = v.z, cx = (x0 + x1)/2;
+    const fresh = !vu.includes(v.k);
+    const glow = fresh ? `<i class="vglow" style="${vbox(x0 - (x1 - x0)*.08, y0 - (y1 - y0)*.05, (x1 - x0)*1.16, (y1 - y0)*1.1)}"></i><i class="varrow" style="${vp(...(v.ar || [cx, y0 + (y1 - y0)*.06]))}">${ARROW}</i>` : '';
+    const dot = v.dot && v.dot() ? `<button class="vnotif" data-vgo="${v.a}" data-k="${v.k}" aria-label="${v.n}" style="${vp(...(v.k === 'cadeau' ? v.s : [cx, y0 + (y1 - y0)*.1]))}"><img src="assets/img/${NOTIF[v.k]}.png" alt=""></button>` : '';
+    return glow + (fresh ? '' : dot); }).join('');
   const done = save.camp['9-2'] > 0;
   show(`<div class="vwrap"><img class="vblur" src="assets/img/village2-ambiance.jpg" alt="">
     <div class="vil" id="vil">
@@ -1787,6 +1791,7 @@ function showMenu(){
   for (const b of screen.querySelectorAll('[data-vgo]')) b.onclick = () => {
     if (going) return; going = true;
     const v = VIL.find(q => q.k === b.dataset.k), [x0, y0, x1, y1] = v.z;
+    if (!(save.vilVu || []).includes(v.k)){ save.vilVu = [...(save.vilVu || []), v.k]; persist(); }
     SND.play(v.big ? 'open' : 'tap');
     vil.style.transformOrigin = `${((x0 + x1)/2/VIL_W*100).toFixed(2)}% ${((y0 + y1)/2/VIL_H*100).toFixed(2)}%`;
     vil.classList.add('zoom');
