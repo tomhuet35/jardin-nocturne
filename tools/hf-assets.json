@@ -3167,5 +3167,222 @@
   "aspect": "3:2",
   "res": "2k",
   "prompt": "Edit the reference image. Keep the whole image EXACTLY the same, everything at the same place, same colours and brightness. Change ONLY the moon: move the full moon lower, so that it is rising just above the line of dark trees on the right side of the sky, its bottom slightly hidden behind the tree tops, its centre at about 14% of the image height. Nothing left at its old place: only stars and sky there. No text."
+ },
+ {
+  "name": "histoire-lune-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-lune-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-1-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-1-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-2-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-2-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-3-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-3-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-4-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-4-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-5-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-5-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-fin-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-fin-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-m2-1-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-m2-1-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-m2-2-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-m2-2-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-m2-3-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-m2-3-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-m2-4-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-m2-4-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-m2-5-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-m2-5-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "histoire-m2-fin-da3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-m2-fin-da2.jpg",
+   "assets/hf/da3-village-v4.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "prompt": "Repaint the first reference image, an illustration of a story scene of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same scene, the same place, the same composition and the same characters at the same places. The little firefly character must look exactly like the third reference image (Lumi): same face, same colours, same wings. Shadow creatures stay cute, round and purple-black with glowing eyes. No text, no letters, no interface, no frame."
+ },
+ {
+  "name": "ombre-roi-da3-hd",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/img/ombre-roi-da3.png"
+  ],
+  "prompt": "Draw the Shadow King, the final boss of a cosy children's tower defense game, EXACTLY the same character design as the reference image (same shape, colours, eyes, crown or details, same pose), as a large, very detailed, crisp, hand-painted 2D illustration, facing the viewer, full body centred with some margin. Background: one perfectly flat, uniform pure cyan colour (#00FFFF), with no shadow on the background. No text."
+ },
+ {
+  "name": "ombre-eclipse-racines-da3-hd",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/img/ombre-eclipse-racines-da3.png"
+  ],
+  "prompt": "Draw the Root Eclipse boss of a cosy children's tower defense game, EXACTLY the same character design as the reference image (same shape, colours, eyes, crown or details, same pose), as a large, very detailed, crisp, hand-painted 2D illustration, facing the viewer, full body centred with some margin. Background: one perfectly flat, uniform pure cyan colour (#00FFFF), with no shadow on the background. No text."
+ },
+ {
+  "name": "ombre-eclipse-givre-da3-hd",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/img/ombre-eclipse-givre-da3.png"
+  ],
+  "prompt": "Draw the Frost Eclipse boss of a cosy children's tower defense game, EXACTLY the same character design as the reference image (same shape, colours, eyes, crown or details, same pose), as a large, very detailed, crisp, hand-painted 2D illustration, facing the viewer, full body centred with some margin. Background: one perfectly flat, uniform pure cyan colour (#00FFFF), with no shadow on the background. No text."
+ },
+ {
+  "name": "ombre-eclipse-brume-da3-hd",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/img/ombre-eclipse-brume-da3.png"
+  ],
+  "prompt": "Draw the Mist Eclipse boss of a cosy children's tower defense game, EXACTLY the same character design as the reference image (same shape, colours, eyes, crown or details, same pose), as a large, very detailed, crisp, hand-painted 2D illustration, facing the viewer, full body centred with some margin. Background: one perfectly flat, uniform pure cyan colour (#00FFFF), with no shadow on the background. No text."
+ },
+ {
+  "name": "ombre-eclipse-nuage-da3-hd",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/img/ombre-eclipse-nuage-da3.png"
+  ],
+  "prompt": "Draw the Cloud Eclipse boss of a cosy children's tower defense game, EXACTLY the same character design as the reference image (same shape, colours, eyes, crown or details, same pose), as a large, very detailed, crisp, hand-painted 2D illustration, facing the viewer, full body centred with some margin. Background: one perfectly flat, uniform pure cyan colour (#00FFFF), with no shadow on the background. No text."
+ },
+ {
+  "name": "ombre-ecorce-da3-nue-hd",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/img/ombre-ecorce-da3.png",
+   "assets/img/ombre-ecorce-da2-nue.png"
+  ],
+  "prompt": "Draw the same shadow creature as the first reference image, in exactly the same art style, but after its bark armour broke: no bark shell any more, only the small round purple-black shadow body with its glowing eyes and a few small bark splinters falling, looking surprised and ready to run, like the second reference image. Large, crisp, hand-painted 2D, full body centred with margin. Background: one perfectly flat, uniform pure cyan colour (#00FFFF), no shadow on the background. No text."
  }
 ]
