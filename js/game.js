@@ -1704,7 +1704,7 @@ const VIL = [
   {k:'lampe', a:null, n:'Lampadaire', z:[2133, 342, 2308, 804], l:[2248, 306], need:7, sg:'none'},
   {k:'vitrine', a:'trophies', n:'Trophées', z:[2284, 568, 2552, 925], l:[2421, 531], need:15, sg:'post', s:[2654, 1001]},
 ];
-const VIL_STARS = [[1365, 215], [1434, 160], [1507, 207], [1576, 153], [1642, 204]];   // les 5 Étoiles-Gardiennes, quand elles sont libérées
+const VIL_STARS = [[1383, 124], [1451, 91], [1518, 127], [1585, 91], [1649, 124]];   // les 5 Étoiles-Gardiennes, quand elles sont libérées
 const VIL_GARD = ['racines', 'givre', 'brumes', 'nuages', 'lune'];
 const vp = (x, y) => `left:${(x/VIL_W*100).toFixed(3)}%;top:${(y/VIL_H*100).toFixed(3)}%`;
 const vbox = (x, y, w, h) => `${vp(x, y)};width:${(w/VIL_W*100).toFixed(3)}%;height:${(h/VIL_H*100).toFixed(3)}%`;
