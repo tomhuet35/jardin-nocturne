@@ -2966,5 +2966,61 @@
   "aspect": "3:2",
   "res": "2k",
   "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same: same style, colours, brightness, path and objects. Change ONLY this one thing: the frozen pond at the top right has a broken stone rim whose end overlaps itself like a hook. Repaint it as a clean, level, horizontal oval frozen pond seen from above, with ONE continuous closed ring of snowy stones, at the same place and the same size. No text."
+ },
+ {
+  "name": "camp-seg0",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a long horizontal campaign world map of a cosy tower defense game seen from above at night, in exactly the same art style as the other reference images (the game's level maps and the village): hand-painted 2D, crisp, clean, sharp, soft moonlight and warm lantern light, same brightness as the level maps. Keep EXACTLY the same composition: the winding path in the same place with the same curves and width from the left border to the right border, the same landmarks, trees, buildings, water and bridges in the same places. Do not add another path. The path changes material along the way, matching each world: from left to right: the Grandma's vegetable garden with the little house (path of packed brown earth with small pebbles), then the firefly orchard (brown orchard earth path with a few fallen leaves), then the water garden with waterfalls (grey mossy flagstone path, small wooden bridges over the water), and at the right end the start of the crystal greenhouse (old terracotta tiles). Make the transitions between materials natural. No cut-off or duplicated objects, no seams, one single moon at most. No text, no numbers, no characters, no interface, no level bubbles.",
+  "refs": [
+   "assets/hf/src/camp-seg0.jpg",
+   "assets/img/map-n1-da3-v5.jpg",
+   "assets/img/map-n4-da3-v3.jpg",
+   "assets/img/map-n7-da3-v3.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "camp-seg1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a long horizontal campaign world map of a cosy tower defense game seen from above at night, in exactly the same art style as the other reference images (the game's level maps and the village): hand-painted 2D, crisp, clean, sharp, soft moonlight and warm lantern light, same brightness as the level maps. Keep EXACTLY the same composition: the winding path in the same place with the same curves and width from the left border to the right border, the same landmarks, trees, buildings, water and bridges in the same places. Do not add another path. The path changes material along the way, matching each world: from left to right: the crystal greenhouse area (old terracotta garden tiles edged with small stones), then the moon garden with stone arches (pale silvery moonstone cobblestones), then the root forest with the giant hollow tree (smooth packed dark-brown earth path with a soft mossy border). Make the transitions between materials natural. No cut-off or duplicated objects, no seams, one single moon at most. No text, no numbers, no characters, no interface, no level bubbles.",
+  "refs": [
+   "assets/hf/src/camp-seg1.jpg",
+   "assets/img/map-n10-da3-v3.jpg",
+   "assets/img/map-n13-da3-v3.jpg",
+   "assets/img/map-n16-da3-v3.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "camp-seg2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a long horizontal campaign world map of a cosy tower defense game seen from above at night, in exactly the same art style as the other reference images (the game's level maps and the village): hand-painted 2D, crisp, clean, sharp, soft moonlight and warm lantern light, same brightness as the level maps. Keep EXACTLY the same composition: the winding path in the same place with the same curves and width from the left border to the right border, the same landmarks, trees, buildings, water and bridges in the same places. Do not add another path. The path changes material along the way, matching each world: from left to right: the end of the root forest (dark-brown earth path), then the winter of stars with snowy pines and a snowman (cobblestone path half covered in snow, snowy stone bridge), then the misty marsh with willows and ponds (weathered wooden plank boardwalk on short posts with rope edges). Make the transitions between materials natural. No cut-off or duplicated objects, no seams, one single moon at most. No text, no numbers, no characters, no interface, no level bubbles.",
+  "refs": [
+   "assets/hf/src/camp-seg2.jpg",
+   "assets/img/map-n16-da3-v3.jpg",
+   "assets/img/map-n19-da3-v4.jpg",
+   "assets/img/map-n22-da3-v4.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "camp-seg3",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a long horizontal campaign world map of a cosy tower defense game seen from above at night, in exactly the same art style as the other reference images (the game's level maps and the village): hand-painted 2D, crisp, clean, sharp, soft moonlight and warm lantern light, same brightness as the level maps. Keep EXACTLY the same composition: the winding path in the same place with the same curves and width from the left border to the right border, the same landmarks, trees, buildings, water and bridges in the same places. Do not add another path. The path changes material along the way, matching each world: from left to right: the end of the misty marsh (wooden plank boardwalk), then the kingdom of the clouds with floating grass islands (a flat road of soft white-lavender cloud seen from above, no lanterns on the islands), then at the right end the night palace on its rock (dark carved slate stone slabs path and steps). Make the transitions between materials natural. No cut-off or duplicated objects, no seams, one single moon at most. No text, no numbers, no characters, no interface, no level bubbles.",
+  "refs": [
+   "assets/hf/src/camp-seg3.jpg",
+   "assets/img/map-n22-da3-v4.jpg",
+   "assets/img/map-n25-da3-v6.jpg",
+   "assets/img/map-n28-da3-v5.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
  }
 ]
