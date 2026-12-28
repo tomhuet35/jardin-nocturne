@@ -1930,7 +1930,7 @@ function showStats(){
   const tiles = [['ombre-brume-da3', fr(st.kills), 'Ombres dissipées'], ['icone-mis-planter', fr(st.plants), 'Plantes plantées'],
     ['icone-ameliorer', fr(st.upgrades), 'Améliorations'], ['icone-mis-ombres', fr(st.waves), 'Vagues repoussées'],
     ['icone-trophee', fr(st.wins), 'Niveaux gagnés'], ['icone-mis-3etoiles', `${stars} / ${GARDENS.length*9}`, 'Étoiles'],
-    ['ombre-eclipse-da2', fr(st.bosses), 'Éclipses vaincues'], ['icone-infini', fr(maxBest()), 'Record Survie']];
+    ['ombre-eclipse-da3', fr(st.bosses), 'Éclipses vaincues'], ['icone-infini', fr(maxBest()), 'Record Survie']];
   const CX = [180, 560, 932, 1308], CY = [185, 325];
   const cards = tiles.map(([img, v, k], i) => {
     const x = CX[i % 4], y = CY[i >> 2];
@@ -1963,7 +1963,7 @@ function showTrophies(){
 }
 const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5', '#c8a26a', '#9fe3ff', '#5fd8a8', '#ff9ad6', '#d040ff'];
 const CAMP_ICO = [['icone-fleur-v2', '🌼'], ['luciole-1-da3', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
-  ['icone-feuille', '🍃'], ['ico2-etoile', '❄️'], ['icone-lotus', '🪷'], ['nuage-1-da2', '☁️'], ['ombre-roi-da2', '👑']];
+  ['icone-feuille', '🍃'], ['ico2-etoile', '❄️'], ['icone-lotus', '🪷'], ['nuage-1-da3', '☁️'], ['ombre-roi-da3', '👑']];
 const CAMP_SHORT = ['Le Potager<br>de Mamie', 'Le Verger<br>des Lucioles', 'Le Jardin<br>d’Eau', 'La Serre<br>de Cristal', 'Le Jardin<br>de la Lune'];
 // points des niveaux sur la carte de la campagne, en % de l'illustration (5403 x 852, faite d'après les 4 maquettes)
 // le point de chaque bulle est le centre de son dôme ; la Lune (15) et le château (30) sont eux-mêmes les boutons
