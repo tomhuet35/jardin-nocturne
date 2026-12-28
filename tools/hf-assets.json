@@ -2614,5 +2614,17 @@
   ],
   "aspect": "3:2",
   "res": "2k"
+ },
+ {
+  "name": "map7-8-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, with exactly the same cloud road and the same islands style as the second reference image (another level of the same world): hand-painted 2D night look, crisp clean sharp details, no blur. Keep EXACTLY the same composition: the same path route with the same shape, curves, width and position from edge to edge, the same floating islands in the same places. Do not add any other path. This is a sky kingdom above a sea of clouds at night. The path is a FLAT ROAD seen from directly above: its inside is a flat, smooth, even surface of packed white-lavender cloud, like a snowy road, with only a soft fluffy rim along its two edges. The road must NOT look like a round puffy tube or a pile of cotton balls: it is flat and wide, clearly a road to walk on, slightly brighter than the sky around it. The floating grass islands have NO lanterns, NO lamps and no lights: only grass, a few tiny flowers and hanging vines. No planks, no posts, no ropes. Paint ONE seamless scene, one moon, no seams, no rectangles. Clean image without artefacts. No text, no characters, no interface. The road keeps EXACTLY the winding S-shaped route of the first reference image, with all its curves and loops; do not straighten it.",
+  "refs": [
+   "assets/hf/map4-8-2.png",
+   "assets/hf/map6-8-1.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
  }
 ]
