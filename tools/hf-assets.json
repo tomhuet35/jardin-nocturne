@@ -134,5 +134,125 @@
   "aspect": "21:9",
   "res": "2k",
   "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "da3-lumi",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference sheet: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly, professional children's game character art. Lumi, the hero: a cute little firefly with big shiny eyes, glowing antennae tips, translucent wings, a purple cape with golden moon embroidery, a small brown leather satchel, holding an open purple book, glowing yellow belly. Single character only, full body, centered, facing the viewer in a three-quarter view, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF) with no gradient, no shadow on the ground, no other object, no text. Keep exactly the same character identity, colours and features as in the reference images, only improve the quality.",
+  "refs": [
+   "assets/hf/bible-nuit-perso-grok.png",
+   "assets/img/lumi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-luciole",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference sheet: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly, professional children's game character art. The firefly guardian plant defender: a round happy little firefly bee, yellow and dark brown stripes, translucent wings, glowing antennae tips. Single character only, full body, centered, facing the viewer in a three-quarter view, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF) with no gradient, no shadow on the ground, no other object, no text. Keep exactly the same character identity, colours and features as in the reference images, only improve the quality.",
+  "refs": [
+   "assets/hf/bible-nuit-perso-grok.png",
+   "assets/img/luciole-1-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-lanterne",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference sheet: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly, professional children's game character art. The lantern flower defender: a pink bell-shaped flower hanging from a curved green stem, with a cute smiling face glowing warm yellow inside the bell, two green leaves at the base. Single character only, full body, centered, facing the viewer in a three-quarter view, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF) with no gradient, no shadow on the ground, no other object, no text. Keep exactly the same character identity, colours and features as in the reference images, only improve the quality.",
+  "refs": [
+   "assets/hf/bible-nuit-perso-grok.png",
+   "assets/img/lanterne-1-v2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-ronce",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference sheet: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly, professional children's game character art. The bramble defender: a round spiky green bush with small yellow thorns, a cute happy face with rosy cheeks. Single character only, full body, centered, facing the viewer in a three-quarter view, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF) with no gradient, no shadow on the ground, no other object, no text. Keep exactly the same character identity, colours and features as in the reference images, only improve the quality.",
+  "refs": [
+   "assets/hf/bible-nuit-perso-grok.png",
+   "assets/img/ronce-1-v2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-lotus",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference sheet: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly, professional children's game character art. The lotus defender: a pink lotus flower with a cute smiling face, sitting on a round green lily pad floating on a small puddle of deep dark blue water. Single character only, full body, centered, facing the viewer in a three-quarter view, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF) with no gradient, no shadow on the ground, no other object, no text. Keep exactly the same character identity, colours and features as in the reference images, only improve the quality.",
+  "refs": [
+   "assets/hf/bible-nuit-perso-grok.png",
+   "assets/img/lotus-1-da2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-ombre-furtive",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference sheet: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly, professional children's game character art. The fast shadow enemy: a small sleek purple shadow creature like a comet, with glowing white eyes and a mischievous grin, a long wispy purple smoke trail behind it. Single character only, full body, centered, facing the viewer in a three-quarter view, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF) with no gradient, no shadow on the ground, no other object, no text. Keep exactly the same character identity, colours and features as in the reference images, only improve the quality.",
+  "refs": [
+   "assets/hf/bible-nuit-perso-grok.png",
+   "assets/img/ombre-furtive-da2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-ombre-ecorce",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference sheet: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly, professional children's game character art. The armored shadow enemy: a round purple shadow creature covered in brown bark armor plates, with a little green sprout on top, glowing purple eyes, purple smoke rising. Single character only, full body, centered, facing the viewer in a three-quarter view, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF) with no gradient, no shadow on the ground, no other object, no text. Keep exactly the same character identity, colours and features as in the reference images, only improve the quality.",
+  "refs": [
+   "assets/hf/bible-nuit-perso-grok.png",
+   "assets/img/ombre-ecorce-da2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-ombre-colosse",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference sheet: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly, professional children's game character art. The big heavy shadow enemy: a large round soft purple blob creature with sleepy grumpy glowing eyes, wisps of purple smoke curling on top. Single character only, full body, centered, facing the viewer in a three-quarter view, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF) with no gradient, no shadow on the ground, no other object, no text. Keep exactly the same character identity, colours and features as in the reference images, only improve the quality.",
+  "refs": [
+   "assets/hf/bible-nuit-perso-grok.png",
+   "assets/img/ombre-colosse-da2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-ombre-roi",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference sheet: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly, professional children's game character art. The King of Shadows, the final boss: a tall majestic but cute dark purple shadow creature wearing a spiky dark crown, glowing eyes, a long flowing cape of purple smoke, looking a little sad and lonely rather than evil. Single character only, full body, centered, facing the viewer in a three-quarter view, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF) with no gradient, no shadow on the ground, no other object, no text. Keep exactly the same character identity, colours and features as in the reference images, only improve the quality.",
+  "refs": [
+   "assets/hf/bible-nuit-perso-grok.png",
+   "assets/img/ombre-roi-da2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-niveau1",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference sheet: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly, professional tower defense level art. Repaint this tower defense level map for a children's game, seen from above, keeping exactly the same layout: the same winding dirt path in the same place and shape, the same cottage, garden, pond, fences, trees and objects in the same positions. Only improve the quality: much sharper, more detailed, richer lighting, same cosy night mood. No characters, no text, no interface.",
+  "refs": [
+   "assets/img/map-n1-da2-v1.jpg",
+   "assets/hf/bible-nuit-scene-grok.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "da3-village",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference sheet: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly, professional game background art. The cosy little village of Lumi at night seen from above, with the same places and roughly the same layout as the reference: the stone house with a purple roof in the middle, the big hollow tree with a glowing door, the glass greenhouse, the mailbox, the notice board, the wishing well, the trophy display cabinet, the curly street lamp, the pond with water lilies, purple crystals. Make it much richer and more magical: more small details, flower beds, little paths of stepping stones, hanging garlands of tiny lights, fireflies, mushrooms, soft volumetric moonlight, warm light pooling around each place, a starry sky. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/bible-nuit-village-grok.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k"
  }
 ]
