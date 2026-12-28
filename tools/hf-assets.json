@@ -2368,7 +2368,7 @@
   "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the second reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects in the same places. Do not move, add or remove anything big. Do not add any other path, trail or track. Replace the purple path with the same pale silvery moonstone cobblestone path as the second reference image. The big tree on the top left has GREEN leaves like in the second reference image. The path must look natural, clearly readable, with no glowing or neon outline. Clean image without artefacts. No text, no characters, no interface.",
   "refs": [
    "assets/img/map-n15-da2-v4.jpg",
-   "assets/img/map-n14-da3-v1.jpg",
+   "assets/hf/map3-4-1.png",
    "assets/hf/da3-village-v4.png"
   ],
   "aspect": "3:2",
