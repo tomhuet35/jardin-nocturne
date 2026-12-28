@@ -1,0 +1,138 @@
+[
+ {
+  "name": "bible-nuit-scene-grok",
+  "model": "grok",
+  "prompt": "Art style: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, razor sharp edges and fine details, no blur, rich saturated night colours, soft moonlight with warm glowing lanterns, magical cosy atmosphere, clean readable shapes, professional game art. A gameplay view of a tower defense level for a children's game, seen from above at a three-quarter angle, landscape: a night garden with a winding dirt path from the left edge to a cosy little cottage on the right, grass areas to plant defenders, a small pond, flowers, rocks. Along the path a few plant defenders shoot little beams of light at a line of cute purple shadow creatures walking on the path. Keep the same identity for every character as in the reference images. The characters: Lumi, a cute little firefly hero with big eyes, a purple cape, a small satchel and a book; the plant defenders: a happy firefly bee guardian, a glowing lantern flower, a spiky green bramble bush with a face, a pink lotus on a lily pad; the enemies: cute purple shadow creatures with glowing eyes (a small fast one, an armored one with bark plates, a big heavy one). No text, no interface, no buttons, no numbers.",
+  "refs": [
+   "assets/hf/refs/niveau1.jpg",
+   "assets/hf/refs/personnages.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "bible-nuit-scene-qwen",
+  "model": "qwen-edit",
+  "prompt": "Art style: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, razor sharp edges and fine details, no blur, rich saturated night colours, soft moonlight with warm glowing lanterns, magical cosy atmosphere, clean readable shapes, professional game art. A gameplay view of a tower defense level for a children's game, seen from above at a three-quarter angle, landscape: a night garden with a winding dirt path from the left edge to a cosy little cottage on the right, grass areas to plant defenders, a small pond, flowers, rocks. Along the path a few plant defenders shoot little beams of light at a line of cute purple shadow creatures walking on the path. Keep the same identity for every character as in the reference images. The characters: Lumi, a cute little firefly hero with big eyes, a purple cape, a small satchel and a book; the plant defenders: a happy firefly bee guardian, a glowing lantern flower, a spiky green bramble bush with a face, a pink lotus on a lily pad; the enemies: cute purple shadow creatures with glowing eyes (a small fast one, an armored one with bark plates, a big heavy one). No text, no interface, no buttons, no numbers.",
+  "refs": [
+   "assets/hf/refs/niveau1.jpg",
+   "assets/hf/refs/personnages.png"
+  ],
+  "aspect": "21:9",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "bible-nuit-perso-grok",
+  "model": "grok",
+  "prompt": "Art style: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, razor sharp edges and fine details, no blur, rich saturated night colours, soft moonlight with warm glowing lanterns, magical cosy atmosphere, clean readable shapes, professional game art. A clean character lineup sheet on a dark plain background, all characters standing side by side facing the viewer, full body, evenly spaced, same scale, for a children's tower defense game. Keep the same identity, colours and features for every character as in the reference sheet, only improve the quality. The characters: Lumi, a cute little firefly hero with big eyes, a purple cape, a small satchel and a book; the plant defenders: a happy firefly bee guardian, a glowing lantern flower, a spiky green bramble bush with a face, a pink lotus on a lily pad; the enemies: cute purple shadow creatures with glowing eyes (a small fast one, an armored one with bark plates, a big heavy one). No text, no labels.",
+  "refs": [
+   "assets/hf/refs/personnages.png"
+  ],
+  "aspect": "16:9",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "bible-nuit-perso-qwen",
+  "model": "qwen-edit",
+  "prompt": "Art style: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, razor sharp edges and fine details, no blur, rich saturated night colours, soft moonlight with warm glowing lanterns, magical cosy atmosphere, clean readable shapes, professional game art. A clean character lineup sheet on a dark plain background, all characters standing side by side facing the viewer, full body, evenly spaced, same scale, for a children's tower defense game. Keep the same identity, colours and features for every character as in the reference sheet, only improve the quality. The characters: Lumi, a cute little firefly hero with big eyes, a purple cape, a small satchel and a book; the plant defenders: a happy firefly bee guardian, a glowing lantern flower, a spiky green bramble bush with a face, a pink lotus on a lily pad; the enemies: cute purple shadow creatures with glowing eyes (a small fast one, an armored one with bark plates, a big heavy one). No text, no labels.",
+  "refs": [
+   "assets/hf/refs/personnages.png"
+  ],
+  "aspect": "16:9",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "bible-nuit-village-grok",
+  "model": "grok",
+  "prompt": "Art style: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, razor sharp edges and fine details, no blur, rich saturated night colours, soft moonlight with warm glowing lanterns, magical cosy atmosphere, clean readable shapes, professional game art. The cosy little village of Lumi at night seen from above, exactly the same layout, places and paths as in the reference image: the stone house with a purple roof in the middle, the big hollow tree with a glowing door, the glass greenhouse, the mailbox, the notice board, the wishing well, the trophy display cabinet, the curly street lamp, the pond with water lilies, purple crystals, fireflies, forest around, starry sky with the moon. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/refs/village.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "bible-nuit-village-qwen",
+  "model": "qwen-edit",
+  "prompt": "Art style: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, razor sharp edges and fine details, no blur, rich saturated night colours, soft moonlight with warm glowing lanterns, magical cosy atmosphere, clean readable shapes, professional game art. The cosy little village of Lumi at night seen from above, exactly the same layout, places and paths as in the reference image: the stone house with a purple roof in the middle, the big hollow tree with a glowing door, the glass greenhouse, the mailbox, the notice board, the wishing well, the trophy display cabinet, the curly street lamp, the pond with water lilies, purple crystals, fireflies, forest around, starry sky with the moon. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/refs/village.jpg"
+  ],
+  "aspect": "21:9",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "bible-3d-scene-grok",
+  "model": "grok",
+  "prompt": "Art style: premium stylized 3D cartoon render of the highest quality, like a top App Store game, soft global illumination, rounded chunky shapes, smooth clay-like and glossy materials, soft subsurface glow, crisp details, cosy magical night lighting with warm lanterns and cool moonlight, no blur. A gameplay view of a tower defense level for a children's game, seen from above at a three-quarter angle, landscape: a night garden with a winding dirt path from the left edge to a cosy little cottage on the right, grass areas to plant defenders, a small pond, flowers, rocks. Along the path a few plant defenders shoot little beams of light at a line of cute purple shadow creatures walking on the path. Keep the same identity for every character as in the reference images. The characters: Lumi, a cute little firefly hero with big eyes, a purple cape, a small satchel and a book; the plant defenders: a happy firefly bee guardian, a glowing lantern flower, a spiky green bramble bush with a face, a pink lotus on a lily pad; the enemies: cute purple shadow creatures with glowing eyes (a small fast one, an armored one with bark plates, a big heavy one). No text, no interface, no buttons, no numbers.",
+  "refs": [
+   "assets/hf/refs/niveau1.jpg",
+   "assets/hf/refs/personnages.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "bible-3d-scene-qwen",
+  "model": "qwen-edit",
+  "prompt": "Art style: premium stylized 3D cartoon render of the highest quality, like a top App Store game, soft global illumination, rounded chunky shapes, smooth clay-like and glossy materials, soft subsurface glow, crisp details, cosy magical night lighting with warm lanterns and cool moonlight, no blur. A gameplay view of a tower defense level for a children's game, seen from above at a three-quarter angle, landscape: a night garden with a winding dirt path from the left edge to a cosy little cottage on the right, grass areas to plant defenders, a small pond, flowers, rocks. Along the path a few plant defenders shoot little beams of light at a line of cute purple shadow creatures walking on the path. Keep the same identity for every character as in the reference images. The characters: Lumi, a cute little firefly hero with big eyes, a purple cape, a small satchel and a book; the plant defenders: a happy firefly bee guardian, a glowing lantern flower, a spiky green bramble bush with a face, a pink lotus on a lily pad; the enemies: cute purple shadow creatures with glowing eyes (a small fast one, an armored one with bark plates, a big heavy one). No text, no interface, no buttons, no numbers.",
+  "refs": [
+   "assets/hf/refs/niveau1.jpg",
+   "assets/hf/refs/personnages.png"
+  ],
+  "aspect": "21:9",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "bible-3d-perso-grok",
+  "model": "grok",
+  "prompt": "Art style: premium stylized 3D cartoon render of the highest quality, like a top App Store game, soft global illumination, rounded chunky shapes, smooth clay-like and glossy materials, soft subsurface glow, crisp details, cosy magical night lighting with warm lanterns and cool moonlight, no blur. A clean character lineup sheet on a dark plain background, all characters standing side by side facing the viewer, full body, evenly spaced, same scale, for a children's tower defense game. Keep the same identity, colours and features for every character as in the reference sheet, only improve the quality. The characters: Lumi, a cute little firefly hero with big eyes, a purple cape, a small satchel and a book; the plant defenders: a happy firefly bee guardian, a glowing lantern flower, a spiky green bramble bush with a face, a pink lotus on a lily pad; the enemies: cute purple shadow creatures with glowing eyes (a small fast one, an armored one with bark plates, a big heavy one). No text, no labels.",
+  "refs": [
+   "assets/hf/refs/personnages.png"
+  ],
+  "aspect": "16:9",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "bible-3d-perso-qwen",
+  "model": "qwen-edit",
+  "prompt": "Art style: premium stylized 3D cartoon render of the highest quality, like a top App Store game, soft global illumination, rounded chunky shapes, smooth clay-like and glossy materials, soft subsurface glow, crisp details, cosy magical night lighting with warm lanterns and cool moonlight, no blur. A clean character lineup sheet on a dark plain background, all characters standing side by side facing the viewer, full body, evenly spaced, same scale, for a children's tower defense game. Keep the same identity, colours and features for every character as in the reference sheet, only improve the quality. The characters: Lumi, a cute little firefly hero with big eyes, a purple cape, a small satchel and a book; the plant defenders: a happy firefly bee guardian, a glowing lantern flower, a spiky green bramble bush with a face, a pink lotus on a lily pad; the enemies: cute purple shadow creatures with glowing eyes (a small fast one, an armored one with bark plates, a big heavy one). No text, no labels.",
+  "refs": [
+   "assets/hf/refs/personnages.png"
+  ],
+  "aspect": "16:9",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "bible-3d-village-grok",
+  "model": "grok",
+  "prompt": "Art style: premium stylized 3D cartoon render of the highest quality, like a top App Store game, soft global illumination, rounded chunky shapes, smooth clay-like and glossy materials, soft subsurface glow, crisp details, cosy magical night lighting with warm lanterns and cool moonlight, no blur. The cosy little village of Lumi at night seen from above, exactly the same layout, places and paths as in the reference image: the stone house with a purple roof in the middle, the big hollow tree with a glowing door, the glass greenhouse, the mailbox, the notice board, the wishing well, the trophy display cabinet, the curly street lamp, the pond with water lilies, purple crystals, fireflies, forest around, starry sky with the moon. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/refs/village.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ },
+ {
+  "name": "bible-3d-village-qwen",
+  "model": "qwen-edit",
+  "prompt": "Art style: premium stylized 3D cartoon render of the highest quality, like a top App Store game, soft global illumination, rounded chunky shapes, smooth clay-like and glossy materials, soft subsurface glow, crisp details, cosy magical night lighting with warm lanterns and cool moonlight, no blur. The cosy little village of Lumi at night seen from above, exactly the same layout, places and paths as in the reference image: the stone house with a purple roof in the middle, the big hollow tree with a glowing door, the glass greenhouse, the mailbox, the notice board, the wishing well, the trophy display cabinet, the curly street lamp, the pond with water lilies, purple crystals, fireflies, forest around, starry sky with the moon. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/refs/village.jpg"
+  ],
+  "aspect": "21:9",
+  "res": "2k",
+  "negative": "blurry, low resolution, soft focus, jpeg artifacts, text, letters, watermark, interface, ugly, deformed"
+ }
+]
