@@ -3057,5 +3057,15 @@
   ],
   "aspect": "3:2",
   "res": "2k"
+ },
+ {
+  "name": "camp7-seg0",
+  "model": "grok",
+  "prompt": "Edit the reference image, a part of a campaign world map of a cosy game seen from above at night. Keep the whole image EXACTLY the same: same composition, same objects, trees, buildings, water, bridges, sky, colours and brightness, everything at the same place. Change ONLY the material of the light beige path, keeping its exact shape, position and width: the path near the house and through the vegetable garden and the orchard becomes packed brown earth with small pebbles and a few fallen leaves. The new path material is hand-painted, crisp and detailed, well integrated with soft natural edges, no glow. No text, no numbers, no characters.",
+  "refs": [
+   "assets/hf/src/camp7-seg0.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
  }
 ]
