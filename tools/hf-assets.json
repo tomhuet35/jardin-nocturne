@@ -275,5 +275,26 @@
   ],
   "aspect": "3:2",
   "res": "2k"
+ },
+ {
+  "name": "da3-luciole-v2",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference images: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly. The firefly defender: exactly the same character as the first reference image, a cute little round firefly flying, big round smiling face with rosy cheeks and happy closed eyes, short glowing antennae with yellow light balls, translucent peach wings, a softly glowing warm yellow-orange body and belly. Same family as Lumi, the hero firefly of the second reference image, but WITHOUT cape, WITHOUT book, WITHOUT bag, WITHOUT any weapon, shield, spear or armour, no stripes. Single character only, full body, centered, filling about 70% of the image, on a perfectly flat uniform pure cyan background (#00FFFF) with no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/img/luciole-1-v3.png",
+   "assets/hf/da3-lumi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-village-v2",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference images: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft warm glow, cute and friendly. The little village of Lumi at night seen from above, with exactly the same places and layout as the reference image: the stone house with a purple roof in the middle, the big hollow tree with a glowing door, the glass greenhouse, the mailbox, the notice board, the wishing well, the trophy display cabinet, the curly street lamp, the small pond with water lilies, simple dirt paths. Keep it SIMPLE and clean like a tower defense level map: large calm areas of plain smooth grass, very few small decorations, only two or three small purple crystals, no mushrooms, no flower carpets, no fairy-light garlands, no clutter. Each place stands out clearly and is easy to read. Soft moonlight, warm light from windows and lamps, a starry sky above the forest. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/bible-nuit-village-grok.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k"
  }
 ]
