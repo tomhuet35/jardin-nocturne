@@ -985,6 +985,20 @@ function blurOf(art){
   } catch (e) {}
   BLUR.set(art, cv2); return cv2;
 }
+// couleurs moyennes du haut et du bas de l'illustration (et leurs versions sombres) pour le dégradé des bords
+const EDGE = new Map();
+function edgeCols(art){
+  if (EDGE.has(art)) return EDGE.get(art);
+  let t = [20, 18, 50], b = [20, 30, 30];
+  try {
+    const cv = document.createElement('canvas'); cv.width = 16; cv.height = 32; const x = cv.getContext('2d');
+    x.drawImage(art, 0, 0, 16, 32); const d = x.getImageData(0, 0, 16, 32).data;
+    const avg = (r0, r1) => { const a = [0, 0, 0]; let n = 0; for (let j = r0; j < r1; j++) for (let i = 0; i < 16; i++){ const o = (j*16 + i)*4; a[0] += d[o]; a[1] += d[o+1]; a[2] += d[o+2]; n++; } return a.map(v => v/n); };
+    t = avg(0, 2); b = avg(30, 32);
+  } catch (e) {}
+  const css = (a, k) => `rgb(${a.map(v => Math.round(v*k)).join(',')})`;
+  const r = {t:css(t, 1), b:css(b, 1), dt:css(t, .45), db:css(b, .45)}; EDGE.set(art, r); return r;
+}
 const view = c => c === ctx ? {x:-OX/scale, y:-OY/scale, w:CW/scale, h:CH/scale} : {x:0, y:0, w:W, h:H};
 function drawGround(c){
   const V = view(c), G = MAP.G, g = c.createLinearGradient(0, V.y, 0, V.y + V.h);
@@ -994,13 +1008,12 @@ function drawGround(c){
   if (art){
     const sc = Math.max(W/art.width, H/art.height), aw = art.width*sc, ah = art.height*sc;
     if (c === ctx && (V.x < -1 || V.y < (H - ah)/2 - 1 || V.x + V.w > W + 1 || V.y + V.h > (H + ah)/2 + 1)){
-      // bords : version floutée de l'illustration plutôt que des bandes vides
-      // (flou calculé une fois à la main : le filtre « blur » du canvas ne marche pas sur iPhone)
-      const bs = Math.max(V.w/art.width, V.h/art.height), bl = blurOf(art);
-      c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-      c.drawImage(bl, V.x + (V.w - art.width*bs)/2, V.y + (V.h - art.height*bs)/2, art.width*bs, art.height*bs);
-      c.fillStyle = G.W ? 'rgba(14,9,38,.62)' : 'rgba(10,6,30,.18)'; c.fillRect(V.x, V.y, V.w, V.h);
-      c.restore();
+      // bords : un simple dégradé des couleurs du haut et du bas de l'illustration, qui s'assombrit vers l'écran
+      // (jamais une copie de la carte : elle donnait des arbres et des buissons en double)
+      const ec = edgeCols(art), top = (H - ah)/2, bot = (H + ah)/2, span = Math.max(1, V.h);
+      const gr = c.createLinearGradient(0, V.y, 0, V.y + V.h), cl = v => Math.min(1, Math.max(0, v));
+      gr.addColorStop(0, ec.dt); gr.addColorStop(cl((top - V.y)/span), ec.t); gr.addColorStop(cl((bot - V.y)/span), ec.b); gr.addColorStop(1, ec.db);
+      c.fillStyle = gr; c.fillRect(V.x, V.y, V.w, V.h);
     }
     c.drawImage(art, (W - aw)/2, (H - ah)/2, aw, ah);
   }
