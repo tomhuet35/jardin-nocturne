@@ -1,5 +1,5 @@
 // higgsfield.mjs : crée les images et vidéos listées dans tools/hf-assets.json avec l'API Higgsfield.
-// (relance après ajout des clés)
+// (relance après ajout des clés, 2)
 // Lancé par .github/workflows/higgsfield.yml. Les clés viennent des secrets GitHub HIGGSFIELD_KEY_ID et HIGGSFIELD_KEY_SECRET.
 // Chaque entrée : {name, model, prompt, refs:[fichiers du dépôt], aspect, res, extra:{…}} → assets/hf/{name}.png|.jpg|.mp4
 import fs from 'node:fs/promises';
