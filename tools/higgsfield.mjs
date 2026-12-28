@@ -6,7 +6,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const ID = process.env.HIGGSFIELD_KEY_ID, SECRET = process.env.HIGGSFIELD_KEY_SECRET;
+let ID = (process.env.HIGGSFIELD_KEY_ID || '').trim(), SECRET = (process.env.HIGGSFIELD_KEY_SECRET || '').trim();
+// clé collée en entier (« identifiant:secret ») dans un seul secret
+if (!SECRET && ID.includes(':')) [ID, SECRET] = [ID.slice(0, ID.indexOf(':')), ID.slice(ID.indexOf(':') + 1)];
+if (!ID && SECRET.includes(':')) [ID, SECRET] = [SECRET.slice(0, SECRET.indexOf(':')), SECRET.slice(SECRET.indexOf(':') + 1)];
 const API = 'https://api.higgsfield.ai';
 const OUT = 'assets/hf';
 const ONLY = (process.env.ONLY || '').split(',').map(s => s.trim()).filter(Boolean);
