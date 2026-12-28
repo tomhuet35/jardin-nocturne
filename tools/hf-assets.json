@@ -3959,5 +3959,41 @@
    "assets/hf/src/foret2-18.jpg"
   ],
   "prompt": "Edit the reference image, a top-down tower defense level map. Keep everything EXACTLY the same: the path, the stream with its rocks and waterfall, the pond, the trees, lanterns, rocks, mushrooms, flowers, grass, colours and brightness, all at the same place. Do NOT zoom, do NOT reframe, do NOT move or resize anything: every element keeps exactly its pixel position. Change ONLY the strip of dark trees at the very top edge (the top 12% of the image): along the top edge of the map, behind the meadow, paint a dense forest of tall, well-shaped trees (full round crowns and a few pine trees, layered in depth, darker and slightly bluish in the distance), forming a natural forest edge. Keep a little night sky visible above the treetops with the full moon. The forest stays only at the very top of the image and does not cover the path, the stream or the trees of the meadow. No text."
+ },
+ {
+  "name": "foret5-16",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret2-16.jpg",
+   "assets/img/map-n4-da3-v4.jpg",
+   "assets/img/map-n1-da3-v6.jpg"
+  ],
+  "prompt": "Edit the first reference image, a top-down tower defense level map. Keep EVERYTHING exactly the same and at the same pixel position: path, stream, waterfall rocks, pond, trees, lanterns, rocks, mushrooms, flowers, grass, colours and brightness. Do not zoom or reframe. Change ONLY the far background along the very top edge: paint a simple, distant edge of forest exactly in the same simple hand-painted style as the far backgrounds of the second and third reference images (the game's other levels): soft rounded dark blue-green tree crowns and two or three small pine silhouettes, low contrast, few details, flat and calm, slightly bluish with distance. Only a thin band at the top, under the night sky with the moon. Do not add any tree in the meadow. No text."
+ },
+ {
+  "name": "foret5-17",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret2-17.jpg",
+   "assets/img/map-n4-da3-v4.jpg",
+   "assets/img/map-n1-da3-v6.jpg"
+  ],
+  "prompt": "Edit the first reference image, a top-down tower defense level map. Keep EVERYTHING exactly the same and at the same pixel position: path, stream, waterfall rocks, pond, trees, lanterns, rocks, mushrooms, flowers, grass, colours and brightness. Do not zoom or reframe. Change ONLY the far background along the very top edge: paint a simple, distant edge of forest exactly in the same simple hand-painted style as the far backgrounds of the second and third reference images (the game's other levels): soft rounded dark blue-green tree crowns and two or three small pine silhouettes, low contrast, few details, flat and calm, slightly bluish with distance. Only a thin band at the top, under the night sky with the moon. Do not add any tree in the meadow. No text."
+ },
+ {
+  "name": "foret5-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret2-18.jpg",
+   "assets/img/map-n4-da3-v4.jpg",
+   "assets/img/map-n1-da3-v6.jpg"
+  ],
+  "prompt": "Edit the first reference image, a top-down tower defense level map. Keep EVERYTHING exactly the same and at the same pixel position: path, stream, waterfall rocks, pond, trees, lanterns, rocks, mushrooms, flowers, grass, colours and brightness. Do not zoom or reframe. Change ONLY the far background along the very top edge: paint a simple, distant edge of forest exactly in the same simple hand-painted style as the far backgrounds of the second and third reference images (the game's other levels): soft rounded dark blue-green tree crowns and two or three small pine silhouettes, low contrast, few details, flat and calm, slightly bluish with distance. Only a thin band at the top, under the night sky with the moon. Do not add any tree in the meadow. No text."
  }
 ]
