@@ -2936,5 +2936,15 @@
   ],
   "aspect": "3:2",
   "res": "2k"
+ },
+ {
+  "name": "bord2-map-n8-da3-v1",
+  "model": "grok",
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same: same style, same colours, same path, same objects, same composition, same sharpness. Change ONLY this: the image must contain no duplicated or cut pieces. Remove every object that is cut off by the left, right, top or bottom border of the image (half lanterns, half ponds, half crystals, half trees, half rocks, half mushrooms, half islands, half flowers) and remove every object that is a repeated copy of another object right next to it (two identical lanterns, two identical ponds, two identical trees side by side). Where you remove something, paint simple plain ground of the same kind as around it (grass, snow, stone, cloud or sky), continuous and seamless. Also remove any visible vertical or horizontal seam line. The path must stay exactly where it is and reach the image borders as before. No text, no characters, no interface. Do not move the path at all, especially its left part: it enters from the left border at exactly the same height as in the reference image. Only the lanterns and the fence near the left border are removed.",
+  "refs": [
+   "assets/img/map-n8-da3-v1.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
  }
 ]
