@@ -296,5 +296,15 @@
   ],
   "aspect": "2:1",
   "res": "2k"
+ },
+ {
+  "name": "da3-village-v3",
+  "model": "grok",
+  "prompt": "Keep this exact image: same village, same places, same paths, same composition, same style and colours, same calm plain grass. Only add a FEW small flowers: five or six small discreet clusters of little pink, white and soft yellow wildflowers, placed at the edges of the paths and at the foot of the house, the well and the notice board. Keep large areas of plain grass empty. Do not add mushrooms, crystals, garlands or anything else. Crisp clean hand-painted 2D game art, sharp details, no blur. No text, no characters.",
+  "refs": [
+   "assets/hf/da3-village-v2.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k"
  }
 ]
