@@ -155,9 +155,9 @@ const DEFIS = [
 const DEFI_GAIN = 30;
 
 const IMGS = {
-  luciole:  {base:['luciole-1-v3','luciole-2-da2'], a:['luciole-etoile-da2','luciole-comete-da2'], b:['luciole-feu-da2','luciole-essaim-da2']},
-  lanterne: {base:['lanterne-1-v2','lanterne-2-da2'], a:['lanterne-soleil-da2','lanterne-aurore-da2'], b:['lanterne-lune-da2','lanterne-pleine-lune-da2']},
-  ronce:    {base:['ronce-1-v2','ronce-2-da2'], a:['ronce-givree-da2','ronce-glacier-da2'], b:['ronce-epineuse-da2','ronce-royale-da2']},
+  luciole:  {base:['luciole-1-da3','luciole-2-da2'], a:['luciole-etoile-da2','luciole-comete-da2'], b:['luciole-feu-da2','luciole-essaim-da2']},
+  lanterne: {base:['lanterne-1-da3','lanterne-2-da2'], a:['lanterne-soleil-da2','lanterne-aurore-da2'], b:['lanterne-lune-da2','lanterne-pleine-lune-da2']},
+  ronce:    {base:['ronce-1-da3','ronce-2-da2'], a:['ronce-givree-da2','ronce-glacier-da2'], b:['ronce-epineuse-da2','ronce-royale-da2']},
   lotus:    {base:['lotus-1-da2','lotus-2-da2'], a:['lotus-geant-da2','lotus-royal-da2'], b:['lotus-tourbillon-da2','lotus-maelstrom-da2']},
   tournesol:{base:['tournesol-1-da2','tournesol-p1-2-da2'], a:['tournesol-p1-soleil-da2','tournesol-p1-astre-da2'], b:['tournesol-p1-gueri-da2','tournesol-p1-coeur-da2']},
   prisme:   {base:['prisme-1-da2','prisme-2-da2'], a:['prisme-arcenciel-da2','prisme-aurore-da2'], b:['prisme-eclats-da2','prisme-diamant-da2']},
@@ -178,7 +178,7 @@ for (const P of Object.values(PLANTS)) for (const br of ['a', 'b']) if (P[br]){
 for (const P of Object.values(PLANTS)) for (const L of [P.base[1], ...P.a, ...P.b]) L.cost = Math.round(L.cost*1.1/10)*10;
 
 const SHADOWS = {
-  brume:   {name:'Brume',   hp:3,   speed:40, reward:4,   r:12, eye:'#ffffff', body:'#5b4bb8', img2:'ombre-brume-v2'},
+  brume:   {name:'Brume',   hp:3,   speed:40, reward:4,   r:12, eye:'#ffffff', body:'#5b4bb8', img2:'ombre-brume-da3'},
   furtive: {name:'Furtive', hp:3,   speed:85, reward:5,   r:10, eye:'#8fffe9', body:'#3d7fb8'},
   nuee:    {name:'Nuée',    hp:1,   speed:58, reward:1,   r:7,  eye:'#ffd6f0', body:'#9a4bb8'},
   voilee:  {name:'Voilée',  hp:7,   speed:44, reward:9,   r:13, eye:'#fff3a8', body:'#4b4b7a'},
@@ -361,9 +361,9 @@ const STORY = {
       a:[L(30), {i:'icone-etoile', x:70, y:22, h:9, e:'pop', l:'pulse', d:.6}, {i:'icone-etoile', x:86, y:34, h:6, e:'pop', l:'pulse', d:.9}]},
     {t:'Cette nuit, la Grande Éclipse a avalé la lumière de la Lune… et ses petites ombres envahissent nos jardins !', bg:'histoire-lune-da2', dark:true,
       a:[{i:'ombre-eclipse-da2', x:52, y:24, h:40, e:'grow', l:'float'}, L(14, 'shake', .2),
-         {i:'ombre-brume-v2', x:40, y:74, h:16, e:'top', l:'bob', d:.8}, {i:'ombre-brume-v2', x:62, y:78, h:14, e:'top', l:'bob', d:1.1}, {i:'ombre-furtive-da2', x:82, y:72, h:16, e:'right', l:'shake', d:1.4}]},
+         {i:'ombre-brume-da3', x:40, y:74, h:16, e:'top', l:'bob', d:.8}, {i:'ombre-brume-da3', x:62, y:78, h:14, e:'top', l:'bob', d:1.1}, {i:'ombre-furtive-da2', x:82, y:72, h:16, e:'right', l:'shake', d:1.4}]},
     {t:'Les ombres détestent la lumière. Aide-moi à planter des lumières pour protéger la maison de Mamie !', bg:'histoire-1-da2',
-      a:[L(16, 'jump'), {i:'luciole-1-v3', x:42, y:70, h:22, e:'pop', l:'float', d:.5}, {i:'ronce-1-v2', x:60, y:76, h:22, e:'pop', l:'sway', d:.8}, {i:'lanterne-1-v2', x:78, y:70, h:26, e:'pop', l:'sway', d:1.1}]},
+      a:[L(16, 'jump'), {i:'luciole-1-da3', x:42, y:70, h:22, e:'pop', l:'float', d:.5}, {i:'ronce-1-da3', x:60, y:76, h:22, e:'pop', l:'sway', d:.8}, {i:'lanterne-1-da3', x:78, y:70, h:26, e:'pop', l:'sway', d:1.1}]},
   ],
   '0-outro': [
     {t:'Le potager est sauvé ! Regarde : une ombre a laissé tomber un éclat de lune.', bg:'histoire-1-da2',
@@ -382,7 +382,7 @@ const STORY = {
   '1-outro': [
     {t:'Deuxième éclat de lune ! Les lucioles du Verger brillent de nouveau.', bg:'histoire-2-da2',
       a:[L(18, 'jump'), ...[0, 1].map(k => ({i:'icone-eclat', x:52 + k*16, y:46, h:22, e:'top', l:'pulse', d:.3 + k*.3, glow:true})),
-         {i:'luciole-1-v3', x:86, y:26, h:14, e:'right', l:'fly', d:.9}]},
+         {i:'luciole-1-da3', x:86, y:26, h:14, e:'right', l:'fly', d:.9}]},
   ],
   '2-intro': [
     {t:'Bienvenue au Jardin d’Eau ! Voici le Lotus : il ne pousse que dans les mares, et ses bulles repoussent les ombres en arrière.', bg:'histoire-3-da2',
@@ -417,7 +417,7 @@ const STORY = {
     {t:'Tu as réussi ! La Grande Éclipse s’est dissipée et la Lune brille de nouveau !', bg:'histoire-fin-da2',
       a:[L(18, 'jump'), ...[0, 1, 2, 3, 4].map(k => ({i:'icone-eclat', x:36 + k*12, y:76, h:14, e:'fade', l:'up', d:.2 + k*.2, glow:true}))]},
     {t:'Tous les jardins sont sauvés. Merci, petit jardinier de la nuit !', bg:'histoire-fin-da2',
-      a:[L(10, 'jump'), {i:'luciole-1-v3', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-v2', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'ronce-1-v2', x:46, y:72, h:18, e:'pop', l:'jump', d:.5},
+      a:[L(10, 'jump'), {i:'luciole-1-da3', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-da3', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'ronce-1-da3', x:46, y:72, h:18, e:'pop', l:'jump', d:.5},
          {i:'tournesol-1-da2', x:57, y:68, h:22, e:'pop', l:'jump', d:.6}, {i:'prisme-1-da2', x:68, y:66, h:24, e:'pop', l:'jump', d:.7}, {i:'fleur-etoile-1-da2', x:79, y:64, h:28, e:'pop', l:'jump', d:.8}, {i:'maison-v2', x:92, y:62, h:30, e:'rise', l:'bob', d:1}]},
     {t:'Mais… tout au bout du ciel, une voix ricane. Le Roi Cauchemar vient de voler les étoiles ! Notre voyage ne fait que commencer…', bg:'histoire-fin-da2', dark:true, quake:true,
       a:[L(16, 'shake'), {i:'ombre-roi-da2', x:68, y:48, h:46, e:'top', l:'float', d:.4}]},
@@ -510,7 +510,7 @@ const STORY = {
     {t:'« Pardon… J’avais si peur d’être oubliée. » Les cinq Étoiles-Gardiennes l’emmènent avec elles dans le ciel.', bg:'histoire-m2-fin-da2', fx:{k:'rise', s:[{i:'etoile-gardienne-lune', x:84, y:26, h:24, d:.1}, {i:'petite-etoile-joie', x:62, y:40, h:24, d:.6}]},
       a:[L(18, 'float'), ...['racines', 'givre', 'brumes', 'nuages'].map((n, k) => ({i:'etoile-gardienne-' + n, x:30 + k*12, y:22 + (k % 2)*6, h:20, e:'fade', l:'float', d:.1 + k*.1, glow:true}))]},
     {t:'Désormais, chaque nuit, elle clignote au-dessus du jardin pour te dire merci. Bravo, grand jardinier !', bg:'histoire-m2-fin-da2',
-      a:[L(10, 'jump'), {i:'petite-etoile-joie', x:52, y:20, h:14, e:'fade', l:'pulse', d:.2, glow:true}, {i:'luciole-1-v3', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-v2', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'gland-1-da2', x:46, y:70, h:20, e:'pop', l:'jump', d:.5},
+      a:[L(10, 'jump'), {i:'petite-etoile-joie', x:52, y:20, h:14, e:'fade', l:'pulse', d:.2, glow:true}, {i:'luciole-1-da3', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-da3', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'gland-1-da2', x:46, y:70, h:20, e:'pop', l:'jump', d:.5},
          {i:'sniper-1-da2', x:57, y:66, h:24, e:'pop', l:'jump', d:.6}, {i:'nuage-1-da2', x:68, y:66, h:22, e:'pop', l:'jump', d:.7}, {i:'fleur-etoile-1-da2', x:80, y:62, h:28, e:'pop', l:'jump', d:.8}]},
     {t:'Si tu veux encore jouer, le mode Survie t’attend…', bg:'histoire-m2-fin-da2',
       a:[L(30, 'bob'), {i:'icone-lune', x:70, y:46, h:26, e:'pop', l:'spin', d:.4, glow:true}]},
@@ -546,7 +546,7 @@ const STORY = {
     {t:'Chut… Au fond de la Serre dort un gardien : le Prisme de Cristal.', bg:'histoire-4-da2', dark:true,
       a:[L(16, 'shake'), {i:'prisme-1-da2', x:64, y:62, h:48, e:'rise', l:'pulse', d:.4}]},
     {t:'Son rayon traverse toutes les ombres alignées. Place-le face à une longue ligne droite du chemin !', bg:'histoire-4-da2',
-      a:[L(14), {i:'prisme-2-da2', x:42, y:62, h:42, e:'pop', l:'pulse', d:.3}, {i:'ombre-brume-v2', x:64, y:72, h:15, e:'right', l:'bob', d:.6}, {i:'ombre-brume-v2', x:76, y:72, h:15, e:'right', l:'bob', d:.8}, {i:'ombre-furtive-da2', x:88, y:70, h:15, e:'right', l:'bob', d:1}]},
+      a:[L(14), {i:'prisme-2-da2', x:42, y:62, h:42, e:'pop', l:'pulse', d:.3}, {i:'ombre-brume-da3', x:64, y:72, h:15, e:'right', l:'bob', d:.6}, {i:'ombre-brume-da3', x:76, y:72, h:15, e:'right', l:'bob', d:.8}, {i:'ombre-furtive-da2', x:88, y:70, h:15, e:'right', l:'bob', d:1}]},
     {t:'En Arc-en-ciel, il voit même les Voilées. En Éclats, son rayon se divise en trois !', bg:'histoire-4-da2',
       a:[L(14), {i:'prisme-aurore-da2', x:50, y:60, h:46, e:'pop', l:'pulse', d:.3}, {i:'prisme-diamant-da2', x:78, y:62, h:44, e:'pop', l:'pulse', d:.6}]},
   ],
@@ -562,7 +562,7 @@ const STORY = {
 
 /* ---------- Une carte par niveau : un seul chemin continu, de la maison de Mamie (niveau 1) à l'arche de la Lune (niveau 15) ---------- */
 const LEVEL_MAPS = {
-  '0-0': {leaves:[[1170,20,400,70],[150,15,170,50]], pace:0.55, art:'map-n1-da2-v1', mask:'mask-map-n1-da2-v1', smoke:[56, 80], inside:true, artPath:true, artHouse:true, pathW:34, pts:[[124.5,208.2],[156.6,220.1],[181.9,237.8],[204.8,246.3],[242.3,250.1],[282.7,245.0],[299.6,235.0],[317.3,229.1],[337.3,208.1],[342.0,200.2],[356.6,162.7],[363.6,152.3],[372.7,143.2],[384.4,135.6],[397.5,130.4],[426.1,126.3],[450.5,128.3],[470.6,135.4],[484.7,143.7],[519.4,170.2],[531.6,176.4],[546.6,181.2],[563.0,184.0],[594.4,185.9],[720.0,185.9],[752.0,185.9]], lights:[[53,169,55],[124,170,72],[167,140,72],[134,201,55],[72,276,72],[341,4,72],[293,51,30]], block:[]},
+  '0-0': {leaves:[[1170,20,400,70],[150,15,170,50]], pace:0.55, art:'map-n1-da3-v1', mask:'mask-map-n1-da2-v1', smoke:[56, 80], inside:true, artPath:true, artHouse:true, pathW:34, pts:[[124.5,208.2],[156.6,220.1],[181.9,237.8],[204.8,246.3],[242.3,250.1],[282.7,245.0],[299.6,235.0],[317.3,229.1],[337.3,208.1],[342.0,200.2],[356.6,162.7],[363.6,152.3],[372.7,143.2],[384.4,135.6],[397.5,130.4],[426.1,126.3],[450.5,128.3],[470.6,135.4],[484.7,143.7],[519.4,170.2],[531.6,176.4],[546.6,181.2],[563.0,184.0],[594.4,185.9],[720.0,185.9],[752.0,185.9]], lights:[[53,169,55],[124,170,72],[167,140,72],[134,201,55],[72,276,72],[341,4,72],[293,51,30]], block:[]},
   '0-1': {view:[57.2,643.8], leaves:[[1260,0,320,60]], pace:1, art:'map-n2-da2-v3', mask:'mask-map-n2-da2-v1', inside:false, artPath:true, artHouse:true, pathW:30, pts:[[-30.0,166.4],[-21.3,166.4],[52.6,167.5],[74.7,172.9],[87.7,181.8],[96.9,193.5],[110.3,234.9],[116.8,245.3],[125.5,254.1],[141.1,264.3],[159.5,271.8],[182.6,277.1],[206.7,279.2],[243.3,276.8],[279.0,267.8],[306.0,254.2],[315.4,246.4],[323.1,236.9],[328.6,224.1],[329.6,216.8],[328.7,208.2],[324.9,199.1],[314.0,186.4],[283.6,165.0],[272.9,152.2],[269.6,142.1],[270.7,131.4],[281.2,117.7],[292.8,109.8],[310.1,104.3],[328.8,102.3],[349.5,104.0],[367.9,109.5],[381.5,117.9],[389.5,127.7],[391.8,138.4],[388.9,149.1],[376.2,177.4],[377.5,181.4],[390.8,197.5],[408.3,211.7],[453.9,225.2],[472.3,224.9],[487.8,222.0],[546.1,200.1],[590.5,189.4],[669.2,184.8],[719.4,177.7],[743.5,176.7],[752.0,176.7]], lights:[[576,70,55],[507,101,55],[45,112,55],[196,193,55],[222,197,55],[206,201,72],[230,215,55],[249,215,55],[240,220,55],[197,229,55],[177,229,55],[187,232,55],[517,261,55],[539,261,55],[527,266,55],[51,291,72],[537,280,55],[560,281,55],[548,286,55],[315,299,55],[258,314,72],[263,324,55],[571,325,55],[552,325,55],[331,334,55],[103,337,55],[343,338,55],[318,338,55],[331,342,55],[90,353,55],[115,353,55],[343,346,55],[319,346,55],[547,355,72],[102,355,72],[51,357,72],[331,348,55],[405,354,55],[19,359,55],[415,361,55],[405,361,55],[553,380,72],[77,378,72],[520,379,72],[131,379,55],[263,381,55],[107,390,55],[602,394,55],[598,402,55],[585,405,55],[484,416,55],[175,424,55],[470,424,55],[165,425,55]], block:[]},
   '0-2': {view:[46.3,671.5], leaves:[[40,30,150,110],[1285,250,130,105],[1225,670,130,100]], pace:1, art:'map-n3-da2-v3', mask:'mask-map-m2-3-v2-r', inside:false, artPath:true, artHouse:true, pathW:33, pts:[[-30.0,195.9],[36.1,195.9],[66.6,199.1],[87.2,205.3],[116.7,221.6],[132.1,228.0],[147.7,231.1],[164.0,230.4],[179.9,225.0],[193.0,214.6],[200.9,202.2],[212.9,170.6],[227.9,154.6],[239.9,147.8],[254.3,143.2],[269.0,141.5],[284.8,142.6],[307.3,150.7],[317.2,158.5],[323.5,167.2],[327.2,181.7],[325.3,217.3],[328.6,228.4],[333.4,236.1],[342.4,244.4],[351.9,249.8],[364.0,253.7],[378.2,255.5],[389.6,253.9],[401.1,249.6],[417.7,235.3],[424.6,218.7],[423.1,186.1],[426.7,171.8],[432.2,163.8],[440.9,156.4],[451.0,151.5],[463.1,148.4],[475.7,147.6],[488.5,149.3],[500.9,153.5],[511.1,159.7],[523.3,175.2],[532.1,202.5],[537.7,213.0],[550.5,224.8],[567.6,230.6],[592.7,231.0],[611.8,227.6],[648.0,208.4],[674.7,199.4],[700.4,196.8],[743.4,196.4],[752.0,196.4]], lights:[[630,77,55],[570,90,55],[394,100,55],[637,108,55],[596,116,55],[126,158,55],[479,248,55],[598,273,55],[195,277,55],[68,302,72],[542,287,55],[40,294,55],[611,302,55],[572,313,55],[671,324,55],[690,329,55],[299,342,55],[133,343,55],[644,356,72],[372,347,55],[117,360,72],[147,361,55],[132,363,72],[373,356,55],[70,369,72],[382,364,55],[35,370,55],[399,369,55],[650,385,72],[414,371,55],[221,378,55],[714,374,55],[612,382,72],[205,384,55],[708,383,55],[112,393,72],[167,388,55],[217,390,55],[333,392,55],[679,392,55],[716,392,55],[226,398,55],[701,395,55],[207,398,55],[717,402,55],[710,405,55],[696,408,55],[365,407,55],[684,414,55],[538,428,55],[517,431,55],[575,433,55],[530,437,55]], block:[]},
   '1-0': {view:[40.0,655.6], leaves:[[516,140,108,85],[1092,240,108,80],[378,615,112,85],[996,660,108,80]], art:'map-n4-da2-v5', mask:'mask-map-n4-da2-v2', inside:false, artPath:true, artHouse:true, pathW:34, pts:[[-30,212.5],[70.2,212.5],[92.8,208.1],[101.9,202.9],[109.8,196.1],[115.5,187.5],[119.9,178.2],[124.2,169],[129,160.3],[135.5,152.9],[144.1,148.1],[153.4,144.1],[163.9,142.6],[174.4,141.9],[185,142.3],[195.5,143.2],[205.2,147.2],[214,152.4],[220.9,160.2],[225.8,169.1],[230.6,178.2],[236.8,186.5],[244,193.9],[253.1,197.5],[261.5,198.3],[288.2,193.2],[374.6,190.6],[375.9,177],[369.4,157.1],[368.6,147.5],[377.9,136.4],[387.1,129.4],[397.5,125.6],[409.9,124.7],[425.7,128.1],[439.1,136.7],[446.3,146.3],[461.1,177.8],[470.2,187.3],[479.9,193.3],[501.6,198.4],[555.8,196.3],[565.9,198],[576.8,203.1],[589.1,216.2],[605.2,246.4],[612.5,253.4],[622.5,259.2],[634.9,262.6],[650.3,263.8],[752,263.8]], lights:[[272,45,55],[53,56,55],[218,56,55],[512,68,55],[173,73,55],[586,74,55],[540,94,55],[484,96,55],[79,145,72],[93,145,55],[178,242,55],[401,242,55],[455,252,55],[470,256,55],[437,266,55],[208,269,55],[260,269,55],[148,274,55],[495,281,55],[439,290,55],[79,302,72],[96,300,55],[17,334,55],[571,339,55],[124,344,55],[133,348,55],[325,349,55],[43,359,55],[518,356,55],[124,355,55],[73,357,55],[136,378,55],[103,382,55],[36,400,55],[170,406,55],[24,409,55],[48,412,55],[675,411,55],[619,416,55],[665,416,55],[36,420,55],[605,419,55],[624,427,55],[602,430,55],[614,434,55]], block:[]},
