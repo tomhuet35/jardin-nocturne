@@ -64,7 +64,7 @@ async function run(e){
 }
 
 if (!ID || !SECRET){
-  console.log('Clés Higgsfield absentes : ajoute HIGGSFIELD_KEY_ID et HIGGSFIELD_KEY_SECRET dans les secrets GitHub du dépôt.');
+  console.log(`Clés Higgsfield incomplètes : HIGGSFIELD_KEY_ID ${ID ? 'présent' : 'ABSENT'} (${(ID || '').length} caractères), HIGGSFIELD_KEY_SECRET ${SECRET ? 'présent' : 'ABSENT'} (${(SECRET || '').length} caractères).`);
   process.exit(0);
 }
 await fs.mkdir(OUT, {recursive: true});
