@@ -3035,5 +3035,16 @@
   ],
   "aspect": "3:2",
   "res": "2k"
+ },
+ {
+  "name": "camp6-seg0",
+  "model": "grok",
+  "prompt": "Repaint the reference image, a part of a long horizontal campaign world map of a cosy tower defense game, seen from above at night, in exactly the same art style as the village reference image: hand-painted 2D, crisp, clean, sharp, soft moonlight and warm lantern light. This is a careful repaint, not a new drawing: every element stays at the same position, size and shape as in the reference, only the rendering and the path material change. Keep EXACTLY the same composition: ONE single winding path of the SAME width in the same place with the same curves and width, entering and leaving at the same borders, the same landmarks, trees, buildings, water and bridges in the same places. Never add a second path or a branch. This part shows the Grandma's vegetable garden with the little house, then the firefly orchard: ONE single path of packed brown earth with small pebbles, a few fallen leaves in the orchard part. Keep the single moon in the sky. No cut-off or duplicated objects, no seams, no text, no numbers, no characters, no interface, no level bubbles.",
+  "refs": [
+   "assets/hf/src/camp6-seg0.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
  }
 ]
