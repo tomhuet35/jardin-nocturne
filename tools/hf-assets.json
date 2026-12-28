@@ -607,5 +607,15 @@
   ],
   "aspect": "2:1",
   "res": "2k"
+ },
+ {
+  "name": "ui-pastille",
+  "model": "grok",
+  "prompt": "A small round notification badge for a cosy children's game, seen from the front: a plump round button of warm coral-red colour with a soft glossy highlight at the top left, a thin golden rim and a thin dark outline, a gentle warm glow around it. The badge is completely EMPTY: no text, no number, no symbol. Same hand-painted 2D style as the reference village, crisp clean edges. Single object centered, filling 70% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no shadow, nothing else.",
+  "refs": [
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
  }
 ]
