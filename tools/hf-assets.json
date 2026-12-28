@@ -2946,5 +2946,25 @@
   ],
   "aspect": "3:2",
   "res": "2k"
+ },
+ {
+  "name": "mare-map-n24-da3-v4",
+  "model": "grok",
+  "refs": [
+   "assets/img/map-n24-da3-v4.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same: same style, colours, brightness, path and objects. Change ONLY this one thing: the small pond at the top, near the top centre-left, is tilted and shaped like a drop. Repaint it as a clean, level, horizontal oval pond seen from above, with a continuous ring of grey-purple stones, exactly like the two ponds at the bottom of the image, at the same place and about the same size, with its cattails, water lilies and pink lotus. No text."
+ },
+ {
+  "name": "mare-map-n19-da3-v3",
+  "model": "grok",
+  "refs": [
+   "assets/img/map-n19-da3-v3.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same: same style, colours, brightness, path and objects. Change ONLY this one thing: the frozen pond at the top right has a broken stone rim whose end overlaps itself like a hook. Repaint it as a clean, level, horizontal oval frozen pond seen from above, with ONE continuous closed ring of snowy stones, at the same place and the same size. No text."
  }
 ]
