@@ -4028,5 +4028,15 @@
    "assets/hf/src/foret5-16.jpg"
   ],
   "prompt": "Edit the first reference image. It is a different level from the second reference image: its path has a DIFFERENT shape, keep the path of the FIRST image exactly as it is, pixel for pixel. Do not zoom, do not reframe, do not move anything. Change only two things, using the second reference image only as a style example: 1) At the top, remove the big trees that cut the sky and show instead a band of night sky with the moon and a simple distant forest edge, exactly like the top of the second reference image; keep the stream springing from its pile of mossy rocks with a tiny waterfall just below that forest edge, at the same place. 2) Replace the tree at the bottom right with a big healthy tree drawn exactly like the big tree of the second reference image (round full crown, sturdy trunk, roots, a lantern), at the same place and size. Everything else stays identical. No text."
+ },
+ {
+  "name": "foret8-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret5-18.jpg"
+  ],
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, every element at the same pixel position: the brown path, the stream, its rocks and waterfall, the pond, the mushrooms, rocks, flowers, grass, colours and brightness. Do not zoom or reframe. Change only two things: 1) At the top, remove the big trees and their lanterns that cut the sky (top left, top centre and top right) and paint instead a band of night sky with stars and the full moon above a simple, distant forest edge made of soft rounded dark blue-green tree crowns and two or three small pine silhouettes, low contrast and few details; the stream still springs from its pile of mossy rocks with the tiny waterfall just below that forest edge. 2) Repaint the crown of the tree at the bottom right as a full, round, leafy crown made of many small leaves, like a big healthy oak, keeping the same trunk, roots, lantern, place and size. No text."
  }
 ]
