@@ -3856,5 +3856,35 @@
    "assets/hf/foretB-17.png"
   ],
   "prompt": "Edit the first reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same: same simple style, same path with the same shape and position, same tree, rocks, flowers, grass, colours and brightness, everything at the same place. Add ONLY one small, narrow, gentle forest stream of clear blue water with a few small mossy pebbles on its banks, like the little stream in the second reference image: it comes from the top left area, winds gently through the grass and ends in a tiny round pond in the lower left area. The stream NEVER touches or crosses the brown path; it stays at least one path-width away from it. Keep it simple, with few details, and keep large open grass areas. No text, no characters."
+ },
+ {
+  "name": "ruis4-16",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/ruis-16.jpg"
+  ],
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, everything at the same place, same simple style, colours and brightness. Change ONLY the flat blue line and the flat blue oval: repaint them, at exactly the same place and size, into a small natural forest stream of clear blue water flowing gently out of the forest, with a few small mossy pebbles and grass along its banks, ending in a small round pond with one or two water lilies. Simple, few details. No text."
+ },
+ {
+  "name": "ruis4-17",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/ruis-17.jpg"
+  ],
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, everything at the same place, same simple style, colours and brightness. Change ONLY the flat blue line and the flat blue oval: repaint them, at exactly the same place and size, into a small natural forest stream of clear blue water flowing gently out of the forest, with a few small mossy pebbles and grass along its banks, ending in a small round pond with one or two water lilies. Simple, few details. No text."
+ },
+ {
+  "name": "ruis4-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/ruis-18.jpg"
+  ],
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, everything at the same place, same simple style, colours and brightness. Change ONLY the flat blue line and the flat blue oval: repaint them, at exactly the same place and size, into a small natural forest stream of clear blue water flowing gently out of the forest, with a few small mossy pebbles and grass along its banks, ending in a small round pond with one or two water lilies. Simple, few details. No text."
  }
 ]
