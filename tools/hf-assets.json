@@ -516,5 +516,56 @@
   ],
   "aspect": "1:1",
   "res": "1k"
+ },
+ {
+  "name": "da3-ombre-brume",
+  "model": "grok",
+  "prompt": "Art style: exactly the same style as the reference images: premium mobile game art of the highest quality, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow, cute and friendly. The basic shadow enemy 'Brume': exactly the same character as the first reference image, a small round soft purple-blue mist shadow creature with big glowing white eyes and a little mischievous smile, wisps of mist curling on top and at its base. Same family and same rendering as the shadow enemies of the second reference image. Single character only, full body, centered, filling about 70% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/img/ombre-brume-v2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-luciole-gel",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/da3-luciole-v2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-ronce-gel",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/da3-ronce.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-lanterne-gel",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/da3-lanterne.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k"
+ },
+ {
+  "name": "da3-village-abime",
+  "model": "grok",
+  "prompt": "Keep this exact image: same village, same composition, same places in the same positions, same paths, same style. Only change its state to a sad abandoned version at the start of the game: all lanterns, the street lamp and the windows are switched off and dark, no warm light anywhere, the greenhouse has some broken glass panes and empty dark planters, the mailbox is tilted, the notice board is empty and cracked, the wishing well roof is damaged, the trophy cabinet is empty, the crystals are dull grey, the flowers are gone, the grass is a bit duller, fewer stars in the sky. Still cute and calm, not scary. Crisp clean hand-painted 2D game art. No text, no characters.",
+  "refs": [
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k"
  }
 ]
