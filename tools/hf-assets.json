@@ -3107,5 +3107,35 @@
   ],
   "aspect": "3:2",
   "res": "2k"
+ },
+ {
+  "name": "camp7-c1",
+  "model": "grok",
+  "prompt": "Edit the reference image, a part of a campaign world map of a cosy game seen from above at night. Keep the whole image EXACTLY the same: same composition, same objects, trees, buildings, water, bridges, colours and brightness, everything at the same place, and the path keeps its exact shape, position and width. Change ONLY this: on the left part, the path that passes under the stone arches becomes pale silvery-grey moonstone cobblestones; from the right of the arches, along the giant hollow tree and to the right border, the path is smooth packed dark-brown earth with a soft mossy border (remove the orange terracotta tiles there). Hand-painted, crisp, well integrated. No text, no numbers, no characters.",
+  "refs": [
+   "assets/hf/src/camp7-c1.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "camp7-c2",
+  "model": "grok",
+  "prompt": "Edit the reference image, a part of a campaign world map of a cosy game seen from above at night. Keep the whole image EXACTLY the same: same composition, same objects, trees, buildings, water, bridges, colours and brightness, everything at the same place, and the path keeps its exact shape, position and width. Change ONLY this: remove the moon from the sky, keep only stars and clouds; in the snowy area on the left, the whole path, including after the stone bridge, is grey cobblestones half covered in snow (no brown dirt); in the green marsh with willows, the whole path from the golden bridge to the right border is a weathered wooden plank boardwalk with planks across its width (no white stones). Hand-painted, crisp, well integrated. No text, no numbers, no characters.",
+  "refs": [
+   "assets/hf/src/camp7-c2.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "camp7-c3",
+  "model": "grok",
+  "prompt": "Edit the reference image, a part of a campaign world map of a cosy game seen from above at night. Keep the whole image EXACTLY the same: same composition, same objects, trees, buildings, water, bridges, colours and brightness, everything at the same place, and the path keeps its exact shape, position and width. Change ONLY this: remove the moon from the sky, keep only stars and clouds; remove the dark stone slab path that goes down from the castle stairs to the bottom of the image: below the lanterns there is only the purple rock with its crystals and the clouds, as in a cliff; keep the castle, its stairs, the two lanterns and the cloud road on the islands. Hand-painted, crisp, well integrated. No text, no numbers, no characters.",
+  "refs": [
+   "assets/hf/src/camp7-c3.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
  }
 ]
