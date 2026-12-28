@@ -567,5 +567,15 @@
   ],
   "aspect": "2:1",
   "res": "2k"
+ },
+ {
+  "name": "ui-panneau-bois",
+  "model": "grok",
+  "prompt": "A small blank wooden sign plaque for a children's game interface, seen straight from the front: a horizontal rounded wooden board made of two warm brown planks, carved edges, two tiny iron nails, a thin dark outline, a soft warm rim light from a lantern, hanging from two short ropes at the top. The board is completely EMPTY: no text, no letters, no symbols. Same hand-painted 2D night style as the reference village, crisp and clean. Single object centered, wide format, filling 80% of the width, on a perfectly flat uniform pure cyan background (#00FFFF), no shadow, nothing else.",
+  "refs": [
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "2:1",
+  "res": "1k"
  }
 ]
