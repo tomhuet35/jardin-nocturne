@@ -1704,7 +1704,7 @@ const VIL = [
   {k:'lampe', a:null, n:'Lampadaire', z:[2133, 342, 2308, 804], l:[2248, 306], need:7, sg:'none'},
   {k:'vitrine', a:'trophies', n:'Trophées', z:[2284, 568, 2552, 925], l:[2421, 531], need:15, sg:'post', s:[2654, 1001]},
 ];
-const VIL_STARS = [[1114, 175], [1205, 240], [1405, 226], [1511, 160], [1609, 233]];   // les 5 Étoiles-Gardiennes, quand elles sont libérées
+const VIL_STARS = [[1365, 215], [1434, 160], [1507, 207], [1576, 153], [1642, 204]];   // les 5 Étoiles-Gardiennes, quand elles sont libérées
 const VIL_GARD = ['racines', 'givre', 'brumes', 'nuages', 'lune'];
 const vp = (x, y) => `left:${(x/VIL_W*100).toFixed(3)}%;top:${(y/VIL_H*100).toFixed(3)}%`;
 const vbox = (x, y, w, h) => `${vp(x, y)};width:${(w/VIL_W*100).toFixed(3)}%;height:${(h/VIL_H*100).toFixed(3)}%`;
@@ -1747,6 +1747,8 @@ function showMenu(){
   const ff = Array.from({length:Math.round(4 + amb*22)}, () => `<i class="ff" style="--x:${(R()*100).toFixed(1)}%;--y:${(30 + R()*65).toFixed(1)}%;--mx:${((R()-.5)*160).toFixed(0)}px;--my:${((R()-.5)*120).toFixed(0)}px;--d:${(6 + R()*8).toFixed(1)}s;--b:${(1.5 + R()*2.5).toFixed(1)}s"></i>`).join('');
   const tw = Array.from({length:Math.round(6 + amb*40)}, () => `<i class="vtw" style="${vp(R()*VIL_W, 8 + R()*230)};--d:${(2 + R()*3).toFixed(1)}s;--o:${(-R()*4).toFixed(1)}s"></i>`).join('');
   const gard = VIL_STARS.map(([x, y], i) => (save.camp[`${5 + i}-2`] || save.opts.unlockAll) ? `<div class="vgs" style="${vp(x, y)};--o:${-i*.7}s"><i></i><img src="assets/img/etoile-gardienne-${VIL_GARD[i]}.png" alt=""></div>` : '').join('');
+  const libre = VIL_STARS.filter((_, i) => save.camp[`${5 + i}-2`] || save.opts.unlockAll);
+  const cons = libre.length > 1 ? `<svg class="vcons" viewBox="0 0 ${VIL_W} ${VIL_H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${libre.map(p => p.join(',')).join(' ')}"/></svg>` : '';
   const lay = VIL.filter(v => ok.includes(v.k)).map(v => { const [x, y, w, h] = VIL_LAYER[v.k];
     return `<img class="vlay${fresh.includes(v.k) ? ' nw' : ''}" src="assets/img/village3-${v.k}.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
   // pas de texte : les lieux réparés et jamais visités brillent, avec une petite flèche qui sautille ; une bulle signale cadeau, mission ou défi
@@ -1765,9 +1767,8 @@ function showMenu(){
     <div class="vil" id="vil">
       <img class="vbase" src="assets/img/village3-abime.jpg" alt="">
       <img class="vbase" src="assets/img/village3-ambiance.jpg" alt="" style="opacity:${amb.toFixed(3)}">
-      <div class="vsky">${tw}</div>
+      <div class="vsky">${tw}${cons}${gard}</div>
       ${lay}
-      <div class="vsky">${gard}</div>
       ${plants}
       <div class="vff">${ff}</div>
       ${hot}${lab}

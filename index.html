@@ -68,10 +68,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .vsky,.vff{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .vtw{position:absolute;width:calc(var(--vu)*5);height:calc(var(--vu)*5);border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--vu)*8) rgba(255,255,255,.8);animation:vtw var(--d) var(--o) ease-in-out infinite}
 @keyframes vtw{50%{opacity:.25;scale:.6}}
-.vgs{position:absolute;width:calc(var(--vu)*84);translate:-50% -50%;animation:vgs 3.2s var(--o) ease-in-out infinite}
-.vgs img{position:relative;width:100%;display:block}
-.vgs i{position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,170,.55),rgba(255,230,140,0) 65%)}
-@keyframes vgs{50%{translate:-50% calc(-50% - var(--vu)*10);filter:brightness(1.2)}}
+.vgs{position:absolute;width:calc(var(--vu)*46);translate:-50% -50%;animation:vgs 4.5s var(--o) ease-in-out infinite}
+.vgs img{position:relative;width:100%;display:block;opacity:.88;filter:saturate(.7) brightness(.92) drop-shadow(0 0 calc(var(--vu)*6) rgba(255,240,200,.7))}
+.vgs i{position:absolute;inset:-110%;border-radius:50%;background:radial-gradient(circle,rgba(220,230,255,.32),rgba(200,215,255,.1) 35%,rgba(200,215,255,0) 65%);mix-blend-mode:screen}
+.vcons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vcons polyline{fill:none;stroke:rgba(230,236,255,.28);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+@keyframes vgs{50%{translate:-50% calc(-50% - var(--vu)*4);filter:brightness(1.25)}}
 .vhot{position:absolute;padding:0;border:0;border-radius:40%;background:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
 .vhot:active{background:radial-gradient(ellipse,rgba(255,230,150,.32),rgba(255,230,150,0) 70%)}
 .vlab{position:absolute;translate:-50% -50%;white-space:nowrap;padding:calc(var(--vu)*9) calc(var(--vu)*26);border:calc(var(--vu)*5) solid #f5c47a;border-radius:calc(var(--vu)*40);background:linear-gradient(#45246a,#331a4b);color:#fff1d8;font:700 calc(var(--vu)*34)/1 Fredoka,sans-serif;box-shadow:0 calc(var(--vu)*6) calc(var(--vu)*10) rgba(10,4,25,.55);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -938,10 +940,10 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo-lumi-v1.png" alt="Lumi TD" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Lumi TD se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo-lumi-v1.png" alt="Lumi TD" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261228-160411"></script>
-<script src="js/data.js?v=20261228-160411"></script>
-<script src="js/audio.js?v=20261228-160411"></script>
-<script src="js/game.js?v=20261228-160411"></script>
+<script src="js/version.js?v=20261228-162406"></script>
+<script src="js/data.js?v=20261228-162406"></script>
+<script src="js/audio.js?v=20261228-162406"></script>
+<script src="js/game.js?v=20261228-162406"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 <style>
 /* ——— nouvelle DA (peinte) : écran de jeu d'après la maquette du niveau 1 (1846 × 852) ———
