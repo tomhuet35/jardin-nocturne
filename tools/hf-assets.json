@@ -306,5 +306,115 @@
   ],
   "aspect": "2:1",
   "res": "2k"
+ },
+ {
+  "name": "vil-plante-luciole-vivante",
+  "model": "grok",
+  "prompt": "Paint the character from the first reference image as a small decoration of the village in the second reference image, in exactly the village's painting style: the same hand-painted 2D night look, the same soft moonlight from above and warm lantern light, the same muted night colours and matte texture, the same outline thickness. Not glossy, not shiny, not a sticker: it must blend into the village painting. Keep the character's shape, face and colours recognisable. A tiny tuft of grass at its base. Single object only, centered, filling about 65% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow on the background, no other object, no text.",
+  "refs": [
+   "assets/hf/da3-luciole-v2.png",
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-ronce-vivante",
+  "model": "grok",
+  "prompt": "Paint the character from the first reference image as a small decoration of the village in the second reference image, in exactly the village's painting style: the same hand-painted 2D night look, the same soft moonlight from above and warm lantern light, the same muted night colours and matte texture, the same outline thickness. Not glossy, not shiny, not a sticker: it must blend into the village painting. Keep the character's shape, face and colours recognisable. A tiny tuft of grass at its base. Single object only, centered, filling about 65% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow on the background, no other object, no text.",
+  "refs": [
+   "assets/img/ronce-1-v2.png",
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-lanterne-vivante",
+  "model": "grok",
+  "prompt": "Paint the character from the first reference image as a small decoration of the village in the second reference image, in exactly the village's painting style: the same hand-painted 2D night look, the same soft moonlight from above and warm lantern light, the same muted night colours and matte texture, the same outline thickness. Not glossy, not shiny, not a sticker: it must blend into the village painting. Keep the character's shape, face and colours recognisable. A tiny tuft of grass at its base. Single object only, centered, filling about 65% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow on the background, no other object, no text.",
+  "refs": [
+   "assets/img/lanterne-1-v2.png",
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-tournesol-vivante",
+  "model": "grok",
+  "prompt": "Paint the character from the first reference image as a small decoration of the village in the second reference image, in exactly the village's painting style: the same hand-painted 2D night look, the same soft moonlight from above and warm lantern light, the same muted night colours and matte texture, the same outline thickness. Not glossy, not shiny, not a sticker: it must blend into the village painting. Keep the character's shape, face and colours recognisable. A tiny tuft of grass at its base. Single object only, centered, filling about 65% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow on the background, no other object, no text.",
+  "refs": [
+   "assets/img/tournesol-1-da2.png",
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-lotus-vivante",
+  "model": "grok",
+  "prompt": "Paint the character from the first reference image as a small decoration of the village in the second reference image, in exactly the village's painting style: the same hand-painted 2D night look, the same soft moonlight from above and warm lantern light, the same muted night colours and matte texture, the same outline thickness. Not glossy, not shiny, not a sticker: it must blend into the village painting. Keep the character's shape, face and colours recognisable. A tiny tuft of grass at its base. Single object only, centered, filling about 65% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow on the background, no other object, no text.",
+  "refs": [
+   "assets/img/lotus-1-da2.png",
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-prisme-vivante",
+  "model": "grok",
+  "prompt": "Paint the character from the first reference image as a small decoration of the village in the second reference image, in exactly the village's painting style: the same hand-painted 2D night look, the same soft moonlight from above and warm lantern light, the same muted night colours and matte texture, the same outline thickness. Not glossy, not shiny, not a sticker: it must blend into the village painting. Keep the character's shape, face and colours recognisable. A tiny tuft of grass at its base. Single object only, centered, filling about 65% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow on the background, no other object, no text.",
+  "refs": [
+   "assets/img/prisme-1-da2.png",
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-etoile-vivante",
+  "model": "grok",
+  "prompt": "Paint the character from the first reference image as a small decoration of the village in the second reference image, in exactly the village's painting style: the same hand-painted 2D night look, the same soft moonlight from above and warm lantern light, the same muted night colours and matte texture, the same outline thickness. Not glossy, not shiny, not a sticker: it must blend into the village painting. Keep the character's shape, face and colours recognisable. A tiny tuft of grass at its base. Single object only, centered, filling about 65% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow on the background, no other object, no text.",
+  "refs": [
+   "assets/img/fleur-etoile-1-da2.png",
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-gland-vivante",
+  "model": "grok",
+  "prompt": "Paint the character from the first reference image as a small decoration of the village in the second reference image, in exactly the village's painting style: the same hand-painted 2D night look, the same soft moonlight from above and warm lantern light, the same muted night colours and matte texture, the same outline thickness. Not glossy, not shiny, not a sticker: it must blend into the village painting. Keep the character's shape, face and colours recognisable. A tiny tuft of grass at its base. Single object only, centered, filling about 65% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow on the background, no other object, no text.",
+  "refs": [
+   "assets/img/gland-1-da2.png",
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-sniper-vivante",
+  "model": "grok",
+  "prompt": "Paint the character from the first reference image as a small decoration of the village in the second reference image, in exactly the village's painting style: the same hand-painted 2D night look, the same soft moonlight from above and warm lantern light, the same muted night colours and matte texture, the same outline thickness. Not glossy, not shiny, not a sticker: it must blend into the village painting. Keep the character's shape, face and colours recognisable. A tiny tuft of grass at its base. Single object only, centered, filling about 65% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow on the background, no other object, no text.",
+  "refs": [
+   "assets/img/sniper-1-da2.png",
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-nuage-vivante",
+  "model": "grok",
+  "prompt": "Paint the character from the first reference image as a small decoration of the village in the second reference image, in exactly the village's painting style: the same hand-painted 2D night look, the same soft moonlight from above and warm lantern light, the same muted night colours and matte texture, the same outline thickness. Not glossy, not shiny, not a sticker: it must blend into the village painting. Keep the character's shape, face and colours recognisable. A tiny tuft of grass at its base. Single object only, centered, filling about 65% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow on the background, no other object, no text.",
+  "refs": [
+   "assets/img/nuage-1-da2.png",
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
  }
 ]
