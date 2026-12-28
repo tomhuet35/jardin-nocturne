@@ -3547,5 +3547,215 @@
   "duration": 5,
   "prompt": "Magical awakening of this hand-painted 2D night garden map: at first the scene is dim and covered by a thin purple-black shadow mist, then the mist dissolves from left to right, the lanterns light up one after another, the waterfalls start to sparkle, fireflies rise from the grass and the flowers glow softly. Very slow, smooth camera push in. Keep the exact same art style and the same map layout.",
   "negative": "new characters, people, text, style change, 3D, blur, distortion of the path"
+ },
+ {
+  "name": "video-monde-potager",
+  "model": "kling",
+  "refs": [
+   "assets/hf/src/video-monde-potager.jpg"
+  ],
+  "duration": 5,
+  "prompt": "Magical awakening of this hand-painted 2D night map showing the grandma's vegetable garden with the little house: at first the scene is dim and covered by a thin purple-black shadow mist, then the mist dissolves from left to right, the lanterns and lights turn on one after another, water and crystals start to sparkle, fireflies rise and the flowers glow softly. Very slow, smooth camera push in. Keep the exact same art style and the same map layout.",
+  "negative": "new characters, people, text, style change, 3D, blur, distortion of the path"
+ },
+ {
+  "name": "video-monde-eau",
+  "model": "kling",
+  "refs": [
+   "assets/hf/src/video-monde-eau.jpg"
+  ],
+  "duration": 5,
+  "prompt": "Magical awakening of this hand-painted 2D night map showing the water garden with its waterfalls: at first the scene is dim and covered by a thin purple-black shadow mist, then the mist dissolves from left to right, the lanterns and lights turn on one after another, water and crystals start to sparkle, fireflies rise and the flowers glow softly. Very slow, smooth camera push in. Keep the exact same art style and the same map layout.",
+  "negative": "new characters, people, text, style change, 3D, blur, distortion of the path"
+ },
+ {
+  "name": "video-monde-serre",
+  "model": "kling",
+  "refs": [
+   "assets/hf/src/video-monde-serre.jpg"
+  ],
+  "duration": 5,
+  "prompt": "Magical awakening of this hand-painted 2D night map showing the crystal greenhouse: at first the scene is dim and covered by a thin purple-black shadow mist, then the mist dissolves from left to right, the lanterns and lights turn on one after another, water and crystals start to sparkle, fireflies rise and the flowers glow softly. Very slow, smooth camera push in. Keep the exact same art style and the same map layout.",
+  "negative": "new characters, people, text, style change, 3D, blur, distortion of the path"
+ },
+ {
+  "name": "video-monde-lune",
+  "model": "kling",
+  "refs": [
+   "assets/hf/src/video-monde-lune.jpg"
+  ],
+  "duration": 5,
+  "prompt": "Magical awakening of this hand-painted 2D night map showing the moon garden with its stone arches: at first the scene is dim and covered by a thin purple-black shadow mist, then the mist dissolves from left to right, the lanterns and lights turn on one after another, water and crystals start to sparkle, fireflies rise and the flowers glow softly. Very slow, smooth camera push in. Keep the exact same art style and the same map layout.",
+  "negative": "new characters, people, text, style change, 3D, blur, distortion of the path"
+ },
+ {
+  "name": "video-monde-racines",
+  "model": "kling",
+  "refs": [
+   "assets/hf/src/video-monde-racines.jpg"
+  ],
+  "duration": 5,
+  "prompt": "Magical awakening of this hand-painted 2D night map showing the root forest with the giant hollow tree: at first the scene is dim and covered by a thin purple-black shadow mist, then the mist dissolves from left to right, the lanterns and lights turn on one after another, water and crystals start to sparkle, fireflies rise and the flowers glow softly. Very slow, smooth camera push in. Keep the exact same art style and the same map layout.",
+  "negative": "new characters, people, text, style change, 3D, blur, distortion of the path"
+ },
+ {
+  "name": "video-monde-hiver",
+  "model": "kling",
+  "refs": [
+   "assets/hf/src/video-monde-hiver.jpg"
+  ],
+  "duration": 5,
+  "prompt": "Magical awakening of this hand-painted 2D night map showing the snowy winter of stars: at first the scene is dim and covered by a thin purple-black shadow mist, then the mist dissolves from left to right, the lanterns and lights turn on one after another, water and crystals start to sparkle, fireflies rise and the flowers glow softly. Very slow, smooth camera push in. Keep the exact same art style and the same map layout.",
+  "negative": "new characters, people, text, style change, 3D, blur, distortion of the path"
+ },
+ {
+  "name": "video-monde-marais",
+  "model": "kling",
+  "refs": [
+   "assets/hf/src/video-monde-marais.jpg"
+  ],
+  "duration": 5,
+  "prompt": "Magical awakening of this hand-painted 2D night map showing the misty marsh with willows and lily ponds: at first the scene is dim and covered by a thin purple-black shadow mist, then the mist dissolves from left to right, the lanterns and lights turn on one after another, water and crystals start to sparkle, fireflies rise and the flowers glow softly. Very slow, smooth camera push in. Keep the exact same art style and the same map layout.",
+  "negative": "new characters, people, text, style change, 3D, blur, distortion of the path"
+ },
+ {
+  "name": "video-monde-nuages",
+  "model": "kling",
+  "refs": [
+   "assets/hf/src/video-monde-nuages.jpg"
+  ],
+  "duration": 5,
+  "prompt": "Magical awakening of this hand-painted 2D night map showing the kingdom of floating cloud islands: at first the scene is dim and covered by a thin purple-black shadow mist, then the mist dissolves from left to right, the lanterns and lights turn on one after another, water and crystals start to sparkle, fireflies rise and the flowers glow softly. Very slow, smooth camera push in. Keep the exact same art style and the same map layout.",
+  "negative": "new characters, people, text, style change, 3D, blur, distortion of the path"
+ },
+ {
+  "name": "video-monde-palais",
+  "model": "kling",
+  "refs": [
+   "assets/hf/src/video-monde-palais.jpg"
+  ],
+  "duration": 5,
+  "prompt": "Magical awakening of this hand-painted 2D night map showing the night palace on its rock: at first the scene is dim and covered by a thin purple-black shadow mist, then the mist dissolves from left to right, the lanterns and lights turn on one after another, water and crystals start to sparkle, fireflies rise and the flowers glow softly. Very slow, smooth camera push in. Keep the exact same art style and the same map layout.",
+  "negative": "new characters, people, text, style change, 3D, blur, distortion of the path"
+ },
+ {
+  "name": "video-histoire-lune",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-lune-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-histoire-2",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-2-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-histoire-3",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-3-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-histoire-4",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-4-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-histoire-5",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-5-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-histoire-fin",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-fin-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-histoire-m2-1",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-m2-1-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-histoire-m2-2",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-m2-2-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-histoire-m2-3",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-m2-3-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-histoire-m2-4",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-m2-4-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-histoire-m2-5",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-m2-5-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-histoire-m2-fin",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-m2-fin-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
  }
 ]
