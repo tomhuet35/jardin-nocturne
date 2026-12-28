@@ -3757,5 +3757,71 @@
   "duration": 5,
   "prompt": "Gentle looping ambient animation of this cosy night illustration, static camera, no camera movement. Leaves, grass and water move softly, lights flicker warmly, a few tiny fireflies drift slowly, stars twinkle, clouds drift very slowly. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
   "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "foretA-16",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n16-da3-v4.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, as a NEW richer decor in the same hand-painted 2D night art style as the second reference image (the game's village): crisp, clean, sharp, no blur, bright enough to read well, soft moonlight and warm light. Keep EXACTLY the same path: same route, same curves, same width, same position from edge to edge, made of smooth packed dark-brown earth with a soft mossy border; the inside of the path stays clean and even, NO root ever crosses the path or goes inside it. Keep wide calm open areas of grass and moss on both sides of the path so that plants can be placed there. The theme is a forest of giant ancient trees and big roots. Decor: a few GIANT ancient tree trunks with enormous twisted roots placed around the edges and corners of the map (their roots spread on the ground beside the path, never on it), one huge hollow tree with a warm glowing doorway, hanging moss and vines, small glowing blue mushrooms in clusters, ferns, mossy stones and a few drifting fireflies. Deep greens and warm browns, a glimpse of starry sky and the moon between the trees at the top. No text, no characters, no interface. No cut-off or duplicated objects at the borders, no seams."
+ },
+ {
+  "name": "foretB-16",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n16-da3-v4.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, as a NEW richer decor in the same hand-painted 2D night art style as the second reference image (the game's village): crisp, clean, sharp, no blur, bright enough to read well, soft moonlight and warm light. Keep EXACTLY the same path: same route, same curves, same width, same position from edge to edge, made of smooth packed dark-brown earth with a soft mossy border; the inside of the path stays clean and even, NO root ever crosses the path or goes inside it. Keep wide calm open areas of grass and moss on both sides of the path so that plants can be placed there. The theme is a forest of giant ancient trees and big roots. Decor: a magical root sanctuary: giant roots rise from the ground and form natural arches and little bridges around the edges of the map (never over the path), a big ancient tree with glowing amber sap and lanterns hanging from its branches, a small stream winding between roots, glowing teal mushrooms and luminous flowers, mossy rocks and leaves on the ground. Teal, green and amber tones, a strip of night sky with the moon at the top. No text, no characters, no interface. No cut-off or duplicated objects at the borders, no seams."
+ },
+ {
+  "name": "foretA-17",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n17-da3-v5.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, as a NEW richer decor in the same hand-painted 2D night art style as the second reference image (the game's village): crisp, clean, sharp, no blur, bright enough to read well, soft moonlight and warm light. Keep EXACTLY the same path: same route, same curves, same width, same position from edge to edge, made of smooth packed dark-brown earth with a soft mossy border; the inside of the path stays clean and even, NO root ever crosses the path or goes inside it. Keep wide calm open areas of grass and moss on both sides of the path so that plants can be placed there. The theme is a forest of giant ancient trees and big roots. Decor: a few GIANT ancient tree trunks with enormous twisted roots placed around the edges and corners of the map (their roots spread on the ground beside the path, never on it), one huge hollow tree with a warm glowing doorway, hanging moss and vines, small glowing blue mushrooms in clusters, ferns, mossy stones and a few drifting fireflies. Deep greens and warm browns, a glimpse of starry sky and the moon between the trees at the top. No text, no characters, no interface. No cut-off or duplicated objects at the borders, no seams."
+ },
+ {
+  "name": "foretB-17",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n17-da3-v5.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, as a NEW richer decor in the same hand-painted 2D night art style as the second reference image (the game's village): crisp, clean, sharp, no blur, bright enough to read well, soft moonlight and warm light. Keep EXACTLY the same path: same route, same curves, same width, same position from edge to edge, made of smooth packed dark-brown earth with a soft mossy border; the inside of the path stays clean and even, NO root ever crosses the path or goes inside it. Keep wide calm open areas of grass and moss on both sides of the path so that plants can be placed there. The theme is a forest of giant ancient trees and big roots. Decor: a magical root sanctuary: giant roots rise from the ground and form natural arches and little bridges around the edges of the map (never over the path), a big ancient tree with glowing amber sap and lanterns hanging from its branches, a small stream winding between roots, glowing teal mushrooms and luminous flowers, mossy rocks and leaves on the ground. Teal, green and amber tones, a strip of night sky with the moon at the top. No text, no characters, no interface. No cut-off or duplicated objects at the borders, no seams."
+ },
+ {
+  "name": "foretA-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n18-da3-v4.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, as a NEW richer decor in the same hand-painted 2D night art style as the second reference image (the game's village): crisp, clean, sharp, no blur, bright enough to read well, soft moonlight and warm light. Keep EXACTLY the same path: same route, same curves, same width, same position from edge to edge, made of smooth packed dark-brown earth with a soft mossy border; the inside of the path stays clean and even, NO root ever crosses the path or goes inside it. Keep wide calm open areas of grass and moss on both sides of the path so that plants can be placed there. The theme is a forest of giant ancient trees and big roots. Decor: a few GIANT ancient tree trunks with enormous twisted roots placed around the edges and corners of the map (their roots spread on the ground beside the path, never on it), one huge hollow tree with a warm glowing doorway, hanging moss and vines, small glowing blue mushrooms in clusters, ferns, mossy stones and a few drifting fireflies. Deep greens and warm browns, a glimpse of starry sky and the moon between the trees at the top. No text, no characters, no interface. No cut-off or duplicated objects at the borders, no seams."
+ },
+ {
+  "name": "foretB-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n18-da3-v4.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, as a NEW richer decor in the same hand-painted 2D night art style as the second reference image (the game's village): crisp, clean, sharp, no blur, bright enough to read well, soft moonlight and warm light. Keep EXACTLY the same path: same route, same curves, same width, same position from edge to edge, made of smooth packed dark-brown earth with a soft mossy border; the inside of the path stays clean and even, NO root ever crosses the path or goes inside it. Keep wide calm open areas of grass and moss on both sides of the path so that plants can be placed there. The theme is a forest of giant ancient trees and big roots. Decor: a magical root sanctuary: giant roots rise from the ground and form natural arches and little bridges around the edges of the map (never over the path), a big ancient tree with glowing amber sap and lanterns hanging from its branches, a small stream winding between roots, glowing teal mushrooms and luminous flowers, mossy rocks and leaves on the ground. Teal, green and amber tones, a strip of night sky with the moon at the top. No text, no characters, no interface. No cut-off or duplicated objects at the borders, no seams."
  }
 ]
