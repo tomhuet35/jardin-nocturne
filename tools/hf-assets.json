@@ -3949,5 +3949,15 @@
    "assets/hf/src/foret2-18.jpg"
   ],
   "prompt": "Edit the reference image, a top-down tower defense level map. Keep everything EXACTLY the same: the path, the stream with its rocks and waterfall, the pond, the trees, lanterns, rocks, mushrooms, flowers, grass, colours and brightness, all at the same place. Change ONLY the top background: along the top edge of the map, behind the meadow, paint a dense forest of tall, well-shaped trees (full round crowns and a few pine trees, layered in depth, darker and slightly bluish in the distance), forming a natural forest edge. Keep a little night sky visible above the treetops with the full moon. The forest stays only at the very top of the image and does not cover the path, the stream or the trees of the meadow. No text."
+ },
+ {
+  "name": "foret4-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret2-18.jpg"
+  ],
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep everything EXACTLY the same: the path, the stream with its rocks and waterfall, the pond, the trees, lanterns, rocks, mushrooms, flowers, grass, colours and brightness, all at the same place. Do NOT zoom, do NOT reframe, do NOT move or resize anything: every element keeps exactly its pixel position. Change ONLY the strip of dark trees at the very top edge (the top 12% of the image): along the top edge of the map, behind the meadow, paint a dense forest of tall, well-shaped trees (full round crowns and a few pine trees, layered in depth, darker and slightly bluish in the distance), forming a natural forest edge. Keep a little night sky visible above the treetops with the full moon. The forest stays only at the very top of the image and does not cover the path, the stream or the trees of the meadow. No text."
  }
 ]
