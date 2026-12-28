@@ -1398,5 +1398,575 @@
   ],
   "aspect": "1:1",
   "res": "1k"
+ },
+ {
+  "name": "gel3-luciole-2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-luciole-2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-luciole-etoile-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-luciole-etoile-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-luciole-comete-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-luciole-comete-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-luciole-feu-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-luciole-feu-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-luciole-essaim-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-luciole-essaim-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-lanterne-2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-lanterne-2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-lanterne-soleil-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-lanterne-soleil-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-lanterne-aurore-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-lanterne-aurore-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-lanterne-lune-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-lanterne-lune-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-lanterne-pleine-lune-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-lanterne-pleine-lune-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-ronce-2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-ronce-2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-ronce-givree-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-ronce-givree-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-ronce-glacier-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-ronce-glacier-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-ronce-epineuse-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-ronce-epineuse-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-ronce-royale-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-ronce-royale-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-lotus-1-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-lotus-1-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-lotus-2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-lotus-2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-lotus-geant-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-lotus-geant-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-lotus-royal-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-lotus-royal-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-lotus-tourbillon-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-lotus-tourbillon-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-lotus-maelstrom-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-lotus-maelstrom-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-tournesol-1-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-tournesol-1-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-tournesol-p1-2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-tournesol-p1-2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-tournesol-p1-soleil-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-tournesol-p1-soleil-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-tournesol-p1-astre-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-tournesol-p1-astre-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-tournesol-p1-gueri-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-tournesol-p1-gueri-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-tournesol-p1-coeur-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-tournesol-p1-coeur-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-prisme-1-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-prisme-1-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-prisme-2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-prisme-2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-prisme-arcenciel-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-prisme-arcenciel-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-prisme-aurore-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-prisme-aurore-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-prisme-eclats-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-prisme-eclats-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-prisme-diamant-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-prisme-diamant-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-gland-1-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-gland-1-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-gland-q1-2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-gland-q1-2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-gland-q1-a1-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-gland-q1-a1-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-gland-q1-a2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-gland-q1-a2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-gland-q1-b1-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-gland-q1-b1-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-gland-q1-b2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-gland-q1-b2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-sniper-1-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-sniper-1-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-sniper-2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-sniper-2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-sniper-percant-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-sniper-percant-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-sniper-royal-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-sniper-royal-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-sniper-rafale-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-sniper-rafale-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-sniper-eclair-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-sniper-eclair-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-nuage-1-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-nuage-1-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-nuage-2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-nuage-2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-nuage-orage-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-nuage-orage-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-nuage-tempete-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-nuage-tempete-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-nuage-doux-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-nuage-doux-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-nuage-arcenciel-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-nuage-arcenciel-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-fleur-etoile-1-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-fleur-etoile-1-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-fleur-etoile-2-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-fleur-etoile-2-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-fleur-etoile-pluie-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-fleur-etoile-pluie-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-fleur-etoile-meteore-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-fleur-etoile-meteore-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-fleur-etoile-nova-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-fleur-etoile-nova-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "gel3-fleur-etoile-supernova-da2",
+  "model": "grok",
+  "prompt": "Exactly the same character as in the reference image: same shape, same pose, same face, same proportions, same size and the same place in the frame, so that it can replace it. Now it is frozen solid by an ice spell: its whole body is covered with a layer of shiny translucent light-blue ice and white frost that follows its own outline, small icicles hang from its edges, its colours are tinted icy blue and pale, its eyes are shut tight and it looks stuck and shivering, two or three tiny white snowflakes sparkle next to it. No ice cube or block around it, no ground, no shadow. Same perfectly flat uniform pure cyan background (#00FFFF), nothing else.",
+  "refs": [
+   "assets/hf/sp3-fleur-etoile-supernova-da2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
  }
 ]
