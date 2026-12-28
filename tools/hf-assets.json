@@ -2089,5 +2089,16 @@
   ],
   "aspect": "4:3",
   "res": "2k"
+ },
+ {
+  "name": "maq-m9b",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map in the sky, in exactly the same art style as the second reference image (the village): hand-painted 2D night look, crisp clean details, soft moonlight, same colour palette. Keep EXACTLY the same composition: the same big winding S-shaped path going from the left edge to the right edge with the same curves, width and position, and the same small floating grass islands in the same places. Do not change the shape of the path. Only change the path material: it becomes a winding wooden walkway made of weathered planks lying on a soft bank of white clouds, with small rope railings and wooden posts here and there along its edges. Calm night sky with soft purple clouds. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n25-da2-v4.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
  }
 ]
