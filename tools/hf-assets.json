@@ -3886,5 +3886,38 @@
    "assets/hf/src/ruis-18.jpg"
   ],
   "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, everything at the same place, same simple style, colours and brightness. Change ONLY the flat blue line and the flat blue oval: repaint them, at exactly the same place and size, into a small natural forest stream of clear blue water flowing gently out of the forest, with a few small mossy pebbles and grass along its banks, ending in a small round pond with one or two water lilies. Simple, few details. No text."
+ },
+ {
+  "name": "foret2-16",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret2-16.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "prompt": "Repaint the first reference image cleanly and beautifully as a top-down tower defense level map, in exactly the same art style as the second reference image (the game's village): hand-painted 2D, crisp, clean, sharp, simple, with few details. Lighting: a clear, bright moonlit night, well lit and easy to read, with warm lantern glow; not dark, not murky. Keep EXACTLY the same composition: the brown earth path with the same route, curves, width and position from edge to edge; the trees, rocks, mushrooms and flowers at the same places and about the same size. Draw the trees as well-shaped, harmonious, healthy forest trees (a sturdy trunk, nice roots on the ground, a full round leafy crown), not deformed. The flat blue line and blue oval are a small forest stream: repaint them at exactly the same place as a natural clear stream that clearly SPRINGS from a small pile of mossy rocks with a tiny waterfall at its upper end, flows gently with small pebbles on its banks and ends in a small round pond with one or two water lilies. The stream never touches the path. Large calm open grass areas. No text, no characters, no interface, no seams, no cut-off objects."
+ },
+ {
+  "name": "foret2-17",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret2-17.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "prompt": "Repaint the first reference image cleanly and beautifully as a top-down tower defense level map, in exactly the same art style as the second reference image (the game's village): hand-painted 2D, crisp, clean, sharp, simple, with few details. Lighting: a clear, bright moonlit night, well lit and easy to read, with warm lantern glow; not dark, not murky. Keep EXACTLY the same composition: the brown earth path with the same route, curves, width and position from edge to edge; the trees, rocks, mushrooms and flowers at the same places and about the same size. Draw the trees as well-shaped, harmonious, healthy forest trees (a sturdy trunk, nice roots on the ground, a full round leafy crown), not deformed. The flat blue line and blue oval are a small forest stream: repaint them at exactly the same place as a natural clear stream that clearly SPRINGS from a small pile of mossy rocks with a tiny waterfall at its upper end, flows gently with small pebbles on its banks and ends in a small round pond with one or two water lilies. The stream never touches the path. Large calm open grass areas. No text, no characters, no interface, no seams, no cut-off objects."
+ },
+ {
+  "name": "foret2-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret2-18.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "prompt": "Repaint the first reference image cleanly and beautifully as a top-down tower defense level map, in exactly the same art style as the second reference image (the game's village): hand-painted 2D, crisp, clean, sharp, simple, with few details. Lighting: a clear, bright moonlit night, well lit and easy to read, with warm lantern glow; not dark, not murky. Keep EXACTLY the same composition: the brown earth path with the same route, curves, width and position from edge to edge; the trees, rocks, mushrooms and flowers at the same places and about the same size. Draw the trees as well-shaped, harmonious, healthy forest trees (a sturdy trunk, nice roots on the ground, a full round leafy crown), not deformed. The flat blue line and blue oval are a small forest stream: repaint them at exactly the same place as a natural clear stream that clearly SPRINGS from a small pile of mossy rocks with a tiny waterfall at its upper end, flows gently with small pebbles on its banks and ends in a small round pond with one or two water lilies. The stream never touches the path. Large calm open grass areas. No text, no characters, no interface, no seams, no cut-off objects."
  }
 ]
