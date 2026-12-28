@@ -3995,5 +3995,27 @@
    "assets/img/map-n1-da3-v6.jpg"
   ],
   "prompt": "Edit the first reference image, a top-down tower defense level map. Keep EVERYTHING exactly the same and at the same pixel position: path, stream, waterfall rocks, pond, trees, lanterns, rocks, mushrooms, flowers, grass, colours and brightness. Do not zoom or reframe. Change ONLY the far background along the very top edge: paint a simple, distant edge of forest exactly in the same simple hand-painted style as the far backgrounds of the second and third reference images (the game's other levels): soft rounded dark blue-green tree crowns and two or three small pine silhouettes, low contrast, few details, flat and calm, slightly bluish with distance. Only a thin band at the top, under the night sky with the moon. Do not add any tree in the meadow. No text."
+ },
+ {
+  "name": "foret6-17",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret5-17.jpg",
+   "assets/hf/src/foret5-16.jpg"
+  ],
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in EXACTLY the same art style, lighting, colours and level of detail as the second reference image (another level of the same world): same grass, same path look, same rocks, same flowers, same simple distant forest edge under the night sky, same brightness. Keep EXACTLY the same brown path: same route, curves, width and position from edge to edge. Do not zoom or reframe. Keep the stream where it is, springing from its small pile of mossy rocks with a tiny waterfall at the top, but replace the big tree in the middle with a big tree drawn exactly like the big tree of the second reference image. Keep it simple with large open grass areas. No text, no characters, no seams."
+ },
+ {
+  "name": "foret6-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret5-18.jpg",
+   "assets/hf/src/foret5-16.jpg"
+  ],
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in EXACTLY the same art style, lighting, colours and level of detail as the second reference image (another level of the same world): same grass, same path look, same rocks, same flowers, same simple distant forest edge under the night sky, same brightness. Keep EXACTLY the same brown path: same route, curves, width and position from edge to edge. Do not zoom or reframe. At the top, remove the big trees that cut the sky: like in the second reference image, show a band of night sky with the moon and the same simple distant forest edge, with the stream springing from its small pile of mossy rocks with a tiny waterfall just below that forest edge. Replace the tree at the bottom right with a big tree drawn exactly like the big tree of the second reference image, at the same place. Keep it simple with large open grass areas. No text, no characters, no seams."
  }
 ]
