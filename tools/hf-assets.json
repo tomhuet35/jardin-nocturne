@@ -254,5 +254,26 @@
   ],
   "aspect": "2:1",
   "res": "2k"
+ },
+ {
+  "name": "da3-niveau1-qwen",
+  "model": "qwen-edit",
+  "prompt": "Keep this exact image: same top-down view, same composition, same path shape and position, same objects in the same places, same colours. Only make it much sharper and more detailed, like a high resolution remaster: crisp clean hand-painted 2D game art, clean edges, fine texture on grass, stones and wood, no blur. Do not add or move anything. No text.",
+  "refs": [
+   "assets/img/map-n1-da2-v1.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "negative": "blurry, soft, low resolution, different layout, side view, text"
+ },
+ {
+  "name": "da3-niveau1-grok2",
+  "model": "grok",
+  "prompt": "Keep this exact image: same top-down view, same composition, same path shape and position, same objects in the same places, same colours. Only make it much sharper and more detailed, like a high resolution remaster: crisp clean hand-painted 2D game art, clean edges, fine texture on grass, stones and wood, no blur. Do not add or move anything. No text.",
+  "refs": [
+   "assets/img/map-n1-da2-v1.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
  }
 ]
