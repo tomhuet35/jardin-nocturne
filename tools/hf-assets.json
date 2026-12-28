@@ -3097,5 +3097,15 @@
   ],
   "aspect": "3:2",
   "res": "2k"
+ },
+ {
+  "name": "camp7-seg4",
+  "model": "grok",
+  "prompt": "Edit the reference image, a part of a campaign world map of a cosy game seen from above at night. Keep the whole image EXACTLY the same: same composition, same objects, trees, buildings, water, bridges, sky, colours and brightness, everything at the same place. Change ONLY the material of the light beige path, keeping its exact shape, position and width: on the left the path is a wooden plank boardwalk; on the floating cloud islands it becomes a flat road of soft white-lavender cloud; near the palace on the right it becomes dark carved slate stone slabs. The new path material is hand-painted, crisp and detailed, well integrated with soft natural edges, no glow. No text, no numbers, no characters.",
+  "refs": [
+   "assets/hf/src/camp7-seg4.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
  }
 ]
