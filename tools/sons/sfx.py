@@ -233,6 +233,15 @@ def _():
     mel = [(i * .14, celesta(hz(n), 1.4), .35) for i, n in enumerate(['A5', 'D6', 'F#6', 'A6'])]
     return room(seq([(0, ch, .8)] + mel + [(.4, bell(hz('D6'), 2.4), .25), (.3, sparkle(1.6, 18, 'D7', 'D8', .15, 22), 1)], 3.4), 2.0, .35)
 
+@sfx('grillon', .3)
+def _():
+    items = []
+    for k in range(3):
+        n = n_(.045); t = np.arange(n) / SR
+        pulse = np.sin(2 * np.pi * 4300 * t) * (np.sin(np.pi * np.arange(n) / n) ** 2) * (1 + .5 * np.sin(2 * np.pi * 180 * t))
+        items.append((k * .075, pulse, .7))
+    return room(seq(items + [(.42, it[1], .45) for it in items[:2]], .7), .8, .2)
+
 # ---------------- assemblage ----------------
 def build(out_mp3, out_json):
     gap = .12; parts = []; table = {}

@@ -2,7 +2,7 @@
    Stratégie : le jeu (pages, scripts) est toujours demandé en ligne d'abord ; la copie
    ne sert que hors connexion. Les images sont servies depuis la copie et rafraîchies
    en arrière-plan. */
-const VERSION = 'jn-v22';
+const VERSION = 'jn-v23';
 const CORE = [
   './', 'index.html', 'js/data.js', 'js/audio.js', 'js/game.js', 'manifest.webmanifest',
   'assets/accueil-hd.jpg', 'assets/img/logo-lumi-v1.png', 'assets/icon-v3-192.png', 'assets/icon-v3-512.png', 'assets/apple-touch-icon-v3.png', 'assets/fonts/Fredoka.ttf',

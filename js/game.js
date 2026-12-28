@@ -11,7 +11,7 @@ const SAVE_KEY = 'jardin-nocturne-v1';
 let save = {camp:{}, best:{}, seen:{}, stats:{}, trophies:{}, opts:{}, graines:0, up:{}, gift:{n:0, last:''}, mis:null, defi:{}};
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}, graines:+s.graines || 0, up:s.up || {}, gift:s.gift || {n:0, last:''}, mis:s.mis || null, defi:s.defi || {}};
+  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}, graines:+s.graines || 0, up:s.up || {}, gift:s.gift || {n:0, last:''}, mis:s.mis || null, defi:s.defi || {}, vil:Array.isArray(s.vil) ? s.vil : null};
 } catch (e) {}
 SND.setOpts({sfx:save.opts.sfx !== false, music:save.opts.music !== false});   // réglages Bruitages / Musique
 function persist(){ checkTrophies(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
@@ -351,7 +351,7 @@ function dropImgs(){
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre'];
-const ICONS = ['ico2-graine', 'ico2-coeur', 'ico2-etoile', 'ico2-etoile-grande', 'ico2-etoile-grise', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['icone-stats', 'ico2-graine', 'ico2-coeur', 'ico2-etoile', 'ico2-etoile-grande', 'ico2-etoile-grise', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
@@ -1689,37 +1689,97 @@ function homeShadows(){
   };
   requestAnimationFrame(step);
 }
+// ——— accueil : le Village de Lumi (image 2224 × 1024). Chaque lieu ouvre un menu ; le village se répare au fil de la campagne ———
+const VIL_W = 2224, VIL_H = 1024;
+const VIL_LAYER = {"maison":[855,145,495,505],"arbre":[295,0,680,575],"serre":[300,420,440,445],"cadeau":[1020,620,265,365],"puits":[1265,175,300,345],"lampe":[1480,175,245,455],"vitrine":[1580,335,330,375],"missions":[1440,560,360,425]};   // calque réparé de chaque lieu : x, y, largeur, hauteur
+// lieu : action, nom, zone à toucher (x0, y0, x1, y1), étiquette (x, y), niveaux gagnés pour qu'il soit réparé
+const VIL = [
+  {k:'maison', a:'campaign', n:'Campagne', z:[930, 215, 1280, 590], l:[1100, 612], need:0, big:true},
+  {k:'arbre', a:'survival', n:'Survie', z:[420, 150, 880, 500], l:[652, 530], need:10, big:true},
+  {k:'serre', a:'upgrades', n:'Améliorations', z:[370, 490, 670, 800], l:[520, 822], need:5},
+  {k:'cadeau', a:'gift', n:'Cadeau', z:[1085, 690, 1220, 920], l:[1152, 942], need:1, dot:() => giftReady()},
+  {k:'missions', a:'missions', n:'Missions', z:[1505, 625, 1735, 920], l:[1620, 942], need:2, dot:() => misReady()},
+  {k:'puits', a:'defi', n:'Défi', z:[1330, 240, 1500, 455], l:[1415, 476], need:3, dot:() => !defiToday().won},
+  {k:'lampe', a:'settings', n:'Réglages', z:[1545, 240, 1660, 565], l:[1602, 218], need:7},
+  {k:'vitrine', a:'trophies', n:'Trophées', z:[1645, 400, 1845, 645], l:[1905, 540], need:15},
+];
+const VIL_STARS = [[1050, 168], [1125, 52], [1235, 138], [1335, 50], [1430, 160]];   // les 5 Étoiles-Gardiennes, quand elles sont libérées
+const VIL_GARD = ['racines', 'givre', 'brumes', 'nuages', 'lune'];
+const vp = (x, y) => `left:${(x/VIL_W*100).toFixed(3)}%;top:${(y/VIL_H*100).toFixed(3)}%`;
+const vbox = (x, y, w, h) => `${vp(x, y)};width:${(w/VIL_W*100).toFixed(3)}%;height:${(h/VIL_H*100).toFixed(3)}%`;
+function vilPhrases(fresh){
+  const P = [];
+  if (fresh.length) P.push(`${{maison:'La maison', arbre:'L’arbre creux', serre:'La serre', cadeau:'La boîte aux lettres', missions:'Le panneau', puits:'Le puits', lampe:'Le lampadaire', vitrine:'La vitrine'}[fresh[0]]} brille de nouveau !`);
+  if (giftReady()) P.push('Un cadeau t’attend dans la boîte aux lettres !');
+  if (misReady()) P.push('Une mission est réussie : va voir le panneau !');
+  const nx = Array.from({length:GARDENS.length*3}, (_, i) => i).find(i => !save.camp[`${Math.floor(i/3)}-${i % 3}`]);
+  if (nx == null) P.push('Tous les jardins sont sauvés. Merci !');
+  else P.push(nx ? `${GARDENS[Math.floor(nx/3)].name} a besoin de toi…` : 'Bienvenue au village ! Touche la maison pour commencer.');
+  if (!defiToday().won) P.push('Le puits aux vœux propose un défi aujourd’hui.');
+  P.push('Chaque jardin sauvé rallume le village.', 'Touche un lieu pour y aller !');
+  return [...new Set(P)];
+}
+let vilCri = null, vilFresh = [], vilFreshT = 0;
 function showMenu(){
   if (pendingUpdate){ pendingUpdate = false; forceUpdate(false); }
   curScreen = showMenu; SND.music('menu');
   if (S){ S = null; }
-  // nouvel accueil peint (maquette 1846 × 852) : décor sans les textes, personnages animés, tout le texte écrit par le jeu
-  const ff = Array.from({length:14}, () => { const v = Math.random;
-    return `<i class="ff" style="--x:${(v()*100).toFixed(1)}%;--y:${(10 + v()*80).toFixed(1)}%;--mx:${((v()-.5)*160).toFixed(0)}px;--my:${((v()-.5)*120).toFixed(0)}px;--d:${(6 + v()*8).toFixed(1)}s;--b:${(1.5 + v()*2.5).toFixed(1)}s"></i>`; }).join('');
+  const won = Object.keys(save.camp).filter(k => save.camp[k] > 0).length;
   const stars = Object.values(save.camp).reduce((a, b) => a + (+b || 0), 0);
-  const spr = (cls, n, x, y, w, h, extra = '') => `<div class="dah ${cls}" style="${fxAt(x, y, w, h)}">${extra}<img src="assets/img/da-acc8-${n}.png" alt=""></div>`;
-  const dot = (cx, cy) => `<i class="dadot" style="${fxAt(cx - 21, cy - 21, 42, 42)}"></i>`;
-  const round = (a, l, x, y, w, h, cx, cy, ty, on) => `<button class="dabtn round" data-act="${a}" aria-label="${l}" style="${fxAt(x, y, w, h)}"><i class="dapress" style="${fxAt(cx - x - 64, cy - y - 64, 128, 128)}"></i><b style="left:50%;top:calc(var(--u)*${ty - y})">${l}</b></button>${on ? dot(cx + 52, cy - 46) : ''}`;
-  show(fxScene('accueil-da-fond-v3.jpg', 'fxhome', `
-    ${spr('d-luc', 'luciole', 371, 238, 168, 182, '<i class="daglow" style="left:62%;top:60%"></i>')}
-    ${spr('d-lan', 'lanterne', 1253, 219, 230, 228, '<i class="daglow" style="left:57%;top:62%"></i>')}
-    ${spr('d-omb o1', 'ombre1', 1524, 401, 91, 115)}${spr('d-omb o2', 'ombre2', 1350, 452, 100, 138)}${spr('d-omb o3', 'ombre3', 1243, 578, 107, 152)}
-    ${spr('d-ron', 'ronce', 1476, 528, 324, 254)}
-    <div class="daff">${ff}</div>
-    <img class="daico" src="assets/img/ico2-graine.png" alt="" style="${fxAt(1114, 21, 72, 72)}"><img class="daico" src="assets/img/ico2-etoile.png" alt="" style="${fxAt(1457, 21, 72, 72)}">
-    <b class="dacnt" style="left:calc(var(--u)*1252);top:calc(var(--u)*58)">${(save.graines || 0).toLocaleString('fr-FR')}</b>
-    <b class="dacnt" style="left:calc(var(--u)*1630);top:calc(var(--u)*58)">${stars} / 90</b>
-    <button class="dabtn plus" data-act="missions" aria-label="Gagner des graines" style="${fxAt(1334, 19, 76, 76)}"></button>
-    <button class="dabtn plus" data-act="campaign" aria-label="Gagner des étoiles" style="${fxAt(1704, 19, 76, 76)}"></button>
-    ${round('gift', 'Cadeau', 68, 176, 180, 172, 154, 245, 320, giftReady())}
-    ${round('missions', 'Missions', 58, 362, 200, 166, 154, 427, 498, misReady())}
-    ${round('defi', 'Défi', 80, 538, 166, 176, 158, 609, 684, !defiToday().won)}
-    <button class="dabtn big camp" data-act="campaign" style="${fxAt(619, 321, 580, 148)}"><b style="left:calc(var(--u)*376);top:50%">Campagne</b></button>
-    <button class="dabtn big surv" data-act="survival" style="${fxAt(626, 491, 563, 143)}"><b style="left:calc(var(--u)*376);top:50%">Survie</b></button>
-    ${[['upgrades', 'Améliorations', 641], ['settings', 'Réglages', 781], ['stats', 'Statistiques', 921], ['trophies', 'Trophées', 1061]].map(([a, l, x]) =>
-      `<button class="dabtn small" data-act="${a}" aria-label="${l}" style="${fxAt(x, 666, 112, 112)}"></button>`).join('')}
-  `) + (canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''), true);
-  if (giftReady() && Object.keys(save.camp).length && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 700); }
+  const ok = save.opts.unlockAll ? VIL.map(v => v.k) : VIL.filter(v => won >= v.need).map(v => v.k);
+  const seen = save.vil || null; let fresh = seen ? ok.filter(k => !seen.includes(k)) : [];
+  if (fresh.length){ vilFresh = fresh; vilFreshT = Date.now(); } else if (Date.now() - vilFreshT < 4000) fresh = vilFresh;   // l'accueil peut s'afficher deux fois au démarrage
+  if (!seen || fresh.length){ save.vil = ok; persist(); }
+  const amb = save.opts.unlockAll ? 1 : Math.min(1, won/15);
+  const R = Math.random;
+  const ff = Array.from({length:Math.round(4 + amb*22)}, () => `<i class="ff" style="--x:${(R()*100).toFixed(1)}%;--y:${(30 + R()*65).toFixed(1)}%;--mx:${((R()-.5)*160).toFixed(0)}px;--my:${((R()-.5)*120).toFixed(0)}px;--d:${(6 + R()*8).toFixed(1)}s;--b:${(1.5 + R()*2.5).toFixed(1)}s"></i>`).join('');
+  const tw = Array.from({length:Math.round(6 + amb*40)}, () => `<i class="vtw" style="${vp(R()*VIL_W, 8 + R()*150)};--d:${(2 + R()*3).toFixed(1)}s;--o:${(-R()*4).toFixed(1)}s"></i>`).join('');
+  const gard = VIL_STARS.map(([x, y], i) => (save.camp[`${5 + i}-2`] || save.opts.unlockAll) ? `<div class="vgs" style="${vp(x, y)};--o:${-i*.7}s"><i></i><img src="assets/img/etoile-gardienne-${VIL_GARD[i]}.png" alt=""></div>` : '').join('');
+  const lay = VIL.filter(v => ok.includes(v.k)).map(v => { const [x, y, w, h] = VIL_LAYER[v.k];
+    return `<img class="vlay${fresh.includes(v.k) ? ' nw' : ''}" src="assets/img/village-${v.k}-v1.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
+  const hot = VIL.map(v => { const [x0, y0, x1, y1] = v.z;
+    return `<button class="vhot" data-vgo="${v.a}" data-k="${v.k}" aria-label="${v.n}" style="${vbox(x0, y0, x1 - x0, y1 - y0)}"></button>`; }).join('');
+  const lab = VIL.map(v => `<button class="vlab${v.big ? ' big' : ''}${ok.includes(v.k) ? '' : ' off'}" data-vgo="${v.a}" data-k="${v.k}" style="${vp(...v.l)}">${v.n}${v.dot && v.dot() ? '<i class="vdot"></i>' : ''}</button>`).join('');
+  const done = save.camp['9-2'] > 0;
+  show(`<div class="vwrap"><img class="vblur" src="assets/img/village-ambiance-v1.jpg" alt="">
+    <div class="vil" id="vil">
+      <img class="vbase" src="assets/img/village-abime-v1.jpg" alt="">
+      <img class="vbase" src="assets/img/village-ambiance-v1.jpg" alt="" style="opacity:${amb.toFixed(3)}">
+      <div class="vsky">${tw}${gard}</div>
+      ${lay}
+      <div class="vff">${ff}</div>
+      ${won >= 3 ? `<div class="vomb" style="${vbox(1888, 690, 100, 132)}"><img src="assets/img/perso-ombre.png" alt=""></div>` : ''}
+      ${hot}${lab}
+      <div class="vlumi" style="${vp(830, 455)}">
+        <button class="vtalk" aria-label="Lumi"><p class="vbub"></p><img src="assets/img/lumi.png" alt="">${done ? '<img class="vpe" src="assets/img/petite-etoile-joie.png" alt="">' : ''}</button>
+      </div>
+    </div>
+    <img class="vlogo" src="assets/img/logo-lumi-v1.png" alt="Lumi TD">
+    <div class="vtop">
+      <div class="vpill">${ic('ico2-graine', '✦', 'vpi')}<b>${(save.graines || 0).toLocaleString('fr-FR')}</b></div>
+      <div class="vpill">${ic('ico2-etoile', '★', 'vpi')}<b>${stars} / 90</b></div>
+      <button class="vround" data-act="stats" aria-label="Statistiques">${ic('icone-stats', '▮', 'vri')}</button>
+    </div>
+  </div>` + (canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''), true);
+  const vil = $('vil'), bub = screen.querySelector('.vbub'), ph = vilPhrases(fresh); let pi = 0;
+  const say = () => { bub.classList.remove('on'); void bub.offsetWidth; bub.textContent = ph[pi % ph.length]; bub.classList.add('on'); pi++; };
+  setTimeout(say, fresh.length ? 1600 : 500);
+  if (fresh.length) setTimeout(() => SND.play('upgradeMax'), 700);
+  screen.querySelector('.vtalk').onclick = () => { SND.play('blip'); say(); };
+  let going = false;
+  for (const b of screen.querySelectorAll('[data-vgo]')) b.onclick = () => {
+    if (going) return; going = true;
+    const v = VIL.find(q => q.k === b.dataset.k), [x0, y0, x1, y1] = v.z;
+    SND.play(v.big ? 'open' : 'tap');
+    vil.style.transformOrigin = `${((x0 + x1)/2/VIL_W*100).toFixed(2)}% ${((y0 + y1)/2/VIL_H*100).toFixed(2)}%`;
+    vil.classList.add('zoom');
+    setTimeout(() => { going = false; if (curScreen === showMenu) ACT[v.a](); }, 430);
+  };
+  // grillons, de temps en temps
+  clearTimeout(vilCri);
+  const cri = () => { if (curScreen !== showMenu) return; SND.play('grillon', {pan:(Math.random() - .5)*1.4, vol:.5 + Math.random()*.4}); vilCri = setTimeout(cri, 5000 + Math.random()*7000); };
+  vilCri = setTimeout(cri, 2500);
+  if (giftReady() && Object.keys(save.camp).length && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 1400); }
 }
 // ——— écrans : cadeau du jour, missions, défi du jour ———
 const gpill = () => `<div class="gpill">${ic('ico2-graine', '✦', 'gico')}<span>${(save.graines || 0).toLocaleString('fr-FR')}</span></div>`;
