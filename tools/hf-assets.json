@@ -3823,5 +3823,38 @@
    "assets/hf/da3-village-v4.png"
   ],
   "prompt": "Repaint the first reference image, a top-down tower defense level map, as a NEW richer decor in the same hand-painted 2D night art style as the second reference image (the game's village): crisp, clean, sharp, no blur, bright enough to read well, soft moonlight and warm light. Keep EXACTLY the same path: same route, same curves, same width, same position from edge to edge, made of smooth packed dark-brown earth with a soft mossy border; the inside of the path stays clean and even, NO root ever crosses the path or goes inside it. Keep wide calm open areas of grass and moss on both sides of the path so that plants can be placed there. The theme is a forest of giant ancient trees and big roots. Decor: a magical root sanctuary: giant roots rise from the ground and form natural arches and little bridges around the edges of the map (never over the path), a big ancient tree with glowing amber sap and lanterns hanging from its branches, a small stream winding between roots, glowing teal mushrooms and luminous flowers, mossy rocks and leaves on the ground. Teal, green and amber tones, a strip of night sky with the moon at the top. No text, no characters, no interface. No cut-off or duplicated objects at the borders, no seams."
+ },
+ {
+  "name": "ruisseau-16",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n16-da3-v4.jpg",
+   "assets/hf/foretB-17.png"
+  ],
+  "prompt": "Edit the first reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same: same simple style, same path with the same shape and position, same tree, rocks, flowers, grass, colours and brightness, everything at the same place. Add ONLY one small, narrow, gentle forest stream of clear blue water with a few small mossy pebbles on its banks, like the little stream in the second reference image: it comes from the top edge on the left of the big tree, winds gently through the grass and ends in a tiny round pond in the lower left area. The stream NEVER touches or crosses the brown path; it stays at least one path-width away from it. Keep it simple, with few details, and keep large open grass areas. No text, no characters."
+ },
+ {
+  "name": "ruisseau-17",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n17-da3-v5.jpg",
+   "assets/hf/foretB-17.png"
+  ],
+  "prompt": "Edit the first reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same: same simple style, same path with the same shape and position, same tree, rocks, flowers, grass, colours and brightness, everything at the same place. Add ONLY one small, narrow, gentle forest stream of clear blue water with a few small mossy pebbles on its banks, like the little stream in the second reference image: it comes from the top edge on the right, winds gently through the grass on the right side and ends in a tiny round pond near the bottom right. The stream NEVER touches or crosses the brown path; it stays at least one path-width away from it. Keep it simple, with few details, and keep large open grass areas. No text, no characters."
+ },
+ {
+  "name": "ruisseau-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n18-da3-v4.jpg",
+   "assets/hf/foretB-17.png"
+  ],
+  "prompt": "Edit the first reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same: same simple style, same path with the same shape and position, same tree, rocks, flowers, grass, colours and brightness, everything at the same place. Add ONLY one small, narrow, gentle forest stream of clear blue water with a few small mossy pebbles on its banks, like the little stream in the second reference image: it comes from the top left area, winds gently through the grass and ends in a tiny round pond in the lower left area. The stream NEVER touches or crosses the brown path; it stays at least one path-width away from it. Keep it simple, with few details, and keep large open grass areas. No text, no characters."
  }
 ]
