@@ -329,7 +329,7 @@ function needImages(names, from = 0, to = 1){
   return Promise.all(names.map(n => loadOne(n).then(() => { done++; setLoader(from + (to - from)*done/names.length); })));
 }
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-da2-nue', 'maison-v2', 'fleche-entree', 'lumi', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-da3-nue', 'maison-v2', 'fleche-entree', 'lumi', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
@@ -2039,6 +2039,7 @@ function showCampaign(){
   const place = ([x, y]) => { lumi.style.left = x + '%'; lumi.style.top = y + '%'; };
   const show_ = (i, smooth) => { const box = sc.firstElementChild, x = nodes[i].x/100*box.offsetWidth - sc.clientWidth*.42; sc.scrollTo({left:Math.max(0, x), behavior:smooth ? 'smooth' : 'auto'}); };
   place(at(worldPick)); requestAnimationFrame(() => show_(worldPick, false));
+  { let gNew = 0; for (let g = 0; g < 10; g++) if (gardenOpen(g)) gNew = g; worldIntro(gNew); }
   const bar = () => {
     const n = nodes[worldPick], G = GARDENS[n.g], [im, em] = CAMP_ICO[n.g];
     screen.querySelector('.wbar').innerHTML = `
@@ -2073,6 +2074,23 @@ function showCampaign(){
   };
 }
 let worldGarden = () => {};
+// les décors d'histoire qui ont une version animée, et la vidéo d'éveil de chaque monde
+const STORY_VIDS = ['histoire-lune-da3', 'histoire-1-da3', 'histoire-2-da3', 'histoire-3-da3', 'histoire-4-da3', 'histoire-5-da3', 'histoire-fin-da3', 'histoire-m2-1-da3', 'histoire-m2-2-da3', 'histoire-m2-3-da3', 'histoire-m2-4-da3', 'histoire-m2-5-da3', 'histoire-m2-fin-da3'];
+const WORLD_VIDS = ['potager', 'verger', 'eau', 'serre', 'lune', 'racines', 'hiver', 'marais', 'nuages', 'palais'];
+function worldIntro(g){
+  const vu = save.vidW || [];
+  if (!WORLD_VIDS[g] || vu.includes(g)) return;
+  save.vidW = [...vu, g]; persist();
+  const ov = document.createElement('div'); ov.className = 'wvid';
+  ov.innerHTML = `<video src="assets/video/monde-${WORLD_VIDS[g]}.mp4" autoplay muted playsinline disablepictureinpicture></video>
+    <div class="wvtxt"><small>Nouveau jardin</small><b>${esc(GARDENS[g].name)}</b></div><button class="btn ghost wvskip">Passer</button>`;
+  const v = ov.querySelector('video');
+  const end = () => { if (!ov.isConnected) return; ov.classList.add('out'); setTimeout(() => ov.remove(), 600); };
+  v.addEventListener('ended', end); v.addEventListener('error', end); ov.querySelector('.wvskip').addEventListener('click', e => { e.stopPropagation(); end(); });
+  setTimeout(end, 9000);   // sécurité : la vidéo ne bloque jamais la carte
+  screen.appendChild(ov); SND.play('open');
+  const p = v.play(); if (p && p.catch) p.catch(end);
+}
 
 // ——— vie de la carte du monde : lumières, eau, feuilles, lucioles, étoiles ———
 const WFX = {
@@ -2297,7 +2315,7 @@ function storyFx(fx){
     return `<div class="sfxw ffin-on" style="--x:${fx.x}%;--y:${fx.y}%">
       <div class="fdark fin"></div>
       <div class="fzone"><div class="ffin" style="left:${fx.x}%;top:${fx.y}%;height:${fx.h}%">
-        ${fxImg('fx-flash', 'frays')}${fxImg('ombre-roi-da2-hd', 'froi')}${fxImg('roi-fissure-v2', 'ffis')}${smoke}
+        ${fxImg('fx-flash', 'frays')}${fxImg('ombre-roi-da3-hd', 'froi')}${fxImg('roi-fissure-v2', 'ffis')}${smoke}
         ${fxImg('roi-transformation', 'ftrans')}${fxImg('petite-etoile-joie', 'fjoie')}
         ${fxImg('fx-flash', 'fburst big', '--t:2s')}<div class="fring gold"></div>
       </div>${fxSparks(fx.x, fx.y, 2.02, 22, 220, true)}${fxSparks(fx.x, fx.y - 4, 3.7, 14, 110)}</div>
@@ -2306,7 +2324,7 @@ function storyFx(fx){
   return '';
 }
 const fxNeed = fx => !fx ? [] : fx.k === 'rise' ? ['fx-trainee', 'fx-flash', ...fx.s.map(s => s.i)] : fx.k === 'boss' ? ['fx-eclair', fx.i, fx.star && fx.star.i]
-  : ['fx-flash', 'fx-fumee-v2', 'ombre-roi-da2-hd', 'roi-fissure-v2', 'roi-transformation', 'petite-etoile-joie'];
+  : ['fx-flash', 'fx-fumee-v2', 'ombre-roi-da3-hd', 'roi-fissure-v2', 'roi-transformation', 'petite-etoile-joie'];
 let typer = 0;
 function renderStory(){
   const {lines, i} = story, sc = lines[i], last = i === lines.length - 1;
@@ -2318,6 +2336,7 @@ function renderStory(){
   const calm = save.opts.shake === false;   // réglage « tremblements » coupé : pas de secousse et des flashs adoucis
   show(`<div class="scene${sc.dark ? ' dark' : ''}${sc.quake && !calm ? ' quake' : ''}${sc.fx ? ' fx-' + sc.fx.k : ''}${calm ? ' calm' : ''}" data-act="snext">
     <div class="sbg" style="background-image:url(assets/img/${sc.bg}.jpg)"></div>
+    ${STORY_VIDS.includes(sc.bg) ? `<video class="sbg svid" src="assets/video/${sc.bg}.mp4" poster="assets/img/${sc.bg}.jpg" autoplay muted loop playsinline disablepictureinpicture></video>` : ''}
     <div class="svig"></div>
     ${ff}
     <div class="sarea">${sc.a.map(actor).join('')}</div>
