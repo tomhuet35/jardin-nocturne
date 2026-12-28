@@ -2439,5 +2439,147 @@
   ],
   "aspect": "3:2",
   "res": "2k"
+ },
+ {
+  "name": "map5-1-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the second reference image (another level of the same world): hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be EXACTLY the same path as the second reference image (same material, same colours, same stones or tiles, same borders), a soft brown orchard dirt path scattered with a few fallen leaves, clearly readable, no glow or neon outline. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/map3-1-2.png",
+   "assets/hf/maq-m2.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map5-2-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the second reference image (another level of the same world): hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be EXACTLY the same path as the second reference image (same material, same colours, same stones or tiles, same borders), grey flagstones with moss in the joints, clearly readable, no glow or neon outline. The top corners show only dark leaves and night sky, cleanly painted. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/map3-2-2.png",
+   "assets/hf/maq-m3.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map5-3-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the second reference image (another level of the same world): hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be EXACTLY the same path as the second reference image (same material, same colours, same stones or tiles, same borders), old terracotta garden tiles edged with a row of small grey stones, clearly readable, no glow or neon outline. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/map3-3-1.png",
+   "assets/hf/maq-m4.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map5-3-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the second reference image (another level of the same world): hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be EXACTLY the same path as the second reference image (same material, same colours, same stones or tiles, same borders), old terracotta garden tiles edged with a row of small grey stones, clearly readable, no glow or neon outline. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/map3-3-2.png",
+   "assets/hf/maq-m4.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map5-4-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the second reference image (another level of the same world): hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be EXACTLY the same path as the second reference image (same material, same colours, same stones or tiles, same borders), pale silvery-grey moonstone cobblestones with a border of small stones, clearly readable, no glow or neon outline. The big tree has green leaves like in the second reference image. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/map3-4-1.png",
+   "assets/hf/maq-m5.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map5-4-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the second reference image (another level of the same world): hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be EXACTLY the same path as the second reference image (same material, same colours, same stones or tiles, same borders), pale silvery-grey moonstone cobblestones with a border of small stones, clearly readable, no glow or neon outline. The big tree has green leaves like in the second reference image. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/map4-4-2.png",
+   "assets/hf/maq-m5.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map5-5-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the second reference image (another level of the same world): hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be EXACTLY the same path as the second reference image (same material, same colours, same stones or tiles, same borders), smooth packed dark-brown earth with a soft mossy border, clearly readable, no glow or neon outline. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/map3-5-1.png",
+   "assets/hf/map3-5-0.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map5-6-0",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be a cobblestone path half covered in snow, with soft snowy edges, clearly readable, no glow or neon outline. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/maq-m7.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map5-7-0",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the second reference image (another level of the same world): hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be EXACTLY the same path as the second reference image (same material, same colours, same stones or tiles, same borders), a weathered wooden plank boardwalk on short posts with rope edges, clearly readable, no glow or neon outline. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/maq-m8.png",
+   "assets/hf/map3-7-1.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map5-7-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the second reference image (another level of the same world): hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be EXACTLY the same path as the second reference image (same material, same colours, same stones or tiles, same borders), a weathered wooden plank boardwalk on short posts with rope edges, clearly readable, no glow or neon outline. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/map3-7-2.png",
+   "assets/hf/map3-7-1.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map5-9-0",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the second reference image (another level of the same world): hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be EXACTLY the same path as the second reference image (same material, same colours, same stones or tiles, same borders), carved slate stone slabs with a fine stone border on a ground of large stone flagstones, clearly readable, no glow or neon outline. The ground is only stone flagstones. Remove the small tent and the broken object near the right brazier. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/map4-9-0.png",
+   "assets/hf/map4-9-1.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map5-8-0",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, water and trees in the same places. Do not add any other path. The first reference image is an old draft that contains defects: do NOT copy them. Paint ONE seamless continuous scene: no vertical or horizontal seams or bands, no faded or blurry rectangles, no ghost copies, no cut or duplicated objects, ONE single moon. Paint the areas near the left and right edges as cleanly and naturally as the centre. The path must be a FLAT road made of soft white and pale-lavender cloud, seen from above like a smooth flat cotton surface with only slightly puffy edges, clearly brighter than the sky, so that it reads at once as a road, clearly readable, no glow or neon outline. This is a sky kingdom above the clouds at night. The small floating grass islands have NO lanterns, NO lamps and no lights on them: only grass, a few small flowers and hanging vines. No planks, no posts, no ropes. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/hf/map4-8-0.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
  }
 ]
