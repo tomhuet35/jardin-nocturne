@@ -416,5 +416,105 @@
   ],
   "aspect": "1:1",
   "res": "1k"
+ },
+ {
+  "name": "vil-plante-luciole-fanee",
+  "model": "grok",
+  "prompt": "Exactly the same character, same size, same position, same framing and same style as the reference image, but WILTED and sleeping: asleep, sitting on the grass with wings folded, its glow turned off, antennae drooping, dull grey-brown colours, eyes closed with a sad sleepy face, colours faded to dull grey-brown and beige, no glow at all. Keep it cute, not scary, not dead. Same perfectly flat uniform pure cyan background (#00FFFF), no shadow, no other object, no text.",
+  "refs": [
+   "assets/hf/vil-plante-luciole-vivante.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-ronce-fanee",
+  "model": "grok",
+  "prompt": "Exactly the same character, same size, same position, same framing and same style as the reference image, but WILTED and sleeping: stem bent and drooping, petals and leaves dry, curled and faded, eyes closed with a sad sleepy face, colours faded to dull grey-brown and beige, no glow at all. Keep it cute, not scary, not dead. Same perfectly flat uniform pure cyan background (#00FFFF), no shadow, no other object, no text.",
+  "refs": [
+   "assets/hf/vil-plante-ronce-vivante.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-lanterne-fanee",
+  "model": "grok",
+  "prompt": "Exactly the same character, same size, same position, same framing and same style as the reference image, but WILTED and sleeping: stem bent and drooping, petals and leaves dry, curled and faded, eyes closed with a sad sleepy face, colours faded to dull grey-brown and beige, no glow at all. Keep it cute, not scary, not dead. Same perfectly flat uniform pure cyan background (#00FFFF), no shadow, no other object, no text.",
+  "refs": [
+   "assets/hf/vil-plante-lanterne-vivante.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-tournesol-fanee",
+  "model": "grok",
+  "prompt": "Exactly the same character, same size, same position, same framing and same style as the reference image, but WILTED and sleeping: stem bent and drooping, petals and leaves dry, curled and faded, eyes closed with a sad sleepy face, colours faded to dull grey-brown and beige, no glow at all. Keep it cute, not scary, not dead. Same perfectly flat uniform pure cyan background (#00FFFF), no shadow, no other object, no text.",
+  "refs": [
+   "assets/hf/vil-plante-tournesol-vivante.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-lotus-fanee",
+  "model": "grok",
+  "prompt": "Exactly the same character, same size, same position, same framing and same style as the reference image, but WILTED and sleeping: petals closed into a drooping faded bud, lily pad yellowed and curled, water dull, eyes closed with a sad sleepy face, colours faded to dull grey-brown and beige, no glow at all. Keep it cute, not scary, not dead. Same perfectly flat uniform pure cyan background (#00FFFF), no shadow, no other object, no text.",
+  "refs": [
+   "assets/hf/vil-plante-lotus-vivante.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-prisme-fanee",
+  "model": "grok",
+  "prompt": "Exactly the same character, same size, same position, same framing and same style as the reference image, but WILTED and sleeping: crystals dull, grey and cracked, no shine, eyes closed, eyes closed with a sad sleepy face, colours faded to dull grey-brown and beige, no glow at all. Keep it cute, not scary, not dead. Same perfectly flat uniform pure cyan background (#00FFFF), no shadow, no other object, no text.",
+  "refs": [
+   "assets/hf/vil-plante-prisme-vivante.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-etoile-fanee",
+  "model": "grok",
+  "prompt": "Exactly the same character, same size, same position, same framing and same style as the reference image, but WILTED and sleeping: stem bent and drooping, petals and leaves dry, curled and faded, eyes closed with a sad sleepy face, colours faded to dull grey-brown and beige, no glow at all. Keep it cute, not scary, not dead. Same perfectly flat uniform pure cyan background (#00FFFF), no shadow, no other object, no text.",
+  "refs": [
+   "assets/hf/vil-plante-etoile-vivante.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-gland-fanee",
+  "model": "grok",
+  "prompt": "Exactly the same character, same size, same position, same framing and same style as the reference image, but WILTED and sleeping: acorn cap tilted, leaves dry and brown, curled up asleep, eyes closed with a sad sleepy face, colours faded to dull grey-brown and beige, no glow at all. Keep it cute, not scary, not dead. Same perfectly flat uniform pure cyan background (#00FFFF), no shadow, no other object, no text.",
+  "refs": [
+   "assets/hf/vil-plante-gland-vivante.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-sniper-fanee",
+  "model": "grok",
+  "prompt": "Exactly the same character, same size, same position, same framing and same style as the reference image, but WILTED and sleeping: stem bent and drooping, petals and leaves dry, curled and faded, eyes closed with a sad sleepy face, colours faded to dull grey-brown and beige, no glow at all. Keep it cute, not scary, not dead. Same perfectly flat uniform pure cyan background (#00FFFF), no shadow, no other object, no text.",
+  "refs": [
+   "assets/hf/vil-plante-sniper-vivante.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "vil-plante-nuage-fanee",
+  "model": "grok",
+  "prompt": "Exactly the same character, same size, same position, same framing and same style as the reference image, but WILTED and sleeping: the cloud deflated, flat and grey, stem bent, eyes closed with a sad sleepy face, colours faded to dull grey-brown and beige, no glow at all. Keep it cute, not scary, not dead. Same perfectly flat uniform pure cyan background (#00FFFF), no shadow, no other object, no text.",
+  "refs": [
+   "assets/hf/vil-plante-nuage-vivante.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
  }
 ]
