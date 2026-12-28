@@ -587,5 +587,15 @@
   ],
   "aspect": "1:1",
   "res": "1k"
+ },
+ {
+  "name": "da3-village-v4",
+  "model": "grok",
+  "prompt": "Keep this exact image: same village, same places in the same positions, same paths, same pond, same small flowers, same style, same lighting and colours. Only fill the empty corners and edges of the grass: add a few trees of the same forest style (round leafy trees and one or two small pine trees) and some mossy grey rocks and boulders in the bottom-left corner, the bottom-right corner, and along the left and right edges of the clearing. Keep them at the edges only: do not cover the paths, the buildings, the pond, the mailbox, the notice board or the centre of the clearing. Crisp clean hand-painted 2D game art, sharp details. No text, no characters.",
+  "refs": [
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k"
  }
 ]
