@@ -2100,5 +2100,254 @@
   ],
   "aspect": "3:2",
   "res": "2k"
+ },
+ {
+  "name": "map3-0-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic path of packed brown earth with small pebbles, faint wheel ruts and little tufts of grass on its edges. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n2-da2-v3.jpg",
+   "assets/hf/maq-m1.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-0-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic path of packed brown earth with small pebbles, faint wheel ruts and little tufts of grass on its edges. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n3-da2-v3.jpg",
+   "assets/hf/maq-m1.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-1-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic orchard dirt path of soft brown earth scattered with a few fallen leaves, with irregular natural edges. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n5-da2-v5.jpg",
+   "assets/hf/maq-m2.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-1-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic orchard dirt path of soft brown earth scattered with a few fallen leaves, with irregular natural edges. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n6-da2-v4.jpg",
+   "assets/hf/maq-m2.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-2-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic path of irregular grey flagstones with moss in the joints; where it crosses water it becomes a small wooden plank bridge. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n8-da2-v4.jpg",
+   "assets/hf/maq-m3.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-2-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic path of irregular grey flagstones with moss in the joints; where it crosses water it becomes a small wooden plank bridge. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n9-da2-v5.jpg",
+   "assets/hf/maq-m3.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-3-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic path of old weathered terracotta garden tiles with moss and small cracks, edged with a row of small stones. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-m2-11-v5.jpg",
+   "assets/hf/maq-m4.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-3-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic path of old weathered terracotta garden tiles with moss and small cracks, edged with a row of small stones. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-m2-12-v4.jpg",
+   "assets/hf/maq-m4.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-4-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic path of pale silvery moonstone cobblestones, softly lit by the moonlight, with natural edges (no glow, no neon). The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n14-da2-v4.jpg",
+   "assets/hf/maq-m5.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-4-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic path of pale silvery moonstone cobblestones, softly lit by the moonlight, with natural edges (no glow, no neon). The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n15-da2-v4.jpg",
+   "assets/hf/maq-m5.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-5-0",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a clean forest path of smooth packed dark-brown earth: the inside of the path is clean, even and simple with only a few tiny pebbles, and only a few thin tree roots and some moss along its outer edges (no roots inside the path). The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n16-da2-v5.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-5-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a clean forest path of smooth packed dark-brown earth: the inside of the path is clean, even and simple with only a few tiny pebbles, and only a few thin tree roots and some moss along its outer edges (no roots inside the path). The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n17-da2-v5.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-5-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a clean forest path of smooth packed dark-brown earth: the inside of the path is clean, even and simple with only a few tiny pebbles, and only a few thin tree roots and some moss along its outer edges (no roots inside the path). The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n18-da2-v5.jpg",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-6-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic cobblestone path half covered in snow, with trampled snow and small footprints, frosty edges. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n20-da2-v5.jpg",
+   "assets/hf/maq-m7.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-6-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic cobblestone path half covered in snow, with trampled snow and small footprints, frosty edges. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n21-da2-v4.jpg",
+   "assets/hf/maq-m7.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-7-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic wooden boardwalk of weathered planks on short wooden posts above the marsh, with ropes along some edges. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n23-da2-v4.jpg",
+   "assets/hf/maq-m8.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-7-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic wooden boardwalk of weathered planks on short wooden posts above the marsh, with ropes along some edges. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n24-da2-v5.jpg",
+   "assets/hf/maq-m8.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-8-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a winding wooden walkway of weathered planks lying on a soft bank of white clouds, with small rope railings and wooden posts here and there along its edges. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n26-da2-v4.jpg",
+   "assets/hf/maq-m9b.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-8-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a winding wooden walkway of weathered planks lying on a soft bank of white clouds, with small rope railings and wooden posts here and there along its edges. The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n27-da2-v5.jpg",
+   "assets/hf/maq-m9b.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-9-1",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic path of dark carved slate stone slabs of a night palace courtyard, with fine engraved borders (no glow, no neon). The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n29-da2-v4.jpg",
+   "assets/hf/maq-m10.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
+ },
+ {
+  "name": "map3-9-2",
+  "model": "grok",
+  "prompt": "Repaint the first reference image, a top-down tower defense level map, in exactly the same art style and with exactly the same path material as the second reference image (another level of the same world), and the same overall look as the village reference image: hand-painted 2D night look, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours. Keep EXACTLY the same composition as the first reference image: the same path route with the same shape, curves, width and position from edge to edge, the same objects, buildings, water, bridges and trees in the same places. Do not move, add or remove anything big. Replace the path with a realistic path of dark carved slate stone slabs of a night palace courtyard, with fine engraved borders (no glow, no neon). The path must look natural and well integrated in the ground, clearly readable, with no glowing or neon outline. Keep the ground areas around the path calm and clear so plants can be placed there. Clean image without artefacts. No text, no characters, no interface.",
+  "refs": [
+   "assets/img/map-n30-da2-v4.jpg",
+   "assets/hf/maq-m10.png",
+   "assets/hf/da3-village-v4.png"
+  ],
+  "aspect": "3:2",
+  "res": "2k"
  }
 ]
