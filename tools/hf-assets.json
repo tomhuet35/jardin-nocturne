@@ -3137,5 +3137,15 @@
   ],
   "aspect": "3:2",
   "res": "2k"
+ },
+ {
+  "name": "camp7-c4",
+  "model": "grok",
+  "refs": [
+   "assets/hf/src/camp7-c4.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "prompt": "Edit the reference image. Keep the whole image EXACTLY the same, every element at the same place, same colours and brightness. Change ONLY this: remove the faint pale moon in the sky near the top centre, and paint plain night sky with a few small stars there, continuing the clouds naturally. No text."
  }
 ]
