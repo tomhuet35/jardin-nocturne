@@ -76,9 +76,10 @@ const have = new Set((await fs.readdir(OUT)).map(f => f.replace(/\.[a-z0-9]+$/i,
 const todo = list.filter(e => (!ONLY.length || ONLY.includes(e.name)) && (FORCE || !have.has(e.name)));
 console.log(`${todo.length} fichier(s) à créer`);
 let fails = 0;
-// 3 à la fois
-for (let i = 0; i < todo.length; i += 3){
-  await Promise.all(todo.slice(i, i + 3).map(async e => {
+// plusieurs à la fois
+const PAR = +process.env.PAR || 8;
+for (let i = 0; i < todo.length; i += PAR){
+  await Promise.all(todo.slice(i, i + PAR).map(async e => {
     try { console.log(`${e.name} : ok (${await run(e)})`); }
     catch (err){ fails++; console.log(`${e.name} : ÉCHEC — ${err.message}`); }
   }));

@@ -617,5 +617,786 @@
   ],
   "aspect": "1:1",
   "res": "1k"
+ },
+ {
+  "name": "sp3-luciole-2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/luciole-2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-luciole-etoile-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/luciole-etoile-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-luciole-comete-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/luciole-comete-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-luciole-feu-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/luciole-feu-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-luciole-essaim-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/luciole-essaim-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-lanterne-2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/lanterne-2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-lanterne-soleil-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/lanterne-soleil-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-lanterne-aurore-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/lanterne-aurore-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-lanterne-lune-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/lanterne-lune-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-lanterne-pleine-lune-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/lanterne-pleine-lune-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ronce-2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ronce-2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ronce-givree-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ronce-givree-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ronce-glacier-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ronce-glacier-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ronce-epineuse-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ronce-epineuse-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ronce-royale-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ronce-royale-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-lotus-1-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/lotus-1-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-lotus-2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/lotus-2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-lotus-geant-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/lotus-geant-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-lotus-royal-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/lotus-royal-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-lotus-tourbillon-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/lotus-tourbillon-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-lotus-maelstrom-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/lotus-maelstrom-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-tournesol-1-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/tournesol-1-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-tournesol-p1-2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/tournesol-p1-2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-tournesol-p1-soleil-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/tournesol-p1-soleil-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-tournesol-p1-astre-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/tournesol-p1-astre-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-tournesol-p1-gueri-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/tournesol-p1-gueri-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-tournesol-p1-coeur-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/tournesol-p1-coeur-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-prisme-1-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/prisme-1-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-prisme-2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/prisme-2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-prisme-arcenciel-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/prisme-arcenciel-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-prisme-aurore-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/prisme-aurore-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-prisme-eclats-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/prisme-eclats-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-prisme-diamant-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/prisme-diamant-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-gland-1-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/gland-1-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-gland-q1-2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/gland-q1-2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-gland-q1-a1-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/gland-q1-a1-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-gland-q1-a2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/gland-q1-a2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-gland-q1-b1-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/gland-q1-b1-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-gland-q1-b2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/gland-q1-b2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-sniper-1-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/sniper-1-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-sniper-2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/sniper-2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-sniper-percant-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/sniper-percant-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-sniper-royal-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/sniper-royal-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-sniper-rafale-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/sniper-rafale-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-sniper-eclair-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/sniper-eclair-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-nuage-1-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/nuage-1-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-nuage-2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/nuage-2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-nuage-orage-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/nuage-orage-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-nuage-tempete-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/nuage-tempete-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-nuage-doux-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/nuage-doux-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-nuage-arcenciel-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/nuage-arcenciel-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-fleur-etoile-1-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/fleur-etoile-1-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-fleur-etoile-2-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/fleur-etoile-2-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-fleur-etoile-pluie-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/fleur-etoile-pluie-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-fleur-etoile-meteore-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/fleur-etoile-meteore-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-fleur-etoile-nova-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/fleur-etoile-nova-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-fleur-etoile-supernova-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/fleur-etoile-supernova-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-furtive-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-furtive-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-nuee-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-nuee-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-voilee-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-voilee-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-colosse-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-colosse-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-eclipse-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-eclipse-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-ecorce-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-ecorce-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-givree-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-givree-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-mere-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-mere-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-volante-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-volante-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-roi-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-roi-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-eclipse-racines-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-eclipse-racines-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-eclipse-givre-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-eclipse-givre-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-eclipse-brume-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-eclipse-brume-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
+ },
+ {
+  "name": "sp3-ombre-eclipse-nuage-da2",
+  "model": "grok",
+  "prompt": "Redraw exactly the same character as in the first reference image: same shape, same pose, same face and expression, same colours, same accessories and details, same proportions. Only change the rendering to the art style of the second reference image: premium mobile game art, crisp clean hand-painted 2D illustration, bold clean dark outlines, razor sharp details, no blur, rich saturated colours, soft glow where it glows. Single character only, full body, centered, filling about 75% of the image, on a perfectly flat uniform pure cyan background (#00FFFF), no gradient, no shadow, no other object, no text.",
+  "refs": [
+   "assets/originals/ombre-eclipse-nuage-da2.png",
+   "assets/hf/bible-nuit-perso-grok.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
  }
 ]
