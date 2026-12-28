@@ -3527,5 +3527,25 @@
    "assets/hf/da3-village-v4.png"
   ],
   "prompt": "Repaint the first reference image, an EMPTY background scene for a story screen of a cosy children's tower defense game, in exactly the same art style as the second reference image (the game's village): hand-painted 2D night scene, crisp clean sharp details, no blur, soft moonlight and warm lantern light, rich but calm colours, bright enough to read well. Keep the same place, the same composition, the same objects at the same places, and keep the foreground clearing EMPTY. ABSOLUTELY NO characters: no firefly, no insect, no creature, no shadow monster, no animal, no person. No text, no interface, no frame."
+ },
+ {
+  "name": "video-histoire-1",
+  "model": "kling",
+  "refs": [
+   "assets/hf/histoire-1-da3b.png"
+  ],
+  "duration": 5,
+  "prompt": "Gentle looping ambient animation of this cosy night garden illustration, static camera, no camera movement. The leaves and grass sway softly in a light breeze, the lantern light flickers warmly, a few tiny fireflies drift slowly, stars twinkle. Keep the hand-painted 2D style exactly. No characters appear, nothing new is added.",
+  "negative": "camera movement, zoom, new characters, people, animals, text, style change, blur"
+ },
+ {
+  "name": "video-monde-verger",
+  "model": "kling",
+  "refs": [
+   "assets/hf/src/video-monde-verger.jpg"
+  ],
+  "duration": 5,
+  "prompt": "Magical awakening of this hand-painted 2D night garden map: at first the scene is dim and covered by a thin purple-black shadow mist, then the mist dissolves from left to right, the lanterns light up one after another, the waterfalls start to sparkle, fireflies rise from the grass and the flowers glow softly. Very slow, smooth camera push in. Keep the exact same art style and the same map layout.",
+  "negative": "new characters, people, text, style change, 3D, blur, distortion of the path"
  }
 ]
