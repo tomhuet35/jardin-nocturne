@@ -577,5 +577,15 @@
   ],
   "aspect": "2:1",
   "res": "1k"
+ },
+ {
+  "name": "ui-panneau-pique",
+  "model": "grok",
+  "prompt": "A small blank wooden signpost for a cosy village, seen straight from the front: one wide horizontal wooden board made of two planks with a thin dark outline, nailed on a single short wooden stake planted in the ground, a small tuft of grass and two tiny pebbles at the foot of the stake. The board is completely EMPTY: no text, no letters, no symbols. Same hand-painted 2D night style and colours as the reference village, soft moonlight from above. Single object centered, the board is wide (about three times wider than tall), on a perfectly flat uniform pure cyan background (#00FFFF), no shadow, nothing else.",
+  "refs": [
+   "assets/hf/da3-village-v3.png"
+  ],
+  "aspect": "1:1",
+  "res": "1k"
  }
 ]
