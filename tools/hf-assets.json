@@ -4017,5 +4017,16 @@
    "assets/hf/src/foret5-16.jpg"
   ],
   "prompt": "Repaint the first reference image, a top-down tower defense level map, in EXACTLY the same art style, lighting, colours and level of detail as the second reference image (another level of the same world): same grass, same path look, same rocks, same flowers, same simple distant forest edge under the night sky, same brightness. Keep EXACTLY the same brown path: same route, curves, width and position from edge to edge. Do not zoom or reframe. At the top, remove the big trees that cut the sky: like in the second reference image, show a band of night sky with the moon and the same simple distant forest edge, with the stream springing from its small pile of mossy rocks with a tiny waterfall just below that forest edge. Replace the tree at the bottom right with a big tree drawn exactly like the big tree of the second reference image, at the same place. Keep it simple with large open grass areas. No text, no characters, no seams."
+ },
+ {
+  "name": "foret7-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret5-18.jpg",
+   "assets/hf/src/foret5-16.jpg"
+  ],
+  "prompt": "Edit the first reference image. It is a different level from the second reference image: its path has a DIFFERENT shape, keep the path of the FIRST image exactly as it is, pixel for pixel. Do not zoom, do not reframe, do not move anything. Change only two things, using the second reference image only as a style example: 1) At the top, remove the big trees that cut the sky and show instead a band of night sky with the moon and a simple distant forest edge, exactly like the top of the second reference image; keep the stream springing from its pile of mossy rocks with a tiny waterfall just below that forest edge, at the same place. 2) Replace the tree at the bottom right with a big healthy tree drawn exactly like the big tree of the second reference image (round full crown, sturdy trunk, roots, a lantern), at the same place and size. Everything else stays identical. No text."
  }
 ]
