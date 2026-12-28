@@ -1760,7 +1760,7 @@ function showMenu(){
   const lab = VIL.filter(open).map(v => { const [x0, y0, x1, y1] = v.z, cx = (x0 + x1)/2;
     const fresh = !vu.includes(v.k);
     const glow = fresh ? `<i class="vglow" style="${vbox(x0 - (x1 - x0)*.08, y0 - (y1 - y0)*.05, (x1 - x0)*1.16, (y1 - y0)*1.1)}"></i><i class="varrow" style="${vp(...(v.ar || [cx, y0 + (y1 - y0)*.06]))}">${ARROW}</i>` : '';
-    const dot = v.dot && v.dot() ? `<button class="vnotif" data-vgo="${v.a}" data-k="${v.k}" aria-label="${v.n}" style="${vp(...(v.k === 'cadeau' ? v.s : [cx, y0 + (y1 - y0)*.1]))}"><img src="assets/img/${NOTIF[v.k]}.png" alt=""></button>` : '';
+    const dot = v.dot && v.dot() ? `<button class="vnotif" data-vgo="${v.a}" data-k="${v.k}" aria-label="${v.n}" style="${vp(...(v.k === 'cadeau' ? v.s : [cx, y0 + (y1 - y0)*.1]))}"><b>!</b></button>` : '';
     return glow + (fresh ? '' : dot); }).join('');
   const done = save.camp['9-2'] > 0;
   show(`<div class="vwrap"><img class="vblur" src="assets/img/village3-ambiance.jpg" alt="">
