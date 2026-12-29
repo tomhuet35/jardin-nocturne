@@ -1967,35 +1967,59 @@ let giftShown = '';
 const UP_ICO = {prix:'icone-up-prix', ronce:'icone-up-ralentit', tournesol:'icone-up-recolte', lanterne:'icone-up-brille', nuage:'icone-up-souffle', def:'icone-up-vite'};
 const UP_PIC = {luciole:'<img src="assets/img/perso-luciole-v2.png" alt="">', lanterne:'<img src="assets/img/perso-lanterne.png" alt="">',
   ronce:'<img src="assets/img/perso-ronce.png" alt="">'};
+// la serre : décor peint (serre-fond-v2), les plantes posées dans les pots peints, le panneau de droite rempli par le jeu
+// position du pot de chaque plante : [centre x, haut du pot], en unités de la scène (2000 × 1000) ; la Luciole vole, sans pot
+// chaque pot peint : [x, ligne de la terre, largeur, haut du bord avant jusqu'au bas du pot] ; le bord avant (serre-bord-*) passe devant la plante
+const SERRE_POT = {"ronce":[629,358,168,107],"lanterne":[879,358,168,107],"tournesol":[379,585,168,115],"lotus":[629,585,168,115],"prisme":[879,585,168,115],"etoile":[379,812,168,118],"gland":[629,812,168,118],"sniper":[879,812,168,118]};
+const SERRE_VOL = {luciole:[463, 372], nuage:[1215, 420]};   // elles volent : pas de pot (centre x, bas de la plante)
+let upSel = null, upPop = null;
 function showUpgrades(){
   curScreen = showUpgrades; SND.music('menu');
   const order = Object.keys(PLANT_UNLOCK).sort((a, b) => PLANT_UNLOCK[a] - PLANT_UNLOCK[b]);
-  const pips = k => [0, 1, 2].map(i => `<i class="${i < k ? 'on' : ''}"></i>`).join('');
-  const row = (t, key, U, ico, r) => {
+  const isOpen = t => unlockAll() || plantOpen(t);
+  if (!upSel || !order.includes(upSel)) upSel = order.find(isOpen) || order[0];
+  const pic = t => `assets/img/${PLANTS[t].base[0].img}.png`;
+  const lvTot = t => upLv(t, 'prix') + upLv(t, 'vite');
+  const U = v => `calc(var(--u)*${v})`;
+  const pots = order.filter(t => SERRE_POT[t] || SERRE_VOL[t]).map((t, i) => { const o = isOpen(t), sel = t === upSel, vol = SERRE_VOL[t];
+    const dots = '';
+    const cls = `spot${sel ? ' sel' : ''}${o ? '' : ' lock'}${vol ? ' fly' : ''}${upPop === t ? ' pop' : ''}`;
+    if (vol){ const [cx, b] = vol, ph = 165, w = 190;
+      return `<button class="${cls}" data-act="upSel" data-t="${t}" aria-label="${esc(PLANTS[t].name)}" style="${fxAt(cx - w/2, b - ph, w, ph + 30)};--d:${(-i*.6).toFixed(1)}s">
+        <img class="spl" src="${pic(t)}" alt="" style="bottom:${U(30)};height:${U(ph)}"><i class="scorn"></i>${dots}${o ? '' : ic('icone-cadenas', '🔒', 'slk')}</button>`; }
+    const [x0, sy, w0, hb] = SERRE_POT[t], cx = x0 + w0/2, ph = 175, w = 230, top = sy + 14 - ph, H = sy + hb - top;
+    return `<button class="${cls}" data-act="upSel" data-t="${t}" aria-label="${esc(PLANTS[t].name)}" style="${fxAt(cx - w/2, top, w, H + 24)};--d:${(-i*.6).toFixed(1)}s">
+      <img class="spl" src="${pic(t)}" alt="" style="bottom:${U(H + 24 - ph)};height:${U(ph)}">
+      <img class="sbord" src="assets/img/serre-bord-${t}.webp" alt="" style="left:${U((w - w0)/2)};top:${U(sy - top)};width:${U(w0)};height:${U(hb)}">
+      ${o ? '' : `<img class="scl" src="assets/img/serre-cloche-v1.webp" alt="" style="left:${U((w - 200)/2)};bottom:${U(20)};width:${U(200)};height:${U(H + 6)}">${ic('icone-cadenas', '🔒', 'slk')}`}
+      <i class="scorn"></i>${dots}</button>`; }).join('');
+  const t = upSel, P = PLANTS[t], o = isOpen(t);
+  const row = (key, U, ico) => {
     const k = upLv(t, key), max = k >= 3, price = UPG_PRICE[k];
-    const txt = max ? `${U.v(3)} ${U.u} · maximum` : k ? `${U.v(k)} → ${U.v(k + 1)} ${U.u}` : `${U.v(1)} ${U.u}`;
-    return `<div class="prow ${r}"><img class="pri" src="assets/img/${ico}.png" alt=""><div class="ptx"><b>${U.name}</b><span>${txt}</span></div>
-      <span class="ppips">${pips(k)}</span>
-      ${max ? '<span class="pmax">Max</span>' : `<button class="pbuy${(save.graines || 0) < price ? ' poor' : ''}" data-act="upBuy" data-t="${t}" data-k="${key}">${ic('ico2-graine', '✦', 'pbi')}<b>${price}</b></button>`}</div>`;
+    const txt = max ? `${U.v(3)} ${U.u}` : k ? `${U.v(k)} → ${U.v(k + 1)} ${U.u}` : `${U.v(1)} ${U.u}`;
+    return `<div class="srow"><span class="sric"><img src="assets/img/${ico}.png" alt=""></span>
+      <div class="stx"><b>${U.name}</b><span>${txt}</span></div>
+      ${max ? '<span class="smax">Max</span>' : `<button class="sbuy${(save.graines || 0) < price ? ' poor' : ''}" data-act="upBuy" data-t="${t}" data-k="${key}">${ic('ico2-graine', '✦', 'sbi')}<b>${price}</b></button>`}</div>`;
   };
-  const cards = order.map((t, i) => {
-    const P = PLANTS[t], open = unlockAll() || plantOpen(t);
-    const pic = `<div class="ppic p-${t}" style="animation-delay:${(-i*.7).toFixed(1)}s">${UP_PIC[t] || `<img src="assets/img/${P.base[0].img}.png" alt="">`}</div>`;
-    if (!open) return `<div class="pcard locked">${pic}<span class="pname">${esc(P.name)}</span>
-      <div class="plock">${ic('icone-cadenas', '🔒', 'pli')}<span>Arrive au niveau ${PLANT_UNLOCK[t] + 1}</span></div></div>`;
-    return `<div class="pcard">${pic}<span class="pname">${esc(P.name)}</span>
-      ${row(t, 'prix', UPG_PRIX, UP_ICO.prix, 'r1')}${row(t, 'vite', upVite(t), UP_ICO[t] || UP_ICO.def, 'r2')}</div>`;
-  }).join('');
-  show(fxScene('fond-amelio-v2.jpg', 'fxupg', fxTitle(927, 80, 70, 'Améliorations') + fxText(924, 192, 1500, 28, 'Gagne des <strong>graines d’étoile</strong> en finissant des niveaux (<em>+5</em> par nouvelle étoile), en Survie et avec les trophées.<br>Les améliorations sont gardées pour toujours !') + fxBack(174.5, 90, 102) + fxLuc(372, 0, 150) + fxCount(1548, 44, 204, 94)
-    + `<div class="pscroll" style="${fxAt(54, 240, 1738, 572)}"><div class="pgrid">${cards}</div></div>`), true);
+  const panel = `<div class="spanel" style="${fxAt(1372, 215, 548, 735)}">
+      <h3>${esc(P.name)}</h3>
+      <div class="sbig${o ? '' : ' off'}${upPop === t ? ' pop' : ''}"><img src="${pic(t)}" alt=""></div>
+      ${o ? row('prix', UPG_PRIX, UP_ICO.prix) + row('vite', upVite(t), UP_ICO[t] || UP_ICO.def)
+          : `<p class="snote">${ic('icone-cadenas', '🔒', 'slk2')}Elle arrive au niveau ${PLANT_UNLOCK[t] + 1}</p>`}
+      <div class="sfoot"><i class="sfl"></i><p>Les améliorations sont gardées pour toujours.</p></div></div>`;
+  const tip = o ? (lvTot(t) >= 6 ? 'Elle est au maximum, bravo !' : (save.graines || 0) >= UPG_PRICE[Math.min(upLv(t, 'prix'), upLv(t, 'vite'))] ? 'Tu peux l’améliorer !' : 'Gagne des étoiles pour avoir des graines.') : 'Celle-là, on la découvrira bientôt…';
+  show(fxScene('serre-fond-v3.jpg', 'fxupg fxserre', `<b class="stitle" style="${fxAt(700, 50, 634, 86)}">La serre</b>`
+    + fxBack(70, 66, 110) + fxCount(1640, 24, 320, 104)
+    + `<div class="sluc" style="${fxAt(140, 14, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
+    + pots + panel), true);
+  upPop = null;
 }
 function buyUp(t, key){
   const k = upLv(t, key), price = UPG_PRICE[k];
   if (k >= 3) return;
   if ((save.graines || 0) < price){ SND.play('error'); return toast('Pas assez de graines d’étoile', 2); }
   SND.play('buy'); save.graines -= price; (save.up[t] ||= {})[key] = k + 1; persist();
-  const scr = document.querySelector('.pscroll'), y = scr ? scr.scrollTop : 0;
-  showUpgrades(); const n = document.querySelector('.pscroll'); if (n) n.scrollTop = y;
+  upSel = t; upPop = t; showUpgrades(); SND.play('heal', {vol:.6});
   toast(`${PLANTS[t].name} améliorée !`, 1.6);
 }
 let resetArmed = false;
@@ -2565,7 +2589,7 @@ const ACT = {
   settings: showSettings,
   stats: showStats,
   trophies: showTrophies,
-  upgrades: showUpgrades, upBuy: d => buyUp(d.t, d.k),
+  upgrades: showUpgrades, upBuy: d => buyUp(d.t, d.k), upSel: d => { upSel = d.t; showUpgrades(); },
   gift: showGift, giftTake: () => { const g = takeGift(); if (g){ toast(`+${g} graines d’étoile !`, 2); SND.play('gift'); } else SND.play('error'); showGift(); },
   missions: showMissions, misTake: d => { takeMission(d.id); SND.play('mission'); showMissions(); },
   defi: showDefi, defiPlay: () => { const D = defiToday(); startGame({mode:'campaign', g:D.g, l:D.l, defi:D.rule.id}); },
@@ -2596,7 +2620,7 @@ const ACT = {
 };
 // petit son de bouton ; certaines actions ont le leur
 const ACT_SND = {menu:'back', campaign:'open', level:'open', defiPlay:'open', splay:'open', next:'open', restart:'open', snext:'tap',
-  giftTake:null, misTake:null, upBuy:null, optSfx:null, optShake:'toggle', optUnlock:'toggle', optMusic:'toggle', sd:'toggle', smode:'toggle', sg:'toggle'};
+  giftTake:null, misTake:null, upBuy:null, upSel:'pick', optSfx:null, optShake:'toggle', optUnlock:'toggle', optMusic:'toggle', sd:'toggle', smode:'toggle', sg:'toggle'};
 screen.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (b && !b.disabled && ACT[b.dataset.act]){
