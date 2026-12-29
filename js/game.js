@@ -1929,19 +1929,36 @@ function showGift(){
   show(fxScene('fond-cadeau-v2.jpg', 'fxgift', fxTitle(918, 150, 70, 'Cadeau du jour') + fxText(921, 262, 1000, 38, 'Reviens chaque jour pour ouvrir la case suivante.<br>Le <em>7<sup>e</sup></em> jour, un gros <em>cadeau</em> t’attend !', 'big') + fxBack(176, 151.5, 93) + fxCount(1528, 103, 214, 96) + fxLuc(392, 18, 158) + fxOmb(1258, 50, 106) + cards + btn), true);
 }
 const MIS_ICON = {kill:'icone-mis-ombres', survWave:'icone-infini', win:'icone-mis-etoile-v2', win3:'icone-mis-3etoiles', winNoLuc:'icone-mis-dodo', winFew:'icone-mis-petit', plant:'icone-mis-planter', upgrade:'icone-ameliorer', defi:'icone-defi'};
+// le panneau des missions : décor peint (missions-fond-v1), trois planches, une liane qui pousse pour la progression,
+// trois lanternes qui s'allument quand une mission est récupérée, un bonus quand les trois brillent
+const MIS_PL = [[497, 303, 316, 294, 522, 538, 248], [845, 313, 322, 304, 870, 548, 255], [1203, 320, 339, 310, 1232, 560, 268]];   // planche x, y, l, h ; rainure x, y, l
+const MIS_LANT = [[632, 718], [975, 731], [1334, 744]];
+const MIS_BONUS = 20;
 function showMissions(){
   curScreen = showMissions; SND.music('menu');
-  const list = missions().map((m, i) => {
-    const y0 = 200 + i*210, ok = m.p >= m.n && !m.got, ico = IMG[MIS_ICON[m.ev]] ? MIS_ICON[m.ev] : 'icone-missions';
-    const rew = m.got ? `<span class="mrw got" style="${fxAt(1432, y0 + 36, 255, 118)}">✓</span>`
-      : `<${ok ? `button data-act="misTake" data-id="${m.id}"` : 'span'} class="mrw${ok ? ' ready' : ''}" style="${fxAt(1432, y0 + 36, 255, 118)}"><b>+${m.r}</b>${ic('ico2-graine', '✦', 'mri')}</${ok ? 'button' : 'span'}>`;
-    return `${ok ? `<i class="mglow" style="${fxAt(100, y0 - 4, 1652, 196)}"></i>` : ''}
-      <img class="micon${m.got ? ' got' : ''}" src="assets/img/${ico}.png" alt="" style="${fxAt(190, y0 + 18, 168, 156)}"><i class="mdiv" style="${fxAt(395, y0 + 30, 4, 132)}"></i>
-      <b class="mtit" style="${fxAt(430, y0 + 24, 980)}">${esc(m.txt)}</b>
-      <div class="mtrack" style="${fxAt(430, y0 + 88, 935, 30)}"><i style="width:${Math.max(m.p ? 3 : 0, Math.round(m.p/m.n*100))}%"></i></div>
-      <span class="mcnt" style="${fxAt(430, y0 + 124, 935)}">${m.p.toLocaleString('fr-FR')} / ${m.n.toLocaleString('fr-FR')}</span>${rew}`;
-  }).join('');
-  show(fxScene('fond-missions-v3.jpg', 'fxmis', fxTitle(929, 95, 66, 'Missions du jour') + fxBack(180.5, 98, 106) + `<img class="mscroll" src="assets/img/icone-missions.png" alt="" style="${fxAt(412, -8, 201, 201)}">` + fxCount(1488, 48, 230, 106) + fxLuc(1262, 4, 150) + list), true);
+  const L = missions(), got = L.filter(m => m.got).length, U = v => `calc(var(--u)*${v})`;
+  const plaques = L.map((m, i) => { const [x, y, w, h, gx, gy, gw] = MIS_PL[i], ok = m.p >= m.n && !m.got, f = m.n ? Math.min(1, m.p/m.n) : 0;
+    const ico = IMG[MIS_ICON[m.ev]] ? MIS_ICON[m.ev] : 'icone-missions';
+    const rew = m.got ? `<span class="mpr got">✓</span>`
+      : `<${ok ? `button data-act="misTake" data-id="${m.id}"` : 'span'} class="mpr${ok ? ' ready' : ''}">${ic('ico2-graine', '✦', 'mpi')}<b>+${m.r}</b></${ok ? 'button' : 'span'}>`;
+    const vh = Math.round(gw*83/238);
+    return `<div class="mpl${ok ? ' ok' : ''}${m.got ? ' done' : ''}" style="${fxAt(x, y, w, h)}">
+        <img class="mic" src="assets/img/${ico}.png" alt="">${rew}
+        <p class="mtx">${esc(m.txt)}</p>
+        <span class="mct">${m.p.toLocaleString('fr-FR')} / ${m.n.toLocaleString('fr-FR')}</span></div>
+      <img class="mvine" src="assets/img/missions-liane-v2.webp" alt="" style="${fxAt(gx - 4, gy - vh*.42, gw - 6, vh)};clip-path:inset(0 ${(100 - f*100).toFixed(1)}% 0 0)">
+      ${f >= 1 ? `<img class="mflow" src="assets/img/missions-fleur-v2.webp" alt="" style="${fxAt(gx + gw - 40, gy - vh*.42, Math.round(vh*64/83), vh)}">` : ''}`; }).join('');
+  const lant = MIS_LANT.map(([x, y], i) => i < got ? `<i class="mlg" style="${fxAt(x - 70, y - 70, 140, 140)}"></i>` : '').join('');
+  const bonusOk = got >= 3 && !save.mis.bonus;
+  const bonus = save.mis.bonus ? `<span class="mbon got" style="${fxAt(880, 850, 190, 74)}">✓ Bonus</span>`
+    : `<${bonusOk ? 'button data-act="misBonus"' : 'span'} class="mbon${bonusOk ? ' ready' : ''}" style="${fxAt(880, 850, 190, 74)}">${ic('ico2-graine', '✦', 'mpi')}<b>+${MIS_BONUS}</b></${bonusOk ? 'button' : 'span'}>`;
+  const d = new Date(), hrs = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d)/36e5));
+  const tip = L.some(m => m.p >= m.n && !m.got) ? 'Touche les graines pour les récupérer !' : bonusOk ? 'Les trois lanternes brillent : prends ton bonus !'
+    : got >= 3 ? 'Bravo ! Reviens demain pour de nouvelles missions.' : 'Réussis les missions pour allumer les lanternes !';
+  show(fxScene('missions-fond-v1.jpg', 'fxmis2', `<b class="stitle" style="${fxAt(700, 40, 634, 86)}">Missions du jour</b>`
+    + fxBack(70, 66, 110) + fxCount(1640, 24, 320, 104)
+    + `<div class="sluc" style="${fxAt(140, 14, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
+    + plaques + lant + bonus + `<p class="mtime" style="${fxAt(40, 900, 520, 60)}">Nouvelles missions dans ${hrs} h</p>`), true);
 }
 // icône de chaque règle du défi
 const DEFI_ICO = {
@@ -2596,6 +2613,7 @@ const ACT = {
   upgrades: showUpgrades, upBuy: d => buyUp(d.t, d.k), upSel: d => { upSel = d.t; showUpgrades(); },
   gift: showGift, giftTake: () => { const g = takeGift(); if (g){ toast(`+${g} graines d’étoile !`, 2); SND.play('gift'); } else SND.play('error'); showGift(); },
   missions: showMissions, misTake: d => { takeMission(d.id); SND.play('mission'); showMissions(); },
+  misBonus: () => { if (save.mis && !save.mis.bonus && missions().every(m => m.got)){ save.mis.bonus = 1; addGraines(MIS_BONUS); persist(); toast(`+${MIS_BONUS} graines d’étoile`, 1.8); SND.play('reward'); } showMissions(); },
   defi: showDefi, defiPlay: () => { const D = defiToday(); startGame({mode:'campaign', g:D.g, l:D.l, defi:D.rule.id}); },
   optShake: () => { save.opts.shake = save.opts.shake === false; persist(); showSettings(); },
   optSfx: () => { save.opts.sfx = save.opts.sfx === false; persist(); SND.setOpts({sfx:save.opts.sfx !== false}); SND.play('toggle'); showSettings(); },
@@ -2624,7 +2642,7 @@ const ACT = {
 };
 // petit son de bouton ; certaines actions ont le leur
 const ACT_SND = {menu:'back', campaign:'open', level:'open', defiPlay:'open', splay:'open', next:'open', restart:'open', snext:'tap',
-  giftTake:null, misTake:null, upBuy:null, upSel:'pick', optSfx:null, optShake:'toggle', optUnlock:'toggle', optMusic:'toggle', sd:'toggle', smode:'toggle', sg:'toggle'};
+  giftTake:null, misTake:null, misBonus:null, upBuy:null, upSel:'pick', optSfx:null, optShake:'toggle', optUnlock:'toggle', optMusic:'toggle', sd:'toggle', smode:'toggle', sg:'toggle'};
 screen.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (b && !b.disabled && ACT[b.dataset.act]){
