@@ -4444,5 +4444,16 @@
    "assets/hf/src/arbre-ctx2.jpg"
   ],
   "prompt": "Edit the reference image: a big old oak tree house with a glowing arched door, a round window and a glowing hanging lantern, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (sky, moon, forest, grass, path, crystal, flowers), and keep the tree at exactly the same place, size and outline: same trunk position, same crown outline, same door, window and lantern positions, same warm glow from the door and lantern lighting the bark. Redraw ONLY the tree as a high-quality, very detailed, hand-crafted asset of a top premium mobile game: crisp clean outlines, rich shading. The crown: every leaf clearly drawn with a vein, a light edge from the moon on top leaves and deeper shadow between clusters, several shades of green. The trunk: rich bark with deep grooves, knots and warm orange light from the door and lantern on the bark and roots. No blur, no noise. Ancient majestic oak: a massive trunk with deep twisting grooves, the arched door framed by carved wood with warm light, the round window glowing, big twisting roots with moss and tiny ferns, a few fireflies around the lantern. No letters or text."
+ },
+ {
+  "name": "arbre2-B-abime",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/arbre-abime-ctx.jpg",
+   "assets/hf/src/arbre2-B.jpg"
+  ],
+  "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness (sky, moon, forest, grass, path, broken greenhouse, grey crystal). Replace ONLY the big tree with exactly the tree of the second reference image (same crown, trunk, ivy, round green door, stone arch, small window with shutter, lantern, same place and size), but asleep and unlit: no warm light at all, the door closed and dark, the window dark with the shutter half closed, the lantern off with dark glass, the mushrooms dull grey and not glowing, the bark in cool moonlight only. Clean, sharp, detailed, same style as the second image. Do not add flowers. No text."
  }
 ]
