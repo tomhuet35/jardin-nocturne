@@ -1820,7 +1820,7 @@ function showMenu(){
   const libre = VIL_STARS.filter((_, i) => save.camp[`${5 + i}-2`] || save.opts.unlockAll);
   const cons = libre.length > 1 ? `<svg class="vcons" viewBox="0 0 ${VIL_W} ${VIL_H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${libre.map(p => p.join(',')).join(' ')}"/></svg>` : '';
   const lay = VIL.filter(v => ok.includes(v.k)).map(v => { const [x, y, w, h] = VIL_LAYER[v.k];
-    return `<img class="vlay${fresh.includes(v.k) ? ' nw' : ''}" src="assets/img/village3-${v.k}.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
+    return `<img class="vlay${fresh.includes(v.k) ? ' nw' : ''}" src="assets/img/village3-${v.k}${v.k === 'serre' ? '-v2' : ''}.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
   // pas de texte : les lieux réparés et jamais visités brillent, avec une petite flèche qui sautille ; une bulle signale cadeau, mission ou défi
   const vu = save.vilVu || [], open = v => v.a && ok.includes(v.k);
   const hot = VIL.filter(open).map(v => { const [x0, y0, x1, y1] = v.z;
@@ -1835,7 +1835,7 @@ function showMenu(){
   const done = save.camp['9-2'] > 0;
   show(`<div class="vwrap"><img class="vblur" src="assets/img/village3-ambiance-v2.jpg" alt="">
     <div class="vil" id="vil">
-      <img class="vbase" src="assets/img/village3-abime-v2.jpg" alt="">
+      <img class="vbase" src="assets/img/village3-abime-v3.jpg" alt="">
       <img class="vbase" src="assets/img/village3-ambiance-v2.jpg" alt="" style="opacity:${amb.toFixed(3)}">
       <canvas class="vwater" style="${vbox(...WATER_BOX)}"></canvas>
       <div class="vsky">${tw}${cons}${gard}</div>
