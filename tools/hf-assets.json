@@ -4118,5 +4118,15 @@
    "assets/img/map-n18-da3-v4.jpg"
   ],
   "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, every element at the same pixel position, same simple style and colours. Do not zoom or reframe. Add ONLY small, narrow forest brooks of clear blue water around the big trees: near each big tree, a little brook curls gently around the base of the trunk and its roots, between a few small mossy pebbles, as if it came from the roots. Keep them small and simple, close to the trees. The brooks never touch or cross the brown path. Nothing else changes. No text."
+ },
+ {
+  "name": "village3-allees",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/village3-ambiance.jpg"
+  ],
+  "prompt": "Edit the reference image, a cosy village seen from above at night. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and lighting: houses, trees, greenhouse, well, pond, flowers, grass, sky. Do not zoom or reframe. Change ONLY the winding paths: keep their exact shape, position and width, but repaint their surface as a clean, simple, hand-painted path of smooth packed warm-brown earth, like in a cosy 2D mobile game: soft flat colour areas, gentle shading at the edges where the grass meets the path, and only a few scattered small round flat stones. No cracked paving, no busy cobblestone pattern, no noisy texture. No text."
  }
 ]
