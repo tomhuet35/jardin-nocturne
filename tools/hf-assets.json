@@ -4647,5 +4647,25 @@
    "assets/hf/src/lotus-ab-ctx.jpg"
   ],
   "prompt": "Edit the reference image, a dark neglected night pond seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same brightness and darkness: the pond stones, the reeds, the grass and the path must not move or change. The little lotus character is in the lower-left part of the water, just right of the round lily pad on the left: keep it exactly there, same face, same petals, same size; do not move it, do not redraw it. Only add, right under that little withered lotus bud: two dull brownish-green lily pads with curled edges, and one faint circular ripple on the water around it. No glow. No text."
+ },
+ {
+  "name": "lanterne-vivante",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lanterne-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a cosy night garden seen from above in a 2D mobile game, with a little lantern flower character beside the path near the cottage. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same brightness and darkness (the cottage wall and window box, the path, the grass, the flower beds). The little bell-flower lantern character with a glowing face stays exactly at its place, same face, same size; do not move it. Only make it truly planted in the ground, painted into the scene like a hand-painted premium cosy mobile game: a green stem curving over like a shepherd's crook, the pink bell-shaped flower hanging down from it with the round glowing yellow smiling face inside, two big broad green leaves at its foot rising from a small clump of grass, one tiny pink flower and two small pebbles beside it, a warm golden glow on the leaves and the grass around. Crisp clean outlines, rich shading. No text."
+ },
+ {
+  "name": "lanterne-fanee",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lanterne-ab-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a dark neglected night garden seen from above in a 2D mobile game, with a withered lantern flower beside the path near the cottage. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same brightness and darkness (the cottage wall and window box, the path, the grass, the flower beds). The little bell-flower lantern character with a glowing face stays exactly at its place, same face, same size; do not move it. Only make it truly planted in the ground, painted into the scene: a pale drooping curved stem, a closed dull grey bell-shaped flower hanging down with a sleeping unlit face inside, two drooping dry leaves at its foot in a small clump of dry yellowish grass, two small pebbles, no flowers, no light. Crisp clean outlines. No text."
  }
 ]
