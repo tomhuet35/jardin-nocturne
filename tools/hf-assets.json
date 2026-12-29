@@ -5127,5 +5127,16 @@
   "res": "2k",
   "refs": [],
   "prompt": "A single empty glass bell jar cloche (a tall rounded glass dome with a small round glass knob on top, no base, open at the bottom), seen from the front, centered, filling most of the image height, hand-painted 2D cosy mobile game style, crisp clean outlines: the glass is transparent, drawn only with soft white and pale blue reflections, bright curved highlights on the left side, a thin bright rim line at the bottom edge and a faint outline. On a perfectly flat pure BLACK background (#000000), nothing else, no shadow, no table, no text."
+ },
+ {
+  "name": "missions-maq",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/missions-ref.jpg",
+   "assets/hf/src/serre-maq-final.jpg"
+  ],
+  "prompt": "Landscape mobile game screen mockup (iPhone held sideways), 2D hand-painted premium cosy game art, crisp clean outlines, rich shading, same style and same top bar as the second reference (round purple back button top-left, Lumi the firefly with purple cape and book with an empty speech bubble, an empty parchment title banner with a wooden border at the top centre, a purple pill seed counter with a golden seed icon top-right). The screen is the daily missions board: a close-up of the big wooden notice board of the first reference (dark wooden frame, small purple tiled roof on top, a small hanging lantern), standing in a cosy night garden with grass, flowers and fireflies, the night sky with stars. On the board, THREE paper notes pinned side by side with red pins, each slightly tilted like real notices: each note has a big cute drawn icon at the top (a smiling golden star, a little potted sprout, a golden moon medal), an empty area for text, a row of five small empty checkbox squares for progress, and a small burlap seed pouch tied to the note with twine at the bottom. The third note is completed: a big round red ink stamp with a star in the middle is printed on it, and its seed pouch glows golden. At the bottom right of the board, a small closed wooden treasure chest with brass corners and three little empty round slots above it; at the bottom left, a small empty wooden sign hanging on a nail. Absolutely NO text, NO letters, NO numbers anywhere: all banners, notes, bubbles and signs are empty."
  }
 ]
