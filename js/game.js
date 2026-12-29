@@ -1998,9 +1998,9 @@ const UP_PIC = {luciole:'<img src="assets/img/perso-luciole-v2.png" alt="">', la
 // la serre : décor peint (serre-fond-v2), les plantes posées dans les pots peints, le panneau de droite rempli par le jeu
 // position du pot de chaque plante : [centre x, haut du pot], en unités de la scène (2000 × 1000) ; la Luciole vole, sans pot
 // chaque plante est peinte avec son pot (serre-pot-*) : [centre x, bas du pot sur la planche, hauteur] en unités de la scène ; la Luciole vole
-const SERRE_POT = {ronce:[713, 460, 200], lanterne:[963, 460, 200], tournesol:[440, 698, 195], lotus:[636, 698, 190], prisme:[832, 698, 195], nuage:[1028, 698, 190],
-  etoile:[463, 923, 185], gland:[713, 923, 185], sniper:[963, 923, 185]};
-const SERRE_VOL = {luciole:[463, 430]};
+const SERRE_POT = {ronce:[713, 460, 215], lanterne:[963, 460, 215], tournesol:[440, 698, 210], lotus:[636, 698, 205], prisme:[832, 698, 210], nuage:[1028, 698, 205],
+  etoile:[463, 923, 205], gland:[713, 923, 200], sniper:[963, 923, 200]};
+const SERRE_VOL = {luciole:[463, 445]};
 let upSel = null, upPop = null;
 function showUpgrades(){
   curScreen = showUpgrades; SND.music('menu');
@@ -2036,7 +2036,7 @@ function showUpgrades(){
           : `<p class="snote">${ic('icone-cadenas', '🔒', 'slk2')}Elle arrive au niveau ${PLANT_UNLOCK[t] + 1}</p>`}
       <div class="sfoot"><i class="sfl"></i><p>Les améliorations sont gardées pour toujours.</p></div></div>`;
   const tip = o ? (lvTot(t) >= 6 ? 'Elle est au maximum, bravo !' : (save.graines || 0) >= UPG_PRICE[Math.min(upLv(t, 'prix'), upLv(t, 'vite'))] ? 'Tu peux l’améliorer !' : 'Gagne des étoiles pour avoir des graines.') : 'Celle-là, on la découvrira bientôt…';
-  show(fxScene('serre-fond-v4.jpg', 'fxupg fxserre', `<b class="stitle" style="${fxAt(700, 50, 634, 86)}">La serre</b>`
+  show(fxScene('serre-fond-v5.jpg', 'fxupg fxserre', `<b class="stitle" style="${fxAt(700, 50, 634, 86)}">La serre</b>`
     + fxBack(70, 66, 110) + fxCount(1640, 24, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 14, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + pots + panel), true);
