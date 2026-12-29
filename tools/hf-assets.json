@@ -4231,5 +4231,35 @@
    "assets/hf/src/boite-A2.jpg"
   ],
   "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness. Replace ONLY the mailbox with exactly the mailbox of the second reference image (same shape, size, place and angle, same post and stone base, same small round knob on top), but abandoned: faded grey weathered wood, a little rust on the metal band, the flag down, NO envelope (the mailbox is empty and dark inside), a few cobwebs. Clean, sharp, simple style, same as the second image. Do not add flowers. No text."
+ },
+ {
+  "name": "vitrine-A",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/vitrine-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small wooden trophy shelf with a purple tiled roof and a lantern, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, lamp post, flowers, the little grey flower character on the right), and keep the shelf at exactly the same place, size and angle, with its lantern. Redraw ONLY the trophy shelf cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading, warm wood, neat purple roof tiles, no noise, no messy details. The objects on the shelves must be big, bold, shiny and instantly readable even when small on screen, each with a bright clear highlight: top shelf: a big shiny golden trophy cup and a big glowing purple crystal cluster; bottom shelf: a shiny silver trophy cup and a big golden star. Warm lantern light makes the gold shine. No letters or text."
+ },
+ {
+  "name": "vitrine-B",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/vitrine-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small wooden trophy shelf with a purple tiled roof and a lantern, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, lamp post, flowers, the little grey flower character on the right), and keep the shelf at exactly the same place, size and angle, with its lantern. Redraw ONLY the trophy shelf cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading, warm wood, neat purple roof tiles, no noise, no messy details. The objects on the shelves must be big, bold, shiny and instantly readable even when small on screen, each with a bright clear highlight: the shelf is a little glass display cabinet with a glass front (clean reflections) and a soft warm light inside. Inside: a big shiny golden trophy cup in the centre on a small velvet cushion, a glowing blue crystal and a glowing pink crystal on each side, and on the lower shelf a golden star medal with a red ribbon and a small bronze cup. No letters or text."
+ },
+ {
+  "name": "vitrine-C",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/vitrine-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small wooden trophy shelf with a purple tiled roof and a lantern, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, lamp post, flowers, the little grey flower character on the right), and keep the shelf at exactly the same place, size and angle, with its lantern. Redraw ONLY the trophy shelf cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading, warm wood, neat purple roof tiles, no noise, no messy details. The objects on the shelves must be big, bold, shiny and instantly readable even when small on screen, each with a bright clear highlight: three shelves like steps: on top a very big golden trophy cup with two handles shining; middle: three glowing crystals in purple, blue and green standing on small wooden stands; bottom: a golden star, a silver cup and a medal with a blue ribbon. Each crystal glows softly with its own colour. No letters or text."
  }
 ]
