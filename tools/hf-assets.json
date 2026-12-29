@@ -5298,5 +5298,16 @@
    "assets/hf/src/plante-sniper.jpg"
   ],
   "prompt": "Draw exactly the plant character of the reference (same face, same expression, same colours, same design, same proportions) planted in a small terracotta flower pot: its stem or base grows naturally out of the dark soil inside the pot, the pot is seen slightly from above and from the front, with a slightly chipped rim and warm soft shading. Hand-painted cosy 2D mobile game style, crisp clean outlines. Isolated and centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text."
+ },
+ {
+  "name": "cadeau-maq",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cadeau-ref.jpg",
+   "assets/hf/src/ui-ref.jpg"
+  ],
+  "prompt": "Full-bleed landscape mobile game screen mockup (iPhone held sideways), no phone frame, 2D hand-painted premium cosy game art, crisp clean outlines, same style and same top bar as the second reference (round purple back button top-left, Lumi the firefly with purple cape and book with an empty speech bubble, an empty parchment title banner with a wooden border at the top centre, a purple pill seed counter with a golden seed icon top-right). The screen is the daily gift: in a cosy night garden with grass, flowers and fireflies under a starry sky, the wooden mailbox of the first reference is seen PERFECTLY FROM THE FRONT, no perspective, big, on the left third of the screen, its little door wide open and a glowing gift envelope sealed with a golden star coming out of it with golden sparkles. On the right two thirds, a straight wooden clothesline between two small wooden posts, with exactly SEVEN identical small cream envelopes hanging from it with wooden clothespins, evenly spaced, seen from the front: the first three are opened (flap open, a small green check mark), the fourth one glows golden (today's gift), the last three are closed and slightly greyed, and the seventh one is bigger with a little red ribbon (the big gift of the week). Under the clothesline, an empty rounded golden button. Absolutely NO text, NO letters, NO numbers anywhere: banner, bubble, envelopes and button are empty."
  }
 ]
