@@ -4667,5 +4667,35 @@
    "assets/hf/src/lanterne-ab-ctx.jpg"
   ],
   "prompt": "Edit the reference image, a dark neglected night garden seen from above in a 2D mobile game, with a withered lantern flower beside the path near the cottage. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same brightness and darkness (the cottage wall and window box, the path, the grass, the flower beds). The little bell-flower lantern character with a glowing face stays exactly at its place, same face, same size; do not move it. Only make it truly planted in the ground, painted into the scene: a pale drooping curved stem, a closed dull grey bell-shaped flower hanging down with a sleeping unlit face inside, two drooping dry leaves at its foot in a small clump of dry yellowish grass, two small pebbles, no flowers, no light. Crisp clean outlines. No text."
+ },
+ {
+  "name": "iso-lanterne-vivante",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lanterne-ref.jpg"
+  ],
+  "prompt": "Draw ONLY this plant character, isolated, centred, on a perfectly flat plain pure cyan background (#00FFFF), nothing else, no ground, no grass around except its own small clump at its foot, no shadow on the background, no glow, no light halo. Same character, same face, same colours, same style: hand-painted premium cosy 2D mobile game, crisp clean outlines, rich shading, seen slightly from above. The plant: a green stem curving over like a shepherd's crook, a pink bell-shaped flower hanging from it with a round glowing yellow smiling face inside, two big broad green leaves at the foot, a small clump of dark green grass tufts with one tiny pink flower and two small pebbles. No text."
+ },
+ {
+  "name": "iso-lanterne-fanee",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lanterne-fanee-ref.jpg"
+  ],
+  "prompt": "Draw ONLY this plant character, isolated, centred, on a perfectly flat plain pure cyan background (#00FFFF), nothing else, no ground, no grass around except its own small clump at its foot, no shadow on the background, no glow, no light halo. Same character, same face, same colours, same style: hand-painted premium cosy 2D mobile game, crisp clean outlines, rich shading, seen slightly from above. The plant, withered and asleep: a pale drooping curved stem, a closed dull grey bell-shaped flower hanging down with a sleeping sad face, two drooping dry grey-brown leaves at the foot, a small clump of dry yellowish grass and one small pebble. Dull colours, no light. No text."
+ },
+ {
+  "name": "iso-gland-vivante",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/gland-ref.jpg"
+  ],
+  "prompt": "Draw ONLY this plant character, isolated, centred, on a perfectly flat plain pure cyan background (#00FFFF), nothing else, no ground, no grass around except its own small clump at its foot, no shadow on the background, no glow, no light halo. Same character, same face, same colours, same style: hand-painted premium cosy 2D mobile game, crisp clean outlines, rich shading, seen slightly from above. The plant: the little acorn character with its brown scaled cap and stem, the same grumpy face, holding two green oak leaves, standing on a small clump of dark green grass tufts and broad leaves with two tiny pink flowers and two small pebbles. Lit softly by cool moonlight only, like a night garden, not glowing. No text."
  }
 ]
