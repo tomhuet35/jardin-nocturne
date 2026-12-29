@@ -5079,5 +5079,15 @@
    "assets/hf/src/serre-bandeauA.jpg"
   ],
   "prompt": "Edit the first reference image. Keep EVERYTHING exactly the same (the glass greenhouse with green iron arches, the moon, the lanterns, the wooden shelves with the plants in pots, Lumi with the empty bubble, the back button, the counter, all at the same place). Change ONLY the two panels: replace the dark-green and gold panel on the right with exactly the warm wooden and parchment panel of the second reference (brown wooden frame with brass corner studs, cream parchment inside, the sunflower big at the top, two dark-brown rows with a round icon, three seed pips and a rounded golden button), same size and place as the current right panel; and replace the dark-green title banner at the top centre with exactly the parchment banner with a wooden border and brass ends of the third reference, empty, same place. No text, no letters, no numbers."
+ },
+ {
+  "name": "serre-maq-AB3",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-maq-AB2.jpg"
+  ],
+  "prompt": "Edit the reference image. Keep EVERYTHING exactly the same, every element at the same pixel position, same style. Change ONLY two containers on the shelves: 1) the little firefly character on the top-left shelf is no longer in a flower pot: she now sits inside a round glass jar with a cork lid tied with twine, the jar softly lit by her golden glow; 2) the pink lotus character on the middle shelf is no longer in a flower pot: she now floats in a small round wooden water tub (a little half-barrel with metal hoops) filled with clear blue water and a lily pad. Same size and place as before. No text, no letters, no numbers."
  }
 ]
