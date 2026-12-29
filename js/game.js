@@ -2007,10 +2007,10 @@ function showUpgrades(){
     const cls = `spot${sel ? ' sel' : ''}${o ? '' : ' lock'}${vol ? ' fly' : ''}${upPop === t ? ' pop' : ''}`;
     if (vol){ const [cx, b] = vol, ph = 165, w = 190;
       return `<button class="${cls}" data-act="upSel" data-t="${t}" aria-label="${esc(PLANTS[t].name)}" style="${fxAt(cx - w/2, b - ph, w, ph + 30)};--d:${(-i*.6).toFixed(1)}s">
-        <img class="spl" src="${pic(t)}" alt="" style="bottom:${U(30)};height:${U(ph)}"><i class="scorn"></i>${dots}${o ? '' : ic('icone-cadenas', '🔒', 'slk')}</button>`; }
+        <span class="splw" style="bottom:${U(30)};height:${U(ph)}"><img class="spl" src="${pic(t)}" alt=""></span><i class="scorn"></i>${dots}${o ? '' : ic('icone-cadenas', '🔒', 'slk')}</button>`; }
     const [x0, sy, w0, hb] = SERRE_POT[t], cx = x0 + w0/2, ph = 175, w = 230, top = sy + 14 - ph, H = sy + hb - top;
     return `<button class="${cls}" data-act="upSel" data-t="${t}" aria-label="${esc(PLANTS[t].name)}" style="${fxAt(cx - w/2, top, w, H + 24)};--d:${(-i*.6).toFixed(1)}s">
-      <img class="spl" src="${pic(t)}" alt="" style="bottom:${U(H + 24 - ph)};height:${U(ph)}">
+      <span class="splw" style="bottom:${U(H + 24 - ph)};height:${U(ph)}"><img class="spl" src="${pic(t)}" alt=""></span>
       <img class="sbord" src="assets/img/serre-bord-${t}.webp" alt="" style="left:${U((w - w0)/2)};top:${U(sy - top)};width:${U(w0)};height:${U(hb)}">
       ${o ? '' : `<img class="scl" src="assets/img/serre-cloche-v1.webp" alt="" style="left:${U((w - 200)/2)};bottom:${U(20)};width:${U(200)};height:${U(H + 6)}">${ic('icone-cadenas', '🔒', 'slk')}`}
       <i class="scorn"></i>${dots}</button>`; }).join('');
