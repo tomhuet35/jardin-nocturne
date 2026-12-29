@@ -4774,5 +4774,70 @@
   ],
   "prompt": "Static camera, no camera movement, no zoom. A cosy 2D hand-painted night garden in a mobile game. Magical restoration of the empty broken trophy cabinet: a swirl of golden sparkles and glowing fireflies flies around it, the broken shelves fix themselves, the purple roof comes back, and shiny golden trophies and glowing crystals appear one by one on the shelves, lit by little lights. Everything else in the scene stays still. Smooth, gentle, joyful.",
   "negative": "camera movement, zoom, pan, shaking, text, letters, people, blur, distortion, morphing of the background"
+ },
+ {
+  "name": "intro-1",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-lune-da3.jpg"
+  ],
+  "prompt": "Wide cinematic shot of the peaceful garden village at night under a big full moon: Mamie's cosy stone cottage with a purple roof and glowing windows, the little vegetable garden, flowers, soft fireflies glowing. Calm and magical. Hand-painted premium cosy 2D mobile game art in exactly the same style as the reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
+ },
+ {
+  "name": "intro-2",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-lune-da3.jpg",
+   "assets/hf/src/intro-eclipse.jpg"
+  ],
+  "prompt": "The night sky above the same village: a big round dark purple eclipse shadow with a thin golden ring (like the second reference) slides over the full moon and swallows its light; the moonlight breaks into five glowing silver moon shards that fly away in five directions across the sky toward distant gardens. The village below grows darker. Hand-painted premium cosy 2D mobile game art in exactly the same style as the reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
+ },
+ {
+  "name": "intro-3",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-1-da3.jpg",
+   "assets/hf/src/intro-ombres.jpg"
+  ],
+  "prompt": "The same vegetable garden and cottage at night: many small cute purple shadow creatures (like the second reference) creep out of a low purple mist across the garden, the flowers droop and lose their colours where the mist passes, the cottage windows grow dim. Mysterious but not scary, for children. Hand-painted premium cosy 2D mobile game art in exactly the same style as the reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
+ },
+ {
+  "name": "intro-4",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-1-da3.jpg",
+   "assets/hf/src/intro-lumi.jpg"
+  ],
+  "prompt": "Close-up of the cottage's round wooden window at night, seen from outside, with ivy and flowers: Lumi, the small cute bee-like firefly with a round yellow body, little wings, antennae and a big happy smile (exactly like the second reference), wakes up on the windowsill and her body begins to glow bright golden, lighting the window frame and the ivy around her. Brave and joyful. Hand-painted premium cosy 2D mobile game art in exactly the same style as the reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
+ },
+ {
+  "name": "intro-5",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/intro-carte-milieu.jpg",
+   "assets/hf/src/intro-lumi.jpg"
+  ],
+  "prompt": "Exactly the same landscape as the first reference (same path, trees, waterfall, snowy forest, bridges, same places), seen from above; Lumi, the small cute glowing firefly of the second reference, flies above the path leaving a soft golden trail of light behind her. Hand-painted premium cosy 2D mobile game art in exactly the same style as the reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
+ },
+ {
+  "name": "intro-6",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/intro-carte-debut.jpg",
+   "assets/hf/src/intro-lumi.jpg"
+  ],
+  "prompt": "Exactly the same landscape as the first reference (same cottage, path, waterfalls, greenhouse, same places); Lumi, the small cute glowing firefly of the second reference, hovers in front of the cottage door at the start of the path, glowing warmly, ready to begin the adventure. Hand-painted premium cosy 2D mobile game art in exactly the same style as the reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
  }
 ]
