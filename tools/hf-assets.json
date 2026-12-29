@@ -4905,5 +4905,67 @@
    "assets/hf/src/intro-lumi2.jpg"
   ],
   "prompt": "Exactly the same landscape as the first reference (same cottage, path, waterfalls, greenhouse, pink tree, same places, same framing); Lumi, the cute firefly heroine of the second reference, exactly like her (round yellow head, big shiny eyes, glowing antennae tips, translucent wings, purple cape with golden stars, small satchel, little purple book, big round glowing yellow belly-light), drawn SMALL: she is only about one eighth of the image height, hovers just in front of the cottage door at the start of the path, waving, glowing warmly. Hand-painted premium cosy 2D mobile game art in exactly the same style as the first reference, soft night colours, crisp clean outlines. No text, no letters, no UI."
+ },
+ {
+  "name": "intro-p1",
+  "model": "kling",
+  "duration": 5,
+  "refs": [
+   "assets/hf/src/intro-v1.jpg",
+   "assets/hf/src/intro-v1.jpg"
+  ],
+  "prompt": "Peaceful night in the garden village: fireflies drift slowly and twinkle, leaves sway gently in the breeze, the cottage windows glow softly, a few stars twinkle. Locked-off static camera: no camera movement, no zoom, no pan, no shake. Cosy hand-painted 2D mobile game animation, smooth and gentle, high quality, consistent style.",
+  "negative": "camera movement, camera shake, zoom, pan, jitter, flicker, morphing, distortion, text, letters, extra characters, blurry"
+ },
+ {
+  "name": "intro-p2",
+  "model": "kling",
+  "duration": 5,
+  "refs": [
+   "assets/hf/src/intro-v2.jpg"
+  ],
+  "prompt": "The dark eclipse with its thin golden ring slowly pulses over the moon; the five silver moon shards fly outward and away into the far distance and disappear; the village lights slowly dim and the night becomes darker. Locked-off static camera: no camera movement, no zoom, no pan, no shake. Cosy hand-painted 2D mobile game animation, smooth and gentle, high quality, consistent style.",
+  "negative": "camera movement, camera shake, zoom, pan, jitter, flicker, morphing, distortion, text, letters, extra characters, blurry"
+ },
+ {
+  "name": "intro-p3",
+  "model": "kling",
+  "duration": 5,
+  "refs": [
+   "assets/hf/src/intro-v3.jpg"
+  ],
+  "prompt": "The small cute purple shadow creatures hop and creep slowly forward through the garden, the low purple mist rolls gently over the ground, the flowers droop and lose their colours, the cottage windows dim. Locked-off static camera: no camera movement, no zoom, no pan, no shake. Cosy hand-painted 2D mobile game animation, smooth and gentle, high quality, consistent style.",
+  "negative": "camera movement, camera shake, zoom, pan, jitter, flicker, morphing, distortion, text, letters, extra characters, blurry"
+ },
+ {
+  "name": "intro-p4",
+  "model": "kling",
+  "duration": 5,
+  "refs": [
+   "assets/hf/src/intro-v4.jpg"
+  ],
+  "prompt": "Lumi, the little firefly with the purple cape, looks out at the dark garden with a worried face, then she closes her book, frowns with a brave determined face, her round belly-light glows brighter and brighter, she spreads her wings and flies out of the window. Locked-off static camera: no camera movement, no zoom, no pan, no shake. Cosy hand-painted 2D mobile game animation, smooth and gentle, high quality, consistent style.",
+  "negative": "camera movement, camera shake, zoom, pan, jitter, flicker, morphing, distortion, text, letters, extra characters, blurry"
+ },
+ {
+  "name": "intro-p5",
+  "model": "kling",
+  "duration": 5,
+  "refs": [
+   "assets/hf/src/intro-v5.jpg"
+  ],
+  "prompt": "Lumi, the little firefly with the purple cape, flies steadily from left to right along the path with a focused determined face, her cape fluttering, leaving a soft golden light trail; the snowman and the trees stay still. Locked-off static camera: no camera movement, no zoom, no pan, no shake. Cosy hand-painted 2D mobile game animation, smooth and gentle, high quality, consistent style.",
+  "negative": "camera movement, camera shake, zoom, pan, jitter, flicker, morphing, distortion, text, letters, extra characters, blurry"
+ },
+ {
+  "name": "intro-p6",
+  "model": "kling",
+  "duration": 5,
+  "refs": [
+   "assets/hf/src/intro-v6s.jpg",
+   "assets/hf/src/intro-v6e.jpg"
+  ],
+  "prompt": "Lumi, the little firefly with the purple cape, flies in from the right side and stops in front of the cottage door, then she smiles with a big joyful happy face and waves; the waterfalls flow gently. Locked-off static camera: no camera movement, no zoom, no pan, no shake. Cosy hand-painted 2D mobile game animation, smooth and gentle, high quality, consistent style.",
+  "negative": "camera movement, camera shake, zoom, pan, jitter, flicker, morphing, distortion, text, letters, extra characters, blurry"
  }
 ]
