@@ -1720,6 +1720,63 @@ const VIL = [
 const VIL_STARS = [[1383, 124], [1451, 91], [1518, 127], [1585, 91], [1649, 124]];   // les 5 Étoiles-Gardiennes, quand elles sont libérées
 const VIL_GARD = ['racines', 'givre', 'brumes', 'nuages', 'lune'];
 const vp = (x, y) => `left:${(x/VIL_W*100).toFixed(3)}%;top:${(y/VIL_H*100).toFixed(3)}%`;
+// eau animée de la mare de l'accueil : un petit programme WebGL (vaguelettes, reflet de lune, ondes, scintillements)
+// dessiné seulement sur l'eau, d'après le masque de village3-eau.png ; les nénuphars et les pierres restent ceux de l'image
+const WATER_BOX = [880, 1040, 620, 370];
+const WATER_FS = `precision mediump float;
+uniform sampler2D u_tex; uniform float u_t; varying vec2 v;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }
+float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++){ s += a*noise(p); p *= 2.03; a *= 0.5; } return s; }
+float ring(vec2 uv, vec2 c, float k, float t){ float r = fract(t*0.22 + k); float d = length((uv - c)*vec2(1.0, 1.75));
+  return smoothstep(0.010, 0.0, abs(d - r*0.16)) * (1.0 - r) * smoothstep(0.0, 0.1, r); }
+void main(){
+  vec4 tx = texture2D(u_tex, v); float a = tx.a; if (a < 0.01) discard;
+  float t = u_t; vec2 p = v*vec2(7.0, 4.0);
+  float h1 = fbm(p + vec2(t*0.16, t*0.05)), h2 = fbm(p*1.7 - vec2(t*0.11, -t*0.13));
+  vec2 n = vec2(h1 - h2, fbm(p.yx + t*0.09) - 0.5);
+  vec3 col = texture2D(u_tex, v + n*0.010).rgb;
+  float w = fbm(vec2(p.x*1.2 + t*0.22, p.y*2.4 - t*0.08));
+  col += vec3(0.30, 0.42, 0.85) * smoothstep(0.60, 0.74, w) * 0.32;
+  vec2 mp = v - vec2(0.48, 0.30); mp.x += (h1 - 0.5)*0.05;
+  float moon = exp(-mp.x*mp.x*700.0) * exp(-mp.y*mp.y*30.0);
+  col += vec3(0.80, 0.84, 1.0) * moon * (0.55 + 0.45*sin(v.y*95.0 - t*2.6 + h2*6.0)) * 0.55;
+  float sp = smoothstep(0.92, 0.99, noise(v*vec2(150.0, 90.0) + vec2(0.0, t*0.45))) * (0.5 + 0.5*sin(t*4.0 + v.x*60.0));
+  col += vec3(0.85, 0.9, 1.0) * sp * 0.55;
+  col += vec3(0.45, 0.58, 0.95) * (ring(v, vec2(0.32, 0.47), 0.0, t) + ring(v, vec2(0.64, 0.36), 0.37, t) + ring(v, vec2(0.58, 0.62), 0.71, t)) * 0.35;
+  gl_FragColor = vec4(col*a, a);
+}`;
+function vilWater(cv){
+  if (!cv) return;
+  let gl; try { gl = cv.getContext('webgl', {premultipliedAlpha: true, alpha: true, antialias: false}); } catch (e) {}
+  if (!gl) { cv.remove(); return; }
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main(){ v = vec2(p.x*0.5 + 0.5, 0.5 - p.y*0.5); gl_Position = vec4(p, 0.0, 1.0); }'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, WATER_FS)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const ut = gl.getUniformLocation(pr, 'u_t'), tex = gl.createTexture(), img = new Image();
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
+  const frame = () => {
+    if (!cv.isConnected) return;
+    const r = Math.min(2, devicePixelRatio || 1), w = Math.round(cv.clientWidth*r), h = Math.round(cv.clientHeight*r);
+    if (w && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    if (!document.hidden){ gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(ut, (performance.now() - t0)/1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    if (!still) requestAnimationFrame(frame);
+  };
+  img.onload = () => {
+    gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    gl.uniform1i(gl.getUniformLocation(pr, 'u_tex'), 0); frame();
+  };
+  img.src = 'assets/img/village3-eau.png';
+}
 const vbox = (x, y, w, h) => `${vp(x, y)};width:${(w/VIL_W*100).toFixed(3)}%;height:${(h/VIL_H*100).toFixed(3)}%`;
 function vilPhrases(fresh, freshP = []){
   const P = [];
@@ -1776,10 +1833,11 @@ function showMenu(){
     const dot = v.dot && v.dot() ? `<button class="vnotif" data-vgo="${v.a}" data-k="${v.k}" aria-label="${v.n}" style="${vp(...(v.k === 'cadeau' ? v.s : [cx, y0 + (y1 - y0)*.1]))}"><b>!</b></button>` : '';
     return glow + (fresh ? '' : dot); }).join('');
   const done = save.camp['9-2'] > 0;
-  show(`<div class="vwrap"><img class="vblur" src="assets/img/village3-ambiance.jpg" alt="">
+  show(`<div class="vwrap"><img class="vblur" src="assets/img/village3-ambiance-v2.jpg" alt="">
     <div class="vil" id="vil">
-      <img class="vbase" src="assets/img/village3-abime.jpg" alt="">
-      <img class="vbase" src="assets/img/village3-ambiance.jpg" alt="" style="opacity:${amb.toFixed(3)}">
+      <img class="vbase" src="assets/img/village3-abime-v2.jpg" alt="">
+      <img class="vbase" src="assets/img/village3-ambiance-v2.jpg" alt="" style="opacity:${amb.toFixed(3)}">
+      <canvas class="vwater" style="${vbox(...WATER_BOX)}"></canvas>
       <div class="vsky">${tw}${cons}${gard}</div>
       ${lay}
       ${plants}
@@ -1798,6 +1856,7 @@ function showMenu(){
     </div>
   </div>` + (canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''), true);
   const vil = $('vil'), bub = screen.querySelector('.vbub'), ph = vilPhrases(fresh, freshP); let pi = 0;
+  vilWater(screen.querySelector('.vwater'));
   const say = () => { bub.classList.remove('on'); void bub.offsetWidth; bub.textContent = ph[pi % ph.length]; bub.classList.add('on'); pi++; };
   setTimeout(say, fresh.length || freshP.length ? 1600 : 500);
   if (fresh.length || freshP.length) setTimeout(() => SND.play('upgradeMax'), 700);
