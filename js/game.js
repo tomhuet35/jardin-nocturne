@@ -2154,20 +2154,39 @@ let worldGarden = () => {};
 // les décors d'histoire qui ont une version animée, et la vidéo d'éveil de chaque monde
 const STORY_VIDS = [];   // vidéos d'histoire retirées : images fixes
 const WORLD_VIDS = [];   // vidéos d'entrée de monde retirées
-// vidéo d'introduction, une seule fois, à la première ouverture de la campagne ; le texte est écrit par le jeu
-const INTRO_CAP = [[0.4, 4.0, 'Une nuit, tout était calme au jardin…'], [4.7, 8.3, '…quand la Grande Éclipse avala la lumière de la Lune.'],
-  [9.0, 12.6, 'Ses petites ombres envahirent les jardins.'], [13.3, 16.9, 'Mais une petite luciole refusa d’avoir peur…'],
-  [17.6, 21.2, '…et partit retrouver les éclats de lune !'], [21.9, 26.5, 'Aide Lumi à sauver les jardins !']];
+// vidéo d'introduction, une seule fois, à la première ouverture de la campagne ; textes, dialogues et bruitages ajoutés par le jeu
+// [début, fin, qui parle ('' = narrateur), texte]
+const INTRO_CAP = [[0.4, 4.0, '', 'Une nuit, tout était calme au jardin…'], [4.7, 8.3, '', '…quand la Grande Éclipse avala la lumière de la Lune.'],
+  [9.0, 10.9, '', 'Ses petites ombres envahirent les jardins.'], [11.0, 12.7, 'ombres', 'Hi hi hi ! Fini, la lumière !'],
+  [13.3, 15.0, 'lumi', 'Oh non… le jardin de Mamie !'], [15.1, 17.0, 'lumi', 'Je ne vais pas me laisser faire !'],
+  [17.6, 21.2, '', 'Lumi partit retrouver les éclats de lune…'], [21.9, 24.0, 'lumi', 'Tu viens m’aider ?'],
+  [24.1, 26.5, 'lumi', 'Plante des lumières et sauve les jardins !']];
+// bruitages : [temps, son, volume, vitesse]
+const INTRO_SFX = [[0.3, 'grillon', .7], [1.6, 'grillon', .5], [3.0, 'grillon', .6], [4.5, 'dim', .9], [5.2, 'smoke', .6, .8], [6.9, 'thunder', .55],
+  [7.1, 'flash', .9], [7.25, 'star', .8], [7.5, 'rise', .5, 1.3], [8.9, 'smoke', .8], [9.6, 'nuage', .6, .8], [10.4, 'dim', .6],
+  [11.0, 'leak', .7, .7], [14.6, 'luciole', .8], [15.6, 'heal', .7], [16.3, 'rise', .7], [17.5, 'luciole', .6], [18.6, 'etoile', .5],
+  [20.2, 'luciole', .5], [21.6, 'dew', .7], [22.0, 'joy', .6], [24.2, 'reward', .8]];
 function campIntro(){
   if (save.seen.introCamp) return false;
   save.seen.introCamp = 1; persist();
   const ov = document.createElement('div'); ov.className = 'wvid wintro';
   ov.innerHTML = `<video src="assets/video/intro-campagne-v2.mp4" autoplay muted playsinline disablepictureinpicture preload="auto"></video>
     <p class="wcap"></p><button class="btn ghost wvskip">Passer</button>`;
-  const v = ov.querySelector('video'), cap = ov.querySelector('.wcap'); let cur = -1;
-  v.addEventListener('timeupdate', () => { const t = v.currentTime, i = INTRO_CAP.findIndex(([a, b]) => t >= a && t < b);
-    if (i !== cur){ cur = i; cap.classList.remove('on'); if (i >= 0) setTimeout(() => { cap.textContent = INTRO_CAP[i][2]; cap.classList.add('on'); }, 180); } });
-  const end = () => { if (!ov.isConnected) return; ov.classList.add('out'); setTimeout(() => ov.remove(), 600); if (curScreen === showCampaign) SND.music('menu'); };
+  const v = ov.querySelector('video'), cap = ov.querySelector('.wcap'); let cur = -1, sfx = 0, last = 0, talk = null;
+  const voice = (who, txt) => {   // petite voix en « blips », comme un jeu de Nintendo
+    clearInterval(talk); let n = Math.min(26, Math.ceil(txt.length/2.2));
+    talk = setInterval(() => { if (--n < 0 || !ov.isConnected) return clearInterval(talk); SND.play('blip', {vol:.55, rate:who === 'ombres' ? .55 + Math.random()*.1 : 1.5 + Math.random()*.35}); }, 70);
+  };
+  v.addEventListener('timeupdate', () => { const t = v.currentTime;
+    if (t < last - .5) sfx = 0; last = t;
+    while (sfx < INTRO_SFX.length && INTRO_SFX[sfx][0] <= t){ const [, n, vol, rate] = INTRO_SFX[sfx++]; if (t - INTRO_SFX[sfx - 1][0] < .6) SND.play(n, {vol, rate}); }
+    const i = INTRO_CAP.findIndex(([a, b]) => t >= a && t < b);
+    if (i !== cur){ cur = i; cap.classList.remove('on'); clearInterval(talk);
+      if (i >= 0) setTimeout(() => { const [, , who, txt] = INTRO_CAP[i]; if (cur !== i) return;
+        cap.className = 'wcap' + (who ? ' talk ' + who : '');
+        cap.innerHTML = (who ? `<b>${who === 'lumi' ? 'Lumi' : 'Les Ombres'}</b>` : '') + `<span>${esc(txt)}</span>`;
+        requestAnimationFrame(() => cap.classList.add('on')); if (who) voice(who, txt); }, 160); } });
+  const end = () => { if (!ov.isConnected) return; clearInterval(talk); ov.classList.add('out'); setTimeout(() => ov.remove(), 600); if (curScreen === showCampaign) SND.music('menu'); };
   v.addEventListener('ended', end); v.addEventListener('error', end); ov.querySelector('.wvskip').addEventListener('click', e => { e.stopPropagation(); end(); });
   let guard = setTimeout(end, 6000); v.addEventListener('playing', () => { clearTimeout(guard); guard = setTimeout(end, 32000); }, {once:true});   // sécurité : jamais bloquée
   screen.appendChild(ov); SND.music('histoire');
