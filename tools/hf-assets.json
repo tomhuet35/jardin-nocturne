@@ -4373,5 +4373,16 @@
    "assets/hf/src/lampe-ctx.jpg"
   ],
   "prompt": "Edit the reference image: a tall standard street lamp with a curved top and a hanging lantern with a warm flame, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, the trophy cabinet, the well), and keep the lamp post at exactly the same place, height, shape and angle, with the lantern at the same place. Redraw ONLY the lamp post as a high-quality, detailed, hand-crafted asset of a premium cosy mobile game: crisp clean outlines, careful shading with a clear light side and shadow side, fine metal details, warm reflections of the flame on the metal, a clean glass lantern with a bright warm flame inside, and a soft round pool of warm light on the grass below. Same standard classic lamp as now, no magic, no plants, no crystals. Old copper and dark iron lamp: a dark iron post with copper rings, a curved arm with a simple curl, a heavy round base, and a copper lantern with slightly green patina at the edges, clean glass panes and a small chimney top. No letters or text."
+ },
+ {
+  "name": "lampe2-A-abime",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lampe-abime-ctx.jpg",
+   "assets/hf/src/lampe2-A.jpg"
+  ],
+  "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness. Replace ONLY the street lamp with exactly the lamp of the second reference image (same shape, height, place and angle, same post, curl, base and hexagonal lantern), but OFF and neglected: no flame, no glow and no light on the grass, dark dusty glass with one cracked pane, a little rust and a cobweb. Clean, sharp, detailed, same style as the second image. Do not add flowers. No text."
  }
 ]
