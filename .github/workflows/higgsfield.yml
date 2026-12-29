@@ -49,6 +49,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Rien de nouveau."
           else
-            git commit -m "Créé avec Higgsfield"
+            git commit -m "Créé avec Higgsfield [skip render]"
             for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
           fi
