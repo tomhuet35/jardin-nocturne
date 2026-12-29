@@ -1791,7 +1791,7 @@ function vilPhrases(fresh, freshP = []){
   P.push('Chaque jardin sauvé rallume le village.', 'Touche un lieu pour y aller !');
   return [...new Set(P)];
 }
-let vilCri = null, vilFresh = [], vilFreshP = [], vilFreshT = 0;
+let vilCri = null, vilAura = null, vilFresh = [], vilFreshP = [], vilFreshT = 0;
 function showMenu(){
   if (pendingUpdate){ pendingUpdate = false; forceUpdate(false); }
   curScreen = showMenu; SND.music('menu');
@@ -1820,7 +1820,7 @@ function showMenu(){
   const libre = VIL_STARS.filter((_, i) => save.camp[`${5 + i}-2`] || save.opts.unlockAll);
   const cons = libre.length > 1 ? `<svg class="vcons" viewBox="0 0 ${VIL_W} ${VIL_H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${libre.map(p => p.join(',')).join(' ')}"/></svg>` : '';
   const lay = VIL.filter(v => ok.includes(v.k)).map(v => { const [x, y, w, h] = VIL_LAYER[v.k];
-    return `<img class="vlay${fresh.includes(v.k) ? ' nw' : ''}" src="assets/img/village3-${v.k}${['serre', 'missions', 'cadeau', 'vitrine', 'puits', 'lampe', 'arbre', 'maison'].includes(v.k) ? '-v2' : ''}.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
+    return `<img class="vlay${fresh.includes(v.k) ? ' nw' : ''}" data-k="${v.k}" src="assets/img/village3-${v.k}${['serre', 'missions', 'cadeau', 'vitrine', 'puits', 'lampe', 'arbre', 'maison'].includes(v.k) ? '-v2' : ''}.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
   // pas de texte : les lieux réparés et jamais visités brillent, avec une petite flèche qui sautille ; une bulle signale cadeau, mission ou défi
   const vu = save.vilVu || [], open = v => v.a && ok.includes(v.k);
   const hot = VIL.filter(open).map(v => { const [x0, y0, x1, y1] = v.z;
@@ -1875,6 +1875,19 @@ function showMenu(){
   clearTimeout(vilCri);
   const cri = () => { if (curScreen !== showMenu) return; SND.play('grillon', {pan:(Math.random() - .5)*1.4, vol:.5 + Math.random()*.4}); vilCri = setTimeout(cri, 5000 + Math.random()*7000); };
   vilCri = setTimeout(cri, 2500);
+  // de temps en temps, un lieu déjà visité s'illumine d'une aura et de petites étincelles pour donner envie de le toucher
+  clearTimeout(vilAura);
+  const auraK = VIL.filter(v => open(v) && vu.includes(v.k)).map(v => v.k);
+  const aura = () => { if (curScreen !== showMenu) return;
+    if (auraK.length && !document.hidden){
+      const k = auraK[Math.floor(Math.random()*auraK.length)], src = vil.querySelector(`.vlay[data-k=${k}]`);
+      if (src){ const a = src.cloneNode(); a.className = 'vaura'; src.after(a); setTimeout(() => a.remove(), 2600);
+        const [x, y, w, h] = VIL_LAYER[k];
+        for (let i = 0; i < 6; i++){ const sp = document.createElement('i'); sp.className = 'vsp';
+          sp.style.cssText = `${vp(x + w*(.15 + Math.random()*.7), y + h*(.12 + Math.random()*.6))};--d:${(.2 + Math.random()*.9).toFixed(2)}s`;
+          a.after(sp); setTimeout(() => sp.remove(), 2600); } } }
+    vilAura = setTimeout(aura, 3500 + Math.random()*3500); };
+  vilAura = setTimeout(aura, 2200);
   if (giftReady() && Object.keys(save.camp).length && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 1400); }
 }
 // ——— écrans : cadeau du jour, missions, défi du jour ———
