@@ -50,7 +50,11 @@ function missions(){
   const d = today();
   if (!save.mis || save.mis.day !== d){
     const r = rng(dayHash(d, 7)), pool = MISSIONS.slice(), ids = [], evs = new Set();
-    while (ids.length < 3 && pool.length){ const m = pool.splice(Math.floor(r()*pool.length), 1)[0]; if (evs.has(m.ev) || (m.ev === 'win' && evs.has('win3'))) continue; evs.add(m.ev); ids.push(m.id); }
+    // pas de mission pour un lieu pas encore réparé (Défi 20 étoiles, Serre 10, Survie 50)
+    const st = Object.values(save.camp).reduce((a, b) => a + (+b || 0), 0), all = save.opts.unlockAll;
+    const need = {defi:20, upgrade:10, survWave:50, surv:50};
+    while (ids.length < 3 && pool.length){ const m = pool.splice(Math.floor(r()*pool.length), 1)[0]; if (evs.has(m.ev) || (m.ev === 'win' && evs.has('win3'))) continue;
+      if (!all && st < (need[m.ev] || (/^surv/.test(m.ev) ? 50 : 0))) continue; evs.add(m.ev); ids.push(m.id); }
     save.mis = {day:d, ids, prog:{}, got:{}};
   }
   return save.mis.ids.map(id => { const m = MISSIONS.find(x => x.id === id); return {...m, p:Math.min(m.n, save.mis.prog[id] || 0), got:!!save.mis.got[id]}; });
