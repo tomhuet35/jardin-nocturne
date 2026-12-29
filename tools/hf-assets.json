@@ -4883,5 +4883,27 @@
    "assets/hf/src/intro-lumi2.jpg"
   ],
   "prompt": "Exactly the same landscape as the first reference (same cottage, path, waterfalls, greenhouse, same places); Lumi, the cute firefly heroine of the second reference, exactly like her: round yellow head with big shiny eyes and rosy cheeks, two antennae with glowing yellow tips, translucent wings, a purple cape with golden stars and a golden clasp, a small brown satchel, a little purple book with a moon, and a big round glowing yellow belly-light, fairly big and well visible, hovers in front of the cottage door at the start of the path, waving, glowing warmly, ready to begin the adventure. Hand-painted premium cosy 2D mobile game art in exactly the same style as the first reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
+ },
+ {
+  "name": "intro3-5",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/intro-carte-milieu.jpg",
+   "assets/hf/src/intro-lumi2.jpg"
+  ],
+  "prompt": "Exactly the same landscape as the first reference (same path, big tree with the hollow, snowy forest, snowman, bridges, same places, same framing), seen from above; Lumi, the cute firefly heroine of the second reference, exactly like her (round yellow head, big shiny eyes, glowing antennae tips, translucent wings, purple cape with golden stars, small satchel, little purple book, big round glowing yellow belly-light), drawn SMALL: she is only about one eighth of the image height, flies above the path on the left side of the image, leaving a soft thin golden trail of light behind her. Hand-painted premium cosy 2D mobile game art in exactly the same style as the first reference, soft night colours, crisp clean outlines. No text, no letters, no UI."
+ },
+ {
+  "name": "intro3-6",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/intro-carte-debut.jpg",
+   "assets/hf/src/intro-lumi2.jpg"
+  ],
+  "prompt": "Exactly the same landscape as the first reference (same cottage, path, waterfalls, greenhouse, pink tree, same places, same framing); Lumi, the cute firefly heroine of the second reference, exactly like her (round yellow head, big shiny eyes, glowing antennae tips, translucent wings, purple cape with golden stars, small satchel, little purple book, big round glowing yellow belly-light), drawn SMALL: she is only about one eighth of the image height, hovers just in front of the cottage door at the start of the path, waving, glowing warmly. Hand-painted premium cosy 2D mobile game art in exactly the same style as the first reference, soft night colours, crisp clean outlines. No text, no letters, no UI."
  }
 ]
