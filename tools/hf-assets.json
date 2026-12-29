@@ -4261,5 +4261,16 @@
    "assets/hf/src/vitrine-ctx.jpg"
   ],
   "prompt": "Edit the reference image: a small wooden trophy shelf with a purple tiled roof and a lantern, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, lamp post, flowers, the little grey flower character on the right), and keep the shelf at exactly the same place, size and angle, with its lantern. Redraw ONLY the trophy shelf cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading, warm wood, neat purple roof tiles, no noise, no messy details. The objects on the shelves must be big, bold, shiny and instantly readable even when small on screen, each with a bright clear highlight: three shelves like steps: on top a very big golden trophy cup with two handles shining; middle: three glowing crystals in purple, blue and green standing on small wooden stands; bottom: a golden star, a silver cup and a medal with a blue ribbon. Each crystal glows softly with its own colour. No letters or text."
+ },
+ {
+  "name": "vitrine-B-abime",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/vitrine-abime-ctx.jpg",
+   "assets/hf/src/vitrine-B.jpg"
+  ],
+  "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness. Replace ONLY the trophy shelf with exactly the glass display cabinet of the second reference image (same shape, size, place and angle, same purple roof, same lantern), but abandoned: faded grey weathered wood, the glass front cracked and dusty, NO light inside, the lantern unlit, and the shelves EMPTY except an empty velvet cushion and a few dust marks. Clean, sharp, simple style, same as the second image. Do not add flowers. No text."
  }
 ]
