@@ -4998,5 +4998,35 @@
   ],
   "prompt": "Lumi, the little round yellow firefly with the purple cape, satchel and book, stays in front of the cottage door: she bobs gently in the air, then smiles with a big joyful happy face and waves her little arm, her round belly-light glows warmly; the waterfalls flow gently, the chimney smoke rises. She keeps exactly the same look and size. Locked-off static camera: no camera movement, no zoom, no pan, no shake. Cosy hand-painted 2D mobile game animation, smooth and gentle, high quality.",
   "negative": "camera movement, camera shake, zoom, pan, jitter, morphing, distortion, fairy, human body, long legs, text, letters, extra characters"
+ },
+ {
+  "name": "serre-maq-A",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-persos.jpg"
+  ],
+  "prompt": "Landscape mobile game screen mockup for an iPhone held sideways, 2D hand-painted premium cosy game art, crisp clean outlines, rich shading, same character style as the reference sheet. The screen shows the inside of a greenhouse at night, used as the plant upgrade shop. LEFT 60% of the screen: wooden shelves on three rows; the nine plant characters of the reference sheet each sit in their own little clay pot, cute faces visible; one of them (the sunflower) is highlighted with a soft golden glow and a small glowing frame as if selected; the last two pots on the bottom shelf are under glass cloches with a small golden padlock (locked). RIGHT 40%: a large ornate panel showing the selected sunflower big, and under it two upgrade rows, each with a small round icon (a coin, a lightning bolt), three little seed-shaped pips (one lit golden, two empty), and a rounded golden button with a small golden seed icon. TOP: a round back button with an arrow at top-left, an empty decorative title banner at top-centre, a pill-shaped counter with a golden seed icon at top-right; Lumi, the little firefly with the purple cape and book from the reference sheet, peeks from the top-left corner beside an empty speech bubble. Absolutely NO text, NO letters, NO numbers anywhere: all banners, bubbles and buttons are empty. Style: warm cosy wooden greenhouse: honey-coloured wooden shelves and beams, small glass panes with wooden frames, warm golden lantern light, terracotta pots, hanging ivy and small flowers, wooden and brass UI panels."
+ },
+ {
+  "name": "serre-maq-B",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-persos.jpg"
+  ],
+  "prompt": "Landscape mobile game screen mockup for an iPhone held sideways, 2D hand-painted premium cosy game art, crisp clean outlines, rich shading, same character style as the reference sheet. The screen shows the inside of a greenhouse at night, used as the plant upgrade shop. LEFT 60% of the screen: wooden shelves on three rows; the nine plant characters of the reference sheet each sit in their own little clay pot, cute faces visible; one of them (the sunflower) is highlighted with a soft golden glow and a small glowing frame as if selected; the last two pots on the bottom shelf are under glass cloches with a small golden padlock (locked). RIGHT 40%: a large ornate panel showing the selected sunflower big, and under it two upgrade rows, each with a small round icon (a coin, a lightning bolt), three little seed-shaped pips (one lit golden, two empty), and a rounded golden button with a small golden seed icon. TOP: a round back button with an arrow at top-left, an empty decorative title banner at top-centre, a pill-shaped counter with a golden seed icon at top-right; Lumi, the little firefly with the purple cape and book from the reference sheet, peeks from the top-left corner beside an empty speech bubble. Absolutely NO text, NO letters, NO numbers anywhere: all banners, bubbles and buttons are empty. Style: tall Victorian glass greenhouse under the moonlight: dark green iron arches and big glass panes with the night sky, stars and full moon visible through them, cool blue moonlight with warm golden accents from small lanterns, silvery wrought-iron shelves, ornate dark-green and gold UI panels."
+ },
+ {
+  "name": "serre-maq-C",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-persos.jpg"
+  ],
+  "prompt": "Landscape mobile game screen mockup for an iPhone held sideways, 2D hand-painted premium cosy game art, crisp clean outlines, rich shading, same character style as the reference sheet. The screen shows the inside of a greenhouse at night, used as the plant upgrade shop. LEFT 60% of the screen: wooden shelves on three rows; the nine plant characters of the reference sheet each sit in their own little clay pot, cute faces visible; one of them (the sunflower) is highlighted with a soft golden glow and a small glowing frame as if selected; the last two pots on the bottom shelf are under glass cloches with a small golden padlock (locked). RIGHT 40%: a large ornate panel showing the selected sunflower big, and under it two upgrade rows, each with a small round icon (a coin, a lightning bolt), three little seed-shaped pips (one lit golden, two empty), and a rounded golden button with a small golden seed icon. TOP: a round back button with an arrow at top-left, an empty decorative title banner at top-centre, a pill-shaped counter with a golden seed icon at top-right; Lumi, the little firefly with the purple cape and book from the reference sheet, peeks from the top-left corner beside an empty speech bubble. Absolutely NO text, NO letters, NO numbers anywhere: all banners, bubbles and buttons are empty. Style: magical crystal greenhouse: glass dome with purple and blue glowing crystals growing between the shelves, glowing blue mushrooms, little fairy lights and fireflies, violet and gold palette matching a purple game UI, purple velvet and gold UI panels."
  }
 ]
