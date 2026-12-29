@@ -4179,5 +4179,16 @@
    "assets/hf/src/panneau-ctx.jpg"
   ],
   "prompt": "Edit the reference image: a small wooden notice board with a little purple tiled roof in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, path, flowers, the trophy shelf, crystals), and keep the notice board at exactly the same place, size, shape and angle, with its lantern. Redraw ONLY the notice board cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading, smooth warm wood planks with a few clear lines, neat purple roof tiles, no noise, no messy details. Pinned on the board: two clean cream-coloured paper notes and one small parchment map, each with ONE big, very readable simple drawing and NO writing: a crescent moon, a little firefly, and a tiny map with a dotted path and a red cross. Bold clear shapes, easy to read from far away. Absolutely no letters, words or text anywhere."
+ },
+ {
+  "name": "panneau-A-abime",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/panneau-abime-ctx.jpg",
+   "assets/hf/src/panneau-A.jpg"
+  ],
+  "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness. Replace ONLY the notice board with exactly the notice board of the second reference image (same shape, size, place and angle, same purple roof, same posts), but abandoned: weathered grey wood, a few roof tiles missing, NO notes pinned on it (only one torn corner of paper and empty pins), the lantern unlit and dark. Clean, sharp, simple style, same as the second image. No text."
  }
 ]
