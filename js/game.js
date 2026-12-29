@@ -1913,20 +1913,27 @@ const fxText = (cx, cy, w, size, html, cls = '') => `<p class="fxtxt ${cls}" sty
 const fxCount = (x, y, w, h) => `<div class="fxcount" style="${fxAt(x, y, w, h)}">${ic('ico2-graine', '✦', 'fxci')}<b>${save.graines || 0}</b></div>`;
 const fxLuc = (x, y, w) => `<div class="fxluc" style="${fxAt(x, y, w)}"><i class="hglow"></i><img src="assets/img/perso-luciole-v2.png" alt=""></div>`;
 const fxOmb = (x, y, w) => `<div class="fxomb" style="${fxAt(x, y, w)}"><div class="fxob"><img src="assets/img/perso-ombre.png" alt=""></div></div>`;
+// cadeau du jour : la boîte aux lettres et la corde à linge avec les 7 enveloppes de la semaine (décor cadeau-fond-v1, 2000 × 1000)
+const GIFT_ROPE = x => -0.00018245*x*x + 0.46568053*x + 135.02;   // hauteur de la corde peinte
+const GIFT_X = [790, 955, 1120, 1285, 1450, 1615, 1795];
 function showGift(){
   curScreen = showGift; SND.music('menu');
   const ready = giftReady(), cur = (save.gift.n || 0) % 7;
-  const done = i => ready ? i < cur : i < (cur === 0 ? 7 : cur);   // cases déjà ouvertes dans ce tour de 7 jours
-  const CX = [243, 465, 687, 909, 1131, 1353, 1605];
-  const cards = GIFTS.map((g, i) => {
-    const big = i === 6, w = big ? 262 : 204, h = big ? 308 : 278, top = big ? 322 : 336, now = ready && i === cur;
-    return `<div class="gcard${big ? ' big' : ''}${now ? ' now' : ''}${done(i) ? ' got' : ''}" style="${fxAt(CX[i] - w/2, top, w, h)}">
-      <span class="glab">Jour ${i + 1}</span>${big ? `<i class="grays"></i>${ic('icone-cadeau', '🎁', 'gimg')}` : ic('ico2-graine', '✦', 'gimg')}
-      <span class="gval">+${g}</span><img class="gleaf" src="assets/img/deco-feuilles-carte.png" alt="">${done(i) ? '<i class="gchk">✓</i>' : ''}</div>`;
-  }).join('');
-  const btn = ready ? `<button class="fxbtn" data-act="giftTake" style="${fxAt(400, 668, 1040, 122)}">${ic('ico2-graine', '✦', 'fxbi')}<b>Ouvrir le cadeau : +${GIFTS[cur]} graines</b></button>`
-    : `<div class="fxbtn off" style="${fxAt(400, 668, 1040, 122)}"><b>Cadeau récupéré ! Reviens demain pour le suivant.</b></div>`;
-  show(fxScene('fond-cadeau-v2.jpg', 'fxgift', fxTitle(918, 150, 70, 'Cadeau du jour') + fxText(921, 262, 1000, 38, 'Reviens chaque jour pour ouvrir la case suivante.<br>Le <em>7<sup>e</sup></em> jour, un gros <em>cadeau</em> t’attend !', 'big') + fxBack(176, 151.5, 93) + fxCount(1528, 103, 214, 96) + fxLuc(392, 18, 158) + fxOmb(1258, 50, 106) + cards + btn), true);
+  const done = i => ready ? i < cur : i < (cur === 0 ? 7 : cur);   // enveloppes déjà ouvertes dans ce tour de 7 jours
+  const envs = GIFTS.map((g, i) => { const big = i === 6, now = ready && i === cur, d = done(i);
+    const h = big ? 240 : 185, w = big ? 230 : 165, x = GIFT_X[i], top = GIFT_ROPE(x) - 26;
+    const img = d ? 'ouverte' : now ? 'jour' : big ? 'grosse' : 'fermee';
+    return `<div class="genv${now ? ' now' : ''}${d ? ' got' : ''}${big ? ' big' : ''}" style="${fxAt(x - w/2, top, w, h + 64)};--d:${(i*.35).toFixed(2)}s">
+      <span class="gei" style="height:calc(var(--u)*${h})"><img src="assets/img/cadeau-env-${img}.webp" alt=""></span>
+      <b class="gev">${d ? '✓' : `+${g}`}</b><span class="gej">${big ? 'Jour 7' : `Jour ${i + 1}`}</span></div>`; }).join('');
+  const boite = ready ? `<div class="gbox" style="${fxAt(298, 362, 205, 205)}"><img src="assets/img/cadeau-env-boite.webp" alt=""><i></i></div>` : '';
+  const btn = ready ? `<button class="gbtn" data-act="giftTake" style="${fxAt(720, 800, 560, 118)}">${ic('ico2-graine', '✦', 'gbi')}<b>Ouvrir : +${GIFTS[cur]}</b></button>`
+    : `<div class="gbtn off" style="${fxAt(620, 812, 760, 100)}"><b>Reviens demain pour le jour ${((cur) % 7) + 1} !</b></div>`;
+  const tip = ready ? (cur === 6 ? 'C’est le gros cadeau de la semaine !' : 'Une lettre t’attend dans la boîte !') : 'Tu as déjà ouvert ton cadeau aujourd’hui.';
+  show(fxScene('cadeau-fond-v1.jpg', 'fxgift2', `<b class="stitle" style="${fxAt(700, 40, 634, 86)}">Cadeau du jour</b>`
+    + fxBack(70, 66, 110) + fxCount(1640, 24, 320, 104)
+    + `<div class="sluc" style="${fxAt(140, 14, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
+    + boite + envs + btn), true);
 }
 const MIS_ICON = {kill:'icone-mis-ombres', survWave:'icone-infini', win:'icone-mis-etoile-v2', win3:'icone-mis-3etoiles', winNoLuc:'icone-mis-dodo', winFew:'icone-mis-petit', plant:'icone-mis-planter', upgrade:'icone-ameliorer', defi:'icone-defi'};
 // le panneau des missions : décor peint (missions-fond-v1), trois planches, une liane qui pousse pour la progression,

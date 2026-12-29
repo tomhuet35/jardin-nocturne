@@ -638,6 +638,31 @@ body:has(#screen.over:not([hidden])) #toast{visibility:hidden}
 .mbon.ready{opacity:1;background:linear-gradient(#ffd56b,#f0a93a);color:#5a2e0e;box-shadow:0 calc(var(--u)*5) 0 #a8621a,0 0 calc(var(--u)*30) rgba(255,210,110,.9);animation:mprp 1.2s ease-in-out infinite}
 .mbon.got{background:#5a8a3a;color:#fff}
 .mtime{margin:0;display:flex;align-items:center;padding:0 calc(var(--u)*22);border-radius:99px;background:rgba(30,18,50,.75);border:calc(var(--u)*3) solid #c99a4a;color:#ffe6b0;font:600 calc(var(--u)*28) Fredoka,sans-serif;box-sizing:border-box;width:max-content!important}
+.fxgift2 .fxs{--MW:2000;--MH:1000}
+.fxgift2 .fxcount b{font-size:calc(var(--u)*56)}
+.fxgift2 .fxcount .fxci{width:calc(var(--u)*64);height:calc(var(--u)*64)}
+.genv{display:flex;flex-direction:column;align-items:center;pointer-events:none;transform-origin:50% 0;animation:gsw 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes gsw{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.gei{position:relative;display:flex;justify-content:center;width:100%}
+.gei img{height:100%;width:auto;filter:drop-shadow(0 calc(var(--u)*6) calc(var(--u)*5) rgba(0,0,0,.45))}
+.genv.now .gei img{filter:drop-shadow(0 0 calc(var(--u)*14) rgba(255,214,110,1)) drop-shadow(0 0 calc(var(--u)*30) rgba(255,190,80,.8))}
+.genv.now{animation:gnow 1.6s ease-in-out infinite}
+@keyframes gnow{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.06)}}
+.genv.got .gei img{filter:brightness(.8) saturate(.7) drop-shadow(0 calc(var(--u)*6) calc(var(--u)*5) rgba(0,0,0,.45))}
+.gev{margin-top:calc(var(--u)*-62);z-index:1;min-width:calc(var(--u)*62);padding:calc(var(--u)*2) calc(var(--u)*12);border-radius:99px;text-align:center;background:#fff6dc;border:calc(var(--u)*3) solid #c99a4a;color:#5a2e0e;font:700 calc(var(--u)*30) Fredoka,sans-serif;box-shadow:0 calc(var(--u)*3) calc(var(--u)*4) rgba(0,0,0,.35)}
+.genv.got .gev{background:#5a8a3a;border-color:#3e6a24;color:#fff}
+.genv.now .gev{background:linear-gradient(#ffd56b,#f0a93a);border-color:#a8621a}
+.genv.big .gev{font-size:calc(var(--u)*36)}
+.gej{margin-top:calc(var(--u)*8);padding:0 calc(var(--u)*12);border-radius:99px;background:rgba(30,18,50,.7);color:#ffe6b0;font:600 calc(var(--u)*28) Fredoka,sans-serif}
+.genv.now .gej{background:#ffcf4a;color:#5a2e0e}
+.gbox{pointer-events:none}
+.gbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:gbx 1.8s ease-in-out infinite;filter:drop-shadow(0 0 calc(var(--u)*16) rgba(255,214,110,.95))}
+@keyframes gbx{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(calc(var(--u)*-14)) rotate(3deg)}}
+.gbox i{position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.55),rgba(255,200,90,0) 65%);mix-blend-mode:screen;animation:mlgf 1.8s ease-in-out infinite}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*12);border:0;border-radius:calc(var(--u)*30);background:linear-gradient(#ffd56b,#f0a93a);box-shadow:0 calc(var(--u)*8) 0 #a8621a,0 0 calc(var(--u)*30) rgba(255,210,110,.7),inset 0 calc(var(--u)*3) 0 rgba(255,255,255,.5);color:#5a2e0e;font:700 calc(var(--u)*52) Fredoka,sans-serif;animation:mprp 1.4s ease-in-out infinite}
+.gbtn:active{transform:translateY(calc(var(--u)*6));box-shadow:0 calc(var(--u)*2) 0 #a8621a}
+.gbtn.off{background:rgba(30,18,50,.8);border:calc(var(--u)*3) solid #c99a4a;color:#ffe6b0;box-shadow:none;animation:none;font-size:calc(var(--u)*36)}
+.gbi{width:calc(var(--u)*62);height:calc(var(--u)*62)}
 .fxbg{left:0;top:0;width:100%;height:100%;display:block}
 .fxback{display:grid;place-items:center;border:0;border-radius:50%;background:transparent;padding:0}.fxback img{width:88%;height:88%;border-radius:50%;display:block}.fxback:active img{transform:scale(.94)}
 .fxcount{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);border-radius:999px;border:calc(var(--u)*6) solid #e8a33a;background:linear-gradient(#3b1b74,#200d4a);box-shadow:0 calc(var(--u)*6) 0 rgba(0,0,0,.35),inset 0 calc(var(--u)*3) 0 rgba(255,255,255,.12);box-sizing:border-box}
@@ -1049,10 +1074,10 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo-lumi-v1.png" alt="Lumi TD" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Lumi TD se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo-lumi-v1.png" alt="Lumi TD" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261229-230129"></script>
-<script src="js/data.js?v=20261229-230129"></script>
-<script src="js/audio.js?v=20261229-230129"></script>
-<script src="js/game.js?v=20261229-230129"></script>
+<script src="js/version.js?v=20261229-231851"></script>
+<script src="js/data.js?v=20261229-231851"></script>
+<script src="js/audio.js?v=20261229-231851"></script>
+<script src="js/game.js?v=20261229-231851"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 <style>
 /* ——— nouvelle DA (peinte) : écran de jeu d'après la maquette du niveau 1 (1846 × 852) ———
