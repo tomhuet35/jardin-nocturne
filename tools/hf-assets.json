@@ -5390,5 +5390,15 @@
    "assets/hf/src/serre-ref-user.jpg"
   ],
   "prompt": "Edit the reference image into an EMPTY background. Keep EXACTLY the same scene, style, colours, brightness and framing: the bright warm greenhouse with dark iron arches, the moon, the wall lanterns, the hanging wisteria, the potted plants on the floor at the left and right edges, the purple rug, the wooden shelf unit with ivy and pink flowers, the ornate wooden frame of the panel on the right with its flowers (empty parchment inside), and the ornate title banner with leaves and flowers at the top centre (empty). REMOVE completely: the back button, Lumi and her speech bubble, the seed counter, ALL the plants, pots, glass cloches and padlocks on the shelves (the three shelf planks become empty, with only the ivy leaves), the yellow selection corners, and everything inside the right panel (title, sunflower, rows, buttons, icons, footer text) and the text in the top banner. No text, no letters, no numbers."
+ },
+ {
+  "name": "cadeau-vide-user",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cadeau-ref-user.jpg"
+  ],
+  "prompt": "Edit the reference image into an EMPTY background. Keep EXACTLY the same scene, style, colours, brightness and framing: the night sky with the moon and stars, the dark trees, the grass with the flat stones and the big rock on the right, the wooden mailbox on the left with its door wide open (dark and EMPTY inside, no letter), the two wooden posts with the rope clothesline, and the ornate title banner at the top centre (empty). REMOVE completely: the back button, Lumi and her speech bubble, the seed counter, the glowing letter in the mailbox, ALL the envelopes, ALL the clothespins and labels on the rope (the rope is bare), the big golden button (grass there instead), and the text in the banner. No text, no letters, no numbers."
  }
 ]
