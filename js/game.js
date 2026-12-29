@@ -1705,7 +1705,8 @@ function homeShadows(){
 // ——— accueil : le Village de Lumi (image 2224 × 1024). Chaque lieu ouvre un menu ; le village se répare au fil de la campagne ———
 const VIL_W = 2912, VIL_H = 1456;
 const VIL_LAYER = {"maison":[1204,230,650,650],"arbre":[440,0,868,762],"serre":[430,622,559,576],"cadeau":[1432,913,322,440],"missions":[2014,818,449,577],"puits":[1772,263,376,440],"lampe":[2063,272,315,602],"vitrine":[2214,498,408,497]};   // calque réparé de chaque lieu : x, y, largeur, hauteur
-const VIL_PL = {"gland":{"fanee":[481,493,139,150],"vivante":[481,485,139,158]},"luciole":{"fanee":[874,613,139,100],"vivante":[990,420,139,280]},"lanterne":{"fanee":[1169,731,152,135],"vivante":[1169,728,152,138]},"ronce":{"fanee":[451,993,160,140],"vivante":[451,990,160,143]},"tournesol":{"fanee":[886,959,165,154],"vivante":[886,931,165,183]},"etoile":{"fanee":[1115,356,251,244],"vivante":[1115,326,251,274]},"nuage":{"fanee":[1697,911,144,143],"vivante":[1697,897,144,158]},"lotus":{"fanee":[1063,1184,160,130],"vivante":[1063,1162,160,154]},"sniper":{"fanee":[2530,646,152,163],"vivante":[2530,647,152,162]},"prisme":{"fanee":[2610,1163,144,167],"vivante":[2610,1164,144,166]}};   // chaque plante du village, fanée puis vivante : x, y, largeur, hauteur
+const VIL_PL = {"gland":{"fanee":[481,493,139,150],"vivante":[481,485,139,158]},"luciole":{"fanee":[874,613,139,100],"vivante":[990,420,139,280]},"lanterne":{"fanee":[1169,731,152,135],"vivante":[1169,728,152,138]},"ronce":{"fanee":[451,993,160,140],"vivante":[451,990,160,143]},"tournesol":{"fanee":[910,958,129,206],"vivante":[893,903,149,260]},"etoile":{"fanee":[1115,356,251,244],"vivante":[1115,326,251,274]},"nuage":{"fanee":[1697,911,144,143],"vivante":[1697,897,144,158]},"lotus":{"fanee":[1063,1184,160,130],"vivante":[1063,1162,160,154]},"sniper":{"fanee":[2530,646,152,163],"vivante":[2530,647,152,162]},"prisme":{"fanee":[2610,1163,144,167],"vivante":[2610,1164,144,166]}};
+const VIL_PV = {tournesol:'-v2'};   // plantes redessinées dans le décor (nouveau nom de fichier pour le cache)   // chaque plante du village, fanée puis vivante : x, y, largeur, hauteur
 // lieu : action, nom, zone à toucher (x0, y0, x1, y1), étiquette (x, y), niveaux gagnés pour qu'il soit réparé
 const VIL = [
   {k:'maison', a:'campaign', n:'Campagne', z:[1274, 300, 1784, 810], l:[1529, 855], need:0, big:true, sg:'post', s:[1383, 834]},
@@ -1808,7 +1809,7 @@ function showMenu(){
   if (freshP.length){ vilFreshP = freshP; } else if (Date.now() - vilFreshT < 4000) freshP = vilFreshP;
   if (freshP.length) vilFreshT = Date.now();
   if (!seenP || pAlive.some(k => !seenP.includes(k))){ save.vilP = pAlive; persist(); }
-  const pimg = (k, st, cls) => { const [x, y, w, h] = VIL_PL[k][st]; return `<img class="vpl${cls}" src="assets/img/village2-p-${k}-${st}.webp" alt="" style="${vbox(x, y, w, h)}">`; };
+  const pimg = (k, st, cls) => { const [x, y, w, h] = VIL_PL[k][st]; return `<img class="vpl${cls}" src="assets/img/village2-p-${k}-${st}${VIL_PV[k] || ''}.webp" alt="" style="${vbox(x, y, w, h)}">`; };
   const plants = Object.keys(VIL_PL).map(k => !pAlive.includes(k) ? pimg(k, 'fanee', '')
     : freshP.includes(k) ? pimg(k, 'fanee', ' out') + pimg(k, 'vivante', ' rev') + (() => { const [x, y, w, h] = VIL_PL[k].vivante; return `<i class="vburst sm" style="${vp(x + w/2, y + h*.6)}"></i>`; })()
     : pimg(k, 'vivante', k === 'luciole' ? ' fly' : '')).join('');
