@@ -4272,5 +4272,35 @@
    "assets/hf/src/vitrine-B.jpg"
   ],
   "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness. Replace ONLY the trophy shelf with exactly the glass display cabinet of the second reference image (same shape, size, place and angle, same purple roof, same lantern), but abandoned: faded grey weathered wood, the glass front cracked and dusty, NO light inside, the lantern unlit, and the shelves EMPTY except an empty velvet cushion and a few dust marks. Clean, sharp, simple style, same as the second image. Do not add flowers. No text."
+ },
+ {
+  "name": "puits-A",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/puits-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small stone wishing well with a purple tiled roof, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, house, lamp post, flowers, crystals), and keep the well at exactly the same place, size and angle, with the top of its roof at the same height. Redraw ONLY the well cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading with a clear light side and shadow side, neat stones, neat purple roof tiles, no noise, no messy details. Every detail must be readable even when small on screen: round well of neat light-grey stones with moss at the base, two sturdy wooden posts, a wooden crank with a rope and a clear wooden bucket hanging above the opening, and dark water inside the well reflecting a few stars. No letters or text."
+ },
+ {
+  "name": "puits-B",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/puits-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small stone wishing well with a purple tiled roof, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, house, lamp post, flowers, crystals), and keep the well at exactly the same place, size and angle, with the top of its roof at the same height. Redraw ONLY the well cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading with a clear light side and shadow side, neat stones, neat purple roof tiles, no noise, no messy details. Every detail must be readable even when small on screen: magical wishing well: round well of neat blue-grey stones, wooden posts with a small lantern hanging under the roof, a wooden bucket on its rope, and glowing light-blue water inside the well with a few small golden coins shining at the surface and tiny sparkles rising. No letters or text."
+ },
+ {
+  "name": "puits-C",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/puits-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small stone wishing well with a purple tiled roof, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, house, lamp post, flowers, crystals), and keep the well at exactly the same place, size and angle, with the top of its roof at the same height. Redraw ONLY the well cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading with a clear light side and shadow side, neat stones, neat purple roof tiles, no noise, no messy details. Every detail must be readable even when small on screen: rustic well: round well of warm beige stones with ivy climbing on one side, wooden posts with a little wooden sign hook, a wooden crank with a rope and a bucket resting on the edge of the well full of water, a few small flowers in a pot on the rim, and dark water inside reflecting the moon. No letters or text."
  }
 ]
