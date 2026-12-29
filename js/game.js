@@ -1990,9 +1990,10 @@ const UP_PIC = {luciole:'<img src="assets/img/perso-luciole-v2.png" alt="">', la
   ronce:'<img src="assets/img/perso-ronce.png" alt="">'};
 // la serre : décor peint (serre-fond-v2), les plantes posées dans les pots peints, le panneau de droite rempli par le jeu
 // position du pot de chaque plante : [centre x, haut du pot], en unités de la scène (2000 × 1000) ; la Luciole vole, sans pot
-// chaque pot peint : [x, ligne de la terre, largeur, haut du bord avant jusqu'au bas du pot] ; le bord avant (serre-bord-*) passe devant la plante
-const SERRE_POT = {"ronce":[629,358,168,107],"lanterne":[879,358,168,107],"tournesol":[379,585,168,115],"lotus":[629,585,168,115],"prisme":[879,585,168,115],"etoile":[379,812,168,118],"gland":[629,812,168,118],"sniper":[879,812,168,118]};
-const SERRE_VOL = {luciole:[463, 372], nuage:[1215, 420]};   // elles volent : pas de pot (centre x, bas de la plante)
+// chaque plante est peinte avec son pot (serre-pot-*) : [centre x, bas du pot sur la planche, hauteur] en unités de la scène ; la Luciole vole
+const SERRE_POT = {ronce:[713, 460, 200], lanterne:[963, 460, 200], tournesol:[440, 698, 195], lotus:[636, 698, 190], prisme:[832, 698, 195], nuage:[1028, 698, 190],
+  etoile:[463, 923, 185], gland:[713, 923, 185], sniper:[963, 923, 185]};
+const SERRE_VOL = {luciole:[463, 430]};
 let upSel = null, upPop = null;
 function showUpgrades(){
   curScreen = showUpgrades; SND.music('menu');
@@ -2008,11 +2009,10 @@ function showUpgrades(){
     if (vol){ const [cx, b] = vol, ph = 165, w = 190;
       return `<button class="${cls}" data-act="upSel" data-t="${t}" aria-label="${esc(PLANTS[t].name)}" style="${fxAt(cx - w/2, b - ph, w, ph + 30)};--d:${(-i*.6).toFixed(1)}s">
         <span class="splw" style="bottom:${U(30)};height:${U(ph)}"><img class="spl" src="${pic(t)}" alt=""></span><i class="scorn"></i>${dots}${o ? '' : ic('icone-cadenas', '🔒', 'slk')}</button>`; }
-    const [x0, sy, w0, hb] = SERRE_POT[t], cx = x0 + w0/2, ph = 175, w = 230, top = sy + 14 - ph, H = sy + hb - top;
-    return `<button class="${cls}" data-act="upSel" data-t="${t}" aria-label="${esc(PLANTS[t].name)}" style="${fxAt(cx - w/2, top, w, H + 24)};--d:${(-i*.6).toFixed(1)}s">
-      <span class="splw" style="bottom:${U(H + 24 - ph)};height:${U(ph)}"><img class="spl" src="${pic(t)}" alt=""></span>
-      <img class="sbord" src="assets/img/serre-bord-${t}.webp" alt="" style="left:${U((w - w0)/2)};top:${U(sy - top)};width:${U(w0)};height:${U(hb)}">
-      ${o ? '' : `<img class="scl" src="assets/img/serre-cloche-v1.webp" alt="" style="left:${U((w - 200)/2)};bottom:${U(20)};width:${U(200)};height:${U(H + 6)}">${ic('icone-cadenas', '🔒', 'slk')}`}
+    const [cx, by, ph] = SERRE_POT[t], w = 210;
+    return `<button class="${cls}" data-act="upSel" data-t="${t}" aria-label="${esc(PLANTS[t].name)}" style="${fxAt(cx - w/2, by - ph - 14, w, ph + 20)};--d:${(-i*.6).toFixed(1)}s">
+      <span class="splw pot" style="bottom:${U(6)};height:${U(ph)}"><img class="spl" src="assets/img/serre-pot-${t}.webp" alt=""></span>
+      ${o ? '' : `<img class="scl" src="assets/img/serre-cloche-v1.webp" alt="" style="left:${U(0)};bottom:${U(2)};width:${U(w)};height:${U(ph + 18)}">${ic('icone-cadenas', '🔒', 'slk')}`}
       <i class="scorn"></i>${dots}</button>`; }).join('');
   const t = upSel, P = PLANTS[t], o = isOpen(t);
   const row = (key, U, ico) => {
@@ -2029,7 +2029,7 @@ function showUpgrades(){
           : `<p class="snote">${ic('icone-cadenas', '🔒', 'slk2')}Elle arrive au niveau ${PLANT_UNLOCK[t] + 1}</p>`}
       <div class="sfoot"><i class="sfl"></i><p>Les améliorations sont gardées pour toujours.</p></div></div>`;
   const tip = o ? (lvTot(t) >= 6 ? 'Elle est au maximum, bravo !' : (save.graines || 0) >= UPG_PRICE[Math.min(upLv(t, 'prix'), upLv(t, 'vite'))] ? 'Tu peux l’améliorer !' : 'Gagne des étoiles pour avoir des graines.') : 'Celle-là, on la découvrira bientôt…';
-  show(fxScene('serre-fond-v3.jpg', 'fxupg fxserre', `<b class="stitle" style="${fxAt(700, 50, 634, 86)}">La serre</b>`
+  show(fxScene('serre-fond-v4.jpg', 'fxupg fxserre', `<b class="stitle" style="${fxAt(700, 50, 634, 86)}">La serre</b>`
     + fxBack(70, 66, 110) + fxCount(1640, 24, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 14, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + pots + panel), true);
