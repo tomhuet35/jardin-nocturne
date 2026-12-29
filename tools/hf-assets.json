@@ -4839,5 +4839,49 @@
    "assets/hf/src/intro-lumi.jpg"
   ],
   "prompt": "Exactly the same landscape as the first reference (same cottage, path, waterfalls, greenhouse, same places); Lumi, the small cute glowing firefly of the second reference, hovers in front of the cottage door at the start of the path, glowing warmly, ready to begin the adventure. Hand-painted premium cosy 2D mobile game art in exactly the same style as the reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
+ },
+ {
+  "name": "intro2-2",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-lune-da3.jpg",
+   "assets/hf/src/intro-eclipse.jpg"
+  ],
+  "prompt": "The night sky above the same village: a big round dark purple eclipse shadow with a thin golden ring (like the second reference) slides over the full moon and swallows its light; the moonlight breaks into exactly FIVE glowing silver moon shards that fly away in five different directions across the sky toward distant gardens. The village below grows darker. Hand-painted premium cosy 2D mobile game art in exactly the same style as the first reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
+ },
+ {
+  "name": "intro2-4",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/img/histoire-1-da3.jpg",
+   "assets/hf/src/intro-lumi2.jpg"
+  ],
+  "prompt": "Close-up of the cottage's round wooden window at night, seen from outside, with ivy and flowers: Lumi, the cute firefly heroine of the second reference, exactly like her: round yellow head with big shiny eyes and rosy cheeks, two antennae with glowing yellow tips, translucent wings, a purple cape with golden stars and a golden clasp, a small brown satchel, a little purple book with a moon, and a big round glowing yellow belly-light, wakes up on the windowsill and her belly-light begins to glow bright golden, lighting the window frame and the ivy around her. Brave and joyful. Hand-painted premium cosy 2D mobile game art in exactly the same style as the first reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
+ },
+ {
+  "name": "intro2-5",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/intro-carte-milieu.jpg",
+   "assets/hf/src/intro-lumi2.jpg"
+  ],
+  "prompt": "Exactly the same landscape as the first reference (same path, trees, waterfall, snowy forest, bridges, same places), seen from above; Lumi, the cute firefly heroine of the second reference, exactly like her: round yellow head with big shiny eyes and rosy cheeks, two antennae with glowing yellow tips, translucent wings, a purple cape with golden stars and a golden clasp, a small brown satchel, a little purple book with a moon, and a big round glowing yellow belly-light, flies above the path with her cape fluttering, leaving a soft golden trail of light behind her. Hand-painted premium cosy 2D mobile game art in exactly the same style as the first reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
+ },
+ {
+  "name": "intro2-6",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/intro-carte-debut.jpg",
+   "assets/hf/src/intro-lumi2.jpg"
+  ],
+  "prompt": "Exactly the same landscape as the first reference (same cottage, path, waterfalls, greenhouse, same places); Lumi, the cute firefly heroine of the second reference, exactly like her: round yellow head with big shiny eyes and rosy cheeks, two antennae with glowing yellow tips, translucent wings, a purple cape with golden stars and a golden clasp, a small brown satchel, a little purple book with a moon, and a big round glowing yellow belly-light, fairly big and well visible, hovers in front of the cottage door at the start of the path, waving, glowing warmly, ready to begin the adventure. Hand-painted premium cosy 2D mobile game art in exactly the same style as the first reference, soft night colours, deep blue sky, warm golden lights, crisp clean outlines, rich shading, cinematic wide composition with the main subject in the centre. No text, no letters, no UI."
  }
 ]
