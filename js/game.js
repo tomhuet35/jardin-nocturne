@@ -1710,13 +1710,13 @@ const VIL_PV = {tournesol:'-v2', etoile:'-v2', prisme:'-v2', gland:'-v3', lotus:
 // lieu : action, nom, zone à toucher (x0, y0, x1, y1), étiquette (x, y), niveaux gagnés pour qu'il soit réparé
 const VIL = [
   {k:'maison', a:'campaign', n:'Campagne', z:[1274, 300, 1784, 810], l:[1529, 855], need:0, big:true, sg:'post', s:[1383, 834]},
-  {k:'arbre', a:'survival', n:'Survie', z:[546, 73, 1201, 673], l:[877, 546], need:10, big:true, sg:'post', s:[1030, 692], ar:[895, 528]},
-  {k:'serre', a:'upgrades', n:'Améliorations', z:[500, 692, 919, 1128], l:[710, 1165], need:5, sg:'post', s:[677, 1187]},
-  {k:'cadeau', a:'gift', n:'Cadeau', z:[1502, 983, 1684, 1283], l:[1592, 1318], need:1, dot:() => giftReady(), sg:'notif', s:[1594, 997]},
-  {k:'missions', a:'missions', n:'Missions', z:[2084, 888, 2393, 1325], l:[2239, 859], need:2, dot:() => misReady(), sg:'roof', s:[2239, 994]},
-  {k:'puits', a:'defi', n:'Défi', z:[1842, 333, 2078, 633], l:[1947, 306], need:3, dot:() => !defiToday().won, sg:'post', s:[1820, 641]},
-  {k:'lampe', a:null, n:'Lampadaire', z:[2133, 342, 2308, 804], l:[2248, 306], need:7, sg:'none'},
-  {k:'vitrine', a:'trophies', n:'Trophées', z:[2284, 568, 2552, 925], l:[2421, 531], need:15, sg:'post', s:[2654, 1001]},
+  {k:'arbre', a:'survival', n:'Survie', z:[546, 73, 1201, 673], l:[877, 546], need:20, big:true, sg:'post', s:[1030, 692], ar:[895, 528]},
+  {k:'serre', a:'upgrades', n:'Améliorations', z:[500, 692, 919, 1128], l:[710, 1165], need:10, sg:'post', s:[677, 1187]},
+  {k:'cadeau', a:'gift', n:'Cadeau', z:[1502, 983, 1684, 1283], l:[1592, 1318], need:2, dot:() => giftReady(), sg:'notif', s:[1594, 997]},
+  {k:'missions', a:'missions', n:'Missions', z:[2084, 888, 2393, 1325], l:[2239, 859], need:4, dot:() => misReady(), sg:'roof', s:[2239, 994]},
+  {k:'puits', a:'defi', n:'Défi', z:[1842, 333, 2078, 633], l:[1947, 306], need:6, dot:() => !defiToday().won, sg:'post', s:[1820, 641]},
+  {k:'lampe', a:null, n:'Lampadaire', z:[2133, 342, 2308, 804], l:[2248, 306], need:14, sg:'none'},
+  {k:'vitrine', a:'trophies', n:'Trophées', z:[2284, 568, 2552, 925], l:[2421, 531], need:30, sg:'post', s:[2654, 1001]},
 ];
 const VIL_STARS = [[1383, 124], [1451, 91], [1518, 127], [1585, 91], [1649, 124]];   // les 5 Étoiles-Gardiennes, quand elles sont libérées
 const VIL_GARD = ['racines', 'givre', 'brumes', 'nuages', 'lune'];
@@ -1799,7 +1799,7 @@ function showMenu(){
   if (S){ S = null; }
   const won = Object.keys(save.camp).filter(k => save.camp[k] > 0).length;
   const stars = Object.values(save.camp).reduce((a, b) => a + (+b || 0), 0);
-  const ok = save.opts.unlockAll ? VIL.map(v => v.k) : VIL.filter(v => won >= v.need).map(v => v.k);
+  const ok = save.opts.unlockAll ? VIL.map(v => v.k) : VIL.filter(v => stars >= v.need).map(v => v.k);   // les lieux se réparent avec les étoiles gagnées au total
   const seen = save.vil || null; let fresh = seen ? ok.filter(k => !seen.includes(k)) : [];
   if (fresh.length){ vilFresh = fresh; vilFreshT = Date.now(); } else if (Date.now() - vilFreshT < 4000) fresh = vilFresh;   // l'accueil peut s'afficher deux fois au démarrage
   if (!seen || fresh.length){ save.vil = ok; persist(); }
@@ -1813,7 +1813,7 @@ function showMenu(){
   const plants = Object.keys(VIL_PL).map(k => !pAlive.includes(k) ? pimg(k, 'fanee', '')
     : freshP.includes(k) ? pimg(k, 'fanee', ' out') + pimg(k, 'vivante', ' rev') + (() => { const [x, y, w, h] = VIL_PL[k].vivante; return `<i class="vburst sm" style="${vp(x + w/2, y + h*.6)}"></i>`; })()
     : pimg(k, 'vivante', k === 'luciole' ? ' fly' : '')).join('');
-  const amb = save.opts.unlockAll ? 1 : Math.min(1, won/15);
+  const amb = save.opts.unlockAll ? 1 : Math.min(1, stars/30);
   const R = Math.random;
   const ff = Array.from({length:Math.round(4 + amb*22)}, () => `<i class="ff" style="--x:${(R()*100).toFixed(1)}%;--y:${(30 + R()*65).toFixed(1)}%;--mx:${((R()-.5)*160).toFixed(0)}px;--my:${((R()-.5)*120).toFixed(0)}px;--d:${(6 + R()*8).toFixed(1)}s;--b:${(1.5 + R()*2.5).toFixed(1)}s"></i>`).join('');
   const tw = Array.from({length:Math.round(6 + amb*40)}, () => `<i class="vtw" style="${vp(R()*VIL_W, 8 + R()*230)};--d:${(2 + R()*3).toFixed(1)}s;--o:${(-R()*4).toFixed(1)}s"></i>`).join('');
@@ -1845,6 +1845,7 @@ function showMenu(){
       ${[0, 1.4, 2.8, 4.2].map(d => `<i class="vsmoke" style="${vp(1461, 300)};animation-delay:${d}s"></i>`).join('')}
       <div class="vff">${ff}</div>
       ${hot}${lab}
+      ${VIL.filter(v => v.need && !ok.includes(v.k)).map(v => `<div class="vneed" style="${vp(...v.l)}">${ic('ico2-etoile', '★', 'vni')}<b>${stars}/${v.need}</b></div>`).join('')}
       <div class="vlumi" style="${vp(1842, 855)}">
         <button class="vtalk" aria-label="Lumi"><p class="vbub"></p><img src="assets/img/lumi.png" alt="">${done ? '<img class="vpe" src="assets/img/petite-etoile-joie.png" alt="">' : ''}</button>
       </div>
