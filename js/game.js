@@ -1914,23 +1914,23 @@ const fxCount = (x, y, w, h) => `<div class="fxcount" style="${fxAt(x, y, w, h)}
 const fxLuc = (x, y, w) => `<div class="fxluc" style="${fxAt(x, y, w)}"><i class="hglow"></i><img src="assets/img/perso-luciole-v2.png" alt=""></div>`;
 const fxOmb = (x, y, w) => `<div class="fxomb" style="${fxAt(x, y, w)}"><div class="fxob"><img src="assets/img/perso-ombre.png" alt=""></div></div>`;
 // cadeau du jour : la boîte aux lettres et la corde à linge avec les 7 enveloppes de la semaine (décor cadeau-fond-v1, 2000 × 1000)
-const GIFT_ROPE = x => -0.00018245*x*x + 0.46568053*x + 135.02;   // hauteur de la corde peinte
-const GIFT_X = [790, 955, 1120, 1285, 1450, 1615, 1795];
+const GIFT_ROPE = x => -0.0001995*x*x + 0.49549*x + 96.15;   // hauteur de la corde peinte
+const GIFT_X = [765, 920, 1075, 1238, 1400, 1560, 1743];
 function showGift(){
   curScreen = showGift; SND.music('menu');
   const ready = giftReady(), cur = (save.gift.n || 0) % 7;
   const done = i => ready ? i < cur : i < (cur === 0 ? 7 : cur);   // enveloppes déjà ouvertes dans ce tour de 7 jours
   const envs = GIFTS.map((g, i) => { const big = i === 6, now = ready && i === cur, d = done(i);
-    const h = big ? 240 : 185, w = big ? 230 : 165, x = GIFT_X[i], top = GIFT_ROPE(x) - 26;
+    const h = big ? 255 : 195, w = big ? 240 : 160, x = GIFT_X[i], top = GIFT_ROPE(x) - 26;
     const img = d ? 'ouverte' : now ? 'jour' : big ? 'grosse' : 'fermee';
     return `<div class="genv${now ? ' now' : ''}${d ? ' got' : ''}${big ? ' big' : ''}" style="${fxAt(x - w/2, top, w, h + 64)};--d:${(i*.35).toFixed(2)}s">
       <span class="gei" style="height:calc(var(--u)*${h})"><img src="assets/img/cadeau-env-${img}.webp" alt=""></span>
       <b class="gev">${d ? '✓' : `+${g}`}</b><span class="gej">${big ? 'Jour 7' : `Jour ${i + 1}`}</span></div>`; }).join('');
-  const boite = ready ? `<div class="gbox" style="${fxAt(298, 362, 205, 205)}"><img src="assets/img/cadeau-env-boite.webp" alt=""><i></i></div>` : '';
+  const boite = ready ? `<div class="gbox" style="${fxAt(270, 330, 200, 200)}"><img src="assets/img/cadeau-env-boite.webp" alt=""><i></i></div>` : '';
   const btn = ready ? `<button class="gbtn" data-act="giftTake" style="${fxAt(720, 800, 560, 118)}">${ic('ico2-graine', '✦', 'gbi')}<b>Ouvrir : +${GIFTS[cur]}</b></button>`
     : `<div class="gbtn off" style="${fxAt(620, 812, 760, 100)}"><b>Reviens demain pour le jour ${((cur) % 7) + 1} !</b></div>`;
   const tip = ready ? (cur === 6 ? 'C’est le gros cadeau de la semaine !' : 'Une lettre t’attend dans la boîte !') : 'Tu as déjà ouvert ton cadeau aujourd’hui.';
-  show(fxScene('cadeau-fond-v1.jpg', 'fxgift2', `<b class="stitle" style="${fxAt(700, 40, 634, 86)}">Cadeau du jour</b>`
+  show(fxScene('cadeau-fond-v2.jpg', 'fxgift2', `<b class="stitle" style="${fxAt(740, 74, 550, 88)}">Cadeau du jour</b>`
     + fxBack(70, 66, 110) + fxCount(1640, 24, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 14, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + boite + envs + btn), true);
@@ -1938,8 +1938,8 @@ function showGift(){
 const MIS_ICON = {kill:'icone-mis-ombres', survWave:'icone-infini', win:'icone-mis-etoile-v2', win3:'icone-mis-3etoiles', winNoLuc:'icone-mis-dodo', winFew:'icone-mis-petit', plant:'icone-mis-planter', upgrade:'icone-ameliorer', defi:'icone-defi'};
 // le panneau des missions : décor peint (missions-fond-v1), trois planches, une liane qui pousse pour la progression,
 // trois lanternes qui s'allument quand une mission est récupérée, un bonus quand les trois brillent
-const MIS_PL = [[487, 317, 325, 303, 517, 557, 255], [850, 317, 328, 306, 880, 557, 262], [1217, 317, 326, 306, 1248, 557, 264]];   // planche x, y, l, h ; rainure x, y, l   // planche x, y, l, h ; rainure x, y, l
-const MIS_LANT = [[632, 752], [995, 752], [1360, 752]];
+const MIS_PL = [[424, 326, 359, 293, 452, 574, 305], [819, 326, 364, 293, 846, 574, 308], [1217, 326, 362, 293, 1243, 574, 310]];   // planche x, y, l, h ; rainure x, y, l
+const MIS_LANT = [[607, 743], [1000, 743], [1393, 743]];
 const MIS_BONUS = 20;
 function showMissions(){
   curScreen = showMissions; SND.music('menu');
@@ -1957,12 +1957,12 @@ function showMissions(){
       ${f >= 1 ? `<img class="mflow" src="assets/img/missions-fleur-v2.webp" alt="" style="${fxAt(gx + gw - 40, gy - vh*.42, Math.round(vh*64/83), vh)}">` : ''}`; }).join('');
   const lant = MIS_LANT.map(([x, y], i) => i < got ? `<i class="mlg" style="${fxAt(x - 70, y - 70, 140, 140)}"></i>` : '').join('');
   const bonusOk = got >= 3 && !save.mis.bonus;
-  const bonus = save.mis.bonus ? `<span class="mbon got" style="${fxAt(880, 850, 190, 74)}">✓ Bonus</span>`
-    : `<${bonusOk ? 'button data-act="misBonus"' : 'span'} class="mbon${bonusOk ? ' ready' : ''}" style="${fxAt(880, 850, 190, 74)}">${ic('ico2-graine', '✦', 'mpi')}<b>+${MIS_BONUS}</b></${bonusOk ? 'button' : 'span'}>`;
+  const bonus = save.mis.bonus ? `<span class="mbon got" style="${fxAt(905, 852, 190, 74)}">✓ Bonus</span>`
+    : `<${bonusOk ? 'button data-act="misBonus"' : 'span'} class="mbon${bonusOk ? ' ready' : ''}" style="${fxAt(905, 852, 190, 74)}">${ic('ico2-graine', '✦', 'mpi')}<b>+${MIS_BONUS}</b></${bonusOk ? 'button' : 'span'}>`;
   const d = new Date(), hrs = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d)/36e5));
-  const tip = L.some(m => m.p >= m.n && !m.got) ? 'Touche les graines pour les récupérer !' : bonusOk ? 'Les trois lanternes brillent : prends ton bonus !'
+  const tip = L.some(m => m.p >= m.n && !m.got) ? 'Touche les graines pour les prendre !' : bonusOk ? 'Les trois lanternes brillent : prends ton bonus !'
     : got >= 3 ? 'Bravo ! Reviens demain pour de nouvelles missions.' : 'Réussis les missions pour allumer les lanternes !';
-  show(fxScene('missions-fond-v2.jpg', 'fxmis2', `<b class="stitle" style="${fxAt(700, 40, 634, 86)}">Missions du jour</b>`
+  show(fxScene('missions-fond-v3.jpg', 'fxmis2', `<b class="stitle" style="${fxAt(735, 64, 540, 88)}">Missions du jour</b>`
     + fxBack(70, 66, 110) + fxCount(1640, 24, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 14, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + plaques + lant + bonus + `<p class="mtime" style="${fxAt(40, 900, 520, 60)}">Nouvelles missions dans ${hrs} h</p>`), true);
