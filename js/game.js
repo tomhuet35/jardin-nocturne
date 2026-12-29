@@ -2152,8 +2152,8 @@ function showCampaign(){
 }
 let worldGarden = () => {};
 // les décors d'histoire qui ont une version animée, et la vidéo d'éveil de chaque monde
-const STORY_VIDS = ['histoire-lune-da3', 'histoire-1-da3', 'histoire-2-da3', 'histoire-3-da3', 'histoire-4-da3', 'histoire-5-da3', 'histoire-fin-da3', 'histoire-m2-1-da3', 'histoire-m2-2-da3', 'histoire-m2-3-da3', 'histoire-m2-4-da3', 'histoire-m2-5-da3', 'histoire-m2-fin-da3'];
-const WORLD_VIDS = ['potager', 'verger', 'eau', 'serre', 'lune', 'racines', 'hiver', 'marais', 'nuages', 'palais'];
+const STORY_VIDS = [];   // vidéos d'histoire retirées : images fixes
+const WORLD_VIDS = [];   // vidéos d'entrée de monde retirées
 function worldIntro(g){
   const vu = save.vidW || [];
   if (!WORLD_VIDS[g] || vu.includes(g)) return;
