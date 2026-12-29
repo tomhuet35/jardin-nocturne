@@ -4547,5 +4547,25 @@
    "assets/hf/src/mare-B.jpg"
   ],
   "prompt": "Edit the first reference image, a night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness (grass, paths, mailbox, plants). Replace ONLY the pond with exactly the pond of the second reference image (same oval, same grey mossy stones at the same places, same cluster of reeds and cattails on the left edge), but neglected and asleep: no water lilies and no lily pads at all, plain dark blue still water, the reeds dry and brown, no white flowers, no fireflies, no glow. Clean, sharp, detailed, same style as the second image. No text."
+ },
+ {
+  "name": "tourn-vivante",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/tourn-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a cosy night garden seen from above in a 2D mobile game, with a smiling sunflower character beside the path near the greenhouse. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (greenhouse, path, grass, pond, stones). Keep the plant at exactly the same place and the same size. Redraw ONLY that plant so it is truly planted in the ground and painted into the scene, like a hand-painted premium cosy mobile game: its stem rises from a small natural clump of fresh grass tufts and broad leaves on the grass, with two or three tiny pink flowers and one small grey pebble at its foot, a soft dark contact shadow on the grass under the clump, crisp clean outlines, rich shading. The sunflower: big golden-yellow petals with light edges, a brown smiling face with closed happy eyes, a green stem with two big leaves, warm light from the greenhouse on its petals. No text."
+ },
+ {
+  "name": "tourn-fanee",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/tourn-ab-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a dark neglected night garden seen from above in a 2D mobile game, with a withered sunflower beside the path near the broken greenhouse. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (greenhouse, path, grass, pond, stones). Keep the plant at exactly the same place and the same size. Redraw ONLY that plant so it is truly planted in the ground and painted into the scene, like a hand-painted premium cosy mobile game: its stem rises from a small natural clump of dry yellowish grass tufts and broad leaves on the grass, with no flowers and one small grey pebble at its foot, a soft dark contact shadow on the grass under the clump, crisp clean outlines, rich shading. The sunflower is withered and asleep: drooping head, dull grey-brown curled petals, sleeping face with closed eyes, a bent pale stem with two drooping leaves, no light. No text."
  }
 ]
