@@ -5046,5 +5046,15 @@
   "res": "2k",
   "refs": [],
   "prompt": "A single small terracotta flower pot, empty, seen slightly from above and from the front, hand-painted 2D cosy mobile game style, crisp clean outlines, soft shading, a slightly chipped rim, a thin darker band, a little soil visible inside, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else. No text."
+ },
+ {
+  "name": "serre-vide",
+  "model": "grok",
+  "aspect": "21:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-maq-A.jpg"
+  ],
+  "prompt": "Recreate exactly the same greenhouse upgrade screen as the reference image, same style, same colours, same warm wooden greenhouse, same windows, lanterns, ivy and flowers, same ornate brass-framed parchment panel on the right and same empty decorative banner at the top centre, but in a wider landscape format and as an EMPTY background: on the left, three wooden shelves, each holding exactly THREE empty terracotta pots with soil, evenly spaced (nine pots in total); the parchment panel on the right is completely empty (no plant, no rows, no buttons, no icons); NO plant characters, NO Lumi, NO speech bubble, NO back button, NO counter, NO glass cloches, NO padlocks, NO icons, NO text, NO letters, NO numbers. Keep the top-left and top-right corners calm and empty for buttons. Hand-painted premium cosy 2D mobile game art, crisp clean outlines."
  }
 ]
