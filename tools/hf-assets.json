@@ -4587,5 +4587,25 @@
    "assets/hf/src/etoile-ab-ctx.jpg"
   ],
   "prompt": "Edit the reference image, a dark neglected night garden seen from above in a 2D mobile game, with a withered grey star-shaped flower standing on the grass between the big tree and the cottage. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (tree, lantern, crystal, path, house, bushes). Keep the star-shaped flower character exactly as it is: same head, same face, same petals, same size and place; do not redraw its head. Only make it truly planted in the ground, painted into the scene: a short pale bent stem rising from a small clump of dry yellowish leaves and grass tufts on the grass, one small grey pebble beside it, a soft dark contact shadow, no flowers, no light. Crisp clean outlines. No text."
+ },
+ {
+  "name": "prisme-vivante",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/prisme-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a cosy night garden seen from above in a 2D mobile game, with a small crystal prism character among the mossy rocks at the foot of a round tree. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (trees, pine, rocks, grass, board). Keep the crystal character at the same place and about the same size, keep its cute face on the main crystal. Redraw ONLY that crystal character so it is truly nestled in the scene, like a hand-painted premium cosy mobile game: a cluster of five glowing violet-blue crystals (one tall main crystal with the cute smiling face, smaller crystals around it) growing from a little nest of rounded grey-mauve stones and broad green leaves, half hidden between the rocks, with two or three tiny pink flowers, a soft violet glow lighting the nearby rocks, leaves and grass, crisp clean outlines and faceted shading with light edges. No text."
+ },
+ {
+  "name": "prisme-fanee",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/prisme-ab-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a dark neglected night garden seen from above in a 2D mobile game, with a dull grey crystal character among the rocks at the foot of a round tree. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (trees, pine, rocks, grass, board). Keep the crystal character at the same place and about the same size, keep its cute face on the main crystal. Redraw ONLY that crystal character so it is truly nestled in the scene: a cluster of five dull grey cloudy crystals with no glow (one tall main crystal with a sleeping face, eyes closed), growing from a little nest of rounded grey stones and a few dry leaves, half hidden between the rocks, no flowers, no light. Crisp clean outlines. No text."
  }
 ]
