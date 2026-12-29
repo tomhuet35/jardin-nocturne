@@ -4068,5 +4068,15 @@
    "assets/hf/src/foret9-18.jpg"
   ],
   "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and brightness: path, stream, pond, tree, mushrooms, rocks, flowers, grass, forest edge, sky. Do not zoom or reframe. Change ONLY the source of the stream: remove the waterfall and the big pile of rocks around it, and paint instead a small, flat, natural spring: the stream simply begins in the grass at the foot of the forest edge, between a few small mossy stones. The rest of the stream stays exactly as it is. No text."
+ },
+ {
+  "name": "foret11-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret10-18.jpg"
+  ],
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and brightness: path, spring, mushrooms, rocks, tree, flowers, grass, forest edge, sky. Do not zoom or reframe. Change ONLY the pond on the right: remove the round pond, its ring of stones and the water lilies, and instead let the small stream simply continue, just as narrow, flowing gently to the right and leaving the image through the right border, staying above the path and never touching it. Paint plain grass where the pond was. No text."
  }
 ]
