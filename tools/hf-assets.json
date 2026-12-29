@@ -4190,5 +4190,25 @@
    "assets/hf/src/panneau-A.jpg"
   ],
   "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness. Replace ONLY the notice board with exactly the notice board of the second reference image (same shape, size, place and angle, same purple roof, same posts), but abandoned: weathered grey wood, a few roof tiles missing, NO notes pinned on it (only one torn corner of paper and empty pins), the lantern unlit and dark. Clean, sharp, simple style, same as the second image. No text."
+ },
+ {
+  "name": "boite-A",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/boite-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small mailbox on a wooden post, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, path, pond, flowers, other objects), and keep the mailbox at exactly the same place, size, shape and angle, with its little purple fleur-de-lis on top and a white envelope sticking out. Redraw ONLY the mailbox cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading with a clear light side and shadow side, no noise, no messy details. Warm reddish-brown painted wood with a few clear planks, a neat metal band around the rounded lid, a small golden flag on the side raised up, a clean white envelope with a red heart seal, a sturdy wooden post on a small stone base. No letters or text."
+ },
+ {
+  "name": "boite-B",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/boite-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small mailbox on a wooden post, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, path, pond, flowers, other objects), and keep the mailbox at exactly the same place, size, shape and angle, with its little purple fleur-de-lis on top and a white envelope sticking out. Redraw ONLY the mailbox cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading with a clear light side and shadow side, no noise, no messy details. Rounded metal mailbox painted deep plum purple with a golden trim and a golden flag raised up, a clean white envelope with a red heart seal, a sturdy dark wooden post on a small stone base. No letters or text."
  }
 ]
