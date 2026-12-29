@@ -4536,5 +4536,16 @@
    "assets/hf/src/mare-ctx.jpg"
   ],
   "prompt": "Edit the reference image: a small round pond with a ring of purple stones, dark blue water and pink water lilies on lily pads, in a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, paths, plants, mailbox, greenhouse, house), and keep the pond at exactly the same place, size and outline: the stone ring follows exactly the same oval, the water fills exactly the same area, the lily pads and flowers stay at the same positions. Redraw ONLY the pond as a high-quality, very detailed, hand-crafted asset of a top premium cosy mobile game: crisp clean outlines, rich shading. Each stone clearly drawn with a moonlit top, a shadow side and small chips; clear deep water with soft ripples and a reflection of the moonlight; lily pads with veins and a light edge; water lilies with clearly drawn petals and a glowing yellow heart. No blur, no noise. Magic moon pond: purple stones with a few small glowing purple crystals between them, the water slightly glowing blue at the centre with tiny sparkles, the water lilies glowing softly pink. No letters or text."
+ },
+ {
+  "name": "mare-B-abime",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/mare-abime-ctx.jpg",
+   "assets/hf/src/mare-B.jpg"
+  ],
+  "prompt": "Edit the first reference image, a night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness (grass, paths, mailbox, plants). Replace ONLY the pond with exactly the pond of the second reference image (same oval, same grey mossy stones at the same places, same cluster of reeds and cattails on the left edge), but neglected and asleep: no water lilies and no lily pads at all, plain dark blue still water, the reeds dry and brown, no white flowers, no fireflies, no glow. Clean, sharp, detailed, same style as the second image. No text."
  }
 ]
