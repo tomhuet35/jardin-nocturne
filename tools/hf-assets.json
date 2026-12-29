@@ -5309,5 +5309,55 @@
    "assets/hf/src/ui-ref.jpg"
   ],
   "prompt": "Full-bleed landscape mobile game screen mockup (iPhone held sideways), no phone frame, 2D hand-painted premium cosy game art, crisp clean outlines, same style and same top bar as the second reference (round purple back button top-left, Lumi the firefly with purple cape and book with an empty speech bubble, an empty parchment title banner with a wooden border at the top centre, a purple pill seed counter with a golden seed icon top-right). The screen is the daily gift: in a cosy night garden with grass, flowers and fireflies under a starry sky, the wooden mailbox of the first reference is seen PERFECTLY FROM THE FRONT, no perspective, big, on the left third of the screen, its little door wide open and a glowing gift envelope sealed with a golden star coming out of it with golden sparkles. On the right two thirds, a straight wooden clothesline between two small wooden posts, with exactly SEVEN identical small cream envelopes hanging from it with wooden clothespins, evenly spaced, seen from the front: the first three are opened (flap open, a small green check mark), the fourth one glows golden (today's gift), the last three are closed and slightly greyed, and the seventh one is bigger with a little red ribbon (the big gift of the week). Under the clothesline, an empty rounded golden button. Absolutely NO text, NO letters, NO numbers anywhere: banner, bubble, envelopes and button are empty."
+ },
+ {
+  "name": "cadeau-vide",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cadeau-maq.jpg"
+  ],
+  "prompt": "Edit the reference image into an EMPTY background. Keep EXACTLY the same scene, framing and positions: the night garden, starry sky, fireflies, flowers, the wooden mailbox on the left with its door wide open (dark empty inside), the two wooden posts and the rope clothesline on the right, the empty parchment title banner at the top centre. REMOVE: the back button, Lumi and her speech bubble, the seed counter, the glowing envelope and the sparkles coming out of the mailbox, ALL seven envelopes AND all clothespins on the rope (the rope is bare), and the golden button at the bottom (just grass there). The top-left and top-right corners are calm night sky. No text, no letters, no numbers."
+ },
+ {
+  "name": "env-ouverte",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single small cream paper envelope hanging from a wooden clothespin at its top centre, seen perfectly from the front, hand-painted cosy 2D mobile game style, crisp clean outlines, soft shading. Isolated and centred on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no numbers. The envelope is opened: its flap is open upward, the inside is empty and slightly darker, the paper a little worn."
+ },
+ {
+  "name": "env-jour",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single small cream paper envelope hanging from a wooden clothespin at its top centre, seen perfectly from the front, hand-painted cosy 2D mobile game style, crisp clean outlines, soft shading. Isolated and centred on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no numbers. The envelope is closed and sealed with a round golden wax seal with a star, the paper glows warm golden with a soft golden halo and a few small golden sparkles around it."
+ },
+ {
+  "name": "env-fermee",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single small cream paper envelope hanging from a wooden clothespin at its top centre, seen perfectly from the front, hand-painted cosy 2D mobile game style, crisp clean outlines, soft shading. Isolated and centred on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no numbers. The envelope is closed with its flap down, plain, slightly greyish and dull, no seal."
+ },
+ {
+  "name": "env-grosse",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single small cream paper envelope hanging from a wooden clothespin at its top centre, seen perfectly from the front, hand-painted cosy 2D mobile game style, crisp clean outlines, soft shading. Isolated and centred on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no numbers. A bigger closed cream envelope tied with a red ribbon and a red bow in the middle, a small golden star sticker, festive."
+ },
+ {
+  "name": "env-boite",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single small cream paper envelope seen perfectly from the front, hand-painted cosy 2D mobile game style, crisp clean outlines, soft shading. Isolated and centred on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no numbers. A closed cream envelope sealed with a round golden wax seal with a star, glowing warm golden with golden sparkles around it, slightly tilted, with NO clothespin."
  }
 ]
