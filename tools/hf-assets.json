@@ -4128,5 +4128,25 @@
    "assets/hf/src/village3-ambiance.jpg"
   ],
   "prompt": "Edit the reference image, a cosy village seen from above at night. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and lighting: houses, trees, greenhouse, well, pond, flowers, grass, sky. Do not zoom or reframe. Change ONLY the winding paths: keep their exact shape, position and width, but repaint their surface as a clean, simple, hand-painted path of smooth packed warm-brown earth, like in a cosy 2D mobile game: soft flat colour areas, gentle shading at the edges where the grass meets the path, and only a few scattered small round flat stones. No cracked paving, no busy cobblestone pattern, no noisy texture. No text."
+ },
+ {
+  "name": "serre-A",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small Victorian glass greenhouse in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, path, flowers, the little bush and the sunflower characters, the stone base), and keep the greenhouse at exactly the same place, size, shape and angle. Redraw ONLY the greenhouse cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: clean dark-teal metal frame with crisp straight lines and a few larger glass panes (no busy grid), smooth slightly reflective glass with simple soft highlights, a warm golden light inside showing a few simple, readable potted plants and flowers, a neat stone base with clean blocks and a clear doorway with two steps. Simple, flat-shaded, sharp edges, no noise, no messy details. No text."
+ },
+ {
+  "name": "serre-B",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small Victorian glass greenhouse in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, path, flowers, the little bush and the sunflower characters, the stone base), and keep the greenhouse at exactly the same place, size, shape and angle. Redraw ONLY the greenhouse cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: white-painted wooden frame with crisp straight lines and a few larger glass panes, smooth glass with simple soft highlights, a warm golden light inside showing a few simple, readable potted plants and flowers, a neat brick base and a small wooden door with two steps. Simple, flat-shaded, sharp edges, no noise, no messy details. No text."
  }
 ]
