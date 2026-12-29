@@ -5380,5 +5380,15 @@
    "assets/hf/src/cadeau-maq.jpg"
   ],
   "prompt": "Draw ONLY a small wooden letter clothesline, as a hand-painted cosy 2D mobile game prop seen from slightly above like a top-down garden map (same style as the reference): two small wooden posts with a sagging rope between them, seven tiny cream envelopes hanging from tiny wooden clothespins, evenly spaced; the first three are open with a tiny green check, the fourth glows softly golden with a golden seal, the last one is a little bigger with a tiny red ribbon. Each post stands on a tiny tuft of grass and casts a small soft shadow. Isolated and centred, on a perfectly flat plain pure cyan background (#00FFFF), nothing else, no text, no numbers."
+ },
+ {
+  "name": "serre-vide-user",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-ref-user.jpg"
+  ],
+  "prompt": "Edit the reference image into an EMPTY background. Keep EXACTLY the same scene, style, colours, brightness and framing: the bright warm greenhouse with dark iron arches, the moon, the wall lanterns, the hanging wisteria, the potted plants on the floor at the left and right edges, the purple rug, the wooden shelf unit with ivy and pink flowers, the ornate wooden frame of the panel on the right with its flowers (empty parchment inside), and the ornate title banner with leaves and flowers at the top centre (empty). REMOVE completely: the back button, Lumi and her speech bubble, the seed counter, ALL the plants, pots, glass cloches and padlocks on the shelves (the three shelf planks become empty, with only the ivy leaves), the yellow selection corners, and everything inside the right panel (title, sunflower, rows, buttons, icons, footer text) and the text in the top banner. No text, no letters, no numbers."
  }
 ]
