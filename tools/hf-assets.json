@@ -4148,5 +4148,16 @@
    "assets/hf/src/serre-ctx.jpg"
   ],
   "prompt": "Edit the reference image: a small Victorian glass greenhouse in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, path, flowers, the little bush and the sunflower characters, the stone base), and keep the greenhouse at exactly the same place, size, shape and angle. Redraw ONLY the greenhouse cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: white-painted wooden frame with crisp straight lines and a few larger glass panes, smooth glass with simple soft highlights, a warm golden light inside showing a few simple, readable potted plants and flowers, a neat brick base and a small wooden door with two steps. Simple, flat-shaded, sharp edges, no noise, no messy details. No text."
+ },
+ {
+  "name": "serre-A-abime",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-abime-ctx.jpg",
+   "assets/hf/src/serre-A.jpg"
+  ],
+  "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness. Replace ONLY the broken greenhouse with exactly the greenhouse of the second reference image (same dark-teal metal frame, same shape, size, place and angle, same stone base and steps), but abandoned and damaged: several glass panes cracked or missing, dusty dark glass, NO light inside, only a few dry wilted plants, a little ivy on the frame. Clean, sharp, simple style, same as the second image. No text."
  }
 ]
