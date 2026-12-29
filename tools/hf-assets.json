@@ -5119,5 +5119,13 @@
    "assets/hf/src/serre-vide3.jpg"
   ],
   "prompt": "Edit the reference image. Keep EVERYTHING exactly the same, every element at the same pixel position, same style. Remove ONLY the empty terracotta pot on the LEFT of the TOP shelf: in its place the top shelf is simply empty (wooden plank, a few ivy leaves), with the greenhouse visible behind. No text."
+ },
+ {
+  "name": "serre-cloche",
+  "model": "grok",
+  "aspect": "2:3",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single empty glass bell jar cloche (a tall rounded glass dome with a small round glass knob on top, no base, open at the bottom), seen from the front, centered, filling most of the image height, hand-painted 2D cosy mobile game style, crisp clean outlines: the glass is transparent, drawn only with soft white and pale blue reflections, bright curved highlights on the left side, a thin bright rim line at the bottom edge and a faint outline. On a perfectly flat pure BLACK background (#000000), nothing else, no shadow, no table, no text."
  }
 ]
