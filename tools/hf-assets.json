@@ -4455,5 +4455,35 @@
    "assets/hf/src/arbre2-B.jpg"
   ],
   "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness (sky, moon, forest, grass, path, broken greenhouse, grey crystal). Replace ONLY the big tree with exactly the tree of the second reference image (same crown, trunk, ivy, round green door, stone arch, small window with shutter, lantern, same place and size), but asleep and unlit: no warm light at all, the door closed and dark, the window dark with the shutter half closed, the lantern off with dark glass, the mushrooms dull grey and not glowing, the bark in cool moonlight only. Clean, sharp, detailed, same style as the second image. Do not add flowers. No text."
+ },
+ {
+  "name": "maison-A",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/maison-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small cosy stone cottage with a purple tiled roof, a brick chimney, an arched wooden door with a lantern, glowing windows, ivy and flowers, in a night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (trees, grass, paths, the well, the lamp, the crystal), and keep the cottage at exactly the same place, size, angle and outline: same roof shape, same chimney, same door, windows and steps positions. Redraw ONLY the cottage as a high-quality, very detailed, hand-crafted asset of a top premium cosy mobile game: crisp clean outlines, rich shading with a moonlit side and a shadow side, each roof tile and each stone clearly drawn with highlights and small chips, warm light from the windows spilling on the walls and the grass. No blur, no noise. Same cottage, much more detailed: rounded purple roof tiles with a light edge, stones of varied sizes and warm grey tones, a wooden plank door with iron hinges and a small knocker, wooden window frames with crosses and small flower boxes, a brass wall lantern, stone steps, ivy and flower beds. No letters or text."
+ },
+ {
+  "name": "maison-B",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/maison-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small cosy stone cottage with a purple tiled roof, a brick chimney, an arched wooden door with a lantern, glowing windows, ivy and flowers, in a night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (trees, grass, paths, the well, the lamp, the crystal), and keep the cottage at exactly the same place, size, angle and outline: same roof shape, same chimney, same door, windows and steps positions. Redraw ONLY the cottage as a high-quality, very detailed, hand-crafted asset of a top premium cosy mobile game: crisp clean outlines, rich shading with a moonlit side and a shadow side, each roof tile and each stone clearly drawn with highlights and small chips, warm light from the windows spilling on the walls and the grass. No blur, no noise. Fairy-tale cottage: wavy purple roof tiles with moss on a few, a crooked brick chimney with a little smoke, round wooden door with a brass knob and a small round window, windows with little wooden shutters and flower boxes, climbing roses, a wooden bench beside the door, a brass wall lantern. No letters or text."
+ },
+ {
+  "name": "maison-C",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/maison-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small cosy stone cottage with a purple tiled roof, a brick chimney, an arched wooden door with a lantern, glowing windows, ivy and flowers, in a night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (trees, grass, paths, the well, the lamp, the crystal), and keep the cottage at exactly the same place, size, angle and outline: same roof shape, same chimney, same door, windows and steps positions. Redraw ONLY the cottage as a high-quality, very detailed, hand-crafted asset of a top premium cosy mobile game: crisp clean outlines, rich shading with a moonlit side and a shadow side, each roof tile and each stone clearly drawn with highlights and small chips, warm light from the windows spilling on the walls and the grass. No blur, no noise. Old storybook stone house: darker purple slate roof with a carved wooden ridge, half-timber wood beams on the gable, stone walls with a few bricks, a sturdy arched door with iron studs under a small wooden porch roof, leaded windows with warm light, a lantern on a curved iron bracket, ivy and flowers. No letters or text."
  }
 ]
