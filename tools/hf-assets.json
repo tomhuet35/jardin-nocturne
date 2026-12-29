@@ -4313,5 +4313,35 @@
    "assets/hf/src/puits-B.jpg"
   ],
   "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness. Replace ONLY the well with exactly the well of the second reference image (same shape, size, place and angle, same purple roof at the same height, same posts and crank), but abandoned: grey cracked stones, a few roof tiles missing, the lantern unlit, the bucket broken on the ground, NO glow, the well dry and dark inside with no water and no coins. Clean, sharp, simple style, same as the second image. Do not add flowers. No text."
+ },
+ {
+  "name": "lampe-A",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lampe-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a tall street lamp with a curved top and a hanging lantern, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, the trophy cabinet, the well, flowers), and keep the lamp post at exactly the same place, height and angle, with the lantern at the same place. Redraw ONLY the lamp post cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading with a clear light side, no noise, no messy details. The lantern glows warmly and casts a soft round pool of warm light on the grass below. Elegant dark-green cast-iron lamp post with a graceful curl at the top, small decorative leaves along the post, and a hexagonal brass lantern with clean glass panes and a bright candle flame inside. No letters or text."
+ },
+ {
+  "name": "lampe-B",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lampe-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a tall street lamp with a curved top and a hanging lantern, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, the trophy cabinet, the well, flowers), and keep the lamp post at exactly the same place, height and angle, with the lantern at the same place. Redraw ONLY the lamp post cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading with a clear light side, no noise, no messy details. The lantern glows warmly and casts a soft round pool of warm light on the grass below. Magical firefly lamp: a dark wooden post wrapped in a climbing vine with a few small glowing flowers, a curved branch-like top, and a round glass jar lantern full of small glowing yellow fireflies instead of a flame, a few fireflies flying around it. No letters or text."
+ },
+ {
+  "name": "lampe-C",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lampe-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a tall street lamp with a curved top and a hanging lantern, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, the trophy cabinet, the well, flowers), and keep the lamp post at exactly the same place, height and angle, with the lantern at the same place. Redraw ONLY the lamp post cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading with a clear light side, no noise, no messy details. The lantern glows warmly and casts a soft round pool of warm light on the grass below. Moon lamp: a dark purple metal post with golden trims and a small crescent moon ornament on top of the curl, and a lantern holding a softly glowing pale-blue crystal instead of a flame, with tiny star sparkles around it. No letters or text."
  }
 ]
