@@ -1842,6 +1842,7 @@ function showMenu(){
       <div class="vsky">${tw}${cons}${gard}</div>
       ${lay}
       ${plants}
+      ${[0, 1.4, 2.8, 4.2].map(d => `<i class="vsmoke" style="${vp(1461, 300)};animation-delay:${d}s"></i>`).join('')}
       <div class="vff">${ff}</div>
       ${hot}${lab}
       <div class="vlumi" style="${vp(1842, 855)}">
