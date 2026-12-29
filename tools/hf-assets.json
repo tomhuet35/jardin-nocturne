@@ -4078,5 +4078,15 @@
    "assets/hf/src/foret10-18.jpg"
   ],
   "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and brightness: path, spring, mushrooms, rocks, tree, flowers, grass, forest edge, sky. Do not zoom or reframe. Change ONLY the pond on the right: remove the round pond, its ring of stones and the water lilies, and instead let the small stream simply continue, just as narrow, flowing gently to the right and leaving the image through the right border, staying above the path and never touching it. Paint plain grass where the pond was. No text."
+ },
+ {
+  "name": "foret12-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/foret11-18.jpg"
+  ],
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and brightness. Do not zoom or reframe. Change ONLY the small stream on the right: it must not touch the brown path at all. Make it begin at a small flat spring between a few small mossy stones in the grass at the foot of the forest edge, at the top right (about 85% of the width, 18% of the height), then flow gently down and to the right and leave the image through the right border, well above the path. Remove the part of the stream that is next to the path and paint plain grass there. No text."
  }
 ]
