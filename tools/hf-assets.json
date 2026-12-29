@@ -4302,5 +4302,16 @@
    "assets/hf/src/puits-ctx.jpg"
   ],
   "prompt": "Edit the reference image: a small stone wishing well with a purple tiled roof, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, house, lamp post, flowers, crystals), and keep the well at exactly the same place, size and angle, with the top of its roof at the same height. Redraw ONLY the well cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading with a clear light side and shadow side, neat stones, neat purple roof tiles, no noise, no messy details. Every detail must be readable even when small on screen: rustic well: round well of warm beige stones with ivy climbing on one side, wooden posts with a little wooden sign hook, a wooden crank with a rope and a bucket resting on the edge of the well full of water, a few small flowers in a pot on the rim, and dark water inside reflecting the moon. No letters or text."
+ },
+ {
+  "name": "puits-B-abime",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/puits-abime-ctx.jpg",
+   "assets/hf/src/puits-B.jpg"
+  ],
+  "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness. Replace ONLY the well with exactly the well of the second reference image (same shape, size, place and angle, same purple roof at the same height, same posts and crank), but abandoned: grey cracked stones, a few roof tiles missing, the lantern unlit, the bucket broken on the ground, NO glow, the well dry and dark inside with no water and no coins. Clean, sharp, simple style, same as the second image. Do not add flowers. No text."
  }
 ]
