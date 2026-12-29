@@ -4088,5 +4088,35 @@
    "assets/hf/src/foret11-18.jpg"
   ],
   "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and brightness. Do not zoom or reframe. Change ONLY the small stream on the right: it must not touch the brown path at all. Make it begin at a small flat spring between a few small mossy stones in the grass at the foot of the forest edge, at the top right (about 85% of the width, 18% of the height), then flow gently down and to the right and leave the image through the right border, well above the path. Remove the part of the stream that is next to the path and paint plain grass there. No text."
+ },
+ {
+  "name": "arbres-16",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n16-da3-v4.jpg"
+  ],
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, every element at the same pixel position, same simple style and colours. Do not zoom or reframe. Add ONLY small, narrow forest brooks of clear blue water around the big trees: near each big tree, a little brook curls gently around the base of the trunk and its roots, between a few small mossy pebbles, as if it came from the roots. Keep them small and simple, close to the trees. The brooks never touch or cross the brown path. Nothing else changes. No text."
+ },
+ {
+  "name": "arbres-17",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n17-da3-v5.jpg"
+  ],
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, every element at the same pixel position, same simple style and colours. Do not zoom or reframe. Add ONLY small, narrow forest brooks of clear blue water around the big trees: near each big tree, a little brook curls gently around the base of the trunk and its roots, between a few small mossy pebbles, as if it came from the roots. Keep them small and simple, close to the trees. The brooks never touch or cross the brown path. Nothing else changes. No text."
+ },
+ {
+  "name": "arbres-18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/map-n18-da3-v4.jpg"
+  ],
+  "prompt": "Edit the reference image, a top-down tower defense level map. Keep the whole image EXACTLY the same, every element at the same pixel position, same simple style and colours. Do not zoom or reframe. Add ONLY small, narrow forest brooks of clear blue water around the big trees: near each big tree, a little brook curls gently around the base of the trunk and its roots, between a few small mossy pebbles, as if it came from the roots. Keep them small and simple, close to the trees. The brooks never touch or cross the brown path. Nothing else changes. No text."
  }
 ]
