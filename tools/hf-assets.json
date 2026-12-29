@@ -4220,5 +4220,16 @@
    "assets/hf/src/boite-A.jpg"
   ],
   "prompt": "Edit the reference image. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and style. Change ONLY the top of the mailbox: remove the purple fleur-de-lis ornament and its little stand completely, so the rounded wooden lid with its metal band is clean and smooth on top; add only one tiny simple round brass knob in the middle of the lid. No text."
+ },
+ {
+  "name": "boite-A2-abime",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/boite-abime-ctx.jpg",
+   "assets/hf/src/boite-A2.jpg"
+  ],
+  "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness. Replace ONLY the mailbox with exactly the mailbox of the second reference image (same shape, size, place and angle, same post and stone base, same small round knob on top), but abandoned: faded grey weathered wood, a little rust on the metal band, the flag down, NO envelope (the mailbox is empty and dark inside), a few cobwebs. Clean, sharp, simple style, same as the second image. Do not add flowers. No text."
  }
 ]
