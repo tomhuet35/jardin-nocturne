@@ -1710,11 +1710,11 @@ const VIL_PV = {tournesol:'-v2', etoile:'-v2', prisme:'-v2', gland:'-v3', lotus:
 // lieu : action, nom, zone à toucher (x0, y0, x1, y1), étiquette (x, y), niveaux gagnés pour qu'il soit réparé
 const VIL = [
   {k:'maison', a:'campaign', n:'Campagne', z:[1274, 300, 1784, 810], l:[1529, 855], need:0, big:true, sg:'post', s:[1383, 834]},
-  {k:'arbre', a:'survival', n:'Survie', z:[546, 73, 1201, 673], l:[877, 546], need:20, big:true, sg:'post', s:[1030, 692], ar:[895, 528]},
+  {k:'arbre', a:'survival', n:'Survie', z:[546, 73, 1201, 673], l:[877, 546], need:50, big:true, sg:'post', s:[1030, 692], ar:[895, 528]},
   {k:'serre', a:'upgrades', n:'Améliorations', z:[500, 692, 919, 1128], l:[710, 1165], need:10, sg:'post', s:[677, 1187]},
   {k:'cadeau', a:'gift', n:'Cadeau', z:[1502, 983, 1684, 1283], l:[1592, 1318], need:2, dot:() => giftReady(), sg:'notif', s:[1594, 997]},
   {k:'missions', a:'missions', n:'Missions', z:[2084, 888, 2393, 1325], l:[2239, 859], need:4, dot:() => misReady(), sg:'roof', s:[2239, 994]},
-  {k:'puits', a:'defi', n:'Défi', z:[1842, 333, 2078, 633], l:[1947, 306], need:6, dot:() => !defiToday().won, sg:'post', s:[1820, 641]},
+  {k:'puits', a:'defi', n:'Défi', z:[1842, 333, 2078, 633], l:[1947, 306], need:20, dot:() => !defiToday().won, sg:'post', s:[1820, 641]},
   {k:'lampe', a:null, n:'Lampadaire', z:[2133, 342, 2308, 804], l:[2248, 306], need:14, sg:'none'},
   {k:'vitrine', a:'trophies', n:'Trophées', z:[2284, 568, 2552, 925], l:[2421, 531], need:30, sg:'post', s:[2654, 1001]},
 ];
@@ -1821,7 +1821,7 @@ function showMenu(){
   const libre = VIL_STARS.filter((_, i) => save.camp[`${5 + i}-2`] || save.opts.unlockAll);
   const cons = libre.length > 1 ? `<svg class="vcons" viewBox="0 0 ${VIL_W} ${VIL_H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${libre.map(p => p.join(',')).join(' ')}"/></svg>` : '';
   const lay = VIL.filter(v => ok.includes(v.k)).map(v => { const [x, y, w, h] = VIL_LAYER[v.k];
-    return `<img class="vlay${fresh.includes(v.k) ? ' nw' : ''}" data-k="${v.k}" src="assets/img/village3-${v.k}${['serre', 'missions', 'cadeau', 'vitrine', 'puits', 'lampe', 'arbre', 'maison'].includes(v.k) ? '-v2' : ''}.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
+    return `<img class="vlay${fresh.includes(v.k) ? (v.k === 'arbre' ? ' nw nwv' : ' nw') : ''}" data-k="${v.k}" src="assets/img/village3-${v.k}${['serre', 'missions', 'cadeau', 'vitrine', 'puits', 'lampe', 'arbre', 'maison'].includes(v.k) ? '-v2' : ''}.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
   // pas de texte : les lieux réparés et jamais visités brillent, avec une petite flèche qui sautille ; une bulle signale cadeau, mission ou défi
   const vu = save.vilVu || [], open = v => v.a && ok.includes(v.k);
   const hot = VIL.filter(open).map(v => { const [x0, y0, x1, y1] = v.z;
@@ -1843,6 +1843,7 @@ function showMenu(){
       ${lay}
       ${plants}
       ${[0, 1.4, 2.8, 4.2].map(d => `<i class="vsmoke" style="${vp(1461, 300)};animation-delay:${d}s"></i>`).join('')}
+      ${fresh.includes('arbre') ? `<video class="vrest" src="assets/video/rest-arbre.mp4" muted playsinline autoplay preload="auto" style="${vbox(336, 0, 1076, 866)}"></video>` : ''}
       <div class="vff">${ff}</div>
       ${hot}${lab}
       ${VIL.filter(v => v.need && !ok.includes(v.k)).map(v => `<div class="vneed" style="${vp(...v.l)}">${ic('ico2-etoile', '★', 'vni')}<b>${stars}/${v.need}</b></div>`).join('')}
@@ -1888,6 +1889,10 @@ function showMenu(){
       vil.querySelector('.vff').before(g); setTimeout(() => g.remove(), 4500); }
     vilAura = setTimeout(aura, 5000 + Math.random()*4000); };
   vilAura = setTimeout(aura, 2500);
+  // l'arbre de la Survie se répare en vidéo, puis son image réparée prend le relais
+  const rv = vil.querySelector('.vrest');
+  if (rv){ let fin = false; const done = () => { if (fin) return; fin = true; vil.querySelector('.vlay.nwv')?.classList.add('go'); rv.classList.add('out'); setTimeout(() => rv.remove(), 1000); };
+    rv.onended = done; rv.onerror = done; setTimeout(done, 7500); rv.play?.().catch(done); }
   if (giftReady() && Object.keys(save.camp).length && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 1400); }
 }
 // ——— écrans : cadeau du jour, missions, défi du jour ———
