@@ -5129,7 +5129,7 @@
   "prompt": "A single empty glass bell jar cloche (a tall rounded glass dome with a small round glass knob on top, no base, open at the bottom), seen from the front, centered, filling most of the image height, hand-painted 2D cosy mobile game style, crisp clean outlines: the glass is transparent, drawn only with soft white and pale blue reflections, bright curved highlights on the left side, a thin bright rim line at the bottom edge and a faint outline. On a perfectly flat pure BLACK background (#000000), nothing else, no shadow, no table, no text."
  },
  {
-  "name": "missions-maq",
+  "name": "missions-maq2",
   "model": "grok",
   "aspect": "2:1",
   "res": "2k",
