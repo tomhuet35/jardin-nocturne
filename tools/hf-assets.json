@@ -4384,5 +4384,35 @@
    "assets/hf/src/lampe2-A.jpg"
   ],
   "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness. Replace ONLY the street lamp with exactly the lamp of the second reference image (same shape, height, place and angle, same post, curl, base and hexagonal lantern), but OFF and neglected: no flame, no glow and no light on the grass, dark dusty glass with one cracked pane, a little rust and a cobweb. Clean, sharp, detailed, same style as the second image. Do not add flowers. No text."
+ },
+ {
+  "name": "arbre-A",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/arbre-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a big old oak tree house with a wooden arched door, a round window, a hanging lantern and roots, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (sky, moon, forest, grass, path, greenhouse, crystal, house), and keep the tree at exactly the same place, size and shape: same trunk position, same crown outline, same door, window and lantern positions. Redraw ONLY the tree as a high-quality, detailed, hand-crafted asset of a premium cosy mobile game: crisp clean outlines, careful shading with a moonlit side and a shadow side, clearly readable leaves with veins and highlights, rich bark with grooves and knots, warm light from the door and lantern on the bark and roots. No blur, no noise. Same green oak as now, much more detailed: dense clusters of clearly drawn leaves with light edges, a thick trunk with deep bark grooves and a few knots, a wooden plank door with iron hinges and a stone arch, warm light inside, a round window with a wooden frame, stone steps, big roots with a little moss and small flowers. No letters or text."
+ },
+ {
+  "name": "arbre-B",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/arbre-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a big old oak tree house with a wooden arched door, a round window, a hanging lantern and roots, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (sky, moon, forest, grass, path, greenhouse, crystal, house), and keep the tree at exactly the same place, size and shape: same trunk position, same crown outline, same door, window and lantern positions. Redraw ONLY the tree as a high-quality, detailed, hand-crafted asset of a premium cosy mobile game: crisp clean outlines, careful shading with a moonlit side and a shadow side, clearly readable leaves with veins and highlights, rich bark with grooves and knots, warm light from the door and lantern on the bark and roots. No blur, no noise. Cosy fairy-tale tree house: same green crown with detailed leaves, the trunk with soft bark, a round green-painted wooden door with a brass knob and stone arch, a round window with a little wooden shutter and warm light, a small wooden balcony rail around the window, little glowing mushrooms on the roots, ivy climbing the trunk, a brass lantern hanging from the branch. No letters or text."
+ },
+ {
+  "name": "arbre-C",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/arbre-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a big old oak tree house with a wooden arched door, a round window, a hanging lantern and roots, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (sky, moon, forest, grass, path, greenhouse, crystal, house), and keep the tree at exactly the same place, size and shape: same trunk position, same crown outline, same door, window and lantern positions. Redraw ONLY the tree as a high-quality, detailed, hand-crafted asset of a premium cosy mobile game: crisp clean outlines, careful shading with a moonlit side and a shadow side, clearly readable leaves with veins and highlights, rich bark with grooves and knots, warm light from the door and lantern on the bark and roots. No blur, no noise. Ancient majestic oak: same crown size, leaves drawn in layered clusters with moonlight on top, a massive twisted trunk with deep grooves, the arched door framed by carved wood with warm light, two small round glowing windows, a wooden ladder-step entrance, big twisting roots with moss and tiny ferns, a few fireflies around the lantern. No letters or text."
  }
 ]
