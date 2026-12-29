@@ -5056,5 +5056,16 @@
    "assets/hf/src/serre-maq-A.jpg"
   ],
   "prompt": "Recreate exactly the same greenhouse upgrade screen as the reference image, same style, same colours, same warm wooden greenhouse, same windows, lanterns, ivy and flowers, same ornate brass-framed parchment panel on the right and same empty decorative banner at the top centre, but in a wider landscape format and as an EMPTY background: on the left, three wooden shelves, each holding exactly THREE empty terracotta pots with soil, evenly spaced (nine pots in total); the parchment panel on the right is completely empty (no plant, no rows, no buttons, no icons); NO plant characters, NO Lumi, NO speech bubble, NO back button, NO counter, NO glass cloches, NO padlocks, NO icons, NO text, NO letters, NO numbers. Keep the top-left and top-right corners calm and empty for buttons. Hand-painted premium cosy 2D mobile game art, crisp clean outlines."
+ },
+ {
+  "name": "serre-maq-AB",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-maq-B.jpg",
+   "assets/hf/src/serre-persos.jpg"
+  ],
+  "prompt": "Recreate the greenhouse upgrade screen of the first reference, same style and same layout: the tall Victorian glass greenhouse with dark green iron arches, the night sky, stars and full moon visible through the big glass panes, small warm lanterns, the ornate dark-green and gold panel on the right showing the selected sunflower big with two upgrade rows (a coin icon, a lightning icon, three seed-shaped pips, a rounded golden button with a seed icon), the empty title banner at the top centre, the round back button top-left, the seed counter top-right, and Lumi (the firefly with the purple cape and book) at the top-left with an empty speech bubble. CHANGE ONLY the shelves: instead of metal shelves, use warm honey-coloured WOODEN shelves with wooden uprights, like a cosy hand-built wooden plant stand, with a little ivy and small flowers. On the shelves there are exactly NINE plant characters from the second reference, each once only, each in its own terracotta pot: three per shelf, nicely spaced; the sunflower is highlighted with a soft golden glow (selected); the last two pots on the bottom shelf are under glass cloches with a small golden padlock. Absolutely NO text, NO letters, NO numbers anywhere. Hand-painted premium cosy 2D mobile game art, crisp clean outlines."
  }
 ]
