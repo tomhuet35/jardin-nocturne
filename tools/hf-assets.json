@@ -4967,5 +4967,15 @@
   ],
   "prompt": "Lumi, the little firefly with the purple cape, flies in from the right side and stops in front of the cottage door, then she smiles with a big joyful happy face and waves; the waterfalls flow gently. Locked-off static camera: no camera movement, no zoom, no pan, no shake. Cosy hand-painted 2D mobile game animation, smooth and gentle, high quality, consistent style.",
   "negative": "camera movement, camera shake, zoom, pan, jitter, flicker, morphing, distortion, text, letters, extra characters, blurry"
+ },
+ {
+  "name": "intro-v2a",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/intro-v2.jpg"
+  ],
+  "prompt": "Edit the reference image. Keep the whole image EXACTLY the same, every element at the same pixel position, same style. Change ONLY the sky: remove the dark eclipse ring and the five shards, and put instead a big bright full moon at exactly the same place and size as the ring, glowing softly, and make the village a little brighter with warm lit windows. No text."
  }
 ]
