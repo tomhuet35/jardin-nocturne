@@ -4607,5 +4607,25 @@
    "assets/hf/src/prisme-ab-ctx.jpg"
   ],
   "prompt": "Edit the reference image, a dark neglected night garden seen from above in a 2D mobile game, with a dull grey crystal character among the rocks at the foot of a round tree. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (trees, pine, rocks, grass, board). Keep the crystal character at the same place and about the same size, keep its cute face on the main crystal. Redraw ONLY that crystal character so it is truly nestled in the scene: a cluster of five dull grey cloudy crystals with no glow (one tall main crystal with a sleeping face, eyes closed), growing from a little nest of rounded grey stones and a few dry leaves, half hidden between the rocks, no flowers, no light. Crisp clean outlines. No text."
+ },
+ {
+  "name": "gland-vivante",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/gland-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a cosy night garden seen from above in a 2D mobile game, with a little acorn character standing on the grass near the big tree house. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (big tree house, trees, bushes, grass, greenhouse roof). Keep the little acorn character exactly as it is: same face, same cap, same leaves it holds, same size and place; do not redraw it. Only paint it into the scene, like a hand-painted premium cosy mobile game: a soft round leafy green bush just behind it, a small clump of grass tufts and broad leaves at its feet, two or three tiny pink flowers beside it, two small grey pebbles, a soft dark contact shadow on the grass under its feet, a faint warm glow around it. Crisp clean outlines, rich shading. No text."
+ },
+ {
+  "name": "gland-fanee",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/gland-ab-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a dark neglected night garden seen from above in a 2D mobile game, with a withered grey acorn standing on the grass near the big tree. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (big tree house, trees, bushes, grass, greenhouse roof). Keep the little acorn character exactly as it is: same face, same cap, same leaves it holds, same size and place; do not redraw it. Only paint it into the scene: a small dry bush with a few brown leaves just behind it, a small clump of dry yellowish grass tufts at its feet, one small grey pebble, a soft dark contact shadow on the grass, no flowers, no light. Crisp clean outlines. No text."
  }
 ]
