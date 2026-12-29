@@ -1931,8 +1931,8 @@ function showGift(){
 const MIS_ICON = {kill:'icone-mis-ombres', survWave:'icone-infini', win:'icone-mis-etoile-v2', win3:'icone-mis-3etoiles', winNoLuc:'icone-mis-dodo', winFew:'icone-mis-petit', plant:'icone-mis-planter', upgrade:'icone-ameliorer', defi:'icone-defi'};
 // le panneau des missions : décor peint (missions-fond-v1), trois planches, une liane qui pousse pour la progression,
 // trois lanternes qui s'allument quand une mission est récupérée, un bonus quand les trois brillent
-const MIS_PL = [[497, 303, 316, 294, 522, 538, 248], [845, 313, 322, 304, 870, 548, 255], [1203, 320, 339, 310, 1232, 560, 268]];   // planche x, y, l, h ; rainure x, y, l
-const MIS_LANT = [[632, 718], [975, 731], [1334, 744]];
+const MIS_PL = [[487, 317, 325, 303, 517, 557, 255], [850, 317, 328, 306, 880, 557, 262], [1217, 317, 326, 306, 1248, 557, 264]];   // planche x, y, l, h ; rainure x, y, l   // planche x, y, l, h ; rainure x, y, l
+const MIS_LANT = [[632, 752], [995, 752], [1360, 752]];
 const MIS_BONUS = 20;
 function showMissions(){
   curScreen = showMissions; SND.music('menu');
@@ -1955,7 +1955,7 @@ function showMissions(){
   const d = new Date(), hrs = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d)/36e5));
   const tip = L.some(m => m.p >= m.n && !m.got) ? 'Touche les graines pour les récupérer !' : bonusOk ? 'Les trois lanternes brillent : prends ton bonus !'
     : got >= 3 ? 'Bravo ! Reviens demain pour de nouvelles missions.' : 'Réussis les missions pour allumer les lanternes !';
-  show(fxScene('missions-fond-v1.jpg', 'fxmis2', `<b class="stitle" style="${fxAt(700, 40, 634, 86)}">Missions du jour</b>`
+  show(fxScene('missions-fond-v2.jpg', 'fxmis2', `<b class="stitle" style="${fxAt(700, 40, 634, 86)}">Missions du jour</b>`
     + fxBack(70, 66, 110) + fxCount(1640, 24, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 14, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + plaques + lant + bonus + `<p class="mtime" style="${fxAt(40, 900, 520, 60)}">Nouvelles missions dans ${hrs} h</p>`), true);
