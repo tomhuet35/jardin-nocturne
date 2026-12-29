@@ -5359,5 +5359,16 @@
   "res": "2k",
   "refs": [],
   "prompt": "A single small cream paper envelope seen perfectly from the front, hand-painted cosy 2D mobile game style, crisp clean outlines, soft shading. Isolated and centred on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no numbers. A closed cream envelope sealed with a round golden wax seal with a star, glowing warm golden with golden sparkles around it, slightly tilted, with NO clothespin."
+ },
+ {
+  "name": "bal-etendoir",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/bal-ctx.jpg",
+   "assets/hf/src/cadeau-maq.jpg"
+  ],
+  "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same style, same colours (path, grass, pond, mailbox, notice board, crystal). Change ONLY two things: 1) the letter sticking out of the wooden mailbox: replace the red heart on it with a round golden wax seal with a small star, like the envelope of the second reference; 2) on the empty grass just to the RIGHT of the mailbox (between the mailbox and the path), add a small wooden letter clothesline in the same style as the second reference: two small wooden posts with a rope between them, with seven tiny cream envelopes hanging from tiny wooden clothespins, the last one a little bigger with a tiny red ribbon; it stays on the grass, does not touch the path, and is smaller than the mailbox. No text."
  }
 ]
