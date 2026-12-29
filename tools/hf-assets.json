@@ -5178,5 +5178,15 @@
    "assets/hf/src/missions-maq3.jpg"
   ],
   "prompt": "Edit the reference image. Keep EXACTLY the same scene and framing: the night garden with fireflies, the big wooden notice board with the purple tiled roof and the hanging lantern, and the top bar (back button, Lumi with her empty speech bubble, empty parchment title banner, seed counter). Remove everything that is ON the board (the three paper notes, pins, checkboxes, seed pouches, the red stamp), the treasure chest and the small hanging sign, and replace them with a new design: three cute illustrated 'WANTED'-style posters showing the little purple shadow creatures of the game (cute, not scary), each poster with a dark-purple border, an empty area for text, a wooden progress bar under the drawing that fills with golden light (half full, empty, full), and a big golden seed coin pinned at the bottom corner as the reward; the third poster is completed and has a big green check-mark stamp. Below the board, a small wooden cart full of glowing seeds as the daily bonus. Absolutely NO text, NO letters, NO numbers anywhere."
+ },
+ {
+  "name": "missions-vide",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/missions-vA.jpg"
+  ],
+  "prompt": "Edit the reference image into an EMPTY background. Keep EXACTLY the same scene, framing and positions: the night garden with fireflies and flowers, the wooden notice board with the purple roof and the hanging lantern on the right, the three cream wooden plaques hanging on ropes at the same places, the three small lanterns at the bottom of the board, and the empty parchment title banner at the top centre. REMOVE: the back button, Lumi and her speech bubble, the seed counter, the icons on the plaques (star, sprout, moon medal), the glass jars of seeds, and the green vines: each plaque becomes a clean empty cream painted plank with only a thin empty dark wooden groove along its bottom (an empty progress track). All three small lanterns at the bottom are UNLIT (dark glass, no glow). The top-left and top-right corners are calm night sky. No text, no letters, no numbers."
  }
 ]
