@@ -4495,5 +4495,16 @@
    "assets/hf/src/maison-B.jpg"
   ],
   "prompt": "Edit the reference image. Keep the whole image EXACTLY the same, every pixel at the same position, same colours, same sharpness and style. Change ONLY the purple tiled roof of the cottage: remove all the green moss and leaves on the roof tiles, so the roof is clean purple tiles everywhere with the same tiles, light edges and shading. Keep the chimney smoke, the ivy and roses on the walls, the windows, door, bench and flowers unchanged. No text."
+ },
+ {
+  "name": "maison-B2-abime",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/maison-abime-ctx.jpg",
+   "assets/hf/src/maison-B2.jpg"
+  ],
+  "prompt": "Edit the first reference image, a night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness (trees, grass, paths, the well, the lamp, the crystals). Replace ONLY the small cottage with exactly the cottage of the second reference image (same shape, size, place and angle, same chimney, roof, round door, shutters, windows, wall lantern, bench), but abandoned and asleep: no light at all, dark windows with a cracked pane and one shutter hanging crooked, the door closed and dark, the lantern off, no smoke, a few roof tiles missing, the bench with a broken plank, no flowers on the walls or in the window boxes, only a little dry ivy. Clean, sharp, detailed, same style as the second image. Do not add flowers. No text."
  }
 ]
