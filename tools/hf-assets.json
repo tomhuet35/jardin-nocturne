@@ -4210,5 +4210,15 @@
    "assets/hf/src/boite-ctx.jpg"
   ],
   "prompt": "Edit the reference image: a small mailbox on a wooden post, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, path, pond, flowers, other objects), and keep the mailbox at exactly the same place, size, shape and angle, with its little purple fleur-de-lis on top and a white envelope sticking out. Redraw ONLY the mailbox cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading with a clear light side and shadow side, no noise, no messy details. Rounded metal mailbox painted deep plum purple with a golden trim and a golden flag raised up, a clean white envelope with a red heart seal, a sturdy dark wooden post on a small stone base. No letters or text."
+ },
+ {
+  "name": "boite-A2",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/boite-A.jpg"
+  ],
+  "prompt": "Edit the reference image. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and style. Change ONLY the top of the mailbox: remove the purple fleur-de-lis ornament and its little stand completely, so the rounded wooden lid with its metal band is clean and smooth on top; add only one tiny simple round brass knob in the middle of the lid. No text."
  }
 ]
