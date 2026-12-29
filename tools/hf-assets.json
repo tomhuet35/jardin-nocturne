@@ -5048,9 +5048,9 @@
   "prompt": "A single small terracotta flower pot, empty, seen slightly from above and from the front, hand-painted 2D cosy mobile game style, crisp clean outlines, soft shading, a slightly chipped rim, a thin darker band, a little soil visible inside, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else. No text."
  },
  {
-  "name": "serre-vide",
+  "name": "serre-vide2",
   "model": "grok",
-  "aspect": "21:9",
+  "aspect": "2:1",
   "res": "2k",
   "refs": [
    "assets/hf/src/serre-maq-A.jpg"
