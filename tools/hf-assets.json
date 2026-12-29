@@ -4567,5 +4567,25 @@
    "assets/hf/src/tourn-ab-ctx.jpg"
   ],
   "prompt": "Edit the reference image, a dark neglected night garden seen from above in a 2D mobile game, with a withered sunflower beside the path near the broken greenhouse. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (greenhouse, path, grass, pond, stones). Keep the plant at exactly the same place and the same size. Redraw ONLY that plant so it is truly planted in the ground and painted into the scene, like a hand-painted premium cosy mobile game: its stem rises from a small natural clump of dry yellowish grass tufts and broad leaves on the grass, with no flowers and one small grey pebble at its foot, a soft dark contact shadow on the grass under the clump, crisp clean outlines, rich shading. The sunflower is withered and asleep: drooping head, dull grey-brown curled petals, sleeping face with closed eyes, a bent pale stem with two drooping leaves, no light. No text."
+ },
+ {
+  "name": "etoile-vivante",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/etoile-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a cosy night garden seen from above in a 2D mobile game, with a golden star-shaped flower character standing on the grass between the big tree and the cottage. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (tree, lantern, crystal, path, house, bushes). Keep the star-shaped flower character exactly as it is: same head, same face, same petals, same size and place; do not redraw its head. Only make it truly planted in the ground, painted into the scene like a hand-painted premium cosy mobile game: give it a short green stem with a small golden leaf collar under the head, rising from a natural clump of broad green leaves and grass tufts on the grass, with two or three tiny pink flowers, one small grey pebble beside it, and a soft dark contact shadow on the grass. Crisp clean outlines, rich shading. No text."
+ },
+ {
+  "name": "etoile-fanee",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/etoile-ab-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a dark neglected night garden seen from above in a 2D mobile game, with a withered grey star-shaped flower standing on the grass between the big tree and the cottage. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (tree, lantern, crystal, path, house, bushes). Keep the star-shaped flower character exactly as it is: same head, same face, same petals, same size and place; do not redraw its head. Only make it truly planted in the ground, painted into the scene: a short pale bent stem rising from a small clump of dry yellowish leaves and grass tufts on the grass, one small grey pebble beside it, a soft dark contact shadow, no flowers, no light. Crisp clean outlines. No text."
  }
 ]
