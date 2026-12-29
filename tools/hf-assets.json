@@ -4506,5 +4506,35 @@
    "assets/hf/src/maison-B2.jpg"
   ],
   "prompt": "Edit the first reference image, a night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours and darkness (trees, grass, paths, the well, the lamp, the crystals). Replace ONLY the small cottage with exactly the cottage of the second reference image (same shape, size, place and angle, same chimney, roof, round door, shutters, windows, wall lantern, bench), but abandoned and asleep: no light at all, dark windows with a cracked pane and one shutter hanging crooked, the door closed and dark, the lantern off, no smoke, a few roof tiles missing, the bench with a broken plank, no flowers on the walls or in the window boxes, only a little dry ivy. Clean, sharp, detailed, same style as the second image. Do not add flowers. No text."
+ },
+ {
+  "name": "mare-A",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/mare-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small round pond with a ring of purple stones, dark blue water and pink water lilies on lily pads, in a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, paths, plants, mailbox, greenhouse, house), and keep the pond at exactly the same place, size and outline: the stone ring follows exactly the same oval, the water fills exactly the same area, the lily pads and flowers stay at the same positions. Redraw ONLY the pond as a high-quality, very detailed, hand-crafted asset of a top premium cosy mobile game: crisp clean outlines, rich shading. Each stone clearly drawn with a moonlit top, a shadow side and small chips; clear deep water with soft ripples and a reflection of the moonlight; lily pads with veins and a light edge; water lilies with clearly drawn petals and a glowing yellow heart. No blur, no noise. Same classic pond, much more detailed: rounded purple-grey stones of slightly different sizes with a little moss in the gaps, small grass tufts around the ring. No letters or text."
+ },
+ {
+  "name": "mare-B",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/mare-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small round pond with a ring of purple stones, dark blue water and pink water lilies on lily pads, in a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, paths, plants, mailbox, greenhouse, house), and keep the pond at exactly the same place, size and outline: the stone ring follows exactly the same oval, the water fills exactly the same area, the lily pads and flowers stay at the same positions. Redraw ONLY the pond as a high-quality, very detailed, hand-crafted asset of a top premium cosy mobile game: crisp clean outlines, rich shading. Each stone clearly drawn with a moonlit top, a shadow side and small chips; clear deep water with soft ripples and a reflection of the moonlight; lily pads with veins and a light edge; water lilies with clearly drawn petals and a glowing yellow heart. No blur, no noise. Natural pond: rounded grey-lavender stones with moss, a small cluster of reeds and cattails on the left edge, two tiny white flowers between stones, a few small fireflies glowing above the water. No letters or text."
+ },
+ {
+  "name": "mare-C",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/mare-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a small round pond with a ring of purple stones, dark blue water and pink water lilies on lily pads, in a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, paths, plants, mailbox, greenhouse, house), and keep the pond at exactly the same place, size and outline: the stone ring follows exactly the same oval, the water fills exactly the same area, the lily pads and flowers stay at the same positions. Redraw ONLY the pond as a high-quality, very detailed, hand-crafted asset of a top premium cosy mobile game: crisp clean outlines, rich shading. Each stone clearly drawn with a moonlit top, a shadow side and small chips; clear deep water with soft ripples and a reflection of the moonlight; lily pads with veins and a light edge; water lilies with clearly drawn petals and a glowing yellow heart. No blur, no noise. Magic moon pond: purple stones with a few small glowing purple crystals between them, the water slightly glowing blue at the centre with tiny sparkles, the water lilies glowing softly pink. No letters or text."
  }
 ]
