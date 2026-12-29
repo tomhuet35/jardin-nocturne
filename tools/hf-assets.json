@@ -5028,5 +5028,23 @@
    "assets/hf/src/serre-persos.jpg"
   ],
   "prompt": "Landscape mobile game screen mockup for an iPhone held sideways, 2D hand-painted premium cosy game art, crisp clean outlines, rich shading, same character style as the reference sheet. The screen shows the inside of a greenhouse at night, used as the plant upgrade shop. LEFT 60% of the screen: wooden shelves on three rows; the nine plant characters of the reference sheet each sit in their own little clay pot, cute faces visible; one of them (the sunflower) is highlighted with a soft golden glow and a small glowing frame as if selected; the last two pots on the bottom shelf are under glass cloches with a small golden padlock (locked). RIGHT 40%: a large ornate panel showing the selected sunflower big, and under it two upgrade rows, each with a small round icon (a coin, a lightning bolt), three little seed-shaped pips (one lit golden, two empty), and a rounded golden button with a small golden seed icon. TOP: a round back button with an arrow at top-left, an empty decorative title banner at top-centre, a pill-shaped counter with a golden seed icon at top-right; Lumi, the little firefly with the purple cape and book from the reference sheet, peeks from the top-left corner beside an empty speech bubble. Absolutely NO text, NO letters, NO numbers anywhere: all banners, bubbles and buttons are empty. Style: magical crystal greenhouse: glass dome with purple and blue glowing crystals growing between the shelves, glowing blue mushrooms, little fairy lights and fireflies, violet and gold palette matching a purple game UI, purple velvet and gold UI panels."
+ },
+ {
+  "name": "serre-fond",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-maq-A.jpg"
+  ],
+  "prompt": "The inside of a small cosy wooden greenhouse at night, hand-painted 2D mobile game background in the same style as the reference, but more natural, humble and hand-made, less shiny: no user interface at all, no buttons, no panels, no characters and no plants in the shelves. On the LEFT 58% of the image: a slightly irregular hand-built wooden shelf unit with THREE long empty shelves, worn planks with nails and knots, ready to hold pots; a few lived-in details on it: a dented watering can, a pair of garden gloves, a ball of twine, a few small seed packets, a trowel, a chipped mug with pencils. On the RIGHT 42%: a calm area of plain old wooden wall planks with a small cork board corner and a hook, mostly empty so a panel can be placed there later. Top part of the image calm too (glass roof panes with the night sky, a few stars, one small hanging lantern), leave space at the top. Soft natural lighting: one warm lantern light, muted cosy colours, gentle shadows, no strong glow, no sparkles, no magic effects. Crisp clean outlines. No text, no letters."
+ },
+ {
+  "name": "serre-pot",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single small terracotta flower pot, empty, seen slightly from above and from the front, hand-painted 2D cosy mobile game style, crisp clean outlines, soft shading, a slightly chipped rim, a thin darker band, a little soil visible inside, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else. No text."
  }
 ]
