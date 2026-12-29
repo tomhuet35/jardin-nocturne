@@ -5370,5 +5370,15 @@
    "assets/hf/src/cadeau-maq.jpg"
   ],
   "prompt": "Edit the first reference image, a cosy night garden seen from above in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position, same style, same colours (path, grass, pond, mailbox, notice board, crystal). Change ONLY two things: 1) the letter sticking out of the wooden mailbox: replace the red heart on it with a round golden wax seal with a small star, like the envelope of the second reference; 2) on the empty grass just to the RIGHT of the mailbox (between the mailbox and the path), add a small wooden letter clothesline in the same style as the second reference: two small wooden posts with a rope between them, with seven tiny cream envelopes hanging from tiny wooden clothespins, the last one a little bigger with a tiny red ribbon; it stays on the grass, does not touch the path, and is smaller than the mailbox. No text."
+ },
+ {
+  "name": "etendoir-iso",
+  "model": "grok",
+  "aspect": "16:9",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cadeau-maq.jpg"
+  ],
+  "prompt": "Draw ONLY a small wooden letter clothesline, as a hand-painted cosy 2D mobile game prop seen from slightly above like a top-down garden map (same style as the reference): two small wooden posts with a sagging rope between them, seven tiny cream envelopes hanging from tiny wooden clothespins, evenly spaced; the first three are open with a tiny green check, the fourth glows softly golden with a golden seal, the last one is a little bigger with a tiny red ribbon. Each post stands on a tiny tuft of grass and casts a small soft shadow. Isolated and centred, on a perfectly flat plain pure cyan background (#00FFFF), nothing else, no text, no numbers."
  }
 ]
