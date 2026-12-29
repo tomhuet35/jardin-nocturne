@@ -20,7 +20,7 @@ const MODELS = {
   grok: {path: 'xai/grok-imagine-image-2.0', body: e => ({prompt: e.prompt, ...(e.urls.length ? {image_urls: e.urls} : {}), quality: 'medium', resolution: e.res || '2k', aspect_ratio: e.aspect || 'auto'})},
   'qwen-edit': {path: 'alibaba/qwen-image-3/edit', body: e => ({prompt: e.prompt, image_urls: e.urls.slice(0, 3), resolution: e.res || '2k', aspect_ratio: e.aspect || '16:9', ...(e.negative ? {negative_prompt: e.negative} : {})})},
   qwen: {path: 'alibaba/qwen-image-3/text-to-image', body: e => ({prompt: e.prompt, resolution: e.res || '2k', aspect_ratio: e.aspect || '16:9', ...(e.negative ? {negative_prompt: e.negative} : {})})},
-  kling: {path: 'kling-video/v2.5-turbo/pro/image-to-video', body: e => ({prompt: e.prompt, image_url: e.urls[0], duration: e.duration || 5, ...(e.negative ? {negative_prompt: e.negative} : {})})},
+  kling: {path: 'kling-video/v2.5-turbo/pro/image-to-video', body: e => ({prompt: e.prompt, image_url: e.urls[0], ...(e.urls[1] ? {tail_image_url: e.urls[1]} : {}), duration: e.duration || 5, ...(e.negative ? {negative_prompt: e.negative} : {})})},
   raw: {path: null, body: e => ({prompt: e.prompt, ...(e.urls.length ? {image_urls: e.urls} : {})})},   // e.endpoint + e.extra
 };
 

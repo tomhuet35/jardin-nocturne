@@ -4697,5 +4697,16 @@
    "assets/hf/src/gland-ref.jpg"
   ],
   "prompt": "Draw ONLY this plant character, isolated, centred, on a perfectly flat plain pure cyan background (#00FFFF), nothing else, no ground, no grass around except its own small clump at its foot, no shadow on the background, no glow, no light halo. Same character, same face, same colours, same style: hand-painted premium cosy 2D mobile game, crisp clean outlines, rich shading, seen slightly from above. The plant: the little acorn character with its brown scaled cap and stem, the same grumpy face, holding two green oak leaves, standing on a small clump of dark green grass tufts and broad leaves with two tiny pink flowers and two small pebbles. Lit softly by cool moonlight only, like a night garden, not glowing. No text."
+ },
+ {
+  "name": "rest-serre",
+  "model": "kling",
+  "duration": 5,
+  "refs": [
+   "assets/hf/src/rest-serre-debut.jpg",
+   "assets/hf/src/rest-serre-fin.jpg"
+  ],
+  "prompt": "Static camera, no camera movement, no zoom. A cosy 2D hand-painted night garden in a mobile game. Magical restoration of the broken greenhouse: a swirl of golden sparkles and glowing fireflies flies around it, the broken glass panes float back into place and become clear, the dry plants inside grow green and bloom, then warm golden light turns on inside. Everything else in the scene stays still. Smooth, gentle, joyful.",
+  "negative": "camera movement, zoom, pan, shaking, text, letters, people, blur, distortion, morphing of the background"
  }
 ]
