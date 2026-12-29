@@ -1721,7 +1721,7 @@ const VIL_STARS = [[1383, 124], [1451, 91], [1518, 127], [1585, 91], [1649, 124]
 const VIL_GARD = ['racines', 'givre', 'brumes', 'nuages', 'lune'];
 const vp = (x, y) => `left:${(x/VIL_W*100).toFixed(3)}%;top:${(y/VIL_H*100).toFixed(3)}%`;
 // eau animée de la mare de l'accueil : un petit programme WebGL (vaguelettes, reflet de lune, ondes, scintillements)
-// dessiné seulement sur l'eau, d'après le masque de village3-eau.png ; les nénuphars et les pierres restent ceux de l'image
+// dessiné seulement sur l'eau, d'après le masque de village3-eau-v2.png ; les nénuphars et les pierres restent ceux de l'image
 const WATER_BOX = [880, 1040, 620, 370];
 const WATER_FS = `precision mediump float;
 uniform sampler2D u_tex; uniform float u_t; varying vec2 v;
@@ -1775,7 +1775,7 @@ function vilWater(cv){
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
     gl.uniform1i(gl.getUniformLocation(pr, 'u_tex'), 0); frame();
   };
-  img.src = 'assets/img/village3-eau.png';
+  img.src = 'assets/img/village3-eau-v2.png';
 }
 const vbox = (x, y, w, h) => `${vp(x, y)};width:${(w/VIL_W*100).toFixed(3)}%;height:${(h/VIL_H*100).toFixed(3)}%`;
 function vilPhrases(fresh, freshP = []){
@@ -1833,10 +1833,10 @@ function showMenu(){
     const dot = v.dot && v.dot() ? `<button class="vnotif" data-vgo="${v.a}" data-k="${v.k}" aria-label="${v.n}" style="${vp(...(v.k === 'cadeau' ? v.s : [cx, y0 + (y1 - y0)*.1]))}"><b>!</b></button>` : '';
     return glow + (fresh ? '' : dot); }).join('');
   const done = save.camp['9-2'] > 0;
-  show(`<div class="vwrap"><img class="vblur" src="assets/img/village3-ambiance-v2.jpg" alt="">
+  show(`<div class="vwrap"><img class="vblur" src="assets/img/village3-ambiance-v3.jpg" alt="">
     <div class="vil" id="vil">
-      <img class="vbase" src="assets/img/village3-abime-v10.jpg" alt="">
-      <img class="vbase" src="assets/img/village3-ambiance-v2.jpg" alt="" style="opacity:${amb.toFixed(3)}">
+      <img class="vbase" src="assets/img/village3-abime-v11.jpg" alt="">
+      <img class="vbase" src="assets/img/village3-ambiance-v3.jpg" alt="" style="opacity:${amb.toFixed(3)}">
       <canvas class="vwater" style="${vbox(...WATER_BOX)}"></canvas>
       <div class="vsky">${tw}${cons}${gard}</div>
       ${lay}
@@ -1875,19 +1875,16 @@ function showMenu(){
   clearTimeout(vilCri);
   const cri = () => { if (curScreen !== showMenu) return; SND.play('grillon', {pan:(Math.random() - .5)*1.4, vol:.5 + Math.random()*.4}); vilCri = setTimeout(cri, 5000 + Math.random()*7000); };
   vilCri = setTimeout(cri, 2500);
-  // de temps en temps, un lieu déjà visité s'illumine d'une aura et de petites étincelles pour donner envie de le toucher
+  // de temps en temps, un lieu déjà visité s'entoure du même halo doux que les lieux nouveaux (sans la flèche), pour donner envie de le toucher
   clearTimeout(vilAura);
-  const auraK = VIL.filter(v => open(v) && vu.includes(v.k)).map(v => v.k);
+  const auraV = VIL.filter(v => open(v) && vu.includes(v.k));
   const aura = () => { if (curScreen !== showMenu) return;
-    if (auraK.length && !document.hidden){
-      const k = auraK[Math.floor(Math.random()*auraK.length)], src = vil.querySelector(`.vlay[data-k=${k}]`);
-      if (src){ const a = src.cloneNode(); a.className = 'vaura'; src.after(a); setTimeout(() => a.remove(), 2600);
-        const [x, y, w, h] = VIL_LAYER[k];
-        for (let i = 0; i < 6; i++){ const sp = document.createElement('i'); sp.className = 'vsp';
-          sp.style.cssText = `${vp(x + w*(.15 + Math.random()*.7), y + h*(.12 + Math.random()*.6))};--d:${(.2 + Math.random()*.9).toFixed(2)}s`;
-          a.after(sp); setTimeout(() => sp.remove(), 2600); } } }
-    vilAura = setTimeout(aura, 3500 + Math.random()*3500); };
-  vilAura = setTimeout(aura, 2200);
+    if (auraV.length && !document.hidden){
+      const v = auraV[Math.floor(Math.random()*auraV.length)], [x0, y0, x1, y1] = v.z, g = document.createElement('i');
+      g.className = 'vglow vonce'; g.style.cssText = vbox(x0 - (x1 - x0)*.08, y0 - (y1 - y0)*.05, (x1 - x0)*1.16, (y1 - y0)*1.1);
+      vil.querySelector('.vff').before(g); setTimeout(() => g.remove(), 4500); }
+    vilAura = setTimeout(aura, 5000 + Math.random()*4000); };
+  vilAura = setTimeout(aura, 2500);
   if (giftReady() && Object.keys(save.camp).length && giftShown !== today()){ giftShown = today(); setTimeout(() => { if (curScreen === showMenu) showGift(); }, 1400); }
 }
 // ——— écrans : cadeau du jour, missions, défi du jour ———
