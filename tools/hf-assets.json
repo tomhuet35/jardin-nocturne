@@ -5148,5 +5148,35 @@
    "assets/hf/src/missions-maq2.jpg"
   ],
   "prompt": "Edit the reference image. It must be a FULL-BLEED game screen: remove the black phone frame and bezel completely, the night garden and the notice board fill the whole image edge to edge, with the night sky continuing behind the top bar. Keep the same notice board with the purple roof, the lantern, the three pinned paper notes with their icons, checkbox rows and seed pouches, the glowing third pouch, the treasure chest and the hanging wooden sign, the back button, Lumi, the parchment title banner and the seed counter. Make Lumi's speech bubble much bigger (a wide rounded cream bubble), and move the round red star stamp so it is printed ON the third paper note, slightly tilted. No text, no letters, no numbers."
+ },
+ {
+  "name": "missions-vA",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/missions-maq3.jpg"
+  ],
+  "prompt": "Edit the reference image. Keep EXACTLY the same scene and framing: the night garden with fireflies, the big wooden notice board with the purple tiled roof and the hanging lantern, and the top bar (back button, Lumi with her empty speech bubble, empty parchment title banner, seed counter). Remove everything that is ON the board (the three paper notes, pins, checkboxes, seed pouches, the red stamp), the treasure chest and the small hanging sign, and replace them with a new design: three hanging WOODEN PLAQUES on little ropes, each painted cream, with a big cute icon on the left (a smiling golden star, a little sprout, a moon medal), an empty area for text, and under it a thin green vine as a progress bar with small leaves (the first plaque's vine is half grown, the third plaque's vine is fully grown with a little flower); on the right of each plaque a small glass jar full of glowing golden seeds; the completed third plaque has a soft golden glow. At the bottom of the board, three unlit little lanterns in a row that light up one by one as missions are done (one is lit). Absolutely NO text, NO letters, NO numbers anywhere."
+ },
+ {
+  "name": "missions-vB",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/missions-maq3.jpg"
+  ],
+  "prompt": "Edit the reference image. Keep EXACTLY the same scene and framing: the night garden with fireflies, the big wooden notice board with the purple tiled roof and the hanging lantern, and the top bar (back button, Lumi with her empty speech bubble, empty parchment title banner, seed counter). Remove everything that is ON the board (the three paper notes, pins, checkboxes, seed pouches, the red stamp), the treasure chest and the small hanging sign, and replace them with a new design: three rolled-open PARCHMENT SCROLLS pinned with brass tacks, each with a big cute icon at the top, an empty area for text, and a row of three small empty star outlines for progress (on the third scroll all three stars are filled golden); at the bottom of each scroll a round red wax seal with a seed print; the third scroll is completed and its wax seal shines golden. Below the board in the grass, a big closed flower bud on a stem that will bloom as a bonus reward, glowing softly. Absolutely NO text, NO letters, NO numbers anywhere."
+ },
+ {
+  "name": "missions-vC",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/missions-maq3.jpg"
+  ],
+  "prompt": "Edit the reference image. Keep EXACTLY the same scene and framing: the night garden with fireflies, the big wooden notice board with the purple tiled roof and the hanging lantern, and the top bar (back button, Lumi with her empty speech bubble, empty parchment title banner, seed counter). Remove everything that is ON the board (the three paper notes, pins, checkboxes, seed pouches, the red stamp), the treasure chest and the small hanging sign, and replace them with a new design: three cute illustrated 'WANTED'-style posters showing the little purple shadow creatures of the game (cute, not scary), each poster with a dark-purple border, an empty area for text, a wooden progress bar under the drawing that fills with golden light (half full, empty, full), and a big golden seed coin pinned at the bottom corner as the reward; the third poster is completed and has a big green check-mark stamp. Below the board, a small wooden cart full of glowing seeds as the daily bonus. Absolutely NO text, NO letters, NO numbers anywhere."
  }
 ]
