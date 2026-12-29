@@ -4627,5 +4627,25 @@
    "assets/hf/src/gland-ab-ctx.jpg"
   ],
   "prompt": "Edit the reference image, a dark neglected night garden seen from above in a 2D mobile game, with a withered grey acorn standing on the grass near the big tree. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (big tree house, trees, bushes, grass, greenhouse roof). Keep the little acorn character exactly as it is: same face, same cap, same leaves it holds, same size and place; do not redraw it. Only paint it into the scene: a small dry bush with a few brown leaves just behind it, a small clump of dry yellowish grass tufts at its feet, one small grey pebble, a soft dark contact shadow on the grass, no flowers, no light. Crisp clean outlines. No text."
+ },
+ {
+  "name": "lotus-vivante",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lotus-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a cosy night pond seen from above in a 2D mobile game, with a little smiling glowing lotus character floating on the water. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (pond stones, reeds, the other water lilies and lily pads, grass, path). Keep the little lotus character exactly as it is: same face, same petals, same size and place; do not redraw it. Only make it truly float in the water, painted into the scene like a hand-painted premium cosy mobile game: it sits on a ring of round green lily pads with light edges, two soft circular ripples on the water around it, a warm pink-golden reflection of its glow on the dark water just below it. Crisp clean outlines, rich shading. No text."
+ },
+ {
+  "name": "lotus-fanee",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lotus-ab-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image, a dark neglected night pond seen from above in a 2D mobile game, with a withered closed grey lotus bud floating on the water. Keep the whole image EXACTLY the same, every element at the same pixel position, same colours, same darkness (pond stones, reeds, the other water lilies and lily pads, grass, path). Keep the little lotus character exactly as it is: same face, same petals, same size and place; do not redraw it. Only make it truly float in the water: it sits on two or three dull brownish-green lily pads with curled edges, one faint circular ripple on the water around it, no glow, no reflection light. Crisp clean outlines. No text."
  }
 ]
