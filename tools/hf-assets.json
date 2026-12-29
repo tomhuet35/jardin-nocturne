@@ -5089,5 +5089,25 @@
    "assets/hf/src/serre-maq-AB2.jpg"
   ],
   "prompt": "Edit the reference image. Keep EVERYTHING exactly the same, every element at the same pixel position, same style. Change ONLY two containers on the shelves: 1) the little firefly character on the top-left shelf is no longer in a flower pot: she now sits inside a round glass jar with a cork lid tied with twine, the jar softly lit by her golden glow; 2) the pink lotus character on the middle shelf is no longer in a flower pot: she now floats in a small round wooden water tub (a little half-barrel with metal hoops) filled with clear blue water and a lily pad. Same size and place as before. No text, no letters, no numbers."
+ },
+ {
+  "name": "serre-maq-AB4",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-maq-AB3.jpg"
+  ],
+  "prompt": "Edit the reference image. Keep EVERYTHING else exactly the same, every element at the same pixel position, same style. Change ONLY: 1) remove the glass jar: the little firefly character flies freely in the air just above the top-left of the top shelf, glowing softly, with no container at all; 2) replace the wooden tub of the pink lotus with a normal terracotta flower pot filled to the rim with clear blue water, the lotus floating on the water in the pot with a small lily pad. No text, no letters, no numbers."
+ },
+ {
+  "name": "serre-vide3",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-maq-AB3.jpg"
+  ],
+  "prompt": "Edit the reference image into an EMPTY background. Keep exactly the same greenhouse (green iron arches, glass panes, night sky, moon, lanterns), the same wooden shelf unit with ivy and pink flowers, the same wooden and parchment panel frame on the right and the same parchment title banner at the top centre, all at the same place. REMOVE: all plant characters, the firefly and her jar, Lumi, the speech bubble, the back button, the counter, the glass cloches and padlocks, and everything inside the right panel (the sunflower, the two dark rows, icons, pips, buttons): the panel is plain empty parchment inside its wooden frame, and the banner is empty. On the shelves keep only empty terracotta pots with dark soil: TOP shelf: no pot on the left third (empty space), one empty pot in the middle and one on the right; MIDDLE shelf: an empty pot on the left, a terracotta pot filled to the rim with clear blue water in the middle, an empty pot on the right; BOTTOM shelf: three empty pots, evenly spaced. Keep the top-left and top-right corners calm and empty. No text, no letters, no numbers."
  }
 ]
