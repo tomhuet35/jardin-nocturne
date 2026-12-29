@@ -5198,5 +5198,105 @@
    "assets/hf/src/missions-vide.jpg"
   ],
   "prompt": "Redraw the same scene as the reference, same hand-painted cosy 2D mobile game style, same colours, but with the wooden notice board seen PERFECTLY FROM THE FRONT: a flat frontal view with no perspective at all, the board is a straight rectangle parallel to the screen, perfectly symmetric, centred horizontally, its purple tiled roof straight and horizontal on top, its two side posts vertical. On the board: exactly three identical empty cream wooden plaques hanging on short ropes, all at the same height, same size and evenly spaced, each with a thin empty dark wooden groove along its bottom; below them exactly three identical small UNLIT lanterns, evenly spaced, one under each plaque, at the same height. The hanging lantern stays on the right post. Same night garden with grass, purple flowers and fireflies around, same starry night sky, and the same empty parchment title banner at the top centre. Top-left and top-right corners calm night sky. No characters, no buttons, no text, no letters, no numbers."
+ },
+ {
+  "name": "serre-etageres",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/serre-vide4.jpg"
+  ],
+  "prompt": "Edit the reference image. Keep EVERYTHING exactly the same, every element at the same pixel position, same style (greenhouse, moon, lanterns, wooden shelf unit with ivy and pink flowers, the parchment panel and the banner). Remove ONLY all the terracotta pots (and the pot of water) from the three shelves: the shelves become empty wooden planks with a few ivy leaves, the greenhouse visible behind. No text."
+ },
+ {
+  "name": "pot-ronce",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/plante-ronce.jpg"
+  ],
+  "prompt": "Draw exactly the plant character of the reference (same face, same expression, same colours, same design, same proportions) planted in a small terracotta flower pot: its stem or base grows naturally out of the dark soil inside the pot, the pot is seen slightly from above and from the front, with a slightly chipped rim and warm soft shading. Hand-painted cosy 2D mobile game style, crisp clean outlines. Isolated and centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text."
+ },
+ {
+  "name": "pot-lanterne",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/plante-lanterne.jpg"
+  ],
+  "prompt": "Draw exactly the plant character of the reference (same face, same expression, same colours, same design, same proportions) planted in a small terracotta flower pot: its stem or base grows naturally out of the dark soil inside the pot, the pot is seen slightly from above and from the front, with a slightly chipped rim and warm soft shading. Hand-painted cosy 2D mobile game style, crisp clean outlines. Isolated and centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text."
+ },
+ {
+  "name": "pot-tournesol",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/plante-tournesol.jpg"
+  ],
+  "prompt": "Draw exactly the plant character of the reference (same face, same expression, same colours, same design, same proportions) planted in a small terracotta flower pot: its stem or base grows naturally out of the dark soil inside the pot, the pot is seen slightly from above and from the front, with a slightly chipped rim and warm soft shading. Hand-painted cosy 2D mobile game style, crisp clean outlines. Isolated and centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text."
+ },
+ {
+  "name": "pot-lotus",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/plante-lotus.jpg"
+  ],
+  "prompt": "Draw exactly the plant character of the reference (same face, same expression, same colours, same design, same proportions) planted in a small terracotta flower pot: its stem or base grows naturally out of the dark soil inside the pot, the pot is seen slightly from above and from the front, with a slightly chipped rim and warm soft shading. Hand-painted cosy 2D mobile game style, crisp clean outlines. Isolated and centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text. The lotus floats on clear blue water that fills the terracotta pot to the rim, with a round lily pad."
+ },
+ {
+  "name": "pot-prisme",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/plante-prisme.jpg"
+  ],
+  "prompt": "Draw exactly the plant character of the reference (same face, same expression, same colours, same design, same proportions) planted in a small terracotta flower pot: its stem or base grows naturally out of the dark soil inside the pot, the pot is seen slightly from above and from the front, with a slightly chipped rim and warm soft shading. Hand-painted cosy 2D mobile game style, crisp clean outlines. Isolated and centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text. The crystal cluster grows out of a few small pebbles and soil in the pot."
+ },
+ {
+  "name": "pot-nuage",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/plante-nuage.jpg"
+  ],
+  "prompt": "Draw exactly the plant character of the reference (same face, same expression, same colours, same design, same proportions) planted in a small terracotta flower pot: its stem or base grows naturally out of the dark soil inside the pot, the pot is seen slightly from above and from the front, with a slightly chipped rim and warm soft shading. Hand-painted cosy 2D mobile game style, crisp clean outlines. Isolated and centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text. The cloud plant grows on a short stem from the soil in the pot."
+ },
+ {
+  "name": "pot-etoile",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/plante-etoile.jpg"
+  ],
+  "prompt": "Draw exactly the plant character of the reference (same face, same expression, same colours, same design, same proportions) planted in a small terracotta flower pot: its stem or base grows naturally out of the dark soil inside the pot, the pot is seen slightly from above and from the front, with a slightly chipped rim and warm soft shading. Hand-painted cosy 2D mobile game style, crisp clean outlines. Isolated and centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text."
+ },
+ {
+  "name": "pot-gland",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/plante-gland.jpg"
+  ],
+  "prompt": "Draw exactly the plant character of the reference (same face, same expression, same colours, same design, same proportions) planted in a small terracotta flower pot: its stem or base grows naturally out of the dark soil inside the pot, the pot is seen slightly from above and from the front, with a slightly chipped rim and warm soft shading. Hand-painted cosy 2D mobile game style, crisp clean outlines. Isolated and centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text."
+ },
+ {
+  "name": "pot-sniper",
+  "model": "grok",
+  "aspect": "3:4",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/plante-sniper.jpg"
+  ],
+  "prompt": "Draw exactly the plant character of the reference (same face, same expression, same colours, same design, same proportions) planted in a small terracotta flower pot: its stem or base grows naturally out of the dark soil inside the pot, the pot is seen slightly from above and from the front, with a slightly chipped rim and warm soft shading. Hand-painted cosy 2D mobile game style, crisp clean outlines. Isolated and centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text."
  }
 ]
