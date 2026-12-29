@@ -4343,5 +4343,35 @@
    "assets/hf/src/lampe-ctx.jpg"
   ],
   "prompt": "Edit the reference image: a tall street lamp with a curved top and a hanging lantern, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, the trophy cabinet, the well, flowers), and keep the lamp post at exactly the same place, height and angle, with the lantern at the same place. Redraw ONLY the lamp post cleanly and sharply, like a hand-crafted asset of a high-quality cosy mobile game: crisp clean outlines, simple flat shading with a clear light side, no noise, no messy details. The lantern glows warmly and casts a soft round pool of warm light on the grass below. Moon lamp: a dark purple metal post with golden trims and a small crescent moon ornament on top of the curl, and a lantern holding a softly glowing pale-blue crystal instead of a flame, with tiny star sparkles around it. No letters or text."
+ },
+ {
+  "name": "lampe2-A",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lampe-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a tall standard street lamp with a curved top and a hanging lantern with a warm flame, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, the trophy cabinet, the well), and keep the lamp post at exactly the same place, height, shape and angle, with the lantern at the same place. Redraw ONLY the lamp post as a high-quality, detailed, hand-crafted asset of a premium cosy mobile game: crisp clean outlines, careful shading with a clear light side and shadow side, fine metal details, warm reflections of the flame on the metal, a clean glass lantern with a bright warm flame inside, and a soft round pool of warm light on the grass below. Same standard classic lamp as now, no magic, no plants, no crystals. Same dark bronze-brown colour as the current lamp: a smooth round post with a few ring mouldings, an elegant spiral curl at the top, a stepped square stone-like metal base, and a hexagonal lantern with a small pointed roof and a little top ring. No letters or text."
+ },
+ {
+  "name": "lampe2-B",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lampe-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a tall standard street lamp with a curved top and a hanging lantern with a warm flame, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, the trophy cabinet, the well), and keep the lamp post at exactly the same place, height, shape and angle, with the lantern at the same place. Redraw ONLY the lamp post as a high-quality, detailed, hand-crafted asset of a premium cosy mobile game: crisp clean outlines, careful shading with a clear light side and shadow side, fine metal details, warm reflections of the flame on the metal, a clean glass lantern with a bright warm flame inside, and a soft round pool of warm light on the grass below. Same standard classic lamp as now, no magic, no plants, no crystals. Classic black wrought iron Victorian lamp: a fluted post, a decorated curved arm with small scrolls, a wide ornate base with feet, and a square lantern with four clear glass panes, a small domed roof and a finial on top. No letters or text."
+ },
+ {
+  "name": "lampe2-C",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/lampe-ctx.jpg"
+  ],
+  "prompt": "Edit the reference image: a tall standard street lamp with a curved top and a hanging lantern with a warm flame, in a cosy night garden seen from above, in a 2D mobile game. Keep the whole image EXACTLY the same, every element at the same pixel position (grass, trees, path, the trophy cabinet, the well), and keep the lamp post at exactly the same place, height, shape and angle, with the lantern at the same place. Redraw ONLY the lamp post as a high-quality, detailed, hand-crafted asset of a premium cosy mobile game: crisp clean outlines, careful shading with a clear light side and shadow side, fine metal details, warm reflections of the flame on the metal, a clean glass lantern with a bright warm flame inside, and a soft round pool of warm light on the grass below. Same standard classic lamp as now, no magic, no plants, no crystals. Old copper and dark iron lamp: a dark iron post with copper rings, a curved arm with a simple curl, a heavy round base, and a copper lantern with slightly green patina at the edges, clean glass panes and a small chimney top. No letters or text."
  }
 ]
