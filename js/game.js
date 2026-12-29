@@ -2162,7 +2162,7 @@ function campIntro(){
   if (save.seen.introCamp) return false;
   save.seen.introCamp = 1; persist();
   const ov = document.createElement('div'); ov.className = 'wvid wintro';
-  ov.innerHTML = `<video src="assets/video/intro-campagne.mp4" autoplay muted playsinline disablepictureinpicture preload="auto"></video>
+  ov.innerHTML = `<video src="assets/video/intro-campagne-v2.mp4" autoplay muted playsinline disablepictureinpicture preload="auto"></video>
     <p class="wcap"></p><button class="btn ghost wvskip">Passer</button>`;
   const v = ov.querySelector('video'), cap = ov.querySelector('.wcap'); let cur = -1;
   v.addEventListener('timeupdate', () => { const t = v.currentTime, i = INTRO_CAP.findIndex(([a, b]) => t >= a && t < b);
