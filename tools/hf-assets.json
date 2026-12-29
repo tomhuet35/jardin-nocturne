@@ -4988,5 +4988,15 @@
   ],
   "prompt": "A big dark purple shadow slowly slides over the full moon and swallows its light, leaving only a thin glowing golden ring; at the same moment the moonlight cracks and breaks into five glowing silver shards that burst outward around the ring; the village below slowly grows darker. Locked-off static camera: no camera movement, no zoom, no pan, no shake. Cosy hand-painted 2D mobile game animation, smooth and gentle, high quality.",
   "negative": "camera movement, camera shake, zoom, pan, jitter, flicker, morphing, distortion, text, letters, the moon coming back"
+ },
+ {
+  "name": "intro-p6b",
+  "model": "kling",
+  "duration": 5,
+  "refs": [
+   "assets/hf/src/intro-v6e.jpg"
+  ],
+  "prompt": "Lumi, the little round yellow firefly with the purple cape, satchel and book, stays in front of the cottage door: she bobs gently in the air, then smiles with a big joyful happy face and waves her little arm, her round belly-light glows warmly; the waterfalls flow gently, the chimney smoke rises. She keeps exactly the same look and size. Locked-off static camera: no camera movement, no zoom, no pan, no shake. Cosy hand-painted 2D mobile game animation, smooth and gentle, high quality.",
+  "negative": "camera movement, camera shake, zoom, pan, jitter, morphing, distortion, fairy, human body, long legs, text, letters, extra characters"
  }
 ]
