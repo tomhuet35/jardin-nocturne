@@ -2007,6 +2007,7 @@ function showSettings(){
     <button class="btn opt${save.opts.music !== false ? ' on' : ''}" data-act="optMusic">Musique : ${save.opts.music !== false ? 'oui' : 'non'}</button>
     <button class="btn opt${save.opts.shake !== false ? ' on' : ''}" data-act="optShake">Tremblements de l’écran : ${save.opts.shake !== false ? 'oui' : 'non'}</button>
     <button class="btn opt${unlockAll() ? ' on' : ''}" data-act="optUnlock">Tous les niveaux ouverts (pour tester) : ${unlockAll() ? 'oui' : 'non'}</button>
+    <button class="btn" data-act="replayIntro">Revoir l’intro</button>
     <button class="btn" data-act="replayStory">Revoir l’histoire depuis le début</button>
     ${canInstall() ? '<button class="btn mint" data-act="install">Installer l’appli</button>' : ''}
     <button class="btn danger" data-act="reset" id="resetBtn">Effacer ma progression</button>
@@ -2572,6 +2573,7 @@ const ACT = {
   optSfx: () => { save.opts.sfx = save.opts.sfx === false; persist(); SND.setOpts({sfx:save.opts.sfx !== false}); SND.play('toggle'); showSettings(); },
   optMusic: () => { save.opts.music = save.opts.music === false; persist(); SND.setOpts({music:save.opts.music !== false}); showSettings(); },
   optUnlock: () => { save.opts.unlockAll = !unlockAll(); persist(); showSettings(); },
+  replayIntro: () => { delete save.seen.introCamp; persist(); openCampaign(); },
   replayStory: () => { save.seen = {}; save.tips = {}; persist(); toast('L’histoire sera racontée de nouveau', 2.5); },
   reset: () => {
     if (!resetArmed){ resetArmed = true; const b = $('resetBtn'); b.textContent = 'Touche encore pour tout effacer'; return; }
