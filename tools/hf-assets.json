@@ -5410,5 +5410,16 @@
    "assets/hf/src/missions-ref-user.jpg"
   ],
   "prompt": "Edit the reference image into an EMPTY background. Keep EXACTLY the same scene, style, colours, brightness and framing: the night sky, moon, trees, grass and rocks, the wooden notice board seen from the front with its purple roof, the hanging lantern on the right, the three cream wooden plaques hanging on hooks (each with an empty dark progress groove at the bottom), the three small lanterns under them ALL UNLIT, and the ornate title banner with flowers at the top centre (empty). REMOVE completely: the back button, Lumi and her speech bubble, the seed counter, everything written or drawn on the plaques (icons, rewards, numbers, texts, check marks, green vines and flowers in the grooves), the glow of the left small lantern (make it unlit like the others), the bonus button under the board, the timer pill at the bottom left, and the text in the banner. No text, no letters, no numbers."
+ },
+ {
+  "name": "defi-maq",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/defi-ref.jpg",
+   "assets/hf/src/ui-ref2.jpg"
+  ],
+  "prompt": "Full-bleed landscape mobile game screen mockup (iPhone held sideways), no phone frame, 2D hand-painted premium cosy game art, crisp clean outlines, same style, same night garden mood and same top bar as the second reference (round purple back button top-left, Lumi the firefly with purple cape and book with an empty speech bubble, an ornate empty parchment title banner at the top centre, a purple pill seed counter with a golden seed icon top-right). The screen is the daily challenge: in a cosy night garden with grass, stones, flowers and fireflies under a starry sky with the moon, the stone wishing well of the first reference (purple tiled roof, wooden frame, crank, hanging lantern, bucket) is seen PERFECTLY FROM THE FRONT, no perspective, big, on the left half of the screen; its round water surface glows softly blue and shows like a magic mirror a small round view of a garden level map with a winding path. A small empty wooden sign hangs on the front of the well. On the right half: a big parchment scroll pinned on a wooden post with a red pin, with a big cute icon at the top (a red heart), an empty area for a title and text, and at the bottom a small burlap seed pouch tied with twine. At the bottom centre-right, an empty big rounded golden button with a small play triangle icon. At the bottom left, a small empty wooden sign on a stake. Absolutely NO text, NO letters, NO numbers anywhere: banner, bubble, signs, parchment and button are empty."
  }
 ]
