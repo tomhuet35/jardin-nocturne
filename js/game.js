@@ -2054,7 +2054,7 @@ function showMenu(){
   if (freshP.length) vilFreshT = Date.now();
   if (!seenP || pAlive.some(k => !seenP.includes(k))){ save.vilP = pAlive; persist(); }
   const pimg = (k, st, cls) => { const [x, y, w, h] = VIL_PL[k][st]; return `<img class="vpl${cls}" src="assets/img/village2-p-${k}-${st}${VIL_PV[k] || ''}.webp" alt="" style="${vbox(x, y, w, h)};--pd:${(-(x % 37)/9).toFixed(2)}s;--ps:${(3.2 + (y % 13)/8).toFixed(2)}s">`; };
-  const plants = Object.keys(VIL_PL).map(k => !pAlive.includes(k) ? pimg(k, 'fanee', '')
+  const plants = 0 && Object.keys(VIL_PL).map(k => !pAlive.includes(k) ? pimg(k, 'fanee', '')
     : freshP.includes(k) ? pimg(k, 'fanee', ' out') + pimg(k, 'vivante', ' rev') + (() => { const [x, y, w, h] = VIL_PL[k].vivante; return `<i class="vburst sm" style="${vp(x + w/2, y + h*.6)}"></i>`; })()
     : pimg(k, 'vivante', k === 'luciole' ? ' fly' : ' live')).join('');
   const amb = unlockAll() ? 1 : Math.min(1, stars/30);
@@ -2087,7 +2087,6 @@ function showMenu(){
       <canvas class="vwater" style="${vbox(...WATER_BOX)}"></canvas>
       <div class="vsky">${shoot}${tw}${cons}${gard}</div>
       ${lay}
-      ${plants}
       ${[0, 1.4, 2.8, 4.2].map(d => `<i class="vsmoke" style="${vp(1461, 300)};animation-delay:${d}s"></i>`).join('')}
       ${fresh.includes('arbre') ? `<video class="vrest" src="assets/video/rest-arbre.mp4" muted playsinline autoplay preload="auto" style="${vbox(336, 0, 1076, 866)}"></video>` : ''}
       <div class="vff">${ff}</div>
