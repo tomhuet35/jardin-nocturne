@@ -2172,7 +2172,7 @@ function showGift(){
   const btn = ready ? `<button class="gbtn" data-act="giftTake" style="${fxAt(720, 800, 560, 118)}">${ic('ico2-graine', '✦', 'gbi')}<b>Ouvrir : +${GIFTS[cur]}</b></button>`
     : `<div class="gbtn off" style="${fxAt(620, 812, 760, 100)}"><b>Reviens demain pour le jour ${((cur) % 7) + 1} !</b></div>`;
   const tip = ready ? (cur === 6 ? 'C’est le gros cadeau de la semaine !' : 'Une lettre t’attend dans la boîte !') : 'Tu as déjà ouvert ton cadeau aujourd’hui.';
-  show(fxScene('cadeau-fond-v3.jpg', 'fxgift2 fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Cadeau du jour</b>`
+  show(fxScene('cadeau-fond-v4.jpg', 'fxgift2 fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Cadeau du jour</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + boite + envs + btn), true);
@@ -2204,7 +2204,7 @@ function showMissions(){
   const d = new Date(), hrs = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d)/36e5));
   const tip = L.some(m => m.p >= m.n && !m.got) ? 'Touche les graines pour les prendre !' : bonusOk ? 'Les trois lanternes brillent : prends ton bonus !'
     : got >= 3 ? 'Bravo ! Reviens demain pour de nouvelles missions.' : 'Réussis les missions pour allumer les lanternes !';
-  show(fxScene('missions-fond-v4.jpg', 'fxmis2 fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Missions du jour</b>`
+  show(fxScene('missions-fond-v5.jpg', 'fxmis2 fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Missions du jour</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + plaques + lant + bonus + `<p class="mtime" style="${fxAt(40, 880, 520, 60)}">Nouvelles missions dans ${hrs} h</p>`), true);
@@ -2225,7 +2225,7 @@ function showDefi(){
   const play = '<svg class="dplay" viewBox="0 0 40 44" aria-hidden="true"><path d="M8 5 L35 22 L8 39 Z" fill="#5a2e0e"/></svg>';
   const d = new Date(), hrs = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d)/36e5));
   const tip = D.won ? 'Bravo ! Reviens demain pour un nouveau défi.' : 'Un nouveau défi t’attend !';
-  show(fxScene('defi-fond-v2.jpg', 'fxdefi2 fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Défi du jour</b>`
+  show(fxScene('defi-fond-v3.jpg', 'fxdefi2 fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Défi du jour</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + (art ? `<div class="dwater" style="${fxAt(440, 583, 236, 92)}"><canvas class="dwcv" data-art="assets/img/${art}${imgExt(art)}"></canvas></div>` : '')
@@ -2370,7 +2370,7 @@ function showUpgrades(){
           : `<p class="snote">${ic('icone-cadenas', '🔒', 'slk2')}Elle arrive au niveau ${PLANT_UNLOCK[t] + 1}</p>`}
       <div class="sfoot"><i class="sfl"></i><p>Les améliorations sont gardées pour toujours.</p></div></div>`;
   const tip = o ? (lvTot(t) >= 6 ? 'Elle est au maximum, bravo !' : (save.graines || 0) >= UPG_PRICE[Math.min(upLv(t, 'prix'), upLv(t, 'vite'))] ? 'Tu peux l’améliorer !' : 'Gagne des étoiles pour avoir des graines.') : 'Celle-là, on la découvrira bientôt…';
-  show(fxScene('serre-fond-v7.jpg', 'fxupg fxserre fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">La serre</b>`
+  show(fxScene('serre-fond-v8.jpg', 'fxupg fxserre fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">La serre</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + pots + panel), true);
@@ -2404,7 +2404,7 @@ function showSettings(){
     + btn(y += 94, '', 'forceUpdate', 'Mettre à jour le jeu')
     + `<button class="optrow slim${unlockAll() ? ' on' : ''}" data-act="optUnlock" style="${fxAt(1060, y += 94, 620, 80)}"><b>Tout ouvert (démo)</b><i class="sw"><i></i></i></button>`
     + btn(y += 94, 'red', 'reset', 'Effacer ma progression', 'resetBtn');
-  show(fxScene('village5-base-v2.jpg', 'fxset fxcover', `<img class="scadre" src="assets/img/cadre-titre-v1.webp" alt="" style="${fxAt(685, 40, 640, 146)}">
+  show(fxScene('village5-base-v2.jpg', 'fxset fxcover', `<img class="scadre" src="assets/img/cadre-titre-v2.webp" alt="" style="${fxAt(685, 40, 640, 146)}">
     <b class="stitle" style="${fxAt(762, 65, 486, 96)}">Réglages</b>${fxBack(70, 90, 110)}
     <div class="spanel" style="${fxAt(250, 225, 1500, 690)}"></div>${rows}${right}
     <p class="sver" style="${fxAt(1060, 846, 620, 40)}">Lumi TD · version ${APP_VERSION}</p>`), true);
@@ -2454,7 +2454,7 @@ function showTrophies(){
     + `<span class="tslot deco" style="${fxAt(TR_X[3] - 75, TR_Y[2] - TR_H - 6, 150, TR_H + 40)}"><span class="splw"><img class="tspr" src="assets/img/troph-deco.webp" alt=""></span></span>`;
   const when = g ? new Date(save.trophies[T.id]) : null;
   const tip = n === TROPHIES.length ? 'Tu as tous les trophées !' : n ? 'Touche un trophée !' : 'Gagne ton premier trophée !';
-  show(fxScene('trophees-fond-v2.jpg', 'fxtroph fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Trophées</b>`
+  show(fxScene('trophees-fond-v3.jpg', 'fxtroph fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Trophées</b>`
     + fxBack(70, 90, 110)
     + `<div class="fxcount" style="${fxAt(1640, 46, 320, 104)}"><img class="fxci" src="assets/img/troph-max.webp" alt=""><b>${n} / ${TROPHIES.length}</b></div>`
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
@@ -2794,7 +2794,7 @@ function showSurvival(){
       <span class="smed">${MEDALS.map(([w, c, n]) => `<i class="med ${c}${b >= w ? ' got' : ''}" title="${n} : ${w} vagues"><b>${w}</b></i>`).join('')}</span></button>`; }).join('');
   const sand = `<div class="ssand" style="${fxAt(1120, 262, 720, 432)}"><b>Bac à sable</b><p>Rosée et cœurs infinis, toutes les plantes. Envoie les ombres de ton choix : leur couleur, leur nombre et leur force.</p>
       <div class="tiers">${TIERS.map(T => `<i style="background:${T.c}" title="${T.f}"></i>`).join('')}</div></div>`;
-  show(fxScene('village5-base-v2.jpg', 'fxset fxsurv fxcover', `<img class="scadre" src="assets/img/cadre-titre-v1.webp" alt="" style="${fxAt(685, 40, 640, 146)}">
+  show(fxScene('village5-base-v2.jpg', 'fxset fxsurv fxcover', `<img class="scadre" src="assets/img/cadre-titre-v2.webp" alt="" style="${fxAt(685, 40, 640, 146)}">
     <b class="stitle" style="${fxAt(762, 65, 486, 96)}">Survie</b>${fxBack(70, 90, 110)}${fxCount(1640, 46, 320, 104)}
     <div class="smode" style="${fxAt(1120, 182, 720, 66)}"><button class="${sbx ? '' : 'on'}" data-act="smode" data-m="0">Survie</button><button class="${sbx ? 'on' : ''}" data-act="smode" data-m="1">Bac à sable</button></div>
     <div class="scard${open ? '' : ' lock'}" style="${fxAt(150, 200, 900, 700)}">
