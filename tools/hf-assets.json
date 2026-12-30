@@ -5627,5 +5627,38 @@
   "res": "2k",
   "refs": [],
   "prompt": "A single cute shiny glowing yellow light bulb icon for a cosy hand-painted 2D mobile game, with a small grey screw base, soft golden glow and two tiny sparkles, crisp clean outlines, front view. Isolated, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers."
+ },
+ {
+  "name": "map-da-a",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n1-ref.jpg",
+   "assets/hf/src/da-defi-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map). KEEP EXACTLY the same layout and framing: the dirt path must follow exactly the same curve, same width and same position from the house door to the right edge; the house with purple roof at the left, the stream, the wooden bridge, the pond with lily pads and the mushroom stay at exactly the same places and sizes; same horizon line. Only the art style and rendering change. No text, no UI, no characters, no shadows creatures. STYLE A, 'painted like the menu screens': match the SECOND reference image's rendering exactly: rich hand-painted textures on grass and path (individual grass tufts, small pebbles and soft edges on the path), moonlit night colour grading (cool blue-teal grass, deep blue shadows, warm golden pools of light around the lantern and house windows), dense dark bushes and small trees framing the left, right and bottom edges like a vignette, little purple and white flowers and flat stepping stones scattered on the grass, a few fireflies, a light mist over the far hills, soft rim light from the full moon."
+ },
+ {
+  "name": "map-da-b",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n1-ref.jpg",
+   "assets/hf/src/da-defi-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map). KEEP EXACTLY the same layout and framing: the dirt path must follow exactly the same curve, same width and same position from the house door to the right edge; the house with purple roof at the left, the stream, the wooden bridge, the pond with lily pads and the mushroom stay at exactly the same places and sizes; same horizon line. Only the art style and rendering change. No text, no UI, no characters, no shadows creatures. STYLE B, 'premium mobile tower defense diorama': bold thick dark outlines, chunky stylized shapes, high contrast and saturated but night-tinted colours, the playable grass area is bordered by tall hedges, rocks and big trees on all sides, lots of props along the edges (fences, barrels, pumpkins, crates, little lamps), crisp cel-shaded lighting from the moon with clear cast shadows, glowing warm windows."
+ },
+ {
+  "name": "map-da-c",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n1-ref.jpg",
+   "assets/hf/src/da-defi-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map). KEEP EXACTLY the same layout and framing: the dirt path must follow exactly the same curve, same width and same position from the house door to the right edge; the house with purple roof at the left, the stream, the wooden bridge, the pond with lily pads and the mushroom stay at exactly the same places and sizes; same horizon line. Only the art style and rendering change. No text, no UI, no characters, no shadows creatures. STYLE C, 'magical fairy tale night': dreamy bioluminescent garden, the path is edged with softly glowing moss and tiny blue mushrooms, glowing flowers (cyan, pink, violet) and floating light particles everywhere, deep purple-blue palette with magical teal glows, the pond and stream shine with light, tall glowing ferns and enchanted trees frame the edges, starry sky with an aurora."
  }
 ]
