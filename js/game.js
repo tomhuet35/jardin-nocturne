@@ -1995,7 +1995,7 @@ function showDefi(){
         ${D.won ? '<i class="dstamp">Réussi !</i>' : ''}</div>`
     + `<b class="drew${D.won ? ' won' : ''}" style="${fxAt(1530, 690, 130, 60)}">${D.won ? '✓' : `+${DEFI_GAIN}`}</b>`
     + `<button class="dgo2" data-act="defiPlay" style="${fxAt(1215, 838, 470, 104)}">${play}<b>${D.won ? 'Rejouer' : 'Relever le défi'}</b></button>`
-    + `<p class="dtime" style="${fxAt(52, 790, 175, 92)}">Nouveau défi dans ${hrs} h</p>`), true);
+    + `<p class="dtime" style="${fxAt(48, 784, 180, 104)}"><span>Nouveau défi</span><span>dans ${hrs} h</span></p>`), true);
 }
 let giftShown = '';
 
