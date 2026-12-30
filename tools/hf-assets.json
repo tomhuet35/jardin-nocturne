@@ -7037,5 +7037,44 @@
   "aspect": "3:2",
   "res": "2k",
   "negative": "text, letters, numbers, characters, interface, two paths, fork, branch, loop, duplicate buildings, two wells, pond, bridge, blurry, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "map-survie-village-v5",
+  "model": "grok",
+  "prompt": "Dessine la carte d'un niveau de jeu mobile de tower defense pour enfants, vue de dessus légèrement inclinée, format paysage 3:2 (1536 × 1024).\n\nLa PREMIÈRE image est un plan : suis-le EXACTEMENT. La bande marron est le chemin : un SEUL chemin de terre continu, large et bien lisible, qui suit exactement ce tracé en serpent, sans aucun embranchement, sans boucle, sans autre chemin. Il part de la porte du grand arbre creux (rectangle ARBRE, bord gauche) et finit à la porte de la maison de Lumi (rectangle MAISON). Chaque rectangle coloré indique la place exacte d'un lieu du village, à dessiner comme dans la deuxième image : ARBRE = le grand arbre creux avec sa porte, MAISON = la maison de Lumi aux tuiles violettes, SERRE = la serre en verre, BOITE = la boîte aux lettres en bois, PUITS = le puits au toit violet, PANNEAU = le panneau des missions, LAMPE = le lampadaire, VITRINE = la vitrine à trophées. Un seul exemplaire de chaque lieu. Le haut du plan est le ciel étoilé avec la Lune. Tout le tiers droit de l'image n'a aucun chemin et aucun lieu : seulement de l'herbe, quelques arbres, des rochers violets arrondis et une clôture en bois. Les autres zones vertes sont de grandes pelouses calmes et unies.\n\nStyle : exactement celui des deuxième et troisième images : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : peu de détails, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ». Pas de mare, pas de pont. Aucun texte, aucune lettre, pas de rectangles de couleur, pas de personnages, pas d'interface.",
+  "refs": [
+   "assets/hf/refs/esquisse-survie.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "negative": "text, letters, labels, colored rectangles, characters, interface, two paths, fork, branch, loop, duplicate buildings, pond, bridge, blurry, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "map-survie-village-v6",
+  "model": "grok",
+  "prompt": "Dessine la carte d'un niveau de jeu mobile de tower defense pour enfants, vue de dessus légèrement inclinée, format paysage 3:2 (1536 × 1024).\n\nLa PREMIÈRE image est un plan : suis-le EXACTEMENT. La bande marron est le chemin : un SEUL chemin de terre continu, large et bien lisible, qui suit exactement ce tracé en serpent, sans aucun embranchement, sans boucle, sans autre chemin. Il part de la porte du grand arbre creux (rectangle ARBRE, bord gauche) et finit à la porte de la maison de Lumi (rectangle MAISON). Chaque rectangle coloré indique la place exacte d'un lieu du village, à dessiner comme dans la deuxième image : ARBRE = le grand arbre creux avec sa porte, MAISON = la maison de Lumi aux tuiles violettes, SERRE = la serre en verre, BOITE = la boîte aux lettres en bois, PUITS = le puits au toit violet, PANNEAU = le panneau des missions, LAMPE = le lampadaire, VITRINE = la vitrine à trophées. Un seul exemplaire de chaque lieu. Le haut du plan est le ciel étoilé avec la Lune. Tout le tiers droit de l'image n'a aucun chemin et aucun lieu : seulement de l'herbe, quelques arbres, des rochers violets arrondis et une clôture en bois. Les autres zones vertes sont de grandes pelouses calmes et unies.\n\nStyle : exactement celui des deuxième et troisième images : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : peu de détails, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ». Pas de mare, pas de pont. Aucun texte, aucune lettre, pas de rectangles de couleur, pas de personnages, pas d'interface.",
+  "refs": [
+   "assets/hf/refs/esquisse-survie.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "negative": "text, letters, labels, colored rectangles, characters, interface, two paths, fork, branch, loop, duplicate buildings, pond, bridge, blurry, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "map-survie-village-v7",
+  "model": "grok",
+  "prompt": "Dessine la carte d'un niveau de jeu mobile de tower defense pour enfants, vue de dessus légèrement inclinée, format paysage 3:2 (1536 × 1024).\n\nLa PREMIÈRE image est un plan : suis-le EXACTEMENT. La bande marron est le chemin : un SEUL chemin de terre continu, large et bien lisible, qui suit exactement ce tracé en serpent, sans aucun embranchement, sans boucle, sans autre chemin. Il part de la porte du grand arbre creux (rectangle ARBRE, bord gauche) et finit à la porte de la maison de Lumi (rectangle MAISON). Chaque rectangle coloré indique la place exacte d'un lieu du village, à dessiner comme dans la deuxième image : ARBRE = le grand arbre creux avec sa porte, MAISON = la maison de Lumi aux tuiles violettes, SERRE = la serre en verre, BOITE = la boîte aux lettres en bois, PUITS = le puits au toit violet, PANNEAU = le panneau des missions, LAMPE = le lampadaire, VITRINE = la vitrine à trophées. Un seul exemplaire de chaque lieu. Le haut du plan est le ciel étoilé avec la Lune. Tout le tiers droit de l'image n'a aucun chemin et aucun lieu : seulement de l'herbe, quelques arbres, des rochers violets arrondis et une clôture en bois. Les autres zones vertes sont de grandes pelouses calmes et unies.\n\nStyle : exactement celui des deuxième et troisième images : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : peu de détails, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ». Pas de mare, pas de pont. Aucun texte, aucune lettre, pas de rectangles de couleur, pas de personnages, pas d'interface.",
+  "refs": [
+   "assets/hf/refs/esquisse-survie.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "negative": "text, letters, labels, colored rectangles, characters, interface, two paths, fork, branch, loop, duplicate buildings, pond, bridge, blurry, photo, 3d render, too many details, glossy"
  }
 ]
