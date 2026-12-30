@@ -5559,5 +5559,13 @@
   "res": "2k",
   "refs": [],
   "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a small glass dome with a tiny glowing firefly inside, on a little wooden base."
+ },
+ {
+  "name": "troph-eclats-v2",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a solid, bright glowing blue crystal crescent moon made of thick faceted gemstone (opaque, saturated sapphire blue with white highlights), standing on a small round golden base, with three tiny solid blue crystal shards floating beside it."
  }
 ]
