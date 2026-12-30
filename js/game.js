@@ -2800,7 +2800,7 @@ function showSurvival(){
   const diffs = Object.entries(DIFFS).map(([k, D], i) => {
     const b = save.best[survKey(m.k, k)] || 0;
     return `<button class="sdiff${survPick.diff === k ? ' on' : ''}" data-act="sd" data-d="${k}" style="${fxAt(1120, 262 + i*150, 720, 132)}">
-      <span class="sdn">${D.name}</span><span class="sdr">Record : <b>${b}</b> vague${b > 1 ? 's' : ''}</span>
+      <span class="sdn">${D.name}<span class="sleaf">${'<img src="assets/img/icone-feuille.png" alt="">'.repeat(i + 1)}</span></span><span class="sdr">Record : <b>${b}</b> vague${b > 1 ? 's' : ''}</span>
       <span class="smed">${MEDALS.map(([w, c, n]) => `<i class="med ${c}${b >= w ? ' got' : ''}" title="${n} : ${w} vagues"><b>${w}</b></i>`).join('')}</span></button>`; }).join('');
   const sand = `<div class="ssand" style="${fxAt(1120, 262, 720, 432)}"><b>Bac à sable</b><p>Rosée et cœurs infinis, toutes les plantes. Envoie les ombres de ton choix : leur couleur, leur nombre et leur force.</p>
       <div class="tiers">${TIERS.map(T => `<i style="background:${T.c}" title="${T.f}"></i>`).join('')}</div></div>`;
