@@ -51,7 +51,7 @@ function missions(){
   if (!save.mis || save.mis.day !== d){
     const r = rng(dayHash(d, 7)), pool = MISSIONS.slice(), ids = [], evs = new Set();
     // pas de mission pour un lieu pas encore réparé (Défi 20 étoiles, Serre 10, Survie 50)
-    const st = Object.values(save.camp).reduce((a, b) => a + (+b || 0), 0), all = save.opts.unlockAll;
+    const st = Object.values(save.camp).reduce((a, b) => a + (+b || 0), 0), all = unlockAll();
     const need = {defi:20, upgrade:10, survWave:50, surv:50};
     while (ids.length < 3 && pool.length){ const m = pool.splice(Math.floor(r()*pool.length), 1)[0]; if (evs.has(m.ev) || (m.ev === 'win' && evs.has('win3'))) continue;
       if (!all && st < (need[m.ev] || (/^surv/.test(m.ev) ? 50 : 0))) continue; evs.add(m.ev); ids.push(m.id); }
@@ -1803,12 +1803,12 @@ function showMenu(){
   if (S){ S = null; }
   const won = Object.keys(save.camp).filter(k => save.camp[k] > 0).length;
   const stars = Object.values(save.camp).reduce((a, b) => a + (+b || 0), 0);
-  const ok = save.opts.unlockAll ? VIL.map(v => v.k) : VIL.filter(v => stars >= v.need).map(v => v.k);   // les lieux se réparent avec les étoiles gagnées au total
+  const ok = unlockAll() ? VIL.map(v => v.k) : VIL.filter(v => stars >= v.need).map(v => v.k);   // les lieux se réparent avec les étoiles gagnées au total
   const seen = save.vil || null; let fresh = seen ? ok.filter(k => !seen.includes(k)) : [];
   if (fresh.length){ vilFresh = fresh; vilFreshT = Date.now(); } else if (Date.now() - vilFreshT < 4000) fresh = vilFresh;   // l'accueil peut s'afficher deux fois au démarrage
   if (!seen || fresh.length){ save.vil = ok; persist(); }
   // plantes du village : fanées tant qu'elles ne sont pas débloquées dans la campagne
-  const pAlive = Object.keys(VIL_PL).filter(k => { const i = PLANT_UNLOCK[k] || 0; return save.opts.unlockAll || levelReached(Math.floor(i/3), i % 3); });   // comme les lieux : la vraie progression
+  const pAlive = Object.keys(VIL_PL).filter(k => { const i = PLANT_UNLOCK[k] || 0; return unlockAll() || levelReached(Math.floor(i/3), i % 3); });   // comme les lieux : la vraie progression
   const seenP = save.vilP || null; let freshP = seenP ? pAlive.filter(k => !seenP.includes(k)) : [];
   if (freshP.length){ vilFreshP = freshP; } else if (Date.now() - vilFreshT < 4000) freshP = vilFreshP;
   if (freshP.length) vilFreshT = Date.now();
@@ -1817,12 +1817,12 @@ function showMenu(){
   const plants = Object.keys(VIL_PL).map(k => !pAlive.includes(k) ? pimg(k, 'fanee', '')
     : freshP.includes(k) ? pimg(k, 'fanee', ' out') + pimg(k, 'vivante', ' rev') + (() => { const [x, y, w, h] = VIL_PL[k].vivante; return `<i class="vburst sm" style="${vp(x + w/2, y + h*.6)}"></i>`; })()
     : pimg(k, 'vivante', k === 'luciole' ? ' fly' : '')).join('');
-  const amb = save.opts.unlockAll ? 1 : Math.min(1, stars/30);
+  const amb = unlockAll() ? 1 : Math.min(1, stars/30);
   const R = Math.random;
   const ff = Array.from({length:Math.round(4 + amb*22)}, () => `<i class="ff" style="--x:${(R()*100).toFixed(1)}%;--y:${(30 + R()*65).toFixed(1)}%;--mx:${((R()-.5)*160).toFixed(0)}px;--my:${((R()-.5)*120).toFixed(0)}px;--d:${(6 + R()*8).toFixed(1)}s;--b:${(1.5 + R()*2.5).toFixed(1)}s"></i>`).join('');
   const tw = Array.from({length:Math.round(6 + amb*40)}, () => `<i class="vtw" style="${vp(R()*VIL_W, 8 + R()*230)};--d:${(2 + R()*3).toFixed(1)}s;--o:${(-R()*4).toFixed(1)}s"></i>`).join('');
-  const gard = VIL_STARS.map(([x, y], i) => (save.camp[`${5 + i}-2`] || save.opts.unlockAll) ? `<div class="vgs" style="${vp(x, y)};--o:${-i*.7}s"><i></i><img src="assets/img/etoile-gardienne-${VIL_GARD[i]}.png" alt=""></div>` : '').join('');
-  const libre = VIL_STARS.filter((_, i) => save.camp[`${5 + i}-2`] || save.opts.unlockAll);
+  const gard = VIL_STARS.map(([x, y], i) => (save.camp[`${5 + i}-2`] || unlockAll()) ? `<div class="vgs" style="${vp(x, y)};--o:${-i*.7}s"><i></i><img src="assets/img/etoile-gardienne-${VIL_GARD[i]}.png" alt=""></div>` : '').join('');
+  const libre = VIL_STARS.filter((_, i) => save.camp[`${5 + i}-2`] || unlockAll());
   const cons = libre.length > 1 ? `<svg class="vcons" viewBox="0 0 ${VIL_W} ${VIL_H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${libre.map(p => p.join(',')).join(' ')}"/></svg>` : '';
   const lay = VIL.filter(v => ok.includes(v.k)).map(v => { const [x, y, w, h] = VIL_LAYER[v.k];
     return `<img class="vlay${fresh.includes(v.k) ? (v.k === 'arbre' ? ' nw nwv' : ' nw') : ''}" data-k="${v.k}" src="assets/img/village3-${v.k}${v.k === 'cadeau' ? '-v4' : '-v2'}.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
@@ -1941,6 +1941,7 @@ const MIS_ICON = {kill:'icone-mis-ombres', survWave:'icone-infini', win:'icone-m
 const MIS_PL = [[424, 326, 359, 293, 452, 574, 305], [819, 326, 364, 293, 846, 574, 308], [1217, 326, 362, 293, 1243, 574, 310]];   // planche x, y, l, h ; rainure x, y, l
 const MIS_LANT = [[607, 743], [1000, 743], [1393, 743]];
 const MIS_BONUS = 20;
+const MIS_BAR = 'a';   // style de la barre de progression des missions
 function showMissions(){
   curScreen = showMissions; SND.music('menu');
   const L = missions(), got = L.filter(m => m.got).length, U = v => `calc(var(--u)*${v})`;
@@ -1953,8 +1954,7 @@ function showMissions(){
         <img class="mic" src="assets/img/${ico}.png" alt="">${rew}
         <p class="mtx">${esc(m.txt)}</p>
         <span class="mct">${m.p.toLocaleString('fr-FR')} / ${m.n.toLocaleString('fr-FR')}</span></div>
-      <img class="mvine" src="assets/img/missions-liane-v2.webp" alt="" style="${fxAt(gx - 4, gy - vh*.42, gw - 6, vh)};clip-path:inset(0 ${(100 - f*100).toFixed(1)}% 0 0)">
-      ${f >= 1 ? `<img class="mflow" src="assets/img/missions-fleur-v2.webp" alt="" style="${fxAt(gx + gw - 40, gy - vh*.42, Math.round(vh*64/83), vh)}">` : ''}`; }).join('');
+      <div class="mbar mbar-${MIS_BAR}${f >= 1 ? ' full' : ''}" style="${fxAt(gx + 4, gy - 17, gw - 8, 34)}"><i style="width:${(f*100).toFixed(1)}%"></i>${[1, 2, 3, 4].map(k => `<b style="left:${k*20}%"></b>`).join('')}</div>`; }).join('');
   const lant = MIS_LANT.map(([x, y], i) => i < got ? `<i class="mlg" style="${fxAt(x - 70, y - 70, 140, 140)}"></i>` : '').join('');
   const bonusOk = got >= 3 && !save.mis.bonus;
   const bonus = save.mis.bonus ? `<span class="mbon got" style="${fxAt(905, 852, 190, 74)}">✓ Bonus</span>`
