@@ -5442,5 +5442,16 @@
    "assets/hf/src/serre-ui-ref.jpg"
   ],
   "prompt": "Full-bleed landscape mobile game screen mockup (iPhone held sideways), no phone frame, 2D hand-painted premium cosy game art, crisp clean outlines, same style, same layout and same top bar as the second reference (round purple back button top-left, Lumi the firefly with purple cape and book with a speech bubble, an ornate parchment title banner at the top centre, a purple pill counter top-right, and a big ornate wooden frame with parchment inside on the right). The screen is the trophy room: inside a cosy wooden cottage room at night with a window showing the moon and stars, warm lantern light, a big wooden trophy cabinet seen PERFECTLY FROM THE FRONT on the left 60% of the screen, in the style of the first reference (dark wood, purple roof top, glass doors open), with THREE shelves and FOUR display spots per shelf (twelve spots), each spot with a small velvet cushion: on the cushions stand cute shiny trophies, all different (a golden cup, a silver medal, a glowing moon crystal, a star badge, a golden leaf, a lantern figurine, a crown...), some glowing and sparkling (won), others dark grey silhouettes (not yet won). One trophy is highlighted with four golden selection corners. In the right parchment frame: the selected trophy shown big, an empty area for its name and description, and a small green ribbon. Absolutely NO text, NO letters, NO numbers anywhere: banner, bubble, counter and frame are empty."
+ },
+ {
+  "name": "trophees-maq2",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/trophees-maq.jpg",
+   "assets/hf/src/defi-fond-ref.jpg"
+  ],
+  "prompt": "Edit the first reference image. Keep EXACTLY the same trophy cabinet with its purple roof, open glass doors, three shelves, purple cushions and all the trophies at the same places, the same golden selection corners, the same ornate parchment panel on the right with the big golden cup and green ribbon, and the same top bar (back button, Lumi with bubble, title banner, counter), all at the same positions. Change ONLY the background: instead of the greenhouse interior, the cabinet now stands OUTSIDE in the cosy night garden of the second reference: starry night sky with the moon, dark trees, green grass with flat stones and small purple and white flowers, fireflies; the cabinet stands on the grass on a few flat stones, with a soft warm light. No greenhouse, no glass arches, no wisteria, no lanterns on walls, no rug. No text, no letters, no numbers."
  }
 ]
