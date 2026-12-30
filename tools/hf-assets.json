@@ -5431,5 +5431,16 @@
    "assets/hf/src/defi-maq.jpg"
   ],
   "prompt": "Edit the reference image into an EMPTY background. Keep EXACTLY the same scene, style, colours, brightness and framing: the night garden, sky, moon, trees, stones, flowers and fireflies, the stone wishing well with its purple roof, lantern, crank, rope and bucket, the small empty wooden sign hanging on the well, the parchment scroll pinned on the wooden post with its seed pouch, the small empty wooden sign on a stake at the bottom left, and the ornate title banner at the top centre (empty). REMOVE completely: the back button, Lumi and her speech bubble, the seed counter, the red heart on the parchment (the parchment is plain and empty, keep the pouch), the golden play button at the bottom right (grass there instead), and the little level map inside the well: the water inside the well is plain calm dark blue water with a soft magical blue glow. No text, no letters, no numbers."
+ },
+ {
+  "name": "trophees-maq",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/vitrine-ref.jpg",
+   "assets/hf/src/serre-ui-ref.jpg"
+  ],
+  "prompt": "Full-bleed landscape mobile game screen mockup (iPhone held sideways), no phone frame, 2D hand-painted premium cosy game art, crisp clean outlines, same style, same layout and same top bar as the second reference (round purple back button top-left, Lumi the firefly with purple cape and book with a speech bubble, an ornate parchment title banner at the top centre, a purple pill counter top-right, and a big ornate wooden frame with parchment inside on the right). The screen is the trophy room: inside a cosy wooden cottage room at night with a window showing the moon and stars, warm lantern light, a big wooden trophy cabinet seen PERFECTLY FROM THE FRONT on the left 60% of the screen, in the style of the first reference (dark wood, purple roof top, glass doors open), with THREE shelves and FOUR display spots per shelf (twelve spots), each spot with a small velvet cushion: on the cushions stand cute shiny trophies, all different (a golden cup, a silver medal, a glowing moon crystal, a star badge, a golden leaf, a lantern figurine, a crown...), some glowing and sparkling (won), others dark grey silhouettes (not yet won). One trophy is highlighted with four golden selection corners. In the right parchment frame: the selected trophy shown big, an empty area for its name and description, and a small green ribbon. Absolutely NO text, NO letters, NO numbers anywhere: banner, bubble, counter and frame are empty."
  }
 ]
