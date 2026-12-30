@@ -5453,5 +5453,111 @@
    "assets/hf/src/defi-fond-ref.jpg"
   ],
   "prompt": "Edit the first reference image. Keep EXACTLY the same trophy cabinet with its purple roof, open glass doors, three shelves, purple cushions and all the trophies at the same places, the same golden selection corners, the same ornate parchment panel on the right with the big golden cup and green ribbon, and the same top bar (back button, Lumi with bubble, title banner, counter), all at the same positions. Change ONLY the background: instead of the greenhouse interior, the cabinet now stands OUTSIDE in the cosy night garden of the second reference: starry night sky with the moon, dark trees, green grass with flat stones and small purple and white flowers, fireflies; the cabinet stands on the grass on a few flat stones, with a soft warm light. No greenhouse, no glass arches, no wisteria, no lanterns on walls, no rug. No text, no letters, no numbers."
+ },
+ {
+  "name": "trophees-vide",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/trophees-ref-user.jpg"
+  ],
+  "prompt": "Edit the reference image into an EMPTY background. Keep EXACTLY the same scene, style, colours, brightness and framing: the night garden with stars, moon, trees, grass, flat stones and fireflies, the wooden trophy cabinet with its purple roof, open glass doors and three shelves with their TWELVE purple velvet cushions at the same places, the ornate wooden frame with flowers on the right (plain empty parchment inside), and the ornate title banner at the top centre (empty). REMOVE completely: the back button, Lumi and her speech bubble, the counter at the top right, ALL the trophies and silhouettes on the cushions (the twelve cushions are empty), the golden selection corners, the big golden cup and the green ribbon in the right frame. No text, no letters, no numbers."
+ },
+ {
+  "name": "troph-jardin1",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a little golden flower pot with a small golden sprout with two leaves, on a small round wooden base."
+ },
+ {
+  "name": "troph-etoiles",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a big golden five-pointed star with a cute smiling face, on a small round golden base."
+ },
+ {
+  "name": "troph-eclats",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a glowing blue moon crystal shaped like a crescent moon, with five tiny silver shards floating around it."
+ },
+ {
+  "name": "troph-ombres100",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a round silver medal with a purple ribbon, showing a small cute purple shadow creature engraved in the middle."
+ },
+ {
+  "name": "troph-ombres1000",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a golden lantern glowing with a bright warm light inside, on a small base."
+ },
+ {
+  "name": "troph-max",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a golden trophy cup with two handles and a green leaf emblem in the middle."
+ },
+ {
+  "name": "troph-colline",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a small golden hill with a tiny red flag planted on top, on a round wooden base."
+ },
+ {
+  "name": "troph-eclipse",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a round medal showing a dark eclipse disc surrounded by a glowing golden ring, with a dark blue ribbon."
+ },
+ {
+  "name": "troph-roi",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a golden royal crown with purple and blue gems."
+ },
+ {
+  "name": "troph-survie25",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a bronze shield with a small golden leaf in the middle."
+ },
+ {
+  "name": "troph-survie100",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a golden laurel wreath around a small glowing star."
+ },
+ {
+  "name": "troph-deco",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a small glass dome with a tiny glowing firefly inside, on a little wooden base."
  }
 ]
