@@ -2104,13 +2104,30 @@ function showStats(){
     + endSpr('e-omb', 1490, 0, 108, '<img src="assets/img/perso-ombre.png" alt="">')
     + cards + `<b class="sban" style="left:calc(var(--u)*922);top:calc(var(--u)*496)">Records de Survie</b>` + head + `<i class="sline" style="${fxAt(226, 585, 1394, 3)}"></i>` + row), true);
 }
+// la vitrine : décor peint (trophees-fond-v1), un trophée posé sur chaque coussin, le panneau de droite rempli par le jeu
+// centre x de chaque colonne et haut des coussins de chaque étagère, en unités de la scène (2000 × 1000)
+const TR_X = [431, 591, 751, 910], TR_Y = [440, 616, 783], TR_H = 132;
+let trSel = null;
 function showTrophies(){
   curScreen = showTrophies; SND.music('menu');
-  const n = TROPHIES.filter(t => save.trophies[t.id]).length;
-  show(`<div class="panel wide">
-    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Trophées</h2><span class="tcount">${n} / ${TROPHIES.length}</span></div>
-    <div class="trophs">${TROPHIES.map(t => `<div class="troph${save.trophies[t.id] ? ' got' : ''}">${ic('icone-trophee', '★', 'tico')}<div><b>${esc(t.name)}</b><span>${esc(t.desc)}</span></div></div>`).join('')}</div>
-  </div>`);
+  const got = t => !!save.trophies[t.id], n = TROPHIES.filter(got).length;
+  if (!trSel || !TROPHIES.some(t => t.id === trSel)) trSel = (TROPHIES.find(got) || TROPHIES[0]).id;
+  const T = TROPHIES.find(t => t.id === trSel), g = got(T);
+  const slots = TROPHIES.map((t, i) => { const cx = TR_X[i % 4], y = TR_Y[Math.floor(i/4)], w = 150;
+    return `<button class="tslot${got(t) ? ' got' : ''}${t.id === trSel ? ' sel' : ''}" data-act="trSel" data-t="${t.id}" aria-label="${esc(t.name)}" style="${fxAt(cx - w/2, y - TR_H - 6, w, TR_H + 40)};--d:${(-i*.45).toFixed(2)}s">
+      <span class="splw"><img class="tspr" src="assets/img/troph-${t.id}${t.id === 'eclats' ? '-v2' : ''}.webp" alt=""></span><i class="scorn"></i></button>`; }).join('')
+    + `<span class="tslot deco" style="${fxAt(TR_X[3] - 75, TR_Y[2] - TR_H - 6, 150, TR_H + 40)}"><span class="splw"><img class="tspr" src="assets/img/troph-deco.webp" alt=""></span></span>`;
+  const when = g ? new Date(save.trophies[T.id]) : null;
+  const tip = n === TROPHIES.length ? 'Tu as tous les trophées !' : n ? 'Touche un trophée !' : 'Gagne ton premier trophée !';
+  show(fxScene('trophees-fond-v1.jpg', 'fxtroph fxcover', `<b class="stitle" style="${fxAt(707, 56, 586, 92)}">Trophées</b>`
+    + fxBack(70, 90, 110)
+    + `<div class="fxcount" style="${fxAt(1640, 46, 320, 104)}"><img class="fxci" src="assets/img/troph-max.webp" alt=""><b>${n} / ${TROPHIES.length}</b></div>`
+    + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
+    + slots
+    + `<div class="tpan${g ? ' got' : ''}" style="${fxAt(1350, 236, 500, 640)}">
+        <div class="tbig"><img src="assets/img/troph-${T.id}${T.id === 'eclats' ? '-v2' : ''}.webp" alt=""></div>
+        <h3>${esc(T.name)}</h3><i class="tline"></i><p>${esc(T.desc)}</p>
+        <b class="tstate">${g ? `Gagné le ${when.getDate()}/${when.getMonth() + 1}` : 'Pas encore gagné'}</b></div>`), true);
 }
 const CAMP_COL = ['#7ad62a', '#ffc83d', '#5fb8ff', '#7fe3d2', '#b98cf5', '#c8a26a', '#9fe3ff', '#5fd8a8', '#ff9ad6', '#d040ff'];
 const CAMP_ICO = [['icone-fleur-v2', '🌼'], ['luciole-1-da3', '✨'], ['icone-lotus', '🪷'], ['icone-feuille', '🍃'], ['icone-croissant', '🌙'],
@@ -2625,7 +2642,7 @@ const ACT = {
   settings: showSettings,
   stats: showStats,
   trophies: showTrophies,
-  upgrades: showUpgrades, upBuy: d => buyUp(d.t, d.k), upSel: d => { upSel = d.t; showUpgrades(); },
+  upgrades: showUpgrades, upBuy: d => buyUp(d.t, d.k), upSel: d => { upSel = d.t; showUpgrades(); }, trSel: d => { trSel = d.t; showTrophies(); },
   gift: showGift, giftTake: () => { const g = takeGift(); if (g){ toast(`+${g} graines d’étoile !`, 2); SND.play('gift'); } else SND.play('error'); showGift(); },
   missions: showMissions, misTake: d => { takeMission(d.id); SND.play('mission'); showMissions(); },
   misBonus: () => { if (save.mis && !save.mis.bonus && missions().every(m => m.got)){ save.mis.bonus = 1; addGraines(MIS_BONUS); persist(); toast(`+${MIS_BONUS} graines d’étoile`, 1.8); SND.play('reward'); } showMissions(); },
@@ -2657,7 +2674,7 @@ const ACT = {
 };
 // petit son de bouton ; certaines actions ont le leur
 const ACT_SND = {menu:'back', campaign:'open', level:'open', defiPlay:'open', splay:'open', next:'open', restart:'open', snext:'tap',
-  giftTake:null, misTake:null, misBonus:null, upBuy:null, upSel:'pick', optSfx:null, optShake:'toggle', optUnlock:'toggle', optMusic:'toggle', sd:'toggle', smode:'toggle', sg:'toggle'};
+  giftTake:null, misTake:null, misBonus:null, upBuy:null, upSel:'pick', trSel:'pick', optSfx:null, optShake:'toggle', optUnlock:'toggle', optMusic:'toggle', sd:'toggle', smode:'toggle', sg:'toggle'};
 screen.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (b && !b.disabled && ACT[b.dataset.act]){
