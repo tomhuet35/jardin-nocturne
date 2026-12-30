@@ -2771,9 +2771,11 @@ function drawThumb(c, g){
 let survPick = {g:0, diff:'normal', sandbox:false, map:'grand'};
 // les cartes de Survie : le Grand Jardin, puis deux cartes de la campagne à débloquer
 const SURV_MAPS = [
-  {k:'grand', g:0, name:'Le Grand Jardin', open:() => true},
-  {k:'neige', g:6, l:2, name:'Le Jardin Givré', open:() => unlockAll() || !!save.camp['6-2'] || survBestAny('grand') >= 25, lock:'Tiens 25 vagues au Grand Jardin, ou gagne le niveau 21'},
-  {k:'nuages', g:8, l:2, name:'Le Royaume des Nuages', open:() => unlockAll() || !!save.camp['8-2'] || survBestAny('neige') >= 25, lock:'Tiens 25 vagues au Jardin Givré, ou gagne le niveau 27'}];
+  {k:'grand', g:0, name:'Le Village de Lumi', open:() => true}];
+// cartes de Survie mises de côté pour l'instant (Jardin Givré, Royaume des Nuages)
+const SURV_MAPS_OFF = [
+  {k:'neige', g:6, l:2, name:'Le Jardin Givré'},
+  {k:'nuages', g:8, l:2, name:'Le Royaume des Nuages'}];
 const survMapOf = k => SURV_MAPS.find(m => m.k === k) || SURV_MAPS[0];
 const SURV_G = {};
 function survG(k){
@@ -2800,10 +2802,10 @@ function showSurvival(){
     <div class="scard${open ? '' : ' lock'}" style="${fxAt(150, 200, 900, 700)}">
       <img class="smapi" src="assets/img/${G.art}${imgExt(G.art)}" alt="">
       ${open ? '' : `<div class="slockc">${ic('cadenas-or', '🔒', 'slki')}<p>${esc(m.lock)}</p></div>`}
-      <div class="sname"><b>${esc(m.name)}</b><span class="sdots">${SURV_MAPS.map((x, i) => `<i class="${i === mi ? 'on' : ''}${x.open() ? '' : ' off'}"></i>`).join('')}</span></div>
+      <div class="sname"><b>${esc(m.name)}</b><span class="sdots">${SURV_MAPS.length < 2 ? '' : SURV_MAPS.map((x, i) => `<i class="${i === mi ? 'on' : ''}${x.open() ? '' : ' off'}"></i>`).join('')}</span></div>
     </div>
-    <button class="sarrow l" data-act="smap" data-dir="-1" aria-label="Carte précédente" style="${fxAt(95, 500, 110, 110)}">‹</button>
-    <button class="sarrow r" data-act="smap" data-dir="1" aria-label="Carte suivante" style="${fxAt(995, 500, 110, 110)}">›</button>
+    ${SURV_MAPS.length > 1 ? `<button class="sarrow l" data-act="smap" data-dir="-1" aria-label="Carte précédente" style="${fxAt(95, 500, 110, 110)}">‹</button>
+    <button class="sarrow r" data-act="smap" data-dir="1" aria-label="Carte suivante" style="${fxAt(995, 500, 110, 110)}">›</button>` : ''}
     ${sbx ? sand : diffs}
     <button class="splay2${open ? '' : ' off'}" data-act="splay" style="${fxAt(1120, 730, 720, 120)}">Jouer</button>`), true);
 }
