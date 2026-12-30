@@ -89,7 +89,7 @@ function defiToday(){
 // ——— améliorations permanentes (Graines d'étoile) ———
 const upLv = (t, k) => (save.up[t] && save.up[t][k]) || 0;
 const plantCost = t => { const c = PLANTS[t].cost, k = upLv(t, 'prix'); return k ? Math.round(c*(1 - .08*k)/5)*5 : c; };
-const rateMul = t => 1 - .075*upLv(t, 'vite');
+const rateMul = t => (1 - .075*upLv(t, 'vite'))*(S && S.bRate || 1)*(S && S.bType && S.bType[t] || 1);
 const upVite = t => UPG_VITE[t] || UPG_VITE.def;
 function checkTrophies(){
   for (const t of TROPHIES) if (!save.trophies[t.id] && t.ok()){
@@ -389,7 +389,7 @@ let curScreen = null;
 /* ================= État de partie ================= */
 let S = null;
 const lv = p => { const D = PLANTS[p.type]; return p.level < 2 ? D.base[p.level] : D[p.branch][p.level-2]; };
-const rangeMul = () => S && S.dim > 0 ? .65 : 1;
+const rangeMul = () => (S && S.dim > 0 ? .65 : 1)*(S && S.fog ? .78 : 1)*(S && S.bRange || 1);
 const HILL = 1.2;
 const onHill = (x, y) => MAP.deco.some(d => d.k === 'colline' && Math.hypot(d.x - x, d.y - y) < d.s*.42);
 const prog = e => e.d / (MAP.routes ? MAP.routes[e.route || 0].len : MAP.len);
@@ -411,7 +411,7 @@ function nextOpts(p){
 const LOAD_TIPS = ['Le jardin se prépare…', 'Les lucioles s’allument…', 'Les ombres approchent…', 'On arrose les fleurs…'];
 function startGame(cfg){
   const l = cfg.mode === 'campaign' ? cfg.l : 0, LM = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${cfg.g}-${l}`];
-  const G = cfg.mode === 'survival' ? SURVIVAL_MAP : LM ? {...GARDENS[cfg.g], ...LM} : GARDENS[cfg.g];
+  const G = cfg.mode === 'survival' ? survG(cfg.map) : LM ? {...GARDENS[cfg.g], ...LM} : GARDENS[cfg.g];
   const names = [G.art, G.art && (G.mask || 'mask-' + G.art), ...((G.over || []).map(([, k]) => 'pont-' + k)), ...(cfg.mode === 'survival' ? TIER_IMGS : [])];
   freeMaps(names);
   showLoader(LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)]);
@@ -422,7 +422,7 @@ function startGame(cfg){
   });
 }
 function startGameNow(cfg){
-  buildMap(cfg.g, cfg.mode === 'campaign' ? cfg.l : 0, cfg.mode === 'survival' ? SURVIVAL_MAP : null);
+  buildMap(cfg.g, cfg.mode === 'campaign' ? cfg.l : 0, cfg.mode === 'survival' ? survG(cfg.map) : null);
   const base = {wave:0, state:'build', plants:[], enemies:[], shots:[], fx:[], parts:[], beams:[], pops:[], queue:[], waveT:0,
     placing:null, sel:null, ghost:null, speed:save.opts.speed || 1, time:0, over:false, paused:false, dim:0,
     auto:!!save.opts.auto, autoT:0, endless:false, seenTypes:new Set(['brume']), seenTiers:new Set([1]), cfg};
@@ -440,6 +440,7 @@ function startGameNow(cfg){
       allowed:['luciole','ronce','lanterne','lotus', ...NEW_PLANTS.filter(plantOpen)], maxLevel:3, pool:['brume','furtive','nuee','voilee','colosse'], boss:false, hp:D.hp, seed:cfg.g + 50};
   }
   S.used = {}; S.placedN = 0;
+  if (cfg.mode === 'survival' && !cfg.sandbox){ S.recordStart = save.best[survKey(cfg.map, cfg.diff)] || 0; S.gain = 0; }
   if (cfg.defi){   // défi du jour : la règle change la partie
     const R = cfg.defi;
     if (R === 'vite'){ S.spdMul = 2; S.hpMul = .7; }
@@ -456,7 +457,7 @@ function startGameNow(cfg){
   if (cfg.mode === 'campaign' && cfg.g === 0 && cfg.l === 0) toast('Fais glisser la Luciole depuis le panneau jusque sur l’herbe !', 5);
   else if (cfg.defi){ const R = DEFIS.find(x => x.id === cfg.defi); toast(`Défi du jour : ${R.name} — ${R.desc}`, 5); }
   else if (cfg.resume) toast(`On reprend à la vague ${S.wave + 1} !`, 2.5);
-  else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.g*3 + cfg.l + 1}` : cfg.sandbox ? 'Bac à sable : envoie les ombres de ton choix en bas de l’écran' : `Survie · ${SURVIVAL_MAP.name}`, cfg.sandbox ? 4 : 2.5);
+  else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.g*3 + cfg.l + 1}` : cfg.sandbox ? 'Bac à sable : envoie les ombres de ton choix en bas de l’écran' : `Survie · ${survG(cfg.map).name}`, cfg.sandbox ? 4 : 2.5);
 }
 
 // force de la vague ; à partir du niveau 10, les 5 premières vagues montent en douceur
@@ -476,14 +477,15 @@ const waveN = () => {
 // si l'appli est fermée en pleine vague, on reprend juste avant cette vague
 function snapshot(){
   if (!S || S.over || S.sandbox || S.state !== 'build') return;
-  const c = S.cfg, cfg = {mode:c.mode, g:c.g, l:c.l, diff:c.diff, defi:c.defi};
-  save.resume = {cfg, wave:S.wave, gold:S.gold, lives:S.lives, kills:S.kills || 0, used:S.used, placedN:S.placedN, endless:S.endless, t:Date.now(),
+  const c = S.cfg, cfg = {mode:c.mode, g:c.g, l:c.l, diff:c.diff, defi:c.defi, map:c.map};
+  save.resume = {cfg, wave:S.wave, gold:S.gold, lives:S.lives, kills:S.kills || 0, used:S.used, placedN:S.placedN, endless:S.endless, t:Date.now(), buf:{bRate:S.bRate, bRange:S.bRange, bType:S.bType, spdMul:S.spdMul, gain:S.gain, recordBeat:S.recordBeat, recordStart:S.recordStart},
     plants:S.plants.map(p => ({type:p.type, x:p.x, y:p.y, hill:p.hill, level:p.level, branch:p.branch, spent:p.spent, face:p.face}))};
   persist();
 }
 function clearResume(){ if (save.resume){ delete save.resume; persist(); } }
 function applyResume(r){
   Object.assign(S, {wave:r.wave, gold:r.gold, lives:r.lives, kills:r.kills, used:r.used || {}, placedN:r.placedN || 0, endless:!!r.endless});
+  if (r.buf) for (const [k, v] of Object.entries(r.buf)) if (v !== undefined && v !== null) S[k] = v;
   S.plants = (r.plants || []).filter(p => PLANTS[p.type]).map(p => ({...p, cd:0, flash:0}));
 }
 function startWave(){
@@ -498,7 +500,18 @@ function startWave(){
   const pw = surv || S.sandbox ? 0 : pressAt(S.wave); S.press = 1 + PRESS.hp*pw;
   const groups = makeWave(n, S.pool, S.seed, colosses, surv, surv ? 0 : S.wave, 1 + PRESS.n*pw);
   if (surv){ const r = rng(n*389 + S.seed*7 + 3); for (const gr of groups) gr[4] = pickTier(n, r); }
-  if ((surv && n % 25 === 0) || (S.boss && S.wave === S.total)) groups.push([S.boss === true ? 'eclipse' : S.boss, 1, 1, 6]);
+  if ((surv && n % 25 === 0) || (S.boss && S.wave === S.total)) groups.push([surv || S.boss === true ? 'eclipse' : S.boss, 1, 1, 6]);
+  S.special = null; S.fog = false;
+  if (surv && !S.sandbox){
+    const k0 = groups[0] && groups[0][4] || 1;
+    if (n % 25 === 0) banner('Éclipse !', 'Une ombre géante arrive…', 'boss');
+    else if (n >= 6 && n % 7 === 4){
+      const sp = ['nuee', 'brouillard', 'geants'][Math.floor(n/7) % 3]; S.special = sp;
+      if (sp === 'nuee'){ groups.length = 0; groups.push(['nuee', Math.round(n*1.3) + 8, .32, 0, k0], ['furtive', Math.round(n*.45) + 3, .55, 2.5, k0]); banner('Vague Nuée', 'Des dizaines de petites ombres très rapides !', 'nuee'); }
+      else if (sp === 'brouillard'){ S.fog = true; banner('Vague Brouillard', 'Tes plantes voient moins loin…', 'fog'); }
+      else { groups.length = 0; groups.push(['colosse', 2 + Math.floor(n/8), 2.8, 0, Math.min(TIERS.length, k0 + 1)]); banner('Vague Géants', 'Peu d’ombres… mais très costaudes !', 'geant'); }
+    }
+  }
   if (S.cfg.defi === 'givre' && !groups.some(g => g[0] === 'givree')) groups.push(['givree', 1 + Math.floor(S.wave/4), 3, 2]);
   for (const [type, count, gap, delay, k] of groups) for (let i = 0; i < count; i++) S.queue.push({t:off + delay + i*gap, type, k});
   S.queue.sort((a, b) => a.t - b.t);
@@ -803,10 +816,17 @@ function waveDone(){
     if (L.heal && S.lives < S.maxLives){ const h = Math.min(L.heal, S.maxLives - S.lives); S.lives += h; SND.play('heal', {delay:.8}); S.pops.push({x:p.x, y:p.y - 16, txt:'+' + h + ' ♥', c:'#ff9fc7', t:-.35, life:1.4}); }
   }
   stat('waves'); if (S.cfg.mode === 'survival') misEv('survWave', S.wave); persist();
+  S.fog = false; S.special = null;
   if (S.cfg.mode === 'survival'){
-    const key = `grand-${S.cfg.diff}`;
+    const key = survKey(S.cfg.map, S.cfg.diff);
     if (S.wave > (save.best[key] || 0)){ save.best[key] = S.wave; persist(); }
+    if (S.wave % 5 === 0){ addGraines(2); S.gain = (S.gain || 0) + 2; S.pops.push({x:W/2, y:H*.4, txt:'+2 graines d’étoile', c:'#ffe58a', t:0, life:2}); persist(); }
+    if (!S.recordBeat && S.recordStart > 0 && S.wave > S.recordStart){
+      S.recordBeat = true; addGraines(10); S.gain = (S.gain || 0) + 10; persist();
+      banner('Nouveau record !', `Vague ${S.wave} · +10 graines d’étoile`, 'rec'); SND.play('trophy'); recordParty();
+    }
     if (S.wave === 100 && !S.endless){ S.paused = true; return show100(); }
+    if (S.wave % 10 === 0){ snapshot(); SND.play('waveDone'); S.paused = true; setTimeout(showPalier, S.recordBeat && S.wave === S.recordStart + 1 ? 2200 : 700); return; }
   } else if (S.wave >= S.total) return endGame(true);
   snapshot();
   toast(`Vague ${S.wave} repoussée ! +${bonus}`, 1.8); SND.play('waveDone');
@@ -837,7 +857,7 @@ function endGame(win){
       if (c.l === 2 && first && STORY[`${c.g}-outro`]) showStory(STORY[`${c.g}-outro`], after); else after();
     } else showEnd(false, 0);
   } else {
-    if (c.mode === 'survival' && !S.sandbox){ S.gain = Math.floor(Math.max(0, S.wave - 1)/4); if (S.gain){ save.graines = (save.graines || 0) + S.gain; persist(); } }
+    if (c.mode === 'survival' && !S.sandbox) persist();   // les graines de la Survie sont gagnées pendant la partie
     showEnd(false, 0);
   }
 }
@@ -1368,10 +1388,10 @@ function drawSmoke(c){ const sm = MAP.G.smoke; if (sm) smokePuffs(c, sm[0], sm[1
 
 // brume au loin : de grands voiles pâles qui glissent lentement en haut de la carte
 let MISTSPR = null;
+function mistSprite(){ return MISTSPR || (MISTSPR = c2(256, 96, x => { const g = x.createRadialGradient(128, 48, 0, 128, 48, 128); g.addColorStop(0, 'rgba(185,200,255,.55)'); g.addColorStop(.6, 'rgba(170,185,245,.22)'); g.addColorStop(1, 'rgba(160,175,240,0)'); x.fillStyle = g; x.save(); x.translate(128, 48); x.scale(1, .375); x.translate(-128, -48); x.beginPath(); x.arc(128, 48, 128, 0, 7); x.fill(); x.restore(); })); }
 function drawMist(c){
   if (!MAP.G.art || save.opts.lowfx) return;
-  MISTSPR ||= c2(256, 96, x => { const g = x.createRadialGradient(128, 48, 0, 128, 48, 128); g.addColorStop(0, 'rgba(185,200,255,.55)'); g.addColorStop(.6, 'rgba(170,185,245,.22)'); g.addColorStop(1, 'rgba(160,175,240,0)');
-    x.save(); x.scale(1, 96/256*1.0); x.translate(0, 0); x.restore(); x.fillStyle = g; x.save(); x.translate(128, 48); x.scale(1, .375); x.translate(-128, -48); x.beginPath(); x.arc(128, 48, 128, 0, 7); x.fill(); x.restore(); });
+  MISTSPR = mistSprite();
   const t = performance.now()/1000, V = view(c), top = V.y;
   c.save();
   for (let i = 0; i < 6; i++){
@@ -1419,6 +1439,14 @@ function draw(){
   }
   dctx.globalCompositeOperation = 'source-over';
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dark, 0, 0); ctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
+  if (S.fog){   // vague Brouillard : des nappes pâles qui glissent sur toute la carte
+    const MS = mistSprite();
+    ctx.save(); ctx.fillStyle = 'rgba(140,150,200,.16)'; ctx.fillRect(V.x, V.y, V.w, V.h);
+    const tt = performance.now()/1000;
+    for (let i = 0; i < 9; i++){ const w = 360 + (i % 3)*120, h = w*.32, span = W + w*2, x = ((i*211 + tt*(10 + (i % 3)*5)) % span) - w, y = (i/9)*H + Math.sin(tt*.3 + i)*10;
+      ctx.globalAlpha = .55; ctx.drawImage(MS, x, y - h/2, w, h); }
+    ctx.restore();
+  }
 
   ctx.globalCompositeOperation = 'lighter';
   for (const d of MAP.deco) if (d.k === 'lampe' || d.k === 'champi'){
@@ -1770,6 +1798,7 @@ const cache = {};
 function setText(id, v){ if (cache[id] !== v){ cache[id] = v; $(id).textContent = v; } }
 function ui(){
   setText('lives', S.sandbox ? '∞' : String(Math.max(0, S.lives)));
+  { const on = S.cfg.mode === 'survival' && !S.sandbox, h = $('hRec'); if (h){ h.hidden = !on; if (on){ const b = Math.max(S.recordStart || 0, S.recordBeat ? S.wave : 0); setText('rec', S.recordBeat ? `Record ${b} !` : `Record ${b}`); h.classList.toggle('beat', !!S.recordBeat); } } }
   setText('gold', S.sandbox ? '∞' : String(Math.floor(S.gold)));
   setText('wave', S.sandbox && !S.wave ? 'Bac à sable' : 'Vague ' + (S.total === Infinity ? `${S.wave}${S.endless || S.sandbox ? '' : ' / 100'}` : `${S.wave} / ${S.total}`));
   { const h = (IMG['btn-vitesse'] ? '' : ic('icone-vitesse', '»', 'bico')) + `<small>×${S.speed}</small>`; if (cache.speedBtn !== h){ cache.speedBtn = h; $('speedBtn').innerHTML = h; } }
@@ -1993,7 +2022,7 @@ let vilCri = null, vilAura = null, vilFresh = [], vilFreshP = [], vilFreshT = 0;
 let resumeAsked = false;
 function resumeName(r){
   const c = r.cfg;
-  return c.mode === 'survival' ? 'Survie' : c.defi ? 'Défi du jour' : `${GARDENS[c.g].name} · niveau ${c.g*3 + (c.l || 0) + 1}`;
+  return c.mode === 'survival' ? `Survie · ${survG(c.map).name}` : c.defi ? 'Défi du jour' : `${GARDENS[c.g].name} · niveau ${c.g*3 + (c.l || 0) + 1}`;
 }
 function showResumeAsk(){
   const r = save.resume; if (!r || curScreen !== showMenu) return;
@@ -2398,7 +2427,7 @@ function showStats(){
   const DI = {facile:'icone-feuille', normal:'icone-fleur-v2', difficile:'icone-lotus'}, COLX = [925, 1212, 1498];
   const head = `<span class="sth" style="left:calc(var(--u)*246);top:calc(var(--u)*560)"><img src="assets/img/icone-carte.png" alt="">Jardin</span>`
     + Object.entries(DIFFS).map(([k, D], i) => `<span class="sth c" style="left:calc(var(--u)*${COLX[i]});top:calc(var(--u)*560)"><img src="assets/img/${DI[k]}.png" alt="">${D.name}</span>`).join('');
-  const row = `<img class="sthumb" src="assets/img/${SURVIVAL_MAP.art}.jpg" alt="" style="${fxAt(232, 638, 128, 62)}">`
+  const row = `<img class="sthumb" src="assets/img/${SURVIVAL_MAP.art}${imgExt(SURVIVAL_MAP.art)}" alt="" style="${fxAt(232, 638, 128, 62)}">`
     + `<span class="srow" style="left:calc(var(--u)*388);top:calc(var(--u)*669)">${esc(SURVIVAL_MAP.name)}</span>`
     + Object.keys(DIFFS).map((d, i) => { const b = save.best[`grand-${d}`] || 0;
       return `<span class="sval${b ? '' : ' none'}" style="left:calc(var(--u)*${COLX[i]});top:calc(var(--u)*669)">${b ? `${b} <small>vague${b > 1 ? 's' : ''}</small>` : '—'}</span>`; }).join('');
@@ -2739,21 +2768,85 @@ function drawThumb(c, g){
   drawGround(x); drawBridges(x); drawHouse(x);
   MAP = keep; W = kw; H = kh;
 }
-let survPick = {g:0, diff:'normal', sandbox:false};
+let survPick = {g:0, diff:'normal', sandbox:false, map:'grand'};
+// les cartes de Survie : le Grand Jardin, puis deux cartes de la campagne à débloquer
+const SURV_MAPS = [
+  {k:'grand', g:0, name:'Le Grand Jardin', open:() => true},
+  {k:'neige', g:6, l:2, name:'Le Jardin Givré', open:() => unlockAll() || !!save.camp['6-2'] || survBestAny('grand') >= 25, lock:'Tiens 25 vagues au Grand Jardin, ou gagne le niveau 21'},
+  {k:'nuages', g:8, l:2, name:'Le Royaume des Nuages', open:() => unlockAll() || !!save.camp['8-2'] || survBestAny('neige') >= 25, lock:'Tiens 25 vagues au Jardin Givré, ou gagne le niveau 27'}];
+const survMapOf = k => SURV_MAPS.find(m => m.k === k) || SURV_MAPS[0];
+const SURV_G = {};
+function survG(k){
+  const m = survMapOf(k); if (m.k === 'grand') return SURVIVAL_MAP;
+  return SURV_G[m.k] ||= {...GARDENS[m.g], routes:undefined, artPonds:undefined, bridgeBox:undefined, ...LEVEL_MAPS[`${m.g}-${m.l}`], name:m.name};
+}
+const survKey = (map, diff) => `${map && map !== 'grand' ? map : 'grand'}-${diff}`;
+const survBestAny = map => Math.max(0, ...Object.keys(DIFFS).map(d => save.best[survKey(map, d)] || 0));
+const MEDALS = [[25, 'bronze', 'Bronze'], [50, 'argent', 'Argent'], [100, 'or', 'Or']];
 function showSurvival(){
   curScreen = showSurvival; SND.music('menu');
-  const sbx = survPick.sandbox, best = save.best[`grand-${survPick.diff}`] || 0;
-  show(`<div class="panel wide">
-    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Survie</h2>
-      <div class="tabs"><button class="tab${sbx ? '' : ' on'}" data-act="smode" data-m="0">Survie</button><button class="tab${sbx ? ' on' : ''}" data-act="smode" data-m="1">Bac à sable</button></div></div>
-    <div class="smap"><img src="assets/img/${SURVIVAL_MAP.art}.jpg" alt=""><div class="sinfo"><b>${esc(SURVIVAL_MAP.name)}</b>
-      <p class="sub">${sbx ? 'Rosée et cœurs infinis, toutes les plantes. Envoie les ombres de ton choix : leur couleur, leur nombre et leur force.'
-        : 'Un très long chemin pour construire une vraie armée. Plus une ombre est forte, plus sa couleur change :'}</p>
-      <div class="tiers">${TIERS.map(T => `<i style="background:${T.c}" title="${T.f}"></i>`).join('')}</div>
-      ${sbx ? '' : `<div class="row diffs">${Object.entries(DIFFS).map(([k, D]) => `<button class="btn${survPick.diff === k ? ' on' : ''}" data-act="sd" data-d="${k}">${D.name}</button>`).join('')}</div>`}
-      <div class="row">${sbx ? '<span class="best">∞ rosée · ∞ cœurs</span>' : `<span class="best">Record : ${best} vague${best > 1 ? 's' : ''}</span>`}<button class="btn go" data-act="splay">Jouer</button></div>
-    </div></div>
-  </div>`);
+  const sbx = survPick.sandbox, m = survMapOf(survPick.map), open = m.open(), G = survG(m.k);
+  const mi = SURV_MAPS.indexOf(m);
+  const diffs = Object.entries(DIFFS).map(([k, D], i) => {
+    const b = save.best[survKey(m.k, k)] || 0;
+    return `<button class="sdiff${survPick.diff === k ? ' on' : ''}" data-act="sd" data-d="${k}" style="${fxAt(1120, 262 + i*150, 720, 132)}">
+      <span class="sdn">${D.name}</span><span class="sdr">Record : <b>${b}</b> vague${b > 1 ? 's' : ''}</span>
+      <span class="smed">${MEDALS.map(([w, c, n]) => `<i class="med ${c}${b >= w ? ' got' : ''}" title="${n} : ${w} vagues"><b>${w}</b></i>`).join('')}</span></button>`; }).join('');
+  const sand = `<div class="ssand" style="${fxAt(1120, 262, 720, 432)}"><b>Bac à sable</b><p>Rosée et cœurs infinis, toutes les plantes. Envoie les ombres de ton choix : leur couleur, leur nombre et leur force.</p>
+      <div class="tiers">${TIERS.map(T => `<i style="background:${T.c}" title="${T.f}"></i>`).join('')}</div></div>`;
+  show(fxScene('village3-ambiance-v4.jpg', 'fxset fxsurv fxcover', `<img class="scadre" src="assets/img/cadre-titre-v1.webp" alt="" style="${fxAt(685, 40, 640, 146)}">
+    <b class="stitle" style="${fxAt(762, 65, 486, 96)}">Survie</b>${fxBack(70, 90, 110)}${fxCount(1640, 46, 320, 104)}
+    <div class="smode" style="${fxAt(1120, 182, 720, 66)}"><button class="${sbx ? '' : 'on'}" data-act="smode" data-m="0">Survie</button><button class="${sbx ? 'on' : ''}" data-act="smode" data-m="1">Bac à sable</button></div>
+    <div class="scard${open ? '' : ' lock'}" style="${fxAt(150, 200, 900, 700)}">
+      <img class="smapi" src="assets/img/${G.art}${imgExt(G.art)}" alt="">
+      ${open ? '' : `<div class="slockc">${ic('cadenas-or', '🔒', 'slki')}<p>${esc(m.lock)}</p></div>`}
+      <div class="sname"><b>${esc(m.name)}</b><span class="sdots">${SURV_MAPS.map((x, i) => `<i class="${i === mi ? 'on' : ''}${x.open() ? '' : ' off'}"></i>`).join('')}</span></div>
+    </div>
+    <button class="sarrow l" data-act="smap" data-dir="-1" aria-label="Carte précédente" style="${fxAt(95, 500, 110, 110)}">‹</button>
+    <button class="sarrow r" data-act="smap" data-dir="1" aria-label="Carte suivante" style="${fxAt(995, 500, 110, 110)}">›</button>
+    ${sbx ? sand : diffs}
+    <button class="splay2${open ? '' : ' off'}" data-act="splay" style="${fxAt(1120, 730, 720, 120)}">Jouer</button>`), true);
+}
+// une grande bannière au milieu de l'écran (vague spéciale, Éclipse, record)
+function banner(t, sub, kind = ''){
+  const st = $('stage'); if (!st) return;
+  st.querySelectorAll('.wban').forEach(e => e.remove());
+  const d = document.createElement('div'); d.className = 'wban' + (kind ? ' wb-' + kind : ''); d.innerHTML = `<b>${esc(t)}</b><span>${esc(sub)}</span>`;
+  st.appendChild(d); setTimeout(() => d.remove(), 3200);
+}
+function recordParty(){
+  const st = $('stage'); if (!st) return;
+  const d = document.createElement('div'); d.className = 'recp';
+  d.innerHTML = Array.from({length:40}, (_, i) => `<i style="left:${(i*37 + 7) % 100}%;--d:${(i % 10)*.06}s;--h:${[45, 50, 300, 200, 130][i % 5]};--x:${((i*53) % 60) - 30}vw"></i>`).join('');
+  st.appendChild(d); setTimeout(() => d.remove(), 3500);
+}
+// paliers de la Survie : toutes les 10 vagues, une récompense à choisir parmi trois
+const PALIER = [
+  {id:'rosee', ico:'da-ico-rosee', t:n => `+${150 + n*10} rosée`, d:() => 'Pour planter tout de suite', go:n => { S.gold += 150 + n*10; }},
+  {id:'coeurs', ico:'ico2-coeur', t:() => '+5 cœurs', d:() => 'Et 5 cœurs de plus au maximum', go:() => { S.lives += 5; S.maxLives += 5; }},
+  {id:'cadence', ico:'icone-up-vite', t:() => 'Tir rapide', d:() => 'Toutes tes plantes tirent 10 % plus vite', go:() => { S.bRate = (S.bRate || 1)*.9; }},
+  {id:'portee', ico:'icone-up-brille', t:() => 'Longue vue', d:() => 'Toutes tes plantes voient 10 % plus loin', go:() => { S.bRange = (S.bRange || 1)*1.1; }},
+  {id:'lent', ico:'icone-up-ralentit', t:() => 'Pas lourds', d:() => 'Les ombres avancent 8 % moins vite', go:() => { S.spdMul = (S.spdMul || 1)*.92; for (const e of S.enemies) e.speed *= .92; }},
+  {id:'type', ico:'icone-up-vite', t:(n, k) => `${PLANTS[k].name} turbo`, d:(n, k) => `Tes ${PLANTS[k].name}s tirent 25 % plus vite`, go:(n, k) => { S.bType = S.bType || {}; S.bType[k] = (S.bType[k] || 1)*.8; }},
+  {id:'graines', ico:'ico2-graine', t:() => '+4 graines d’étoile', d:() => 'Pour la serre', go:() => { addGraines(4); S.gain = (S.gain || 0) + 4; persist(); }}];
+let palierOpts = [];
+function showPalier(){
+  if (!S || S.over) return;
+  const types = [...new Set(S.plants.map(p => p.type))], r = rng(S.wave*131 + S.seed*7 + (S.recordStart || 0));
+  const pool = PALIER.filter(o => o.id !== 'type' || types.length);
+  const pick = []; while (pick.length < 3 && pool.length){ pick.push(pool.splice(Math.floor(r()*pool.length), 1)[0]); }
+  palierOpts = pick.map(o => ({o, k:o.id === 'type' ? types[Math.floor(r()*types.length)] : null}));
+  curScreen = null; SND.duck(true); SND.play('gift');
+  const plantIco = k => { const L = PLANTS[k].base[0]; return L.img && IMG[L.img] ? `<img src="assets/img/${L.img}.png" alt="">` : ''; };
+  show(`<div class="palier"><div class="phead"><b>Palier : vague ${S.wave} !</b><span>Choisis une récompense</span></div>
+    <div class="pcards">${palierOpts.map(({o, k}, i) => `<button class="pcard" data-act="palier" data-i="${i}" style="--d:${(i*.12).toFixed(2)}s">
+      <span class="pico">${k ? plantIco(k) : ic(o.ico, '★', 'pimg')}</span><b>${esc(o.t(S.wave, k))}</b><p>${esc(o.d(S.wave, k))}</p></button>`).join('')}</div></div>`, false, true);
+}
+function palierPick(i){
+  const c = palierOpts[i]; if (!c || !S) return;
+  c.o.go(S.wave, c.k); SND.play('reward'); SND.duck(false);
+  hideScreen(); S.paused = false; palierOpts = []; snapshot();
+  toast(c.o.t(S.wave, c.k) + ' !', 1.8);
 }
 
 /* ================= Bac à sable : envoyer les ombres de son choix ================= */
@@ -2943,7 +3036,7 @@ function showEnd(win, st){
   if (S.gain) SND.play('reward', {delay:win ? 2.1 : 1.2});
   const c = S.cfg, surv = c.mode === 'survival';
   const hasNext = !surv && !c.defi && !(c.g === GARDENS.length - 1 && c.l === 2);
-  const best = surv ? save.best[`grand-${c.diff}`] || 0 : 0;
+  const best = surv ? save.best[survKey(c.map, c.diff)] || 0 : 0;
   const back = `data-act="${c.defi ? 'menu' : surv ? 'survival' : 'campaign'}"`, backTxt = c.defi ? 'Accueil' : surv ? 'Survie' : 'Carte';
   const where = surv ? 'Survie' : `${esc(GARDENS[c.g].name)} · niveau ${c.g*3 + (c.l || 0) + 1}`;
   const gain = S.gain ? `<div class="egain">${ic('ico2-graine', '✦', 'egi')}<b>+${S.gain}</b></div>` : '';
@@ -3024,7 +3117,9 @@ const ACT = {
   sg: d => { survPick.g = +d.g; showSurvival(); },
   sd: d => { survPick.diff = d.d; showSurvival(); },
   smode: d => { survPick.sandbox = d.m === '1'; showSurvival(); },
-  splay: () => startGame({mode:'survival', g:survPick.g, diff:survPick.diff, sandbox:survPick.sandbox}),
+  splay: () => { const m = survMapOf(survPick.map); if (!m.open()) return toast(m.lock, 2.5); startGame({mode:'survival', g:m.g, map:m.k, diff:survPick.diff, sandbox:survPick.sandbox}); },
+  smap: d => { const i = SURV_MAPS.findIndex(m => m.k === survPick.map), n = SURV_MAPS.length; survPick.map = SURV_MAPS[(i + +d.dir + n) % n].k; showSurvival(); },
+  palier: d => palierPick(+d.i),
   snext: () => { if (!story) return; if (!story.typed) return story.finish(); if (story.i < story.lines.length - 1){ story.i++; renderStory(); } else { const f = story.done; story = null; f(); } },
   sskip: () => { if (!story) return; clearInterval(typer); const f = story.done; story = null; f(); },
   resume: () => { S.paused = false; SND.duck(false); hideScreen(); },
@@ -3035,7 +3130,7 @@ const ACT = {
 };
 // petit son de bouton ; certaines actions ont le leur
 const ACT_SND = {menu:'back', campaign:'open', level:'open', defiPlay:'open', splay:'open', next:'open', restart:'open', snext:'tap',
-  giftTake:null, misTake:null, misBonus:null, upBuy:null, upSel:'pick', trSel:'pick', optSfx:null, optShake:'toggle', optUnlock:'toggle', optMusic:'toggle', sd:'toggle', smode:'toggle', sg:'toggle'};
+  giftTake:null, misTake:null, misBonus:null, upBuy:null, upSel:'pick', trSel:'pick', optSfx:null, optShake:'toggle', optUnlock:'toggle', optMusic:'toggle', sd:'toggle', smode:'toggle', smap:'toggle', palier:null, sg:'toggle'};
 screen.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (b && !b.disabled && ACT[b.dataset.act]){
