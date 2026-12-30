@@ -133,6 +133,14 @@ function maskAt(x, y){
   if (gx < 0 || gy < 0 || gx >= m.w || gy >= m.h) return {water:false, obst:true};
   const i = (gy*m.w + gx)*4; return {water:m.d[i] > 127, obst:m.d[i+1] > 127};
 }
+// trajet d'une nouvelle ombre : à tour de rôle, ou au hasard selon les poids de la carte (Survie : 2 chances sur 3 par le haut, 1 sur 3 par le bas)
+function pickRoute(){
+  const w = MAP.G.routeW;
+  if (!w) return (S.routeN = (S.routeN || 0) + 1) % MAP.nRoutes;
+  let r = Math.random()*w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < w.length; i++){ r -= w[i]; if (r < 0) return i; }
+  return 0;
+}
 const around = (x, y, r) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].map(([dx, dy]) => maskAt(x + dx, y + dy));
 const inPond = (x, y, m) => MAP.ponds.some(([cx,cy,rx,ry]) => ((x-cx)/(rx+m))**2 + ((y-cy)/(ry+m))**2 < 1);
 function buildMap(g, l = 0, G0 = null){
@@ -531,7 +539,7 @@ function spawn(type, force, tier = 1, at = null){
   }
   const hp = Math.max(1, Math.round(d.hp*(d.boss ? 1 + (n-1)*(surv ? .1 : .06) : surv ? hpMultS(n)*T.hp : hpMult(n))*S.hp*(S.hpMul || 1)*(surv || d.boss ? 1 : S.press || 1)*10)/10);
   const p0 = MAP.G.pts[0];
-  const route = at ? at.route : d.fly ? MAP.airI : (S.routeN = (S.routeN || 0) + 1) % MAP.nRoutes;
+  const route = at ? at.route : d.fly ? MAP.airI : pickRoute();
   const d0 = at ? at.d : MAP.G.inside ? 0 : -extLen(), [sx, sy, si] = posAt(d0, route);
   S.enemies.push({type, tier, n, hp, max:hp, d:d0, x:sx, y:sy, si, route, speed:d.speed*(1 + Math.min(.5, (n-1)*.01))*T.sp*(S.spdMul || 1), phase:0, digT:Math.random()*2, frzT:2 + Math.random()*2,
     bark: d.bark ? Math.round(d.bark*hp/d.hp*10)/10 : 0, barkMax: d.bark ? Math.round(d.bark*hp/d.hp*10)/10 : 0,
