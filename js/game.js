@@ -1993,7 +1993,7 @@ function showDefi(){
         <span class="dgard">${esc(GARDENS[D.g].name)} · niveau ${D.g*3 + D.l + 1}</span>
         <h3>${esc(D.rule.name)}</h3><p>${esc(D.rule.desc)}</p>
         ${D.won ? '<i class="dstamp">Réussi !</i>' : ''}</div>`
-    + `<b class="drew${D.won ? ' won' : ''}" style="${fxAt(1530, 690, 130, 60)}">${D.won ? '✓' : `+${DEFI_GAIN}`}</b>`
+    + `<b class="drew${D.won ? ' won' : ''}" style="${fxAt(1500, 688, 170, 64)}">${D.won ? '✓' : `${ic('ico2-graine', '✦', 'drwi')}+${DEFI_GAIN}`}</b>`
     + `<button class="dgo2" data-act="defiPlay" style="${fxAt(1215, 838, 470, 104)}">${play}<b>${D.won ? 'Rejouer' : 'Relever le défi'}</b></button>`
     + `<p class="dtime" style="${fxAt(38, 780, 200, 112)}"><span>Nouveau défi</span><span>dans ${hrs} h</span></p>`), true);
 }
