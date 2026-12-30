@@ -6832,5 +6832,96 @@
   "aspect": "2:1",
   "res": "2k",
   "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic"
+ },
+ {
+  "name": "maq-ecran-upgrades-v2",
+  "model": "grok",
+  "prompt": "Redessine cette capture d'écran (première image) d'un jeu mobile pour enfants dans un nouveau style, en gardant EXACTEMENT la même composition : mêmes éléments aux mêmes endroits, même taille, même cadrage, mêmes panneaux et mêmes boutons d'interface aux mêmes places. Garde les plantes sur les étagères et la plante choisie dans le panneau de droite, redessinées dans le nouveau style. Format paysage très large (2:1).\n\nStyle : exactement celui des deuxième et troisième images (le nouvel accueil et une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres, panneaux et boutons de l'interface restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de nouveaux personnages.",
+  "refs": [
+   "assets/hf/refs/ecran-upgrades.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic, too many details, glossy, shiny reflections"
+ },
+ {
+  "name": "maq-ecran-gift-v2",
+  "model": "grok",
+  "prompt": "Redessine cette capture d'écran (première image) d'un jeu mobile pour enfants dans un nouveau style, en gardant EXACTEMENT la même composition : mêmes éléments aux mêmes endroits, même taille, même cadrage, mêmes panneaux et mêmes boutons d'interface aux mêmes places. Garde la boîte aux lettres, le fil à linge et les 7 enveloppes. Format paysage très large (2:1).\n\nStyle : exactement celui des deuxième et troisième images (le nouvel accueil et une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres, panneaux et boutons de l'interface restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de nouveaux personnages.",
+  "refs": [
+   "assets/hf/refs/ecran-gift.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic, too many details, glossy, shiny reflections"
+ },
+ {
+  "name": "maq-ecran-missions-v2",
+  "model": "grok",
+  "prompt": "Redessine cette capture d'écran (première image) d'un jeu mobile pour enfants dans un nouveau style, en gardant EXACTEMENT la même composition : mêmes éléments aux mêmes endroits, même taille, même cadrage, mêmes panneaux et mêmes boutons d'interface aux mêmes places. Garde le grand panneau des missions avec ses 3 cartes et ses lanternes. Format paysage très large (2:1).\n\nStyle : exactement celui des deuxième et troisième images (le nouvel accueil et une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres, panneaux et boutons de l'interface restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de nouveaux personnages.",
+  "refs": [
+   "assets/hf/refs/ecran-missions.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic, too many details, glossy, shiny reflections"
+ },
+ {
+  "name": "maq-ecran-defi-v2",
+  "model": "grok",
+  "prompt": "Redessine cette capture d'écran (première image) d'un jeu mobile pour enfants dans un nouveau style, en gardant EXACTEMENT la même composition : mêmes éléments aux mêmes endroits, même taille, même cadrage, mêmes panneaux et mêmes boutons d'interface aux mêmes places. Garde le puits à gauche et le parchemin à droite. Format paysage très large (2:1).\n\nStyle : exactement celui des deuxième et troisième images (le nouvel accueil et une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres, panneaux et boutons de l'interface restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de nouveaux personnages.",
+  "refs": [
+   "assets/hf/refs/ecran-defi.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic, too many details, glossy, shiny reflections"
+ },
+ {
+  "name": "maq-ecran-trophies-v2",
+  "model": "grok",
+  "prompt": "Redessine cette capture d'écran (première image) d'un jeu mobile pour enfants dans un nouveau style, en gardant EXACTEMENT la même composition : mêmes éléments aux mêmes endroits, même taille, même cadrage, mêmes panneaux et mêmes boutons d'interface aux mêmes places. Garde la vitrine ouverte avec les silhouettes de trophées et le parchemin à droite. Format paysage très large (2:1).\n\nStyle : exactement celui des deuxième et troisième images (le nouvel accueil et une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres, panneaux et boutons de l'interface restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de nouveaux personnages.",
+  "refs": [
+   "assets/hf/refs/ecran-trophies.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic, too many details, glossy, shiny reflections"
+ },
+ {
+  "name": "maq-ecran-survival-v2",
+  "model": "grok",
+  "prompt": "Redessine cette capture d'écran (première image) d'un jeu mobile pour enfants dans un nouveau style, en gardant EXACTEMENT la même composition : mêmes éléments aux mêmes endroits, même taille, même cadrage, mêmes panneaux et mêmes boutons d'interface aux mêmes places. Garde le cadre d'aperçu de carte à gauche avec ses flèches, et les trois boutons de difficulté et le bouton jouer à droite. Format paysage très large (2:1).\n\nStyle : exactement celui des deuxième et troisième images (le nouvel accueil et une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres, panneaux et boutons de l'interface restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de nouveaux personnages.",
+  "refs": [
+   "assets/hf/refs/ecran-survival.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic, too many details, glossy, shiny reflections"
+ },
+ {
+  "name": "maq-ecran-settings-v2",
+  "model": "grok",
+  "prompt": "Redessine cette capture d'écran (première image) d'un jeu mobile pour enfants dans un nouveau style, en gardant EXACTEMENT la même composition : mêmes éléments aux mêmes endroits, même taille, même cadrage, mêmes panneaux et mêmes boutons d'interface aux mêmes places. Garde le grand panneau des réglages avec ses lignes et ses interrupteurs, et la colonne de boutons à droite. Format paysage très large (2:1).\n\nStyle : exactement celui des deuxième et troisième images (le nouvel accueil et une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres, panneaux et boutons de l'interface restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de nouveaux personnages.",
+  "refs": [
+   "assets/hf/refs/ecran-settings.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic, too many details, glossy, shiny reflections"
  }
 ]
