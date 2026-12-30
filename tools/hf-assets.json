@@ -5599,5 +5599,33 @@
    "assets/img/lumi.png"
   ],
   "prompt": "Mobile game UI mockup in landscape, in EXACTLY the same cosy hand-painted 2D style, colours, night garden and golden UI as the first reference image (same golden ornate frames, same parchment, same yellow buttons, same purple round counters, same Fredoka-like rounded brown font). Use the little firefly character Lumi from the second reference image (yellow round firefly with purple cape and antennae), same design. Front view, no perspective, clean readable layout, everything centered and well spaced. French text only, spelled correctly. GENTLE DEFEAT screen at the end of a level, still cute and soft, not scary: the night garden behind is a bit darker and bluer, a few soft purple shadow creatures (cute, round, with big eyes) peek from behind the bushes, light rain of tiny blue sparkles. In the centre a big ornate golden frame with a parchment, at its top a golden title banner reading 'Oh non...'. Lumi sits on the left edge of the frame, a little sad, with a small tear, holding her lantern dimly. Inside the parchment: 'Les ombres sont passées !', a small 'Vague 7 / 10' line, then a tip box with a small light-bulb icon: 'Astuce : plante des Ronces près des virages pour ralentir les ombres.' Below the frame two buttons: a big yellow button 'Réessayer' with a circular arrow, and a round purple button with a map icon (Carte). A purple counter with seeds '120' at the top right."
+ },
+ {
+  "name": "fin-panneau",
+  "model": "grok",
+  "aspect": "4:3",
+  "res": "2k",
+  "refs": [
+   "assets/hf/fin-victoire-maq1.png"
+  ],
+  "prompt": "Draw ONLY the empty central panel of the reference image, front view, no perspective: the ornate golden-brown wooden frame with the plain empty cream parchment inside and the rolled parchment scrolls at the top and bottom, same cosy hand-painted 2D game style. REMOVE everything else: no stars, no title banner, no flowers, no text, no seed, no buttons, no character, no garden. The parchment is completely empty. Isolated, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers."
+ },
+ {
+  "name": "lumi-triste",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/img/lumi.png"
+  ],
+  "prompt": "The same cute firefly character Lumi as in the reference image, EXACTLY the same design: big round yellow head, two antennae with glowing yellow tips, translucent wings, purple cape with golden leaf pattern, little brown satchel, glowing yellow belly. Now she is SAD: sitting down, wings drooping a little, big teary eyes with one small tear, small sad mouth, holding a small dark iron lantern that glows only dimly. Same cosy hand-painted 2D style, crisp outlines. Isolated, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers."
+ },
+ {
+  "name": "ico-ampoule",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [],
+  "prompt": "A single cute shiny glowing yellow light bulb icon for a cosy hand-painted 2D mobile game, with a small grey screw base, soft golden glow and two tiny sparkles, crisp clean outlines, front view. Isolated, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers."
  }
 ]
