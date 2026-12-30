@@ -1890,19 +1890,19 @@ function homeShadows(){
 }
 // ——— accueil : le Village de Lumi (image 2224 × 1024). Chaque lieu ouvre un menu ; le village se répare au fil de la campagne ———
 const VIL_W = 2912, VIL_H = 1456;
-const VIL_LAYER = {"puits":[1838,307,278,339],"arbre":[440,2,866,779],"lampe":[2153,276,205,553],"maison":[1261,231,568,611],"vitrine":[2313,554,307,401],"serre":[464,681,469,483],"cadeau":[1487,917,276,389],"missions":[2099,860,367,467]};
+const VIL_LAYER = {"puits":[1838,307,278,339],"arbre":[440,2,866,779],"lampe":[2153,272,205,557],"maison":[1261,277,568,565],"vitrine":[2313,554,307,401],"serre":[464,690,469,474],"cadeau":[1487,917,276,389],"missions":[2099,860,367,467]};
 const VIL_ORDER = ["puits", "arbre", "lampe", "maison", "vitrine", "serre", "cadeau", "missions"];   // ordre des calques, du fond vers l’avant   // calque réparé de chaque lieu : x, y, largeur, hauteur
 const VIL_PL = {"gland":{"fanee":[506,520,137,132],"vivante":[465,532,197,174]},"luciole":{"fanee":[874,613,139,100],"vivante":[990,420,139,280]},"lanterne":{"vivante":[1173,704,178,176],"fanee":[1193,736,139,144]},"ronce":{"fanee":[451,993,160,140],"vivante":[451,990,160,143]},"tournesol":{"vivante":[907,805,107,187],"fanee":[916,844,93,148]},"etoile":{"vivante":[1133,359,144,229],"fanee":[1152,445,106,143]},"nuage":{"fanee":[1697,911,144,143],"vivante":[1697,897,144,158]},"lotus":{"fanee":[1072,1218,148,102],"vivante":[1032,1187,158,117]},"sniper":{"fanee":[2530,646,152,163],"vivante":[2530,647,152,162]},"prisme":{"fanee":[2610,1192,135,147],"vivante":[2555,1186,206,191]}};
 const VIL_PV = {tournesol:'-v2', etoile:'-v2', prisme:'-v2', gland:'-v3', lotus:'-v2', lanterne:'-v2'};   // plantes redessinées dans le décor (nouveau nom de fichier pour le cache)   // chaque plante du village, fanée puis vivante : x, y, largeur, hauteur
 // lieu : action, nom, zone à toucher (x0, y0, x1, y1), étiquette (x, y), niveaux gagnés pour qu'il soit réparé
 const VIL = [
-  {k:'maison', a:'campaign', n:'Campagne', z:[1306, 267, 1784, 818], l:[1529, 855], need:0, big:true, sg:'post', s:[1383, 834]},
+  {k:'maison', a:'campaign', n:'Campagne', z:[1306, 310, 1784, 820], l:[1529, 855], need:0, big:true, sg:'post', s:[1383, 834]},
   {k:'arbre', a:'survival', n:'Survie', z:[509, 48, 1237, 750], l:[877, 546], need:50, big:true, sg:'post', s:[1030, 692], ar:[895, 528]},
-  {k:'serre', a:'upgrades', n:'Améliorations', z:[501, 709, 896, 1145], l:[710, 1165], need:10, sg:'post', s:[677, 1187]},
+  {k:'serre', a:'upgrades', n:'Améliorations', z:[501, 718, 896, 1146], l:[710, 1165], need:10, sg:'post', s:[677, 1187]},
   {k:'cadeau', a:'gift', n:'Cadeau', z:[1509, 940, 1741, 1291], l:[1592, 1318], need:2, dot:() => giftReady(), sg:'notif', s:[1594, 997]},
   {k:'missions', a:'missions', n:'Missions', z:[2128, 888, 2437, 1309], l:[2239, 859], need:4, dot:() => misReady(), sg:'roof', s:[2239, 994]},
   {k:'puits', a:'defi', n:'Défi', z:[1860, 327, 2094, 633], l:[1947, 306], need:20, dot:() => !defiToday().won, sg:'post', s:[1820, 641]},
-  {k:'lampe', a:null, n:'Lampadaire', z:[2169, 309, 2342, 807], l:[2248, 306], need:14, sg:'none'},
+  {k:'lampe', a:null, n:'Lampadaire', z:[2169, 305, 2342, 807], l:[2248, 306], need:14, sg:'none'},
   {k:'vitrine', a:'trophies', n:'Trophées', z:[2337, 578, 2596, 939], l:[2421, 531], need:30, sg:'post', s:[2654, 1001]},
 ];
 const VIL_STARS = [[1383, 124], [1451, 91], [1518, 127], [1585, 91], [1649, 124]];   // les 5 Étoiles-Gardiennes, quand elles sont libérées
@@ -1939,7 +1939,7 @@ void main(){
 // avec des bords fondus, puis redessiné en fines bandes qui ondulent, plus fort vers la cime
 const VIL_TREES = [[164, 372, 150, 105], [372, 493, 118, 86], [186, 920, 160, 106], [2573, 361, 150, 105], [2748, 580, 118, 96], [2682, 1073, 150, 115]];
 function vilWind(cv, amb){
-  const ims = ['village5-base-v1.jpg', 'village5-base-v1.jpg'].map(n => { const i = new Image(); i.src = 'assets/img/' + n; return i; });
+  const ims = ['village5-base-v2.jpg', 'village5-base-v2.jpg'].map(n => { const i = new Image(); i.src = 'assets/img/' + n; return i; });
   const ctx = cv.getContext('2d'); let patches = null, W = 0, H = 0, last = 0;
   const build = () => {
     const r = cv.getBoundingClientRect(), dpr = Math.min(save.opts.lowfx ? 1 : 1.5, devicePixelRatio || 1);
@@ -2066,7 +2066,7 @@ function showMenu(){
   const libre = VIL_STARS.filter((_, i) => save.camp[`${5 + i}-2`] || unlockAll());
   const cons = libre.length > 1 ? `<svg class="vcons" viewBox="0 0 ${VIL_W} ${VIL_H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${libre.map(p => p.join(',')).join(' ')}"/></svg>` : '';
   const lay = VIL.filter(v => ok.includes(v.k)).sort((a, b) => VIL_ORDER.indexOf(a.k) - VIL_ORDER.indexOf(b.k)).map(v => { const [x, y, w, h] = VIL_LAYER[v.k];
-    return `<img class="vlay${fresh.includes(v.k) ? (v.k === 'arbre' ? ' nw nwv' : ' nw') : ''}" data-k="${v.k}" src="assets/img/village5-${v.k}-v1.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
+    return `<img class="vlay${fresh.includes(v.k) ? (v.k === 'arbre' ? ' nw nwv' : ' nw') : ''}" data-k="${v.k}" src="assets/img/village5-${v.k}-v2.webp" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
   // pas de texte : les lieux réparés et jamais visités brillent, avec une petite flèche qui sautille ; une bulle signale cadeau, mission ou défi
   const vu = save.vilVu || [], open = v => v.a && ok.includes(v.k);
   const hot = VIL.filter(open).map(v => { const [x0, y0, x1, y1] = v.z;
@@ -2079,15 +2079,15 @@ function showMenu(){
     const dot = v.dot && v.dot() ? `<button class="vnotif" data-vgo="${v.a}" data-k="${v.k}" aria-label="${v.n}" style="${vp(...(v.k === 'cadeau' ? v.s : [cx, y0 + (y1 - y0)*.1]))}"><b>!</b></button>` : '';
     return glow + (fresh ? '' : dot); }).join('');
   const done = save.camp['9-2'] > 0;
-  show(`<div class="vwrap"><img class="vblur" src="assets/img/village5-base-v1.jpg" alt="">
+  show(`<div class="vwrap"><img class="vblur" src="assets/img/village5-base-v2.jpg" alt="">
     <div class="vil" id="vil">
-      <img class="vbase" src="assets/img/village5-base-v1.jpg" alt="">
-      <img class="vbase" src="assets/img/village5-base-v1.jpg" alt="" style="opacity:${amb.toFixed(3)}">
+      <img class="vbase" src="assets/img/village5-base-v2.jpg" alt="">
+      <img class="vbase" src="assets/img/village5-base-v2.jpg" alt="" style="opacity:${amb.toFixed(3)}">
       <canvas class="vwind"></canvas>
       <canvas class="vwater" style="${vbox(...WATER_BOX)}"></canvas>
       <div class="vsky">${shoot}${tw}${cons}${gard}</div>
       ${lay}
-      ${[0, 1.4, 2.8, 4.2].map(d => `<i class="vsmoke" style="${vp(1461, 300)};animation-delay:${d}s"></i>`).join('')}
+      ${[0, 1.4, 2.8, 4.2].map(d => `<i class="vsmoke" style="${vp(1474, 327)};animation-delay:${d}s"></i>`).join('')}
       ${fresh.includes('arbre') ? `<video class="vrest" src="assets/video/rest-arbre.mp4" muted playsinline autoplay preload="auto" style="${vbox(336, 0, 1076, 866)}"></video>` : ''}
       <div class="vff">${ff}</div>
       <div class="vbugs">${[['#e9d8ff', '#b9a0f0', 12, 0, 26], ['#bfe6ff', '#6fb4ff', 55, -9, 34], ['#ffe2b8', '#f0b06a', 78, -21, 30]].map(([c1, c2, y, d, dur]) => `<i class="vbug" style="top:${y}%;--d:${d}s;--t:${dur}s"><b>${BUG_SVG(c1, c2)}</b></i>`).join('')}</div>
@@ -2404,7 +2404,7 @@ function showSettings(){
     + btn(y += 94, '', 'forceUpdate', 'Mettre à jour le jeu')
     + `<button class="optrow slim${unlockAll() ? ' on' : ''}" data-act="optUnlock" style="${fxAt(1060, y += 94, 620, 80)}"><b>Tout ouvert (démo)</b><i class="sw"><i></i></i></button>`
     + btn(y += 94, 'red', 'reset', 'Effacer ma progression', 'resetBtn');
-  show(fxScene('village5-base-v1.jpg', 'fxset fxcover', `<img class="scadre" src="assets/img/cadre-titre-v1.webp" alt="" style="${fxAt(685, 40, 640, 146)}">
+  show(fxScene('village5-base-v2.jpg', 'fxset fxcover', `<img class="scadre" src="assets/img/cadre-titre-v1.webp" alt="" style="${fxAt(685, 40, 640, 146)}">
     <b class="stitle" style="${fxAt(762, 65, 486, 96)}">Réglages</b>${fxBack(70, 90, 110)}
     <div class="spanel" style="${fxAt(250, 225, 1500, 690)}"></div>${rows}${right}
     <p class="sver" style="${fxAt(1060, 846, 620, 40)}">Lumi TD · version ${APP_VERSION}</p>`), true);
@@ -2794,7 +2794,7 @@ function showSurvival(){
       <span class="smed">${MEDALS.map(([w, c, n]) => `<i class="med ${c}${b >= w ? ' got' : ''}" title="${n} : ${w} vagues"><b>${w}</b></i>`).join('')}</span></button>`; }).join('');
   const sand = `<div class="ssand" style="${fxAt(1120, 262, 720, 432)}"><b>Bac à sable</b><p>Rosée et cœurs infinis, toutes les plantes. Envoie les ombres de ton choix : leur couleur, leur nombre et leur force.</p>
       <div class="tiers">${TIERS.map(T => `<i style="background:${T.c}" title="${T.f}"></i>`).join('')}</div></div>`;
-  show(fxScene('village5-base-v1.jpg', 'fxset fxsurv fxcover', `<img class="scadre" src="assets/img/cadre-titre-v1.webp" alt="" style="${fxAt(685, 40, 640, 146)}">
+  show(fxScene('village5-base-v2.jpg', 'fxset fxsurv fxcover', `<img class="scadre" src="assets/img/cadre-titre-v1.webp" alt="" style="${fxAt(685, 40, 640, 146)}">
     <b class="stitle" style="${fxAt(762, 65, 486, 96)}">Survie</b>${fxBack(70, 90, 110)}${fxCount(1640, 46, 320, 104)}
     <div class="smode" style="${fxAt(1120, 182, 720, 66)}"><button class="${sbx ? '' : 'on'}" data-act="smode" data-m="0">Survie</button><button class="${sbx ? 'on' : ''}" data-act="smode" data-m="1">Bac à sable</button></div>
     <div class="scard${open ? '' : ' lock'}" style="${fxAt(150, 200, 900, 700)}">
