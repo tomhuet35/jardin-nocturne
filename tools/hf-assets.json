@@ -6551,5 +6551,45 @@
    "assets/hf/src/da-diorama-ref.jpg"
   ],
   "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters. The path is the most important element: trace it exactly over the path of the first image with the same loops and turns; do not add any house, bridge, pond or path branch that is not in the first image."
+ },
+ {
+  "name": "nohouse-n4",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cur-n4.jpg"
+  ],
+  "prompt": "Edit this tower-defense map image: REMOVE the little house with the purple roof on the left side (and its chimney smoke, its barrels and its lantern). Replace it with matching painted scenery of the same style: grass, bushes, rocks and a few flowers. Keep EVERYTHING else EXACTLY identical, pixel for pixel: same path, same framing, same colours, same trees, same water, same props, same style. No text."
+ },
+ {
+  "name": "nohouse-n5",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cur-n5.jpg"
+  ],
+  "prompt": "Edit this tower-defense map image: REMOVE the little house with the purple roof on the left side (and its chimney smoke, its barrels and its lantern). Replace it with matching painted scenery of the same style: grass, bushes, rocks and a few flowers. Keep EVERYTHING else EXACTLY identical, pixel for pixel: same path, same framing, same colours, same trees, same water, same props, same style. No text."
+ },
+ {
+  "name": "nohouse-n11",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cur-n11.jpg"
+  ],
+  "prompt": "Edit this tower-defense map image: REMOVE the little house with the purple roof on the left side (and its chimney smoke, its barrels and its lantern). Replace it with matching painted scenery of the same style: grass, bushes, rocks and a few flowers. Keep EVERYTHING else EXACTLY identical, pixel for pixel: same path, same framing, same colours, same trees, same water, same props, same style. No text."
+ },
+ {
+  "name": "nohouse-n16",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cur-n16.jpg"
+  ],
+  "prompt": "Edit this tower-defense map image: REMOVE the little house with the purple roof on the left side (and its chimney smoke, its barrels and its lantern). Replace it with matching painted scenery of the same style: grass, bushes, rocks and a few flowers. Keep EVERYTHING else EXACTLY identical, pixel for pixel: same path, same framing, same colours, same trees, same water, same props, same style. No text."
  }
 ]
