@@ -6591,5 +6591,55 @@
    "assets/hf/src/cur-n16.jpg"
   ],
   "prompt": "Edit this tower-defense map image: REMOVE the little house with the purple roof on the left side (and its chimney smoke, its barrels and its lantern). Replace it with matching painted scenery of the same style: grass, bushes, rocks and a few flowers. Keep EVERYTHING else EXACTLY identical, pixel for pixel: same path, same framing, same colours, same trees, same water, same props, same style. No text."
+ },
+ {
+  "name": "da5-iso",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/lumi.png"
+  ],
+  "prompt": "STYLE: ISOMETRIC 3D diorama. The whole level is a small square floating island of earth seen in true isometric view (30 degree), like a tiny handcrafted game board, soft clay / low-poly 3D render with smooth pastel night colours (mint, lilac, navy), soft global illumination, tilt-shift depth of field, the island floats above a starry night sky, glowing lamps on the corners. It is a level of a cute kids tower-defense mobile game called Lumi TD: a single winding path crosses the whole picture from the left edge to the right edge; along the path there are free grassy spots where a few cute plant-towers stand (a sunflower holding a dew drop, a glowing lantern flower, a thorny bramble, a lotus); three small cute round purple shadow creatures with big eyes walk on the path; the little yellow firefly Lumi from the reference image flies near a plant. Calm night ambiance, readable, uncluttered gameplay area, premium App Store quality, no text, no UI, no letters."
+ },
+ {
+  "name": "da5-papier",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/lumi.png"
+  ],
+  "prompt": "STYLE: PAPER CRAFT, pure TOP-DOWN view (seen straight from above). Everything is made of layered cut paper and cardboard with visible paper texture, slight drop shadows between layers, deep blue and violet paper for the night, pale cream paper path, paper flowers, like a pop-up children's book photographed from above. It is a level of a cute kids tower-defense mobile game called Lumi TD: a single winding path crosses the whole picture from the left edge to the right edge; along the path there are free grassy spots where a few cute plant-towers stand (a sunflower holding a dew drop, a glowing lantern flower, a thorny bramble, a lotus); three small cute round purple shadow creatures with big eyes walk on the path; the little yellow firefly Lumi from the reference image flies near a plant. Calm night ambiance, readable, uncluttered gameplay area, premium App Store quality, no text, no UI, no letters."
+ },
+ {
+  "name": "da5-aquarelle",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/lumi.png"
+  ],
+  "prompt": "STYLE: STORYBOOK WATERCOLOUR, three-quarter view. Soft hand-painted watercolour washes with delicate ink outlines, like a classic illustrated children's book at night, warm candle light pools, misty blue-green garden, gentle paper grain, poetic and soft. It is a level of a cute kids tower-defense mobile game called Lumi TD: a single winding path crosses the whole picture from the left edge to the right edge; along the path there are free grassy spots where a few cute plant-towers stand (a sunflower holding a dew drop, a glowing lantern flower, a thorny bramble, a lotus); three small cute round purple shadow creatures with big eyes walk on the path; the little yellow firefly Lumi from the reference image flies near a plant. Calm night ambiance, readable, uncluttered gameplay area, premium App Store quality, no text, no UI, no letters."
+ },
+ {
+  "name": "da5-pixel",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/lumi.png"
+  ],
+  "prompt": "STYLE: HIGH-QUALITY 16-BIT PIXEL ART, TOP-DOWN view like a classic SNES adventure game, crisp pixels, limited rich night palette (deep blues, purples, warm yellow light), tiled grass with flowers, stone path, small pond and trees, lots of charming pixel details. It is a level of a cute kids tower-defense mobile game called Lumi TD: a single winding path crosses the whole picture from the left edge to the right edge; along the path there are free grassy spots where a few cute plant-towers stand (a sunflower holding a dew drop, a glowing lantern flower, a thorny bramble, a lotus); three small cute round purple shadow creatures with big eyes walk on the path; the little yellow firefly Lumi from the reference image flies near a plant. Calm night ambiance, readable, uncluttered gameplay area, premium App Store quality, no text, no UI, no letters."
+ },
+ {
+  "name": "da5-chambre",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/img/lumi.png"
+  ],
+  "prompt": "STYLE: A GARDEN IN A CHILD'S BEDROOM AT NIGHT, high three-quarter view, cosy 3D animated movie look (Pixar-like). The level is the bedroom floor: the path is a winding wooden toy train track / ribbon running across a soft rug from under the bed to the night-light, plants grow in little flower pots and teacups, toy blocks and books are the obstacles, moonlight comes through the window, warm night-light glow, the shadows come out from under the bed. It is a level of a cute kids tower-defense mobile game called Lumi TD: a single winding path crosses the whole picture from the left edge to the right edge; along the path there are free grassy spots where a few cute plant-towers stand (a sunflower holding a dew drop, a glowing lantern flower, a thorny bramble, a lotus); three small cute round purple shadow creatures with big eyes walk on the path; the little yellow firefly Lumi from the reference image flies near a plant. Calm night ambiance, readable, uncluttered gameplay area, premium App Store quality, no text, no UI, no letters."
  }
 ]
