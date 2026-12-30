@@ -6691,5 +6691,55 @@
    "assets/img/lumi.png"
   ],
   "prompt": "WIDE SHOT of a WHOLE tower-defense LEVEL MAP seen from far away, the camera is high and far so the full level fits in the frame: a long winding path with several turns crossing the entire map from left edge to right edge, many free grass spots, a small pond, trees and decorations around the borders. All characters are SMALL (each about 5% of the picture height): about six small plant-towers placed beside the path and five small shadow creatures walking on the path; Lumi is tiny. STYLE: A GARDEN IN A CHILD'S BEDROOM AT NIGHT, high three-quarter view, cosy 3D animated movie look (Pixar-like). The level is the bedroom floor: the path is a winding wooden toy train track / ribbon running across a soft rug from under the bed to the night-light, plants grow in little flower pots and teacups, toy blocks and books are the obstacles, moonlight comes through the window, warm night-light glow, the shadows come out from under the bed. It is a level of a cute kids tower-defense mobile game; along the path there are free grassy spots where a few cute plant-towers stand (a sunflower holding a dew drop, a glowing lantern flower, a thorny bramble, a lotus); three small cute round purple shadow creatures with big eyes walk on the path; the little yellow firefly Lumi from the reference image flies near a plant. Calm night ambiance, readable, uncluttered gameplay area, premium App Store quality, no text, no UI, no letters."
+ },
+ {
+  "name": "var-lumineuse",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cur-n1.jpg"
+  ],
+  "prompt": "Edit this tower-defense level map. Keep EXACTLY the same art style (premium mobile diorama, thick dark outlines, cel-shading), the same layout and framing: the same path with the same curve and width, the same house, stream, bridge, pond and mushroom at the same places. No text, no UI, no characters. Change only this: make it BRIGHTER and clearer: a strong silver-blue full-moon light over the whole garden, lighter and fresher greens, softer shadows, the path well lit and very readable, still clearly night time."
+ },
+ {
+  "name": "var-sombre",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cur-n1.jpg"
+  ],
+  "prompt": "Edit this tower-defense level map. Keep EXACTLY the same art style (premium mobile diorama, thick dark outlines, cel-shading), the same layout and framing: the same path with the same curve and width, the same house, stream, bridge, pond and mushroom at the same places. No text, no UI, no characters. Change only this: make it DARKER and more magical: deep blue night with strong contrast, the garden mostly in soft shadow, and warm glowing pools of light from the lanterns, the house windows and many fireflies; moonlight rim light on the edges."
+ },
+ {
+  "name": "var-epuree",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cur-n1.jpg"
+  ],
+  "prompt": "Edit this tower-defense level map. Keep EXACTLY the same art style (premium mobile diorama, thick dark outlines, cel-shading), the same layout and framing: the same path with the same curve and width, the same house, stream, bridge, pond and mushroom at the same places. No text, no UI, no characters. Change only this: make it SIMPLER and cleaner: fewer props and less clutter, large calm areas of smooth grass with just a few tufts, only a few big readable elements (some trees and bushes on the borders), minimal small details, very clear and minimalist."
+ },
+ {
+  "name": "var-luxuriante",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cur-n1.jpg"
+  ],
+  "prompt": "Edit this tower-defense level map. Keep EXACTLY the same art style (premium mobile diorama, thick dark outlines, cel-shading), the same layout and framing: the same path with the same curve and width, the same house, stream, bridge, pond and mushroom at the same places. No text, no UI, no characters. Change only this: make it LUSH and much richer in vegetation: lots of bushes, ferns, tall grass, flower beds of many colours, climbing ivy on the fences, more trees on the borders, mossy rocks, a dense overgrown fairy garden, but keep the path and the grass spots beside the path free."
+ },
+ {
+  "name": "var-detaillee",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/cur-n1.jpg"
+  ],
+  "prompt": "Edit this tower-defense level map. Keep EXACTLY the same art style (premium mobile diorama, thick dark outlines, cel-shading), the same layout and framing: the same path with the same curve and width, the same house, stream, bridge, pond and mushroom at the same places. No text, no UI, no characters. Change only this: make it MORE DETAILED and textured while keeping the same amount of vegetation: finely painted grass blades, small pebbles and wheel ruts on the path, wood grain on the fences and the bridge, sparkling water with reflections, little mushrooms, snails, stones and flowers scattered with care, richer lighting nuances."
  }
 ]
