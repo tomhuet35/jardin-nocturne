@@ -1976,18 +1976,26 @@ const DEFI_ICO = {
   petit:() => '<img class="dico" src="assets/img/icone-mis-petit.png" alt="">',
   givre:() => '<img class="dico" src="assets/img/icone-defi-givre.png" alt="">',
 };
+// défi du jour : le puits (la carte du niveau se reflète dans l'eau) et le parchemin de la règle (décor defi-fond-v1, 2000 × 1000)
 function showDefi(){
   curScreen = showDefi; SND.music('menu');
   const D = defiToday(), M = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${D.g}-${D.l}`], art = M && M.art;
-  const play = '<svg class="dplay" viewBox="0 0 40 44" aria-hidden="true"><path d="M8 5 L35 22 L8 39 Z" fill="#ffd23f" stroke="#3b1155" stroke-width="5" stroke-linejoin="round"/></svg>';
-  show(fxScene('fond-defi-v2.jpg', 'fxdefi', fxTitle(958, 88, 74, 'Défi du jour') + fxText(987, 757, 990, 27, 'Un nouveau défi chaque jour. Tu peux réessayer autant de fois que tu veux.', 'left') + fxBack(153.5, 115.5, 101) + fxCount(1548, 66, 208, 98) + fxLuc(366, 6, 152)
-    + (art ? `<img class="dmap" src="assets/img/${art}.jpg" alt="" style="${fxAt(113, 203, 741, 476)}">` : '')
-    + `<span class="dchip" style="left:calc(var(--u)*918);top:calc(var(--u)*212)">${esc(GARDENS[D.g].name)} · niveau ${D.g*3 + D.l + 1}</span>`
-    + `<b class="dtit" style="${fxAt(924, 276, 600)}">${esc(D.rule.name)}</b>`
-    + `<div class="dicon" style="${fxAt(1470, 262, 240, 100)}">${(DEFI_ICO[D.rule.id] || DEFI_ICO.coeurs)()}</div>`
-    + `<p class="ddesc" style="${fxAt(924, 346, 800)}">${esc(D.rule.desc)}</p>`
-    + `<div class="drw${D.won ? ' won' : ''}" style="${fxAt(1058, 456, 505, 82)}">${D.won ? '✓ Défi réussi aujourd’hui' : `Récompense : <b>+${DEFI_GAIN}</b>${ic('ico2-graine', '✦', 'dri')}`}</div>`
-    + `<button class="fxbtn dgo" data-act="defiPlay" style="${fxAt(948, 562, 722, 118)}">${play}<b>${D.won ? 'Rejouer le défi' : 'Relever le défi'}</b></button>`), true);
+  const play = '<svg class="dplay" viewBox="0 0 40 44" aria-hidden="true"><path d="M8 5 L35 22 L8 39 Z" fill="#5a2e0e"/></svg>';
+  const d = new Date(), hrs = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d)/36e5));
+  const tip = D.won ? 'Bravo ! Reviens demain pour un nouveau défi.' : 'Un nouveau défi t’attend !';
+  show(fxScene('defi-fond-v1.jpg', 'fxdefi2 fxcover', `<b class="stitle" style="${fxAt(735, 62, 565, 88)}">Défi du jour</b>`
+    + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
+    + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
+    + (art ? `<div class="dwater" style="${fxAt(440, 583, 236, 92)}"><img src="assets/img/${art}.jpg" alt=""></div>` : '')
+    + `<b class="dlvl" style="${fxAt(489, 750, 135, 70)}">${D.g*3 + D.l + 1}</b>`
+    + `<div class="dpar" style="${fxAt(1222, 276, 470, 450)}">
+        <div class="dic">${(DEFI_ICO[D.rule.id] || DEFI_ICO.coeurs)()}</div>
+        <span class="dgard">${esc(GARDENS[D.g].name)} · niveau ${D.g*3 + D.l + 1}</span>
+        <h3>${esc(D.rule.name)}</h3><p>${esc(D.rule.desc)}</p>
+        ${D.won ? '<i class="dstamp">Réussi !</i>' : ''}</div>`
+    + `<b class="drew${D.won ? ' won' : ''}" style="${fxAt(1530, 690, 130, 60)}">${D.won ? '✓' : `+${DEFI_GAIN}`}</b>`
+    + `<button class="dgo2" data-act="defiPlay" style="${fxAt(1215, 838, 470, 104)}">${play}<b>${D.won ? 'Rejouer' : 'Relever le défi'}</b></button>`
+    + `<p class="dtime" style="${fxAt(52, 790, 175, 92)}">Nouveau défi dans ${hrs} h</p>`), true);
 }
 let giftShown = '';
 
