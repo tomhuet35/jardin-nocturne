@@ -2411,22 +2411,57 @@ function openCampaign(){
     setTimeout(() => { showCampaign(); requestAnimationFrame(() => requestAnimationFrame(hideLoader)); }, Math.max(150, 700 - (performance.now() - t0)));
   });
 }
+// la révélation : le Roi Cauchemar surgit des nuages, puis les nuages s'ouvrent sur les niveaux 16 à 30
+const CIEL_LINES = [['Lumi', 'Les nuages tremblent… Quelqu’un arrive !'],
+  ['Roi Cauchemar', 'Ha ha ha ! Petite lumière… Tu as sauvé la Lune, bravo.'],
+  ['Roi Cauchemar', 'Mais derrière ces nuages, c’est MON royaume. Mes ombres t’attendent !'],
+  ['Lumi', 'Je n’ai pas peur de toi ! On va rallumer toutes les étoiles !']];
+function cielReveal(sc){
+  const wm = screen.querySelector('.wmap'), cl = wm && wm.querySelector('.wclouds'); if (!cl || wm.querySelector('.ciel')) return;
+  const box = sc.firstElementChild; sc.scrollTo({left:Math.max(0, .40*box.offsetWidth - sc.clientWidth*.2), behavior:'smooth'});
+  SND.music('boss'); SND.play('thunder'); SND.play('bossAppear', {delay:1.3});
+  const ov = document.createElement('div'); ov.className = 'ciel';
+  ov.innerHTML = `<div class="cdark"></div><img class="cbolt b1" src="assets/img/fx-eclair.png" alt=""><img class="cbolt b2" src="assets/img/fx-eclair.png" alt="">
+    <div class="croi"><img src="assets/img/ombre-roi-da3-hd.png" alt=""></div><div class="cflash"></div>
+    <div class="cfoot"><div class="cbub"><b class="cwho"></b><p class="ctxt"></p></div><button class="cnext">Suivant</button></div>`;
+  wm.appendChild(ov);
+  let i = -1;
+  const next = () => {
+    i++;
+    if (i >= CIEL_LINES.length){ end(); return; }
+    const [who, t] = CIEL_LINES[i];
+    ov.classList.toggle('roi', who !== 'Lumi');
+    ov.querySelector('.cwho').textContent = who; ov.querySelector('.ctxt').textContent = t;
+    ov.querySelector('.cnext').textContent = i === CIEL_LINES.length - 1 ? 'On y va !' : 'Suivant';
+    ov.querySelector('.cbub').classList.remove('pop'); void ov.offsetWidth; ov.querySelector('.cbub').classList.add('pop');
+    SND.play(who !== 'Lumi' ? 'dim' : 'blip');
+  };
+  const end = () => {
+    ov.classList.add('out'); SND.play('smoke');
+    setTimeout(() => { cl.classList.add('open'); SND.play('rise'); }, 700);
+    setTimeout(() => { save.seen.ciel2 = 1; persist(); worldPick = MOON_I + 1; showCampaign(); }, 3200);
+  };
+  ov.querySelector('.cnext').onclick = e => { e.stopPropagation(); SND.play('tap'); next(); };
+  setTimeout(() => { ov.classList.add('go'); next(); }, 1900);
+}
 function showCampaign(){
   curScreen = showCampaign; SND.music('menu');
   const nodes = WORLD.map(([x, y], i) => ({x, y, g:Math.floor(i/3), l:i%3, i}));
-  const open = n => levelOpen(n.g, n.l);
+  const cloudy = !save.seen.ciel2;   // la 2e moitié du monde (niveaux 16 à 30) reste sous les nuages jusqu'à la révélation
+  const open = n => levelOpen(n.g, n.l) && !(cloudy && n.i > MOON_I);
   let last = 0; nodes.forEach(n => { if (levelReached(n.g, n.l)) last = n.i; });   // la luciole reste à ta vraie progression
   if (worldPick == null || !open(nodes[worldPick])) worldPick = last;
   const total = nodes.reduce((a, n) => a + starsOf(n.g, n.l), 0);
   show(`<div class="wmap">
     <div class="wscroll"><div class="wbox">
       <img class="wbg" src="assets/img/campagne-da3-v1.jpg" alt="">
-      ${nodes.map(n => { const o = open(n), st = starsOf(n.g, n.l);
+      ${nodes.filter(n => !(cloudy && n.i > MOON_I)).map(n => { const o = open(n), st = starsOf(n.g, n.l);
         if (n.i === MOON_I || n.i === CASTLE_I)   // pas de bulle au sol : on touche la Lune ou la porte du château, avec le numéro du niveau (un cadenas tant qu'il est fermé)
           return `<button class="wnode moon${n.i === CASTLE_I ? ' castle' : ''}${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%" aria-label="Niveau ${n.i + 1}"${o ? '' : ' disabled'}><b class="wnum">${o ? n.i + 1 : ic('cadenas-or', '🔒', 'wlock')}</b>${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`;
         return `<button class="wnode${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%;--c:${CAMP_COL[n.g]}"${o ? '' : ' disabled'}>
           <span class="wdome">${o ? `<i>${n.i + 1}</i>` : ic('icone-cadenas', '🔒', 'lockico')}</span>
           ${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`; }).join('')}
+      ${cloudy ? `<div class="wclouds" data-act="cielTap"><img src="assets/img/campagne-nuages-v1.webp" alt=""></div>` : ''}
       <img class="wlumi" src="assets/img/lumi.png" alt="">
     </div></div>
     <div class="chead"><button class="cback" data-act="menu" aria-label="Retour"><img class="bico" src="assets/img/da-retour.png" alt=""></button><h2 class="ctitle">Campagne</h2></div>
@@ -2457,7 +2492,8 @@ function showCampaign(){
   const place = ([x, y]) => { lumi.style.left = x + '%'; lumi.style.top = y + '%'; };
   const show_ = (i, smooth) => { const box = sc.firstElementChild, x = nodes[i].x/100*box.offsetWidth - sc.clientWidth*.42; sc.scrollTo({left:Math.max(0, x), behavior:smooth ? 'smooth' : 'auto'}); };
   place(at(worldPick)); requestAnimationFrame(() => show_(worldPick, false));
-  if (!campIntro()){ let gNew = 0; for (let g = 0; g < 10; g++) if (gardenOpen(g)) gNew = g; worldIntro(gNew); }
+  if (cloudy && starsOf(4, 2) > 0){ setTimeout(() => cielReveal(sc), 700); }
+  else if (!campIntro()){ let gNew = 0; for (let g = 0; g < 10; g++) if (gardenOpen(g)) gNew = g; worldIntro(gNew); }
   const bar = () => {
     const n = nodes[worldPick], G = GARDENS[n.g], [im, em] = CAMP_ICO[n.g];
     screen.querySelector('.wbar').innerHTML = `
@@ -2916,6 +2952,7 @@ function playLevel(g, l){
   if (scenes.length){ persist(); showStory(scenes, go); } else go();
 }
 const ACT = {
+  cielTap: () => { if (unlockAll()) cielReveal(screen.querySelector('.wscroll')); else toast('Termine le niveau 15 pour traverser les nuages', 2.4); },
   menu: showMenu, forceUpdate: () => forceUpdate(true), wpick: d => worldMove(+d.i), wgarden: d => worldGarden(+d.g),
   settings: showSettings,
   stats: showStats,
