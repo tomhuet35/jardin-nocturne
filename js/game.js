@@ -2461,7 +2461,7 @@ function showCampaign(){
         return `<button class="wnode${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%;--c:${CAMP_COL[n.g]}"${o ? '' : ' disabled'}>
           <span class="wdome">${o ? `<i>${n.i + 1}</i>` : ic('icone-cadenas', '🔒', 'lockico')}</span>
           ${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`; }).join('')}
-      ${cloudy ? `<div class="wclouds" data-act="cielTap"><img src="assets/img/campagne-nuages-v2.webp" alt=""></div>` : ''}
+      ${cloudy ? `<div class="wclouds" data-act="cielTap"><img src="assets/img/campagne-nuages-v2.webp" alt=""><img class="wcl c1" src="assets/img/campagne-nuages-c1.webp" alt=""><img class="wcl c2" src="assets/img/campagne-nuages-c2.webp" alt="">${[[12, 0, 1], [38, -21, 2], [63, -9, 1], [84, -33, 2]].map(([t, d, k]) => `<img class="wvol" src="assets/img/campagne-volute-${k}.webp" alt="" style="top:${t}%;--d:${d}s">`).join('')}${Array.from({length:14}, (_, i) => `<i class="wtw" style="left:${8 + (i*37) % 90}%;top:${6 + (i*53) % 86}%;--d:${(-i*.7).toFixed(1)}s"></i>`).join('')}</div>` : ''}
       <img class="wlumi" src="assets/img/lumi.png" alt="">
     </div></div>
     <div class="chead"><button class="cback" data-act="menu" aria-label="Retour"><img class="bico" src="assets/img/da-retour.png" alt=""></button><h2 class="ctitle">Campagne</h2></div>

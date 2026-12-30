@@ -24,7 +24,7 @@ def quilt(W,H,ph=150,pw=220,ov=60):
         y+=ph-ov
     return out/np.maximum(wt,1e-4)
 yy,xx=np.mgrid[0:h,0:w].astype(np.float32)
-col=np.zeros((h,w,3),np.float32); A=np.zeros((h,w),np.float32)
+col=np.zeros((h,w,3),np.float32); A=np.zeros((h,w),np.float32); ROWS=[]
 rows=[]; y=-150
 while y<h+260: rows.append(y); y+=rng.uniform(170,230)
 for yb in rows:
@@ -51,7 +51,7 @@ for yb in rows:
     # ombre douce que la rangée projette sur celle de derrière (au lieu d'un trait)
     sh=cv2.GaussianBlur(m,(0,0),14); sh=cv2.warpAffine(sh,np.float32([[1,0,0],[0,1,-14]]),(w,h),borderMode=cv2.BORDER_REPLICATE)
     col=col*(1-np.clip(sh-m,0,1)[...,None]*.35)
-    col=c*a+col*(1-a); A=np.maximum(A,m)
+    col=c*a+col*(1-a); A=np.maximum(A,m); ROWS.append((c,m))
 # bord gauche : il s'effiloche doucement, sans trait
 A=cv2.GaussianBlur(A,(0,0),1.2)
 mist=np.clip(cv2.GaussianBlur(A,(0,0),40)*1.2,0,1)*.65*np.clip((xx-8)/110,0,1)**1.5   # une brume qui déborde doucement sur le sol, à la place d'un trait
@@ -66,3 +66,25 @@ cv2.imwrite('/home/claude/repo/assets/img/campagne-nuages-v2.webp',out,[cv2.IMWR
 bg=cv2.resize(camp[:,2005:5361],(w,h)); al=A[...,None]
 v=(out[...,:3]*al+bg*(1-al)).astype(np.uint8)
 cv2.imwrite('/tmp/nuages.jpg',cv2.resize(v,(1200,568)))
+
+# calques qui bougent : une rangée sur deux, chacune avec sa propre transparence
+for k,sel in enumerate([ROWS[0::2],ROWS[1::2]]):
+    lc=np.zeros((h,w,3),np.float32); la=np.zeros((h,w),np.float32)
+    for c,m in sel:
+        a=m[...,None]; lc=c*a+lc*(1-a); la=np.maximum(la,m)
+    la=cv2.GaussianBlur(la,(0,0),1.2)*np.clip((xx-200)/120,0,1)
+    o=np.dstack([np.clip(lc,0,255),la*255]).astype(np.uint8)
+    o=cv2.resize(o,(w*3//4,h*3//4),interpolation=cv2.INTER_AREA)
+    cv2.imwrite(f'/home/claude/repo/assets/img/campagne-nuages-c{k+1}.webp',o,[cv2.IMWRITE_WEBP_QUALITY,82])
+# volutes : de longues bouffées douces qui traversent lentement
+tex=quilt(700,260)
+for k in range(2):
+    m=np.zeros((260,700),np.float32)
+    for i in range(7):
+        cv2.ellipse(m,(int(rng.uniform(150,550)),int(rng.uniform(110,160))),(int(rng.uniform(90,170)),int(rng.uniform(40,70))),0,0,360,1,-1,cv2.LINE_AA)
+    m=cv2.GaussianBlur(m,(0,0),18)*.75
+    t=tex*.8+np.array([40,30,34])
+    o=np.dstack([np.clip(t,0,255),np.clip(m,0,1)*255]).astype(np.uint8)
+    cv2.imwrite(f'/home/claude/repo/assets/img/campagne-volute-{k+1}.webp',o,[cv2.IMWRITE_WEBP_QUALITY,80])
+    tex=tex[:,::-1]
+# (les bords des volutes sont ensuite fondus pour ne laisser aucun rectangle)
