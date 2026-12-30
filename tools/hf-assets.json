@@ -5577,5 +5577,27 @@
    "assets/hf/src/mis-lanterne-ref.jpg"
   ],
   "prompt": "Redraw EXACTLY this same dark iron lantern (same shape, same ring on top, same proportions, same front view, same hand-painted cosy 2D game style, crisp outlines) but now LIT: a bright warm golden candle flame glows inside, the four glass panes shine warm yellow-orange with soft light, warm highlights on the metal edges, a few tiny golden sparkles. The lantern is isolated, centered, standing upright, on a perfectly flat plain pure cyan background (#00FFFF). No wood, no shelf, no shadow on the background, no text."
+ },
+ {
+  "name": "fin-victoire-maq1",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/defi-maq-user.jpg",
+   "assets/img/lumi.png"
+  ],
+  "prompt": "Mobile game UI mockup in landscape, in EXACTLY the same cosy hand-painted 2D style, colours, night garden and golden UI as the first reference image (same golden ornate frames, same parchment, same yellow buttons, same purple round counters, same Fredoka-like rounded brown font). Use the little firefly character Lumi from the second reference image (yellow round firefly with purple cape and antennae), same design. Front view, no perspective, clean readable layout, everything centered and well spaced. French text only, spelled correctly. VICTORY screen shown at the end of a level: the night garden glows softly behind, with fireflies, golden confetti and sparkles. In the centre a big ornate golden frame with a parchment, at its top a golden title banner reading 'Victoire !'. Above the frame, three big shiny golden stars in an arc (the middle one larger), two lit and the third one filling up with light. Lumi flies happily on the left side of the frame, arms up, celebrating, with a big smile. Inside the parchment: 'Le Potager de Mamie - niveau 3', then a reward line with a golden seed icon and '+25' in a cream pill, and a small line 'Ombres dissipées : 42'. Below the frame, three buttons in a row: a round purple button with a circular arrow (Rejouer), a round purple button with a map icon (Carte), and a big yellow button 'Niveau suivant' with a play arrow. A round back-style purple counter with seeds '120' at the top right."
+ },
+ {
+  "name": "fin-defaite-maq1",
+  "model": "grok",
+  "aspect": "2:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/defi-maq-user.jpg",
+   "assets/img/lumi.png"
+  ],
+  "prompt": "Mobile game UI mockup in landscape, in EXACTLY the same cosy hand-painted 2D style, colours, night garden and golden UI as the first reference image (same golden ornate frames, same parchment, same yellow buttons, same purple round counters, same Fredoka-like rounded brown font). Use the little firefly character Lumi from the second reference image (yellow round firefly with purple cape and antennae), same design. Front view, no perspective, clean readable layout, everything centered and well spaced. French text only, spelled correctly. GENTLE DEFEAT screen at the end of a level, still cute and soft, not scary: the night garden behind is a bit darker and bluer, a few soft purple shadow creatures (cute, round, with big eyes) peek from behind the bushes, light rain of tiny blue sparkles. In the centre a big ornate golden frame with a parchment, at its top a golden title banner reading 'Oh non...'. Lumi sits on the left edge of the frame, a little sad, with a small tear, holding her lantern dimly. Inside the parchment: 'Les ombres sont passées !', a small 'Vague 7 / 10' line, then a tip box with a small light-bulb icon: 'Astuce : plante des Ronces près des virages pour ralentir les ombres.' Below the frame two buttons: a big yellow button 'Réessayer' with a circular arrow, and a round purple button with a map icon (Carte). A purple counter with seeds '120' at the top right."
  }
 ]
