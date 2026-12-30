@@ -1955,7 +1955,7 @@ function showMissions(){
         <p class="mtx">${esc(m.txt)}</p>
         <span class="mct">${m.p.toLocaleString('fr-FR')} / ${m.n.toLocaleString('fr-FR')}</span></div>
       <div class="mbar mbar-${MIS_BAR}${f >= 1 ? ' full' : ''}" style="${fxAt(gx + 4, gy - 17, gw - 8, 34)}"><i style="width:${(f*100).toFixed(1)}%"></i>${[1, 2, 3, 4].map(k => `<b style="left:${k*20}%"></b>`).join('')}</div>`; }).join('');
-  const lant = MIS_LANT.map(([x, y], i) => i < got ? `<i class="mlg" style="${fxAt(x - 70, y - 70, 140, 140)}"></i>` : '').join('');
+  const lant = MIS_LANT.map(([x, y], i) => i < got ? `<i class="mlg" style="${fxAt(x - 110, y - 110, 220, 220)}"></i><span class="mlon" style="${fxAt(x - 61, y - 117, 122, 194)};--d:${(-i*.7).toFixed(1)}s"><img src="assets/img/mis-lanterne-on-v1.webp" alt=""></span>` : '').join('');
   const bonusOk = got >= 3 && !save.mis.bonus;
   const bonus = save.mis.bonus ? `<span class="mbon got" style="${fxAt(905, 852, 190, 74)}">✓ Bonus</span>`
     : `<${bonusOk ? 'button data-act="misBonus"' : 'span'} class="mbon${bonusOk ? ' ready' : ''}" style="${fxAt(905, 852, 190, 74)}">${ic('ico2-graine', '✦', 'mpi')}<b>+${MIS_BONUS}</b></${bonusOk ? 'button' : 'span'}>`;
@@ -1986,7 +1986,7 @@ function showDefi(){
   show(fxScene('defi-fond-v2.jpg', 'fxdefi2 fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Défi du jour</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
-    + (art ? `<div class="dwater" style="${fxAt(440, 583, 236, 92)}"><img src="assets/img/${art}.jpg" alt=""></div>` : '')
+    + (art ? `<div class="dwater" style="${fxAt(440, 583, 236, 92)}"><canvas class="dwcv" data-art="assets/img/${art}.jpg"></canvas></div>` : '')
     + `<b class="dlvl" style="${fxAt(489, 750, 135, 70)}">${D.g*3 + D.l + 1}</b>`
     + `<div class="dpar" style="${fxAt(1222, 276, 470, 450)}">
         <div class="dic">${(DEFI_ICO[D.rule.id] || DEFI_ICO.coeurs)()}</div>
@@ -1996,8 +1996,92 @@ function showDefi(){
     + `<b class="drew${D.won ? ' won' : ''}" style="${fxAt(1500, 688, 170, 64)}">${D.won ? '✓' : `${ic('ico2-graine', '✦', 'drwi')}+${DEFI_GAIN}`}</b>`
     + `<button class="dgo2" data-act="defiPlay" style="${fxAt(1215, 838, 470, 104)}">${play}<b>${D.won ? 'Rejouer' : 'Relever le défi'}</b></button>`
     + `<p class="dtime" style="${fxAt(38, 780, 200, 112)}"><span>Nouveau défi</span><span>dans ${hrs} h</span></p>`), true);
+  const wcv = screen.querySelector('.dwcv'); if (wcv) wellWater(wcv);
 }
 let giftShown = '';
+// l'eau du puits : la carte du niveau vue sous l'eau (réfraction qui ondule, teinte des profondeurs, reflets de lumière, gouttes qui tombent)
+let wellCaus = null;
+function wellCaustics(){
+  if (wellCaus) return wellCaus;
+  const N = 128, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), im = x.createImageData(N, N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++){
+    const u = i/N*Math.PI*2, v = j/N*Math.PI*2;
+    let w = Math.sin(u*2 + Math.sin(v*3)*1.2) + Math.sin(v*2 + Math.sin(u*3 + 1)*1.2) + Math.sin((u + v)*3 + Math.sin(u - v)*1.5);
+    w = Math.pow(Math.max(0, 1 - Math.abs(w)/1.1), 4);
+    const k = (j*N + i)*4; im.data[k] = 210; im.data[k + 1] = 240; im.data[k + 2] = 255; im.data[k + 3] = Math.round(w*255);
+  }
+  x.putImageData(im, 0, 0); return wellCaus = c;
+}
+function wellWater(cv){
+  const img = new Image(); img.src = cv.dataset.art;
+  const ctx = cv.getContext('2d'), buf = document.createElement('canvas'), bx = buf.getContext('2d');
+  const caus = wellCaustics(), drops = [];
+  let W = 0, H = 0, t0 = performance.now(), nextDrop = 1.5;
+  const frame = now => {
+    if (!cv.isConnected) return;
+    requestAnimationFrame(frame);
+    if (!img.complete || !img.naturalWidth) return;
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    const w = Math.max(40, Math.round(r.width*dpr)), h = Math.max(20, Math.round(r.height*dpr));
+    if (w !== W || h !== H){ W = cv.width = buf.width = w; H = cv.height = buf.height = h; }
+    const t = (now - t0)/1000;
+    // la carte, un peu floue (dessinée petite puis agrandie) et plus profonde qu'au bord
+    const sw = img.naturalWidth*.8, sh = sw*H/W, sx = (img.naturalWidth - sw)/2 + Math.sin(t*.13)*sw*.03, sy = (img.naturalHeight - sh)/2 + Math.cos(t*.11)*sh*.03;
+    bx.globalCompositeOperation = 'source-over'; bx.imageSmoothingEnabled = true;
+    bx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+    // réfraction : chaque bande horizontale glisse, puis chaque colonne, comme sous une surface qui bouge
+    ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H);
+    const st = Math.max(2, Math.round(H/40));
+    for (let y = 0; y < H; y += st){
+      const ox = Math.sin(y*.09 + t*2.1)*W*.012 + Math.sin(y*.031 - t*1.3)*W*.008;
+      ctx.drawImage(buf, 0, y, W, st, ox, y, W, st);
+    }
+    bx.clearRect(0, 0, W, H); bx.drawImage(cv, 0, 0);
+    const sc = Math.max(2, Math.round(W/60));
+    for (let x = 0; x < W; x += sc){
+      const oy = Math.sin(x*.05 + t*1.7)*H*.02 + Math.sin(x*.017 - t*.9)*H*.012;
+      ctx.drawImage(buf, x, 0, sc, H, x, oy, sc, H);
+    }
+    // teinte de l'eau : bleu-vert profond, plus sombre vers les parois
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = 'rgb(125,190,220)'; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+    let g = ctx.createRadialGradient(W*.5, H*.45, 0, W*.5, H*.5, W*.55);
+    g.addColorStop(0, 'rgba(60,140,200,0)'); g.addColorStop(.6, 'rgba(15,55,105,0.18)'); g.addColorStop(1, 'rgba(4,14,40,0.8)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // reflets de lumière qui dansent au fond (deux couches qui glissent en sens contraire)
+    ctx.globalCompositeOperation = 'lighter';
+    const cs = W*1.1;
+    for (const [a, vx, vy, al] of [[0, 9, 4, .13], [1, -7, 6, .09]]){
+      ctx.globalAlpha = al; const ox = ((t*vx*dpr) % cs + cs) % cs, oy = ((t*vy*dpr) % cs + cs) % cs;
+      for (let x = -cs; x < W + cs; x += cs) for (let y = -cs; y < H + cs; y += cs) ctx.drawImage(caus, x + ox + a*cs*.37, (y + oy)*.5, cs, cs*.5);
+    }
+    ctx.globalAlpha = 1;
+    // la Lune qui se reflète à la surface, déformée par les vaguelettes
+    const mx = W*.62 + Math.sin(t*.7)*W*.01, my = H*.3;
+    for (let i = 0; i < 6; i++){
+      const yy = my + (i - 2.5)*H*.035, ww = W*(.07 - Math.abs(i - 2.5)*.009)*(1 + Math.sin(t*3 + i*1.7)*.25);
+      ctx.globalAlpha = .55 - Math.abs(i - 2.5)*.08; ctx.fillStyle = '#e8f6ff';
+      ctx.beginPath(); ctx.ellipse(mx + Math.sin(t*2.5 + i*2)*W*.012, yy, ww, H*.012, 0, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // gouttes : des ronds qui s'agrandissent et s'effacent
+    if (t > nextDrop){ drops.push({x:.2 + Math.random()*.6, y:.25 + Math.random()*.5, t}); nextDrop = t + 1.8 + Math.random()*2.5; }
+    ctx.lineWidth = Math.max(1, dpr*.9);
+    for (let i = drops.length - 1; i >= 0; i--){
+      const d = drops[i], a = t - d.t; if (a > 2.2){ drops.splice(i, 1); continue; }
+      for (const k of [0, .35]){ const aa = a - k; if (aa <= 0) continue;
+        ctx.strokeStyle = `rgba(220,245,255,${(.55*(1 - aa/2.2)).toFixed(3)})`;
+        ctx.beginPath(); ctx.ellipse(d.x*W, d.y*H, aa*W*.07, aa*H*.07*.42/.42*.45, 0, 0, Math.PI*2); ctx.stroke(); }
+    }
+    // reflet du ciel sur le haut de l'eau et ombre de la margelle
+    ctx.globalCompositeOperation = 'source-over';
+    g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(0,8,25,0.6)'); g.addColorStop(.18, 'rgba(140,190,240,0.12)'); g.addColorStop(.35, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,10,30,0.35)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  };
+  requestAnimationFrame(frame);
+}
 
 // ——— écran des améliorations des plantes (Graines d'étoile) ———
 const UP_ICO = {prix:'icone-up-prix', ronce:'icone-up-ralentit', tournesol:'icone-up-recolte', lanterne:'icone-up-brille', nuage:'icone-up-souffle', def:'icone-up-vite'};
