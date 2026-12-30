@@ -1905,6 +1905,46 @@ void main(){
   col += vec3(0.45, 0.58, 0.95) * (ring(v, vec2(0.32, 0.47), 0.0, t) + ring(v, vec2(0.64, 0.36), 0.37, t) + ring(v, vec2(0.58, 0.62), 0.71, t)) * 0.35;
   gl_FragColor = vec4(col*a, a);
 }`;
+// vent dans les arbres de l'accueil : chaque feuillage (ellipse cx, cy, rx, ry en pixels du décor) est recopié
+// avec des bords fondus, puis redessiné en fines bandes qui ondulent, plus fort vers la cime
+const VIL_TREES = [[330, 470, 175, 150], [210, 950, 140, 125], [2495, 380, 135, 120], [2690, 590, 125, 125], [2795, 850, 115, 115], [2630, 1060, 150, 135], [2185, 280, 95, 85], [130, 330, 110, 110]];
+function vilWind(cv, amb){
+  const ims = ['village3-abime-v11.jpg', 'village3-ambiance-v4.jpg'].map(n => { const i = new Image(); i.src = 'assets/img/' + n; return i; });
+  const ctx = cv.getContext('2d'); let patches = null, W = 0, H = 0, last = 0;
+  const build = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(save.opts.lowfx ? 1 : 1.5, devicePixelRatio || 1);
+    W = cv.width = Math.round(r.width*dpr); H = cv.height = Math.round(r.height*dpr);
+    const k = W/VIL_W;
+    patches = VIL_TREES.map(([cx, cy, rx, ry]) => {
+      const x0 = cx - rx, y0 = cy - ry, w = rx*2, h = ry*2, pw = Math.max(4, Math.round(w*k)), ph = Math.max(4, Math.round(h*k));
+      const c = document.createElement('canvas'); c.width = pw; c.height = ph; const x = c.getContext('2d');
+      x.drawImage(ims[0], x0, y0, w, h, 0, 0, pw, ph);
+      x.globalAlpha = amb; x.drawImage(ims[1], x0, y0, w, h, 0, 0, pw, ph); x.globalAlpha = 1;
+      const g = x.createRadialGradient(pw/2, ph/2, 0, pw/2, ph/2, pw/2); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.72, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.globalCompositeOperation = 'destination-in'; x.save(); x.scale(1, ph/pw); x.fillStyle = g; x.fillRect(0, 0, pw, pw); x.restore();
+      return {c, x:x0*k, y:y0*k, w:pw, h:ph, ph:Math.random()*6.3};
+    });
+  };
+  const frame = now => {
+    if (!cv.isConnected) return;
+    requestAnimationFrame(frame);
+    if (now - last < 33) return; last = now;
+    if (!ims.every(i => i.complete && i.naturalWidth)) return;
+    if (!patches || Math.abs(cv.getBoundingClientRect().width*Math.min(save.opts.lowfx ? 1 : 1.5, devicePixelRatio || 1) - W) > 2) build();
+    ctx.clearRect(0, 0, W, H);
+    const t = now/1000, gust = .6 + .4*Math.sin(t*.35) + .25*Math.sin(t*1.3);   // rafales
+    for (const P of patches){
+      const st = 3;
+      for (let y = 0; y < P.h; y += st){
+        const top = 1 - y/P.h, a = (Math.sin(t*1.6 + P.ph + y*.05)*1.2 + Math.sin(t*2.7 + P.ph*2 + y*.11)*.5)*gust*top*top*(W/1100);
+        ctx.drawImage(P.c, 0, y, P.w, st, P.x + a, P.y + y, P.w, st);
+      }
+    }
+  };
+  requestAnimationFrame(frame);
+}
+// petits insectes qui passent de temps en temps : papillons de nuit et papillon bleu, en SVG
+const BUG_SVG = (c1, c2) => `<svg viewBox="0 0 40 30" aria-hidden="true"><g class="bw l"><path d="M20 15 C10 0 0 4 4 13 C6 19 14 18 20 15Z" fill="${c1}"/><path d="M20 16 C12 22 6 27 10 28 C15 29 18 22 20 16Z" fill="${c2}"/></g><g class="bw r"><path d="M20 15 C30 0 40 4 36 13 C34 19 26 18 20 15Z" fill="${c1}"/><path d="M20 16 C28 22 34 27 30 28 C25 29 22 22 20 16Z" fill="${c2}"/></g><ellipse cx="20" cy="16" rx="1.6" ry="6" fill="#3a2350"/></svg>`;
 function vilWater(cv){
   if (!cv) return;
   let gl; try { gl = cv.getContext('webgl', {premultipliedAlpha: true, alpha: true, antialias: false}); } catch (e) {}
@@ -1983,13 +2023,14 @@ function showMenu(){
   if (freshP.length){ vilFreshP = freshP; } else if (Date.now() - vilFreshT < 4000) freshP = vilFreshP;
   if (freshP.length) vilFreshT = Date.now();
   if (!seenP || pAlive.some(k => !seenP.includes(k))){ save.vilP = pAlive; persist(); }
-  const pimg = (k, st, cls) => { const [x, y, w, h] = VIL_PL[k][st]; return `<img class="vpl${cls}" src="assets/img/village2-p-${k}-${st}${VIL_PV[k] || ''}.webp" alt="" style="${vbox(x, y, w, h)}">`; };
+  const pimg = (k, st, cls) => { const [x, y, w, h] = VIL_PL[k][st]; return `<img class="vpl${cls}" src="assets/img/village2-p-${k}-${st}${VIL_PV[k] || ''}.webp" alt="" style="${vbox(x, y, w, h)};--pd:${(-(x % 37)/9).toFixed(2)}s;--ps:${(3.2 + (y % 13)/8).toFixed(2)}s">`; };
   const plants = Object.keys(VIL_PL).map(k => !pAlive.includes(k) ? pimg(k, 'fanee', '')
     : freshP.includes(k) ? pimg(k, 'fanee', ' out') + pimg(k, 'vivante', ' rev') + (() => { const [x, y, w, h] = VIL_PL[k].vivante; return `<i class="vburst sm" style="${vp(x + w/2, y + h*.6)}"></i>`; })()
-    : pimg(k, 'vivante', k === 'luciole' ? ' fly' : '')).join('');
+    : pimg(k, 'vivante', k === 'luciole' ? ' fly' : ' live')).join('');
   const amb = unlockAll() ? 1 : Math.min(1, stars/30);
   const R = Math.random;
   const ff = Array.from({length:Math.round(4 + amb*22)}, () => `<i class="ff" style="--x:${(R()*100).toFixed(1)}%;--y:${(30 + R()*65).toFixed(1)}%;--mx:${((R()-.5)*160).toFixed(0)}px;--my:${((R()-.5)*120).toFixed(0)}px;--d:${(6 + R()*8).toFixed(1)}s;--b:${(1.5 + R()*2.5).toFixed(1)}s"></i>`).join('');
+  const shoot = [0, 1, 2].map(i => `<i class="vshoot" style="left:${[30, 58, 80][i]}%;top:${[3, 9, 5][i]}%;--d:${[-2, -9, -15][i]}s;--t:${[13, 19, 23][i]}s"></i>`).join('');
   const tw = Array.from({length:Math.round(6 + amb*40)}, () => `<i class="vtw" style="${vp(R()*VIL_W, 8 + R()*230)};--d:${(2 + R()*3).toFixed(1)}s;--o:${(-R()*4).toFixed(1)}s"></i>`).join('');
   const gard = VIL_STARS.map(([x, y], i) => (save.camp[`${5 + i}-2`] || unlockAll()) ? `<div class="vgs" style="${vp(x, y)};--o:${-i*.7}s"><i></i><img src="assets/img/etoile-gardienne-${VIL_GARD[i]}.png" alt=""></div>` : '').join('');
   const libre = VIL_STARS.filter((_, i) => save.camp[`${5 + i}-2`] || unlockAll());
@@ -2012,13 +2053,15 @@ function showMenu(){
     <div class="vil" id="vil">
       <img class="vbase" src="assets/img/village3-abime-v11.jpg" alt="">
       <img class="vbase" src="assets/img/village3-ambiance-v4.jpg" alt="" style="opacity:${amb.toFixed(3)}">
+      <canvas class="vwind"></canvas>
       <canvas class="vwater" style="${vbox(...WATER_BOX)}"></canvas>
-      <div class="vsky">${tw}${cons}${gard}</div>
+      <div class="vsky">${shoot}${tw}${cons}${gard}</div>
       ${lay}
       ${plants}
       ${[0, 1.4, 2.8, 4.2].map(d => `<i class="vsmoke" style="${vp(1461, 300)};animation-delay:${d}s"></i>`).join('')}
       ${fresh.includes('arbre') ? `<video class="vrest" src="assets/video/rest-arbre.mp4" muted playsinline autoplay preload="auto" style="${vbox(336, 0, 1076, 866)}"></video>` : ''}
       <div class="vff">${ff}</div>
+      <div class="vbugs">${[['#e9d8ff', '#b9a0f0', 12, 0, 26], ['#bfe6ff', '#6fb4ff', 55, -9, 34], ['#ffe2b8', '#f0b06a', 78, -21, 30]].map(([c1, c2, y, d, dur]) => `<i class="vbug" style="top:${y}%;--d:${d}s;--t:${dur}s"><b>${BUG_SVG(c1, c2)}</b></i>`).join('')}</div>
       ${hot}${lab}
       ${VIL.filter(v => v.need && !ok.includes(v.k)).map(v => `<div class="vneed" style="${vp(...v.l)}">${ic('ico2-etoile', '★', 'vni')}<b>${stars}/${v.need}</b></div>`).join('')}
       <div class="vlumi" style="${vp(1842, 855)}">
@@ -2034,7 +2077,7 @@ function showMenu(){
     </div>
   </div>` + (canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-v3-192.png" alt="">Installer l’appli</button>` : ''), true);
   const vil = $('vil'), bub = screen.querySelector('.vbub'), ph = vilPhrases(fresh, freshP); let pi = 0;
-  vilWater(screen.querySelector('.vwater'));
+  vilWater(screen.querySelector('.vwater')); if (!save.opts.lowfx) vilWind(screen.querySelector('.vwind'), amb);
   const say = () => { bub.classList.remove('on'); void bub.offsetWidth; bub.textContent = ph[pi % ph.length]; bub.classList.add('on'); pi++; };
   setTimeout(say, fresh.length || freshP.length ? 1600 : 500);
   if (fresh.length || freshP.length) setTimeout(() => SND.play('upgradeMax'), 700);
