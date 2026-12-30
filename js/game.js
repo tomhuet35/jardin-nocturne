@@ -1930,7 +1930,7 @@ function showGift(){
   const btn = ready ? `<button class="gbtn" data-act="giftTake" style="${fxAt(720, 800, 560, 118)}">${ic('ico2-graine', '✦', 'gbi')}<b>Ouvrir : +${GIFTS[cur]}</b></button>`
     : `<div class="gbtn off" style="${fxAt(620, 812, 760, 100)}"><b>Reviens demain pour le jour ${((cur) % 7) + 1} !</b></div>`;
   const tip = ready ? (cur === 6 ? 'C’est le gros cadeau de la semaine !' : 'Une lettre t’attend dans la boîte !') : 'Tu as déjà ouvert ton cadeau aujourd’hui.';
-  show(fxScene('cadeau-fond-v2.jpg', 'fxgift2 fxcover', `<b class="stitle" style="${fxAt(740, 74, 550, 88)}">Cadeau du jour</b>`
+  show(fxScene('cadeau-fond-v3.jpg', 'fxgift2 fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Cadeau du jour</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + boite + envs + btn), true);
@@ -1962,7 +1962,7 @@ function showMissions(){
   const d = new Date(), hrs = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d)/36e5));
   const tip = L.some(m => m.p >= m.n && !m.got) ? 'Touche les graines pour les prendre !' : bonusOk ? 'Les trois lanternes brillent : prends ton bonus !'
     : got >= 3 ? 'Bravo ! Reviens demain pour de nouvelles missions.' : 'Réussis les missions pour allumer les lanternes !';
-  show(fxScene('missions-fond-v3.jpg', 'fxmis2 fxcover', `<b class="stitle" style="${fxAt(735, 64, 540, 88)}">Missions du jour</b>`
+  show(fxScene('missions-fond-v4.jpg', 'fxmis2 fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Missions du jour</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + plaques + lant + bonus + `<p class="mtime" style="${fxAt(40, 880, 520, 60)}">Nouvelles missions dans ${hrs} h</p>`), true);
@@ -1976,14 +1976,14 @@ const DEFI_ICO = {
   petit:() => '<img class="dico" src="assets/img/icone-mis-petit.png" alt="">',
   givre:() => '<img class="dico" src="assets/img/icone-defi-givre.png" alt="">',
 };
-// défi du jour : le puits (la carte du niveau se reflète dans l'eau) et le parchemin de la règle (décor defi-fond-v1, 2000 × 1000)
+// défi du jour : le puits (la carte du niveau se reflète dans l'eau) et le parchemin de la règle (décor defi-fond-v2, 2000 × 1000)
 function showDefi(){
   curScreen = showDefi; SND.music('menu');
   const D = defiToday(), M = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${D.g}-${D.l}`], art = M && M.art;
   const play = '<svg class="dplay" viewBox="0 0 40 44" aria-hidden="true"><path d="M8 5 L35 22 L8 39 Z" fill="#5a2e0e"/></svg>';
   const d = new Date(), hrs = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d)/36e5));
   const tip = D.won ? 'Bravo ! Reviens demain pour un nouveau défi.' : 'Un nouveau défi t’attend !';
-  show(fxScene('defi-fond-v1.jpg', 'fxdefi2 fxcover', `<b class="stitle" style="${fxAt(735, 62, 565, 88)}">Défi du jour</b>`
+  show(fxScene('defi-fond-v2.jpg', 'fxdefi2 fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Défi du jour</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + (art ? `<div class="dwater" style="${fxAt(440, 583, 236, 92)}"><img src="assets/img/${art}.jpg" alt=""></div>` : '')
@@ -2044,7 +2044,7 @@ function showUpgrades(){
           : `<p class="snote">${ic('icone-cadenas', '🔒', 'slk2')}Elle arrive au niveau ${PLANT_UNLOCK[t] + 1}</p>`}
       <div class="sfoot"><i class="sfl"></i><p>Les améliorations sont gardées pour toujours.</p></div></div>`;
   const tip = o ? (lvTot(t) >= 6 ? 'Elle est au maximum, bravo !' : (save.graines || 0) >= UPG_PRICE[Math.min(upLv(t, 'prix'), upLv(t, 'vite'))] ? 'Tu peux l’améliorer !' : 'Gagne des étoiles pour avoir des graines.') : 'Celle-là, on la découvrira bientôt…';
-  show(fxScene('serre-fond-v6.jpg', 'fxupg fxserre fxcover', `<b class="stitle" style="${fxAt(760, 66, 490, 88)}">La serre</b>`
+  show(fxScene('serre-fond-v7.jpg', 'fxupg fxserre fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">La serre</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + pots + panel), true);
@@ -2104,7 +2104,7 @@ function showStats(){
     + endSpr('e-omb', 1490, 0, 108, '<img src="assets/img/perso-ombre.png" alt="">')
     + cards + `<b class="sban" style="left:calc(var(--u)*922);top:calc(var(--u)*496)">Records de Survie</b>` + head + `<i class="sline" style="${fxAt(226, 585, 1394, 3)}"></i>` + row), true);
 }
-// la vitrine : décor peint (trophees-fond-v1), un trophée posé sur chaque coussin, le panneau de droite rempli par le jeu
+// la vitrine : décor peint (trophees-fond-v2), un trophée posé sur chaque coussin, le panneau de droite rempli par le jeu
 // centre x de chaque colonne et haut des coussins de chaque étagère, en unités de la scène (2000 × 1000)
 const TR_X = [431, 591, 751, 910], TR_Y = [440, 616, 783], TR_H = 132;
 let trSel = null;
@@ -2119,7 +2119,7 @@ function showTrophies(){
     + `<span class="tslot deco" style="${fxAt(TR_X[3] - 75, TR_Y[2] - TR_H - 6, 150, TR_H + 40)}"><span class="splw"><img class="tspr" src="assets/img/troph-deco.webp" alt=""></span></span>`;
   const when = g ? new Date(save.trophies[T.id]) : null;
   const tip = n === TROPHIES.length ? 'Tu as tous les trophées !' : n ? 'Touche un trophée !' : 'Gagne ton premier trophée !';
-  show(fxScene('trophees-fond-v1.jpg', 'fxtroph fxcover', `<b class="stitle" style="${fxAt(707, 56, 586, 92)}">Trophées</b>`
+  show(fxScene('trophees-fond-v2.jpg', 'fxtroph fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Trophées</b>`
     + fxBack(70, 90, 110)
     + `<div class="fxcount" style="${fxAt(1640, 46, 320, 104)}"><img class="fxci" src="assets/img/troph-max.webp" alt=""><b>${n} / ${TROPHIES.length}</b></div>`
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
