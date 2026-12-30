@@ -5567,5 +5567,15 @@
   "res": "2k",
   "refs": [],
   "prompt": "A single cute shiny trophy object for a cosy hand-painted 2D mobile game, seen from the front, crisp clean outlines, rich shading, soft highlights, a few small sparkles, standing upright, centered, on a perfectly flat plain pure cyan background (#00FFFF), no shadow on the background, nothing else, no text, no letters, no numbers. The object: a solid, bright glowing blue crystal crescent moon made of thick faceted gemstone (opaque, saturated sapphire blue with white highlights), standing on a small round golden base, with three tiny solid blue crystal shards floating beside it."
+ },
+ {
+  "name": "mis-lanterne-allumee",
+  "model": "grok",
+  "aspect": "1:1",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/mis-lanterne-ref.jpg"
+  ],
+  "prompt": "Redraw EXACTLY this same dark iron lantern (same shape, same ring on top, same proportions, same front view, same hand-painted cosy 2D game style, crisp outlines) but now LIT: a bright warm golden candle flame glows inside, the four glass panes shine warm yellow-orange with soft light, warm highlights on the metal edges, a few tiny golden sparkles. The lantern is isolated, centered, standing upright, on a perfectly flat plain pure cyan background (#00FFFF). No wood, no shelf, no shadow on the background, no text."
  }
 ]
