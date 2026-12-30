@@ -6923,5 +6923,70 @@
   "aspect": "2:1",
   "res": "2k",
   "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic, too many details, glossy, shiny reflections"
+ },
+ {
+  "name": "serre-fond-v8",
+  "model": "grok",
+  "prompt": "Redessine cette image de décor (première image) d'un jeu mobile pour enfants en gardant EXACTEMENT la même composition : tous les éléments aux mêmes endroits et à la même taille, même cadrage, mêmes cadres vides (le cadre du titre en haut au centre et les panneaux). On y voit l'intérieur de la serre la nuit, les étagères en bois vides avec quelques feuilles, le grand panneau en parchemin vide à droite. Format paysage très large (2:1).\n\nStyle : exactement celui de la deuxième image (la maquette validée de cet écran) et de la troisième (une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres et les panneaux restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de personnages, pas de plantes en pot, pas de boutons, pas d'icônes, pas de compteur.",
+  "refs": [
+   "assets/hf/refs/serre-fond-v7.jpg",
+   "assets/hf/maq-ecran-upgrades-v2.png",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, characters, buttons, icons, watermark, blurry, low resolution, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "cadeau-fond-v4",
+  "model": "grok",
+  "prompt": "Redessine cette image de décor (première image) d'un jeu mobile pour enfants en gardant EXACTEMENT la même composition : tous les éléments aux mêmes endroits et à la même taille, même cadrage, mêmes cadres vides (le cadre du titre en haut au centre et les panneaux). On y voit la boîte aux lettres ouverte à gauche, le fil à linge vide entre deux poteaux (sans enveloppes), la pelouse et les pierres. Format paysage très large (2:1).\n\nStyle : exactement celui de la deuxième image (la maquette validée de cet écran) et de la troisième (une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres et les panneaux restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de personnages, pas de plantes en pot, pas de boutons, pas d'icônes, pas de compteur.",
+  "refs": [
+   "assets/hf/refs/cadeau-fond-v3.jpg",
+   "assets/hf/maq-ecran-gift-v2.png",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, characters, buttons, icons, watermark, blurry, low resolution, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "missions-fond-v5",
+  "model": "grok",
+  "prompt": "Redessine cette image de décor (première image) d'un jeu mobile pour enfants en gardant EXACTEMENT la même composition : tous les éléments aux mêmes endroits et à la même taille, même cadrage, mêmes cadres vides (le cadre du titre en haut au centre et les panneaux). On y voit le grand panneau des missions au toit violet avec ses 3 cartes vides et leurs barres vides, les 3 lanternes éteintes en dessous, la lanterne allumée à droite. Format paysage très large (2:1).\n\nStyle : exactement celui de la deuxième image (la maquette validée de cet écran) et de la troisième (une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres et les panneaux restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de personnages, pas de plantes en pot, pas de boutons, pas d'icônes, pas de compteur.",
+  "refs": [
+   "assets/hf/refs/missions-fond-v4.jpg",
+   "assets/hf/maq-ecran-missions-v2.png",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, characters, buttons, icons, watermark, blurry, low resolution, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "defi-fond-v3",
+  "model": "grok",
+  "prompt": "Redessine cette image de décor (première image) d'un jeu mobile pour enfants en gardant EXACTEMENT la même composition : tous les éléments aux mêmes endroits et à la même taille, même cadrage, mêmes cadres vides (le cadre du titre en haut au centre et les panneaux). On y voit le puits à gauche avec son eau, le petit panneau en bois, le parchemin vide à droite avec le petit sac de graines. Format paysage très large (2:1).\n\nStyle : exactement celui de la deuxième image (la maquette validée de cet écran) et de la troisième (une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres et les panneaux restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de personnages, pas de plantes en pot, pas de boutons, pas d'icônes, pas de compteur.",
+  "refs": [
+   "assets/hf/refs/defi-fond-v2.jpg",
+   "assets/hf/maq-ecran-defi-v2.png",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, characters, buttons, icons, watermark, blurry, low resolution, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "trophees-fond-v3",
+  "model": "grok",
+  "prompt": "Redessine cette image de décor (première image) d'un jeu mobile pour enfants en gardant EXACTEMENT la même composition : tous les éléments aux mêmes endroits et à la même taille, même cadrage, mêmes cadres vides (le cadre du titre en haut au centre et les panneaux). On y voit la vitrine ouverte au toit violet avec ses coussins violets vides sur les étagères, le grand panneau en parchemin vide à droite. Format paysage très large (2:1).\n\nStyle : exactement celui de la deuxième image (la maquette validée de cet écran) et de la troisième (une carte du jeu) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : moins de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres et les panneaux restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de personnages, pas de plantes en pot, pas de boutons, pas d'icônes, pas de compteur.",
+  "refs": [
+   "assets/hf/refs/trophees-fond-v2.jpg",
+   "assets/hf/maq-ecran-trophies-v2.png",
+   "assets/hf/refs/carte-n3.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, characters, buttons, icons, watermark, blurry, low resolution, photo, 3d render, too many details, glossy"
  }
 ]
