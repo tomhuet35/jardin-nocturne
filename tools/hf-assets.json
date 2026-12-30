@@ -7076,5 +7076,16 @@
   "aspect": "3:2",
   "res": "2k",
   "negative": "text, letters, labels, colored rectangles, characters, interface, two paths, fork, branch, loop, duplicate buildings, pond, bridge, blurry, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "map-survie-village-ext1",
+  "model": "grok",
+  "prompt": "Complète cette image d'un jeu mobile : les bandes floues tout en haut et tout en bas sont vides, peins-les dans le même style que le reste de l'image. En haut : prolonge le ciel étoilé bleu nuit, les montagnes et les cimes des arbres et des glycines. En bas : prolonge l'herbe vert profond, les buissons, les fleurs et les barrières en bois. Ne change RIEN au milieu de l'image : mêmes lieux, même chemin, mêmes positions, même cadrage. Pas de texte, pas de personnages.",
+  "refs": [
+   "assets/hf/refs/survie-pad.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "negative": "text, letters, characters, blur, blurry bands, changed layout"
  }
 ]
