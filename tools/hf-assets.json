@@ -7126,5 +7126,27 @@
   "aspect": "2:1",
   "res": "2k",
   "negative": "text, letters, numbers, characters, watermark, blurry, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "survie-fond-v1",
+  "model": "grok",
+  "prompt": "Redessine EXACTEMENT cette image (même pièce, même cadrage, même table, même escalier, mêmes étagères et bocaux de lucioles, même lumière, même style) mais SANS aucun élément d'interface : enlève le bouton rond en haut à gauche, le cadre du titre en haut, le compteur en haut à droite, l'onglet, les trois panneaux crème et le grand bouton doré à droite. À leur place, prolonge simplement le décor de la pièce en bois (mur courbe de l'arbre, étagères avec des bocaux de lucioles, mousse). Sur la table ronde, garde un grand parchemin déroulé mais complètement VIDE (papier beige uni, sans dessin). Format paysage très large (2:1). Aucun texte, aucune lettre, aucun chiffre, pas de personnages.",
+  "refs": [
+   "assets/hf/maq-survie-arbre-v1.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, buttons, interface, panels, characters, map drawing on parchment, blurry"
+ },
+ {
+  "name": "survie-fond-v2",
+  "model": "grok",
+  "prompt": "Redessine EXACTEMENT cette image (même pièce, même cadrage, même table, même escalier, mêmes étagères et bocaux de lucioles, même lumière, même style) mais SANS aucun élément d'interface : enlève le bouton rond en haut à gauche, le cadre du titre en haut, le compteur en haut à droite, l'onglet, les trois panneaux crème et le grand bouton doré à droite. À leur place, prolonge simplement le décor de la pièce en bois (mur courbe de l'arbre, étagères avec des bocaux de lucioles, mousse). Sur la table ronde, garde un grand parchemin déroulé mais complètement VIDE (papier beige uni, sans dessin). Format paysage très large (2:1). Aucun texte, aucune lettre, aucun chiffre, pas de personnages.",
+  "refs": [
+   "assets/hf/maq-survie-arbre-v1.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, buttons, interface, panels, characters, map drawing on parchment, blurry"
  }
 ]
