@@ -6988,5 +6988,31 @@
   "aspect": "2:1",
   "res": "2k",
   "negative": "text, letters, words, numbers, characters, buttons, icons, watermark, blurry, low resolution, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "map-survie-village-v1",
+  "model": "grok",
+  "prompt": "Dessine la carte d'un niveau de jeu mobile de tower defense pour enfants, vue de dessus légèrement inclinée, format paysage 3:2 (1536 × 1024). La carte se passe dans le village de la première image : on y retrouve la maison de Lumi aux tuiles violettes, le grand arbre creux avec sa porte, la serre en verre, le puits, la boîte aux lettres, le panneau des missions, le lampadaire et la vitrine à trophées, dessinés comme dans la première image, plus petits et répartis autour du chemin.\n\nLe chemin : un large chemin de terre continu, bien lisible, qui part de la porte du grand arbre creux placé à GAUCHE au milieu de la hauteur, serpente en plusieurs grands virages à travers tout le village en passant entre les lieux, et finit à la porte de la maison de Lumi placée au CENTRE-DROIT de l'image (vers 65 % de la largeur). Un seul chemin, sans embranchement, sans pont. Le chemin ne passe jamais dans le coin en haut à gauche (un quart de la largeur, un tiers de la hauteur) ni dans le dernier quart à droite de l'image. Autour du chemin, de grandes zones d'herbe calmes et unies pour poser des plantes.\n\nStyle : exactement celui des images de référence : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : peu de détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ». Le haut de l'image est un ciel étoilé avec la Lune. Pas de mare à bord de pierres. Pas de texte, pas de personnages, pas d'interface.",
+  "refs": [
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg",
+   "assets/hf/refs/accueil-vide.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, interface, blurry, low resolution, photo, 3d render, too many details, glossy, bridge, pond"
+ },
+ {
+  "name": "map-survie-village-v2",
+  "model": "grok",
+  "prompt": "Dessine la carte d'un niveau de jeu mobile de tower defense pour enfants, vue de dessus légèrement inclinée, format paysage 3:2 (1536 × 1024). La carte se passe dans le village de la première image : on y retrouve la maison de Lumi aux tuiles violettes, le grand arbre creux avec sa porte, la serre en verre, le puits, la boîte aux lettres, le panneau des missions, le lampadaire et la vitrine à trophées, dessinés comme dans la première image, plus petits et répartis autour du chemin.\n\nLe chemin : un large chemin de terre continu, bien lisible, qui part de la porte du grand arbre creux placé à GAUCHE au milieu de la hauteur, serpente en plusieurs grands virages à travers tout le village en passant entre les lieux, et finit à la porte de la maison de Lumi placée au CENTRE-DROIT de l'image (vers 65 % de la largeur). Un seul chemin, sans embranchement, sans pont. Le chemin ne passe jamais dans le coin en haut à gauche (un quart de la largeur, un tiers de la hauteur) ni dans le dernier quart à droite de l'image. Autour du chemin, de grandes zones d'herbe calmes et unies pour poser des plantes.\n\nStyle : exactement celui des images de référence : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (herbe vert profond unie, rochers violets arrondis, bois chaud, ciel bleu nuit avec quelques nuages violets, lumière dorée des fenêtres et lanternes). Qualité premium de jeu mobile.\n\nSimplifie : peu de détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ». Le haut de l'image est un ciel étoilé avec la Lune. Pas de mare à bord de pierres. Pas de texte, pas de personnages, pas d'interface.",
+  "refs": [
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/carte-n3.jpg",
+   "assets/hf/refs/accueil-vide.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, interface, blurry, low resolution, photo, 3d render, too many details, glossy, bridge, pond"
  }
 ]
