@@ -2218,7 +2218,7 @@ const DEFI_ICO = {
   petit:() => '<img class="dico" src="assets/img/icone-mis-petit.png" alt="">',
   givre:() => '<img class="dico" src="assets/img/icone-defi-givre.png" alt="">',
 };
-// défi du jour : le puits (la carte du niveau se reflète dans l'eau) et le parchemin de la règle (décor defi-fond-v2, 2000 × 1000)
+// défi du jour : le puits (la carte du niveau se reflète dans l'eau) et le parchemin de la règle (décor defi-fond-v3, 2000 × 1000)
 function showDefi(){
   curScreen = showDefi; SND.music('menu');
   const D = defiToday(), M = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${D.g}-${D.l}`], art = M && M.art;
@@ -2439,7 +2439,7 @@ function showStats(){
     + endSpr('e-omb', 1490, 0, 108, '<img src="assets/img/perso-ombre.png" alt="">')
     + cards + `<b class="sban" style="left:calc(var(--u)*922);top:calc(var(--u)*496)">Records de Survie</b>` + head + `<i class="sline" style="${fxAt(226, 585, 1394, 3)}"></i>` + row), true);
 }
-// la vitrine : décor peint (trophees-fond-v2), un trophée posé sur chaque coussin, le panneau de droite rempli par le jeu
+// la vitrine : décor peint (trophees-fond-v3), un trophée posé sur chaque coussin, le panneau de droite rempli par le jeu
 // centre x de chaque colonne et haut des coussins de chaque étagère, en unités de la scène (2000 × 1000)
 const TR_X = [431, 591, 751, 910], TR_Y = [440, 616, 783], TR_H = 132;
 let trSel = null;
