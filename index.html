@@ -503,6 +503,55 @@ body:has(#screen.over:not([hidden])) #toast{visibility:hidden}
 .fx{position:absolute;inset:0;overflow:hidden;background:#140a33}
 .fxblur{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(16px) brightness(.55) saturate(1.2)}
 .fxs{--MW:1846;--MH:852;--W:min(100vw,calc(100*var(--vh,1vh)*var(--MW)/var(--MH)));--u:calc(var(--W)/var(--MW));position:absolute;left:50%;top:50%;width:var(--W);height:calc(var(--W)*var(--MH)/var(--MW));translate:-50% -50%;color:#fff}
+/* fins de niveau, posées sur la partie */
+#screen.over:has(> .fxend){background:radial-gradient(ellipse at 50% 50%,rgba(14,8,38,.35),rgba(8,4,26,.78) 75%)}
+.fxend{background:transparent!important}
+.fxend .fxs{--MW:2000;--MH:1000}
+.fxend .fxcount{margin-left:calc(env(safe-area-inset-right,0px)*-.8)}
+.fxend .fxcount b{font-size:calc(var(--u)*56)}.fxend .fxcount .fxci{width:calc(var(--u)*64);height:calc(var(--u)*64)}
+.fxend .epan{filter:drop-shadow(0 calc(var(--u)*14) calc(var(--u)*18) rgba(0,0,0,.55));animation:epop .5s cubic-bezier(.3,1.5,.6,1) both}
+.fxend .etit{display:flex;align-items:center;justify-content:center;font:700 calc(var(--u)*64) Fredoka,sans-serif;color:#4a2a12!important;text-shadow:0 calc(var(--u)*2) 0 rgba(255,255,255,.5);animation:epop .5s .08s cubic-bezier(.3,1.5,.6,1) both}
+@keyframes epop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+.fxend .ebody{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*14);text-align:center;color:#4a2a12;animation:epop .5s .12s cubic-bezier(.3,1.5,.6,1) both}
+.fxend .ebody>*{position:static!important}
+.fxend .ewhere{font:600 calc(var(--u)*36) Fredoka,sans-serif;color:#5a3418}
+.fxend .eline{display:block;width:calc(var(--u)*300);height:calc(var(--u)*4);border-radius:9px;background:linear-gradient(90deg,transparent,#b07a3a,transparent)}
+.fxend .egain{display:flex;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*40) calc(var(--u)*8) calc(var(--u)*14);border-radius:99px;background:#fff6dc;border:calc(var(--u)*3) solid #d9b878;box-shadow:inset 0 calc(var(--u)*3) calc(var(--u)*4) rgba(120,80,30,.18);animation:egain .6s 2.1s cubic-bezier(.3,1.6,.6,1) both}
+.fxend .lose .egain{animation-delay:1.2s}
+.fxend .egain .egi{position:static!important;width:calc(var(--u)*76);height:calc(var(--u)*76)}
+.fxend .egain b{font:700 calc(var(--u)*58) Fredoka,sans-serif;color:#4a2a12}
+@keyframes egain{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:none}}
+.fxend .esub{margin:0;font:500 calc(var(--u)*30)/1.2 Fredoka,sans-serif;color:#6a4424;max-width:calc(var(--u)*560)}
+.fxend .ekills{font:600 calc(var(--u)*32) Fredoka,sans-serif;color:#4a2a12}
+.fxend .eline1{font:700 calc(var(--u)*46)/1.1 Fredoka,sans-serif;color:#4a2a12}
+.fxend .ewave{font:600 calc(var(--u)*36) Fredoka,sans-serif;color:#5a3418}
+.fxend .etip{display:flex;align-items:center;gap:calc(var(--u)*16);width:calc(var(--u)*560);padding:calc(var(--u)*14) calc(var(--u)*22);border-radius:calc(var(--u)*22);background:rgba(255,246,220,.75);border:calc(var(--u)*3) solid #d9b878;box-sizing:border-box;text-align:left}
+.fxend .etip img{position:static!important;height:calc(var(--u)*86);width:auto;flex:none;animation:etip 2.4s ease-in-out infinite}
+@keyframes etip{0%,100%{filter:drop-shadow(0 0 calc(var(--u)*4) rgba(255,220,90,.5))}50%{filter:drop-shadow(0 0 calc(var(--u)*16) rgba(255,220,90,.95))}}
+.fxend .etip p{margin:0;font:500 calc(var(--u)*28)/1.22 Fredoka,sans-serif;color:#4a2a12}
+.fxend .est{display:block}.est img{position:absolute;left:0;top:0;width:100%;height:100%}
+.fxend .est .eon{opacity:0;filter:drop-shadow(0 0 calc(var(--u)*18) rgba(255,215,80,.85))}
+.fxend .est.on .eon{animation:estar .55s var(--d) cubic-bezier(.3,1.8,.5,1) both}
+.fxend .est.on .eoff{animation:eoff .2s var(--d) both}
+@keyframes estar{0%{opacity:0;transform:scale(2.2) rotate(-30deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes eoff{to{opacity:0}}
+.fxend .est:not(.on) .eoff{opacity:.75;filter:brightness(.8)}
+.fxend .elumi{pointer-events:none}.elumi img{position:static!important;display:block;width:100%;height:auto}
+.fxend .elumi.win{animation:eluw 1.3s ease-in-out infinite}
+@keyframes eluw{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(calc(var(--u)*-26)) rotate(4deg)}}
+.fxend .elumi.lose{animation:elul 4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes elul{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) translateY(calc(var(--u)*4))}}
+.fxend .econfs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fxend .econf{position:absolute;top:-4%;width:calc(var(--u)*14);height:calc(var(--u)*26);border-radius:calc(var(--u)*3);background:hsl(var(--h) 95% 62%);animation:econf var(--t) var(--d) linear infinite;opacity:.9}
+@keyframes econf{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(calc(var(--u)*1100)) rotate(720deg)}}
+.fxend .ebig{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*18);border:0;border-radius:calc(var(--u)*34);background:linear-gradient(#ffe07a,#f5ad35);box-shadow:0 calc(var(--u)*9) 0 #a8621a,0 0 calc(var(--u)*28) rgba(255,210,110,.55),inset 0 calc(var(--u)*4) 0 rgba(255,255,255,.55);color:#4a2a12;font:700 calc(var(--u)*50) Fredoka,sans-serif;animation:epop .45s .3s cubic-bezier(.3,1.5,.6,1) both}
+.fxend .ebig b{font:inherit}.ebig .emk,.ebig .eico{position:static!important;width:calc(var(--u)*50);height:calc(var(--u)*50)}
+.fxend .ebig:active{transform:translateY(calc(var(--u)*6));box-shadow:0 calc(var(--u)*3) 0 #a8621a}
+.fxend .erb{display:grid;place-items:center;border-radius:50%;border:calc(var(--u)*6) solid #e8a33a;background:linear-gradient(#4a2390,#25105a);box-shadow:0 calc(var(--u)*8) 0 rgba(0,0,0,.4),inset 0 calc(var(--u)*3) 0 rgba(255,255,255,.18);color:#fff1d8;box-sizing:border-box;padding:0;animation:epop .45s .25s cubic-bezier(.3,1.5,.6,1) both}
+.fxend .erb .emk,.fxend .erb .eico{position:static!important;width:calc(var(--u)*58);height:calc(var(--u)*58)}
+.fxend .erb .emapi{position:static!important;width:calc(var(--u)*72);height:auto}
+.fxend .erb:active{transform:translateY(calc(var(--u)*5))}
+.fxend .etit,.fxend .esub{background:none;-webkit-text-fill-color:currentColor;-webkit-text-stroke:0;filter:none;line-height:1.2;white-space:normal}
 /* écrans de fin (maquettes « Oh non… » et « Jardin sauvé ! ») */
 .fxwin .fxs{--MW:1702;--MH:924}
 /* Statistiques */
@@ -1164,10 +1213,10 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo-lumi-v1.png" alt="Lumi TD" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Lumi TD se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldglow"></div><img class="ldlogo" src="assets/img/logo-lumi-v1.png" alt="Lumi TD" onerror="this.style.display='none'"><div class="ldbar"><i id="ldfill"></i></div><p id="ldtxt">Le jardin s’éveille…</p><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span></div>
-<script src="js/version.js?v=20261230-102915"></script>
-<script src="js/data.js?v=20261230-102915"></script>
-<script src="js/audio.js?v=20261230-102915"></script>
-<script src="js/game.js?v=20261230-102915"></script>
+<script src="js/version.js?v=20261230-104426"></script>
+<script src="js/data.js?v=20261230-104426"></script>
+<script src="js/audio.js?v=20261230-104426"></script>
+<script src="js/game.js?v=20261230-104426"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 <style>
 /* ——— nouvelle DA (peinte) : écran de jeu d'après la maquette du niveau 1 (1846 × 852) ———

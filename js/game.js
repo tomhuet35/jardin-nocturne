@@ -499,7 +499,7 @@ function damage(e, v){
   const D = SHADOWS[e.type];
   // le Roi Cauchemar lâche des Ombres Mères à 2/3 et à 1/3 de sa vie
   if (D.boss && D.split && !(e.hp <= 0)) while (e.phase < 2 && e.hp < e.max*(1 - (e.phase + 1)/3)){ e.phase++; splitOf(e); }
-  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; stat('kills'); misEv('kill'); SND.play(D.boss ? 'bossDie' : e.r > 20 ? 'popBig' : 'pop', {pan:sPan(e.x)});
+  if (e.hp <= 0){ e.dead = true; S.gold += e.reward; stat('kills'); S.kills = (S.kills || 0) + 1; misEv('kill'); SND.play(D.boss ? 'bossDie' : e.r > 20 ? 'popBig' : 'pop', {pan:sPan(e.x)});
     if (D.boss){ stat('bosses'); persist(); if (!S.enemies.some(x => !x.dead && SHADOWS[x.type].boss)) SND.music(levelMusic()); } burst(e.x, e.y, e.r > 20 ? 30 : 10, ['#fff3a8','#ffd6f0','#c9f7ff']); if (D.split) splitOf(e); }
 }
 // l'écorce casse : les morceaux tombent et l'ombre, plus légère, court plus vite
@@ -2672,44 +2672,59 @@ const END_IMG = {
   map: '<img class="emapi" src="assets/img/ico-carte-v1.png" alt="">',
 };
 const endSpr = (cls, x, y, w, inner) => `<div class="esp ${cls}" style="${fxAt(x, y, w)}"><div class="esi">${inner}</div></div>`;
+// fins de niveau (maquettes « Victoire ! » et « Oh non… ») : posées sur la partie, qui reste visible derrière
+const END_TIPS = ['Plante des Ronces près des virages pour ralentir les ombres.', 'Le Tournesol-Rosée te donne plus de rosée : plante-le tôt !',
+  'Améliore tes plantes dans la serre avec tes graines d’étoile.', 'Garde de la rosée pour les grosses vagues de la fin.',
+  'Une plante sur une colline voit plus loin.', 'La Luciole tire vite : mets-la là où passent beaucoup d’ombres.',
+  'Améliore une plante plutôt que d’en planter trop.', 'Les ombres volantes passent au-dessus des Ronces : prévois des Lanternes.'];
+const endRound = (x, act, inner, lbl, back) => `<button class="erb" ${act ? `data-act="${act}"` : back} aria-label="${lbl}" style="${fxAt(x, 792, 124, 124)}">${inner}</button>`;
 function showEnd(win, st){
   curScreen = null; SND.music(null);
-  if (win){ SND.play('win'); for (let i = 0; i < (S.cfg.defi ? 0 : st); i++) SND.play('star', {delay:.55 + i*.28, rate:[1, 1.26, 1.5][i]}); }
+  if (win){ SND.play('win'); for (let i = 0; i < (S.cfg.defi ? 0 : st); i++) SND.play('star', {delay:.75 + i*.45, rate:[1, 1.26, 1.5][i]}); }
   else SND.play('lose');
-  if (S.gain) SND.play('reward', {delay:win ? 1.6 : 1.2});
+  if (S.gain) SND.play('reward', {delay:win ? 2.1 : 1.2});
   const c = S.cfg, surv = c.mode === 'survival';
   const hasNext = !surv && !c.defi && !(c.g === GARDENS.length - 1 && c.l === 2);
   const best = surv ? save.best[`grand-${c.diff}`] || 0 : 0;
-  const gain = S.gain ? `+${S.gain} graine${S.gain > 1 ? 's' : ''} d’étoile` : '';
-  const back = `data-act="${c.defi ? 'menu' : surv ? 'survival' : 'campaign'}"`, backTxt = c.defi ? 'Accueil' : surv ? 'Survie' : 'Carte des jardins';
+  const back = `data-act="${c.defi ? 'menu' : surv ? 'survival' : 'campaign'}"`, backTxt = c.defi ? 'Accueil' : surv ? 'Survie' : 'Carte';
+  const where = surv ? 'Survie' : `${esc(GARDENS[c.g].name)} · niveau ${c.g*3 + (c.l || 0) + 1}`;
+  const gain = S.gain ? `<div class="egain">${ic('ico2-graine', '✦', 'egi')}<b>+${S.gain}</b></div>` : '';
+  const pan = `<img class="epan" src="assets/img/fin-panneau-v1.webp" alt="" style="${fxAt(620, 200, 760, 554)}">`;
+  const count = fxCount(1640, 46, 320, 104);
+  const backIco = c.defi || surv ? '<svg class="eico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 L24 8 L42 24" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22 V40 H36 V22" fill="currentColor"/></svg>' : END_IMG.map;
+  let html;
   if (win){
-    // petit panneau posé sur le niveau (maquette « Jardin sauvé ! ») ; le jardin reste visible derrière
-    const sub = c.defi ? (S.gain ? 'Bravo ! Reviens demain pour un nouveau défi.' : 'Bravo ! Tu as déjà gagné la récompense du jour.')
-      : st < 3 ? 'Garde plus de cœurs pour gagner 3 étoiles !' : 'Parfait, aucune ombre n’est passée !';
-    const stars = c.defi ? '' : `<div class="vstars">${[0, 1, 2].map(i => `<span class="vst" style="--d:${.25 + i*.28}s"><img src="assets/img/${i < st ? 'ico2-etoile-grande' : 'ico2-etoile-grise'}.png" alt=""${i < st ? '' : ' class="off"'}>${i === 0 && st ? '<svg class="vspark" viewBox="0 0 72 76" aria-hidden="true"><path d="M48 8 L56 34 M16 26 L42 48 M6 62 L36 62" stroke="#ffd52e" stroke-width="9" stroke-linecap="round"/></svg>' : ''}</span>`).join('')}</div>`;
+    const stars = c.defi ? '' : [[830, 168, 150], [1000, 148, 180], [1170, 168, 150]].map(([x, y, d], i) =>
+      `<span class="est${i < st ? ' on' : ''}" style="${fxAt(x - d/2, y - d/2, d, d)};--d:${(.75 + i*.45).toFixed(2)}s"><img class="eoff" src="assets/img/ico2-etoile-grise.png" alt=""><img class="eon" src="assets/img/ico2-etoile-grande.png" alt=""></span>`).join('');
+    const conf = Array.from({length:26}, (_, i) => `<i class="econf" style="left:${(i*37 + 11) % 100}%;--d:${(-(i*.53) % 4).toFixed(2)}s;--t:${(3.2 + (i % 5)*.45).toFixed(2)}s;--h:${[45, 50, 38, 300, 55][i % 5]}"></i>`).join('');
+    const sub = c.defi ? (S.gain ? 'Reviens demain pour un nouveau défi !' : 'Tu as déjà gagné la récompense du jour.')
+      : st < 3 ? 'Garde plus de cœurs pour 3 étoiles !' : 'Parfait, aucune ombre n’est passée !';
     const btns = hasNext
-      ? [['y', 'next', END_IMG.play, 'Niveau suivant'], ['l', 'restart', END_IMG.replay, 'Rejouer'], ['d', null, END_IMG.map, backTxt]]
-      : [['y', 'restart', END_IMG.replay2, 'Rejouer'], ['d', null, c.defi || surv ? '' : END_IMG.map, backTxt]];
-    show(`<div class="wcard" role="dialog" aria-label="${c.defi ? 'Défi réussi' : 'Jardin sauvé'}">
-      ${END_TITLE(c.defi ? 'Défi réussi !' : 'Jardin sauvé !')}${stars}
-      <p class="wsub">${sub}</p>
-      ${gain ? `<div class="wgain"><img src="assets/img/ico2-graine.png" alt=""><b>${gain}</b></div>` : ''}
-      ${btns.map(([k, act, ico, txt]) => `<button class="wbtn ${k}" ${act ? `data-act="${act}"` : back}>${ico}<b>${txt}</b></button>`).join('')}
-    </div>`, false, true);
-    return;
+      ? endRound(626, 'restart', END_IMG.replay2, 'Rejouer') + endRound(776, null, backIco, backTxt, back)
+        + `<button class="ebig" data-act="next" style="${fxAt(930, 792, 450, 124)}">${END_IMG.play}<b>Niveau suivant</b></button>`
+      : `<button class="ebig" data-act="restart" style="${fxAt(700, 792, 420, 124)}">${END_IMG.replay2}<b>Rejouer</b></button>` + endRound(1176, null, backIco, backTxt, back);
+    html = `<div class="econfs">${conf}</div>${count}
+      <div class="elumi win" style="${fxAt(230, 250, 390)}"><img src="assets/img/lumi.png" alt=""></div>
+      ${pan}${stars}
+      <b class="etit" style="${fxAt(742, 211, 516, 94)}">${c.defi ? 'Défi réussi !' : 'Victoire !'}</b>
+      <div class="ebody" style="${fxAt(680, 322, 640, 350)}"><span class="ewhere">${where}</span><i class="eline"></i>${gain}
+        <p class="esub">${sub}</p><span class="ekills">Ombres dissipées : ${S.kills || 0}</span></div>
+      ${btns}`;
+  } else {
+    const title = c.defi ? 'Défi raté…' : surv ? 'Fin de la partie' : 'Oh non…';
+    const line = surv ? `Tu as tenu ${Math.max(0, S.wave - 1)} vague${S.wave > 2 ? 's' : ''} !` : 'Les ombres sont passées !';
+    const info = surv ? `Record : ${best} vague${best > 1 ? 's' : ''}` : `Vague ${Math.min(S.wave, S.total || S.wave)} / ${S.total || S.wave}`;
+    const tip = END_TIPS[Math.floor(Math.random()*END_TIPS.length)];
+    html = `${count}
+      <div class="elumi lose" style="${fxAt(300, 330, 340)}"><img src="assets/img/lumi-triste-v1.webp" alt=""></div>
+      ${pan}
+      <b class="etit" style="${fxAt(742, 211, 516, 94)}">${title}</b>
+      <div class="ebody lose" style="${fxAt(680, 322, 640, 350)}"><span class="eline1">${line}</span><i class="eline"></i><span class="ewave">${info}</span>${gain}
+        <div class="etip"><img src="assets/img/ico-ampoule-v1.webp" alt=""><p><b>Astuce :</b> ${tip}</p></div></div>
+      <button class="ebig" data-act="restart" style="${fxAt(690, 792, 440, 124)}">${END_IMG.replay2}<b>Réessayer</b></button>
+      ${endRound(1186, null, backIco, backTxt, back)}`;
   }
-  const title = c.defi ? 'Défi raté…' : surv ? 'Fin de la partie' : 'Oh non…';
-  const sub = surv ? `Tu as tenu ${Math.max(0, S.wave - 1)} vague${S.wave > 2 ? 's' : ''}.<br>Record : ${best} vague${best > 1 ? 's' : ''}.`
-    : c.defi ? 'Réessaie, tu peux recommencer<br>autant de fois que tu veux !' : 'Les ombres sont entrées dans la maison.<br>Essaie de placer tes plantes autrement !';
-  show(`<div class="wcard lose" role="dialog" aria-label="${title}">
-    ${END_TITLE(title)}
-    <div class="lomb"><div class="esi"><img src="assets/img/perso-ombre.png" alt=""></div></div>
-    <svg class="lspark" viewBox="0 0 66 80" aria-hidden="true"><path d="M10 8 L18 40 M52 26 L30 50 M34 68 L59 72" stroke="#ffd52e" stroke-width="10" stroke-linecap="round"/></svg>
-    <p class="lsub">${sub}</p>
-    ${gain ? `<div class="wgain"><img src="assets/img/ico2-graine.png" alt=""><b>${gain}</b></div>` : ''}
-    <button class="wbtn y" data-act="restart">${END_IMG.replay2}<b>Rejouer</b></button>
-    <button class="wbtn d" ${back}>${c.defi || surv ? '' : END_IMG.map}<b>${backTxt}</b></button>
-  </div>`, false, true);
+  show(`<div class="fx fxend fxcover${win ? ' win' : ' lose'}" role="dialog" aria-label="${win ? 'Victoire' : 'Défaite'}"><div class="fxs">${html}</div></div>`, false, true);
 }
 // titre des panneaux de fin : bannière crème posée sur le bord du panneau, fleurs de chaque côté (en CSS)
 const END_TITLE = t => `<div class="wtrow"><h2 class="wtit">${t}</h2></div>`;
