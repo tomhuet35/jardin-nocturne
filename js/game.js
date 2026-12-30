@@ -11,7 +11,7 @@ const SAVE_KEY = 'jardin-nocturne-v1';
 let save = {camp:{}, best:{}, seen:{}, stats:{}, trophies:{}, opts:{}, graines:0, up:{}, gift:{n:0, last:''}, mis:null, defi:{}};
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}, graines:+s.graines || 0, up:s.up || {}, gift:s.gift || {n:0, last:''}, mis:s.mis || null, defi:s.defi || {}, vil:Array.isArray(s.vil) ? s.vil : null, vilP:Array.isArray(s.vilP) ? s.vilP : null, vilVu:Array.isArray(s.vilVu) ? s.vilVu : []};
+  if (s && typeof s === 'object') save = {camp:s.camp || {}, best:s.best || {}, seen:s.seen || {}, stats:s.stats || {}, trophies:s.trophies || {}, opts:s.opts || {}, graines:+s.graines || 0, up:s.up || {}, gift:s.gift || {n:0, last:''}, mis:s.mis || null, defi:s.defi || {}, vil:Array.isArray(s.vil) ? s.vil : null, vilP:Array.isArray(s.vilP) ? s.vilP : null, vilVu:Array.isArray(s.vilVu) ? s.vilVu : [], resume:s.resume && s.resume.cfg ? s.resume : undefined};
 } catch (e) {}
 SND.setOpts({sfx:save.opts.sfx !== false, music:save.opts.music !== false});   // réglages Bruitages / Musique
 function persist(){ checkTrophies(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
@@ -19,7 +19,14 @@ function persist(){ checkTrophies(); try { localStorage.setItem(SAVE_KEY, JSON.s
 const sPan = x => (x/(W || 720) - .5)*1.2;
 const levelMusic = () => S && S.cfg && S.cfg.mode === 'campaign' && S.cfg.g >= 5 ? 'etoiles' : 'jardin';
 const stat = (k, n = 1) => { if (S && S.sandbox) return; save.stats[k] = (save.stats[k] || 0) + n; };
-addEventListener('visibilitychange', () => { if (document.hidden) persist(); });
+addEventListener('visibilitychange', () => {
+  if (!document.hidden) return;
+  if (typeof S !== 'undefined' && S && !S.over && !S.sandbox && screen.hidden){
+    if (S.state === 'build') snapshot();
+    S.paused = true; showPause();   // on revient sur une partie en pause
+  }
+  persist();
+});
 const maxBest = () => Math.max(0, ...Object.values(save.best));
 const TROPHIES = [
   {id:'jardin1', name:'Premier jardin', desc:'Gagne ton premier niveau de campagne', ok:() => Object.keys(save.camp).length > 0},
@@ -417,8 +424,8 @@ function startGame(cfg){
 function startGameNow(cfg){
   buildMap(cfg.g, cfg.mode === 'campaign' ? cfg.l : 0, cfg.mode === 'survival' ? SURVIVAL_MAP : null);
   const base = {wave:0, state:'build', plants:[], enemies:[], shots:[], fx:[], parts:[], beams:[], pops:[], queue:[], waveT:0,
-    placing:null, sel:null, ghost:null, speed:S ? S.speed : 1, time:0, over:false, paused:false, dim:0,
-    auto:false, autoT:0, endless:false, seenTypes:new Set(['brume']), seenTiers:new Set([1]), cfg};
+    placing:null, sel:null, ghost:null, speed:save.opts.speed || 1, time:0, over:false, paused:false, dim:0,
+    auto:!!save.opts.auto, autoT:0, endless:false, seenTypes:new Set(['brume']), seenTiers:new Set([1]), cfg};
   if (cfg.mode === 'campaign'){
     const L = levelDef(cfg.g, cfg.l);
     S = {...base, gold:L.gold, lives:L.lives, maxLives:L.lives, total:L.waves, startN:L.startN, allowed:L.plants,
@@ -442,10 +449,13 @@ function startGameNow(cfg){
     else if (R === 'coeurs'){ S.lives = S.maxLives = 3; }
     else if (R === 'givre' && !S.pool.includes('givree')) S.pool = [...S.pool, 'givree'];
   }
+  if (cfg.resume) applyResume(cfg.resume);
   buildShop(); buildSandbox(); hideScreen(); resize(); openDrawer();
+  if (!cfg.resume) snapshot();
   SND.duck(false); SND.music(levelMusic()); if (S.boss) SND.preload('boss');
   if (cfg.mode === 'campaign' && cfg.g === 0 && cfg.l === 0) toast('Fais glisser la Luciole depuis le panneau jusque sur l’herbe !', 5);
   else if (cfg.defi){ const R = DEFIS.find(x => x.id === cfg.defi); toast(`Défi du jour : ${R.name} — ${R.desc}`, 5); }
+  else if (cfg.resume) toast(`On reprend à la vague ${S.wave + 1} !`, 2.5);
   else toast(cfg.mode === 'campaign' ? `${GARDENS[cfg.g].name} · niveau ${cfg.g*3 + cfg.l + 1}` : cfg.sandbox ? 'Bac à sable : envoie les ombres de ton choix en bas de l’écran' : `Survie · ${SURVIVAL_MAP.name}`, cfg.sandbox ? 4 : 2.5);
 }
 
@@ -462,8 +472,23 @@ const waveN = () => {
   const n = S.startN + S.wave - 1;
   return S.ramp && S.wave >= 1 && S.wave <= RAMP.length ? Math.max(1, Math.round(1 + (n - 1)*RAMP[S.wave - 1])) : n;
 };
+// reprendre une partie : l'état est noté entre deux vagues (et quand on quitte l'appli pendant la préparation) ;
+// si l'appli est fermée en pleine vague, on reprend juste avant cette vague
+function snapshot(){
+  if (!S || S.over || S.sandbox || S.state !== 'build') return;
+  const c = S.cfg, cfg = {mode:c.mode, g:c.g, l:c.l, diff:c.diff, defi:c.defi};
+  save.resume = {cfg, wave:S.wave, gold:S.gold, lives:S.lives, kills:S.kills || 0, used:S.used, placedN:S.placedN, endless:S.endless, t:Date.now(),
+    plants:S.plants.map(p => ({type:p.type, x:p.x, y:p.y, hill:p.hill, level:p.level, branch:p.branch, spent:p.spent, face:p.face}))};
+  persist();
+}
+function clearResume(){ if (save.resume){ delete save.resume; persist(); } }
+function applyResume(r){
+  Object.assign(S, {wave:r.wave, gold:r.gold, lives:r.lives, kills:r.kills, used:r.used || {}, placedN:r.placedN || 0, endless:!!r.endless});
+  S.plants = (r.plants || []).filter(p => PLANTS[p.type]).map(p => ({...p, cd:0, flash:0}));
+}
 function startWave(){
   if (!S || S.over || (S.state !== 'build' && !S.sandbox)) return;
+  if (S.state === 'build') snapshot();
   const off = S.state === 'wave' ? S.waveT + .5 : 0;
   if (S.state !== 'wave'){ S.state = 'wave'; S.waveT = 0; S.queue = []; }
   S.wave++; S.autoT = 0; SND.play('waveStart');
@@ -567,7 +592,7 @@ function faceAlong(e, dt){
 function update(dt){
   S.time += dt;
   if (S.dim > 0) S.dim -= dt;
-  if (S.state === 'build' && S.auto && !S.over){ S.autoT += dt; if (S.autoT > 1.5) startWave(); }
+  if (S.state === 'build' && S.auto && !S.over && (S.wave > 0 || S.cfg.mode === 'survival')){ S.autoT += dt; if (S.autoT > 2) startWave(); }
   if (S.state === 'wave'){
     S.waveT += dt;
     while (S.queue.length && S.queue[0].t <= S.waveT){ const q = S.queue.shift(); spawn(q.type, q.n, q.k || 1); }
@@ -783,11 +808,13 @@ function waveDone(){
     if (S.wave > (save.best[key] || 0)){ save.best[key] = S.wave; persist(); }
     if (S.wave === 100 && !S.endless){ S.paused = true; return show100(); }
   } else if (S.wave >= S.total) return endGame(true);
+  snapshot();
   toast(`Vague ${S.wave} repoussée ! +${bonus}`, 1.8); SND.play('waveDone');
   if (S.plants.some(p => p.type === 'tournesol')) SND.play('dew', {delay:.5});
 }
 
 function endGame(win){
+  clearResume();
   S.over = true; S.state = 'build'; SND.music(null);
   const c = S.cfg;
   if (c.defi){   // défi du jour : pas d'étoiles de campagne, une récompense par jour
@@ -1200,7 +1227,7 @@ function waterAnim(){
 }
 function c2(w, h, f){ const c = document.createElement('canvas'); c.width = w; c.height = h; if (f) f(c.getContext('2d')); return c; }
 function drawWaterAnim(c){
-  if (c !== ctx || S.opts?.lowfx) return;
+  if (c !== ctx || save.opts.lowfx) return;
   const A = waterAnim(); if (!A) return;
   const t = performance.now()/1000, x = A.tmp.getContext('2d'), P = A.P;
   x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, A.cw, A.ch);
@@ -1342,7 +1369,7 @@ function drawSmoke(c){ const sm = MAP.G.smoke; if (sm) smokePuffs(c, sm[0], sm[1
 // brume au loin : de grands voiles pâles qui glissent lentement en haut de la carte
 let MISTSPR = null;
 function drawMist(c){
-  if (!MAP.G.art || S.opts?.lowfx) return;
+  if (!MAP.G.art || save.opts.lowfx) return;
   MISTSPR ||= c2(256, 96, x => { const g = x.createRadialGradient(128, 48, 0, 128, 48, 128); g.addColorStop(0, 'rgba(185,200,255,.55)'); g.addColorStop(.6, 'rgba(170,185,245,.22)'); g.addColorStop(1, 'rgba(160,175,240,0)');
     x.save(); x.scale(1, 96/256*1.0); x.translate(0, 0); x.restore(); x.fillStyle = g; x.save(); x.translate(128, 48); x.scale(1, .375); x.translate(-128, -48); x.beginPath(); x.arc(128, 48, 128, 0, 7); x.fill(); x.restore(); });
   const t = performance.now()/1000, V = view(c), top = V.y;
@@ -1400,7 +1427,7 @@ function draw(){
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(d.x, ly, lr, 0, 7); ctx.fill();
   }
   // un halo doux sous chaque plante, de sa couleur, qui respire
-  for (const p of S.plants) if (p.type !== 'lanterne' && p !== S.moving){
+  if (!save.opts.lowfx) for (const p of S.plants) if (p.type !== 'lanterne' && p !== S.moving){
     const col = lv(p).col || '#ffe066', r = 30 + p.level*4, a = .13 + .04*Math.sin(t*1.6 + p.x*.07);
     const gr = ctx.createRadialGradient(p.x, p.y - 8, 0, p.x, p.y - 8, r); gr.addColorStop(0, hexA(col, a)); gr.addColorStop(.6, hexA(col, a*.35)); gr.addColorStop(1, hexA(col, 0));
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y - 8, r, 0, 7); ctx.fill();
@@ -1519,7 +1546,7 @@ function draw(){
   for (const q of S.parts){ ctx.globalAlpha = Math.max(0, q.life); ctx.fillStyle = q.c; star(ctx, q.x, q.y, q.s); }
   ctx.globalAlpha = 1;
   { const spr = fireflySprite();   // lucioles : elles s'allument et s'éteignent doucement, chacune à son rythme
-    for (const m of MAP.motes){ const b = Math.max(0, Math.sin(t*(.9 + (m.p % 1)*.8) + m.p*3)), a = .15 + .85*b*b, sz = 9 + 5*b;
+    for (const m of save.opts.lowfx ? MAP.motes.slice(0, 8) : MAP.motes){ const b = Math.max(0, Math.sin(t*(.9 + (m.p % 1)*.8) + m.p*3)), a = .15 + .85*b*b, sz = 9 + 5*b;
       ctx.globalAlpha = a; ctx.drawImage(spr, m.x - sz, m.y - sz, sz*2, sz*2); }
     ctx.globalAlpha = 1; }
   ctx.globalCompositeOperation = 'source-over';
@@ -1748,7 +1775,7 @@ function ui(){
   { const h = (IMG['btn-vitesse'] ? '' : ic('icone-vitesse', '»', 'bico')) + `<small>×${S.speed}</small>`; if (cache.speedBtn !== h){ cache.speedBtn = h; $('speedBtn').innerHTML = h; } }
   { const h = IMG['btn-auto'] ? '' : `${ic('icone-auto', 'A', 'bico')}`; if (cache.autoBtn !== h){ cache.autoBtn = h; $('autoBtn').innerHTML = h; } }
   const surv = S.cfg.mode === 'survival';
-  $('autoBtn').hidden = !surv;
+  $('autoBtn').hidden = false; $('speedBtn').classList.toggle('x2', S.speed === 2); $('speedBtn').classList.toggle('x3', S.speed === 3);
   $('autoBtn').classList.toggle('on', S.auto);
   { const h = IMG['btn-play'] ? '' : `${ic('icone-play', '▶', 'bico')}`; if (cache.waveBtn !== h){ cache.waveBtn = h; $('waveBtn').innerHTML = h; } }
   $('waveBtn').classList.toggle('run', S.state === 'wave');
@@ -1923,10 +1950,27 @@ function vilPhrases(fresh, freshP = []){
   return [...new Set(P)];
 }
 let vilCri = null, vilAura = null, vilFresh = [], vilFreshP = [], vilFreshT = 0;
+let resumeAsked = false;
+function resumeName(r){
+  const c = r.cfg;
+  return c.mode === 'survival' ? 'Survie' : c.defi ? 'Défi du jour' : `${GARDENS[c.g].name} · niveau ${c.g*3 + (c.l || 0) + 1}`;
+}
+function showResumeAsk(){
+  const r = save.resume; if (!r || curScreen !== showMenu) return;
+  if (Date.now() - r.t > 7*864e5){ clearResume(); return; }
+  const d = document.createElement('div'); d.className = 'resq';
+  d.innerHTML = `<div class="resp"><img class="resl" src="assets/img/lumi.png" alt=""><b class="rest">Partie en cours</b>
+    <p>${esc(resumeName(r))}<br><small>Vague ${r.wave + 1}${isFinite(r.lives) ? ` · ${r.lives} cœurs` : ''}</small></p>
+    <div class="resb"><button class="ebig2" data-r="go">Reprendre</button><button class="eno" data-r="no">Non merci</button></div></div>`;
+  d.onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; d.remove(); SND.play('tap');
+    if (b.dataset.r === 'go'){ const rr = save.resume; startGame({...rr.cfg, resume:rr}); } else clearResume(); };
+  document.body.appendChild(d);
+}
 function showMenu(){
   if (pendingUpdate){ pendingUpdate = false; forceUpdate(false); }
   curScreen = showMenu; SND.music('menu');
   if (S){ S = null; }
+  if (!resumeAsked && save.resume){ resumeAsked = true; setTimeout(showResumeAsk, 600); }
   const won = Object.keys(save.camp).filter(k => save.camp[k] > 0).length;
   const stars = Object.values(save.camp).reduce((a, b) => a + (+b || 0), 0);
   const ok = unlockAll() ? VIL.map(v => v.k) : VIL.filter(v => stars >= v.need).map(v => v.k);   // les lieux se réparent avec les étoiles gagnées au total
@@ -2269,20 +2313,29 @@ function buyUp(t, key){
   toast(`${PLANTS[t].name} améliorée !`, 1.6);
 }
 let resetArmed = false;
+// réglages : un panneau de bois sur le village, interrupteurs à gauche, boutons à droite
 function showSettings(){
   curScreen = showSettings; SND.music('menu'); resetArmed = false;
-  show(`<div class="panel">
-    <div class="top"><button class="back" data-act="menu" aria-label="Retour">${ic('icone-retour', '←', 'bico')}</button><h2>Réglages</h2></div>
-    <button class="btn opt${save.opts.sfx !== false ? ' on' : ''}" data-act="optSfx">Bruitages : ${save.opts.sfx !== false ? 'oui' : 'non'}</button>
-    <button class="btn opt${save.opts.music !== false ? ' on' : ''}" data-act="optMusic">Musique : ${save.opts.music !== false ? 'oui' : 'non'}</button>
-    <button class="btn opt${save.opts.shake !== false ? ' on' : ''}" data-act="optShake">Tremblements de l’écran : ${save.opts.shake !== false ? 'oui' : 'non'}</button>
-    <button class="btn opt${unlockAll() ? ' on' : ''}" data-act="optUnlock">Tous les niveaux ouverts (pour tester) : ${unlockAll() ? 'oui' : 'non'}</button>
-    <button class="btn" data-act="replayIntro">Revoir l’intro</button>
-    <button class="btn" data-act="replayStory">Revoir l’histoire depuis le début</button>
-    ${canInstall() ? '<button class="btn mint" data-act="install">Installer l’appli</button>' : ''}
-    <button class="btn danger" data-act="reset" id="resetBtn">Effacer ma progression</button>
-    <button class="btn" data-act="forceUpdate">Mettre à jour le jeu</button>
-    <p class="sub small">Lumi TD · version ${APP_VERSION}</p></div>`);
+  const o = save.opts, on = v => v !== false;
+  const row = (y, ico, txt, act, v) => `<button class="optrow${v ? ' on' : ''}" data-act="${act}" style="${fxAt(300, y, 690, 80)}" aria-pressed="${v}">
+      <span class="sric2">${ico}</span><b>${txt}</b><i class="sw"><i></i></i></button>`;
+  const sp = o.speed || 1;
+  const rows = row(270, '♪', 'Bruitages', 'optSfx', on(o.sfx)) + row(364, '♫', 'Musique', 'optMusic', on(o.music))
+    + row(458, '〰', 'Tremblements', 'optShake', on(o.shake)) + row(552, '⟳', 'Vagues automatiques', 'optAuto', !!o.auto)
+    + row(646, '⚡', 'Économie de batterie', 'optLowfx', !!o.lowfx)
+    + `<div class="optrow sspd" style="${fxAt(300, 740, 690, 80)}"><span class="sric2">»</span><b>Vitesse</b>
+        <span class="sseg">${[1, 2, 3].map(v => `<button class="${v === sp ? 'on' : ''}" data-act="optSpeed" data-v="${v}">×${v}</button>`).join('')}</span></div>`;
+  const btn = (y, cls, act, txt, id = '') => `<button class="sbtn ${cls}" data-act="${act}" ${id ? `id="${id}"` : ''} style="${fxAt(1060, y, 620, 80)}">${txt}</button>`;
+  let y = 270;
+  const right = btn(y, 'gold', 'replayIntro', 'Revoir l’intro') + btn(y += 94, '', 'replayStory', 'Revoir l’histoire')
+    + (canInstall() ? btn(y += 94, 'mint', 'install', 'Installer l’appli') : '')
+    + btn(y += 94, '', 'forceUpdate', 'Mettre à jour le jeu')
+    + `<button class="optrow slim${unlockAll() ? ' on' : ''}" data-act="optUnlock" style="${fxAt(1060, y += 94, 620, 80)}"><b>Tout ouvert (démo)</b><i class="sw"><i></i></i></button>`
+    + btn(y += 94, 'red', 'reset', 'Effacer ma progression', 'resetBtn');
+  show(fxScene('village3-ambiance-v3.jpg', 'fxset fxcover', `<img class="scadre" src="assets/img/cadre-titre-v1.webp" alt="" style="${fxAt(685, 40, 640, 146)}">
+    <b class="stitle" style="${fxAt(762, 65, 486, 96)}">Réglages</b>${fxBack(70, 90, 110)}
+    <div class="spanel" style="${fxAt(250, 225, 1500, 690)}"></div>${rows}${right}
+    <p class="sver" style="${fxAt(1060, 846, 620, 40)}">Lumi TD · version ${APP_VERSION}</p>`), true);
 }
 // Statistiques, d'après la maquette (1846 × 852) : 8 cases, puis les records de la Survie (Le Grand Jardin, par difficulté)
 function showStats(){
@@ -2872,10 +2925,13 @@ const ACT = {
   missions: showMissions, misTake: d => { takeMission(d.id); SND.play('mission'); showMissions(); },
   misBonus: () => { if (save.mis && !save.mis.bonus && missions().every(m => m.got)){ save.mis.bonus = 1; addGraines(MIS_BONUS); persist(); toast(`+${MIS_BONUS} graines d’étoile`, 1.8); SND.play('reward'); } showMissions(); },
   defi: showDefi, defiPlay: () => { const D = defiToday(); startGame({mode:'campaign', g:D.g, l:D.l, defi:D.rule.id}); },
-  optShake: () => { save.opts.shake = save.opts.shake === false; persist(); showSettings(); },
+  optShake: () => { save.opts.shake = save.opts.shake === false; persist(); SND.play('toggle'); showSettings(); },
+  optAuto: () => { save.opts.auto = !save.opts.auto; persist(); SND.play('toggle'); showSettings(); },
+  optLowfx: () => { save.opts.lowfx = !save.opts.lowfx; persist(); SND.play('toggle'); resize(); showSettings(); },
+  optSpeed: d => { save.opts.speed = +d.v || 1; persist(); SND.play('toggle'); showSettings(); },
   optSfx: () => { save.opts.sfx = save.opts.sfx === false; persist(); SND.setOpts({sfx:save.opts.sfx !== false}); SND.play('toggle'); showSettings(); },
   optMusic: () => { save.opts.music = save.opts.music === false; persist(); SND.setOpts({music:save.opts.music !== false}); showSettings(); },
-  optUnlock: () => { save.opts.unlockAll = !unlockAll(); persist(); showSettings(); },
+  optUnlock: () => { save.opts.unlockAll = !unlockAll(); persist(); SND.play('toggle'); showSettings(); },
   replayIntro: () => { delete save.seen.introCamp; persist(); openCampaign(); },
   replayStory: () => { save.seen = {}; save.tips = {}; persist(); toast('L’histoire sera racontée de nouveau', 2.5); },
   reset: () => {
@@ -2892,8 +2948,8 @@ const ACT = {
   snext: () => { if (!story) return; if (!story.typed) return story.finish(); if (story.i < story.lines.length - 1){ story.i++; renderStory(); } else { const f = story.done; story = null; f(); } },
   sskip: () => { if (!story) return; clearInterval(typer); const f = story.done; story = null; f(); },
   resume: () => { S.paused = false; SND.duck(false); hideScreen(); },
-  restart: () => startGame(S.cfg),
-  quit: () => { SND.duck(false); return S && S.cfg.mode === 'survival' ? showSurvival() : showCampaign(); },
+  restart: () => { clearResume(); startGame({...S.cfg, resume:undefined}); },
+  quit: () => { clearResume(); SND.duck(false); return S && S.cfg.mode === 'survival' ? showSurvival() : showCampaign(); },
   next: () => { const c = S.cfg; playLevel(c.l === 2 ? c.g + 1 : c.g, c.l === 2 ? 0 : c.l + 1); },
   endless: () => { S.endless = true; S.paused = false; hideScreen(); toast('Mode infini ! Jusqu’où iras-tu ?', 3); },
 };
@@ -2913,7 +2969,7 @@ screen.addEventListener('click', e => {
 function resize(){
   const r = $('stage').getBoundingClientRect();
   CW = Math.max(1, r.width); CH = Math.max(1, r.height);
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  dpr = Math.min(window.devicePixelRatio || 1, save.opts.lowfx ? 1.5 : 2);
   cv.style.width = CW + 'px'; cv.style.height = CH + 'px';
   cv.width = Math.round(CW*dpr); cv.height = Math.round(CH*dpr);
   dark.width = cv.width; dark.height = cv.height;
@@ -2967,7 +3023,7 @@ function loop(now){
     const a = Math.min(1, raw*9);
     scale += (tScale - scale)*a; OX += (tOX - OX)*a; OY += (tOY - OY)*a;
     const busy = screen.hidden && !S.paused && !S.over && (S.state === 'wave' || S.enemies.length || S.placing || S.moving || S.sel || Math.abs(tScale - scale) > .002 || Math.abs(tOX - OX) > .3 || Math.abs(tOY - OY) > .3);
-    const gap = covered ? Infinity : !screen.hidden ? 1000/15 : busy ? 0 : 1000/30;
+    const gap = covered ? Infinity : !screen.hidden ? 1000/15 : busy && !save.opts.lowfx ? 0 : 1000/30;
     if (now - lastDraw >= gap - 2){ lastDraw = now; draw(); ui(); }
   }
   requestAnimationFrame(loop);
