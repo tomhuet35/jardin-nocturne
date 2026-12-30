@@ -6155,5 +6155,313 @@
    "assets/hf/src/da-diorama-ref.jpg"
   ],
   "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. IMPORTANT, KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures. There is exactly ONE house (bottom right) and ONE hollow tree (top right); do not add any other house or building. The path is the most important element: trace it exactly over the path of the first image, same loops, same entry and exit points."
+ },
+ {
+  "name": "dio2-n1",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n1.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n2",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n2.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n3.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n4",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n5",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n5.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n6",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n6.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n7",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n7.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n8",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n8.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n9",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n9.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n10",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n10.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n11",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n11.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n12",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n12.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n13",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n13.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n14",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n14.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n15",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n15.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n16",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n16.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n17",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n17.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n18.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n19",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n19.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters. This level is a SNOWY winter garden: snow-covered ground, frosty stone path, frozen pond; the border props are snowy rocks, snowy pines and fences with snow."
+ },
+ {
+  "name": "dio2-n20",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n20.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters. This level is a SNOWY winter garden: snow-covered ground, frosty stone path, frozen pond; the border props are snowy rocks, snowy pines and fences with snow."
+ },
+ {
+  "name": "dio2-n21",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n21.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters. This level is a SNOWY winter garden: snow-covered ground, frosty stone path, frozen pond; the border props are snowy rocks, snowy pines and fences with snow."
+ },
+ {
+  "name": "dio2-n22",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n22.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n23",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n23.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n24",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n24.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n28",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n28.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n29",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n29.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
+ },
+ {
+  "name": "dio2-n30",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-n30.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters. The path is a grey cobblestone road, exactly the same kind of stone road as in the castle levels, leading to the castle gate."
+ },
+ {
+  "name": "dio2-survie",
+  "model": "grok",
+  "aspect": "4:3",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/pad-survie.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "The FIRST reference image is a tower-defense level map shown in the sharp central area, surrounded by a dark blurry margin. Redraw it as ONE complete sharp picture that fills the WHOLE frame, in EXACTLY the art style of the SECOND reference image (premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich night-tinted colours, crisp cel-shaded moonlight, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles). The sharp central area keeps EXACTLY its layout, at exactly the same position and size: every path, bridge, river, pond, house, tree, rock and landmark stays at the same place with the same shape; the path keeps exactly the same curve and width and continues straight out to the picture edges in the same direction. Replace the blurry margin by fully painted matching scenery that continues the garden naturally: hedges, bushes, rocks, trees, fences, barrels, little lamps and pumpkins along the outer borders, sky continues at the top. Keep the open ground next to the path clear. No blur, no frame, no border, no mirrored or stretched areas, no text, no UI, no characters."
  }
 ]
