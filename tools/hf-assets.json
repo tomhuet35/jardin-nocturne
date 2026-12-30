@@ -7087,5 +7087,44 @@
   "aspect": "3:2",
   "res": "2k",
   "negative": "text, letters, characters, blur, blurry bands, changed layout"
+ },
+ {
+  "name": "maq-survie-arbre-v1",
+  "model": "grok",
+  "prompt": "Dessine l'écran de choix du mode Survie d'un jeu mobile pour enfants, format paysage très large (2:1). Garde EXACTEMENT la même disposition que la première image : bouton rond retour en haut à gauche, cadre du titre en haut au centre, compteur en haut à droite, grande carte d'aperçu à gauche, et à droite un onglet, trois boutons de difficulté et un grand bouton doré en bas.\n\nLe décor : l'intérieur du grand arbre creux de la deuxième image, le refuge de Lumi : une pièce ronde creusée dans le bois chaud, avec un escalier en colimaçon qui monte le long du tronc, des étagères avec des bocaux remplis de lucioles dorées qui éclairent la pièce, et une table en bois sur laquelle est déroulée la carte du village, comme un quartier général de défense. La carte d'aperçu de l'écran est posée sur cette table, comme un parchemin. La table ronde en bois est au centre-gauche, vue légèrement de dessus ; l'escalier en colimaçon monte le long du mur courbe à gauche.\n\nStyle : exactement celui de la troisième image (le nouvel accueil) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (bois chaud, mousse verte, lumière dorée des lucioles, touches de violet). Qualité premium de jeu mobile.\n\nSimplifie : peu de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres, panneaux et boutons restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de personnages.",
+  "refs": [
+   "assets/hf/refs/ecran-survival-v2.jpg",
+   "assets/hf/refs/lieu-arbre-rep.jpg",
+   "assets/hf/refs/accueil-v5.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, watermark, blurry, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "maq-survie-arbre-v2",
+  "model": "grok",
+  "prompt": "Dessine l'écran de choix du mode Survie d'un jeu mobile pour enfants, format paysage très large (2:1). Garde EXACTEMENT la même disposition que la première image : bouton rond retour en haut à gauche, cadre du titre en haut au centre, compteur en haut à droite, grande carte d'aperçu à gauche, et à droite un onglet, trois boutons de difficulté et un grand bouton doré en bas.\n\nLe décor : l'intérieur du grand arbre creux de la deuxième image, le refuge de Lumi : une pièce ronde creusée dans le bois chaud, avec un escalier en colimaçon qui monte le long du tronc, des étagères avec des bocaux remplis de lucioles dorées qui éclairent la pièce, et une table en bois sur laquelle est déroulée la carte du village, comme un quartier général de défense. La carte d'aperçu de l'écran est posée sur cette table, comme un parchemin. La grande table en bois est à gauche, sous une lampe-luciole suspendue ; l'escalier en colimaçon monte au fond à droite derrière le panneau, vers une petite fenêtre ronde qui montre la Lune.\n\nStyle : exactement celui de la troisième image (le nouvel accueil) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (bois chaud, mousse verte, lumière dorée des lucioles, touches de violet). Qualité premium de jeu mobile.\n\nSimplifie : peu de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres, panneaux et boutons restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de personnages.",
+  "refs": [
+   "assets/hf/refs/ecran-survival-v2.jpg",
+   "assets/hf/refs/lieu-arbre-rep.jpg",
+   "assets/hf/refs/accueil-v5.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, watermark, blurry, photo, 3d render, too many details, glossy"
+ },
+ {
+  "name": "maq-survie-arbre-v3",
+  "model": "grok",
+  "prompt": "Dessine l'écran de choix du mode Survie d'un jeu mobile pour enfants, format paysage très large (2:1). Garde EXACTEMENT la même disposition que la première image : bouton rond retour en haut à gauche, cadre du titre en haut au centre, compteur en haut à droite, grande carte d'aperçu à gauche, et à droite un onglet, trois boutons de difficulté et un grand bouton doré en bas.\n\nLe décor : l'intérieur du grand arbre creux de la deuxième image, le refuge de Lumi : une pièce ronde creusée dans le bois chaud, avec un escalier en colimaçon qui monte le long du tronc, des étagères avec des bocaux remplis de lucioles dorées qui éclairent la pièce, et une table en bois sur laquelle est déroulée la carte du village, comme un quartier général de défense. La carte d'aperçu de l'écran est posée sur cette table, comme un parchemin. Ambiance plus chaleureuse : une petite cheminée creusée dans le bois au fond, la table avec la carte à gauche, l'escalier en colimaçon qui monte en arrière-plan au centre, des racines qui forment des arches au plafond.\n\nStyle : exactement celui de la troisième image (le nouvel accueil) : illustration 2D peinte à la main, nuit douce et magique, contours nets, formes simples et lisibles, palette réduite (bois chaud, mousse verte, lumière dorée des lucioles, touches de violet). Qualité premium de jeu mobile.\n\nSimplifie : peu de petits détails, de grandes zones calmes, textures légères, pas d'effets de lumière en excès ni de reflets brillants partout. Un rendu propre et cohérent, qui ne fait pas « image générée par IA ».\n\nLes cadres, panneaux et boutons restent vides : aucun texte, aucune lettre, aucun chiffre. Pas de personnages.",
+  "refs": [
+   "assets/hf/refs/ecran-survival-v2.jpg",
+   "assets/hf/refs/lieu-arbre-rep.jpg",
+   "assets/hf/refs/accueil-v5.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, watermark, blurry, photo, 3d render, too many details, glossy"
  }
 ]
