@@ -2461,7 +2461,7 @@ function showCampaign(){
         return `<button class="wnode${o ? '' : ' off'}" data-act="wpick" data-i="${n.i}" style="left:${n.x}%;top:${n.y}%;--c:${CAMP_COL[n.g]}"${o ? '' : ' disabled'}>
           <span class="wdome">${o ? `<i>${n.i + 1}</i>` : ic('icone-cadenas', '🔒', 'lockico')}</span>
           ${o ? `<span class="wst">${starTxt(st)}</span>` : ''}</button>`; }).join('')}
-      ${cloudy ? `<div class="wclouds" data-act="cielTap"><img src="assets/img/campagne-nuages-v1.webp" alt=""></div>` : ''}
+      ${cloudy ? `<div class="wclouds" data-act="cielTap"><img src="assets/img/campagne-nuages-v2.webp" alt=""></div>` : ''}
       <img class="wlumi" src="assets/img/lumi.png" alt="">
     </div></div>
     <div class="chead"><button class="cback" data-act="menu" aria-label="Retour"><img class="bico" src="assets/img/da-retour.png" alt=""></button><h2 class="ctitle">Campagne</h2></div>
