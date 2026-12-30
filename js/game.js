@@ -171,7 +171,7 @@ function buildMap(g, l = 0, G0 = null){
   if (G.artPonds) MAP.ponds = G.artPonds.map(p => p.slice());
   if (!G.art) autoDecor(G, seg, MAP.house, rng(g*977 + 5));
   const r = rng(g*31 + 7);
-  for (let i = 0; i < 18; i++) MAP.motes.push({x:r()*W, y:r()*H, p:r()*6.28, vx:(r()-.5)*6, vy:(r()-.5)*6});
+  for (let i = 0; i < 24; i++) MAP.motes.push({x:r()*W, y:r()*H, p:r()*6.28, vx:(r()-.5)*5, vy:(r()-.5)*4});
 }
 // place le décor selon la place libre : gros arbres dans les angles, buissons au bord, collines là où elles couvrent le plus de chemin
 function autoDecor(G, seg, house, r){
@@ -313,13 +313,14 @@ function onImg(n, im){
   if ((n.startsWith('icone') || /^(sol|chemin)-/.test(n)) && !screen.hidden && curScreen) curScreen();
   drawShopIcons(); drawHandle();
 }
+const imgExt = n => /^map-.*-w$/.test(n) ? '.webp' : /^(sol|chemin|map)-/.test(n) ? '.jpg' : '.png';
 function loadOne(n){
   if (!n) return Promise.resolve(false);
   return IMGP[n] ||= new Promise(res => {
     const im = new Image();
     im.onload = () => { onImg(n, im); (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(true)); };
     im.onerror = () => res(false);
-    im.src = 'assets/img/' + n + (/^(sol|chemin|map)-/.test(n) ? '.jpg' : '.png');
+    im.src = 'assets/img/' + n + imgExt(n);
   });
 }
 const loader = $('loader');
@@ -327,6 +328,19 @@ function setLoader(k, txt){ if (!loader) return; if (txt) $('ldtxt').textContent
 function showLoader(txt){ if (!loader) return; setLoader(0, txt); loader.classList.remove('hide'); loader.hidden = false; }
 function hideLoader(){ if (!loader) return; loader.classList.add('hide'); setTimeout(() => { if (loader.classList.contains('hide')) loader.hidden = true; }, 450); }
 // attend une liste d'images en faisant avancer la barre
+// mémoire : une carte décodée pèse ~16 Mo ; on lâche celles des autres niveaux avant d'en charger une
+function freeMaps(keep){
+  for (const n of Object.keys(IMG)) if (/^(map|mask)-/.test(n) && !keep.includes(n)){ delete IMG[n]; delete IMGP[n]; }
+  WATERANIM = null; WATERFX = null; PMASK = null;
+}
+// on met en cache (sans la décoder) la carte du prochain niveau de la campagne
+function prefetchNextMap(){
+  try {
+    if (typeof LEVEL_MAPS === 'undefined') return;
+    for (let i = 0; i < GARDENS.length*3; i++){ const g = Math.floor(i/3), l = i % 3;
+      if (!save.camp[`${g}-${l}`]){ const M = LEVEL_MAPS[`${g}-${l}`]; if (M && M.art) fetch('assets/img/' + M.art + imgExt(M.art)).catch(() => {}); return; } }
+  } catch (e) {}
+}
 function needImages(names, from = 0, to = 1){
   names = [...new Set(names.filter(Boolean))]; let done = 0;
   if (!names.length){ setLoader(to); return Promise.resolve(); }
@@ -335,16 +349,15 @@ function needImages(names, from = 0, to = 1){
 function loadImages(){
   const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-da3-nue', 'maison-v2', 'fleche-entree', 'lumi', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
-  const maps = [...GARDENS.filter(G => G.art).map(G => G.art), ...(typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS).map(M => M.art) : [])];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
   const one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
   const home = Promise.all(['assets/img/accueil-da-fond-v3.jpg', 'assets/img/ico2-graine.png', 'assets/img/ico2-etoile.png', ...['luciole', 'lanterne', 'ronce', 'ombre1', 'ombre2', 'ombre3'].map(n => `assets/img/da-acc8-${n}.png`)].map(one));
   Promise.race([Promise.all([needImages(names, 0, .95), fonts, home]), new Promise(r => setTimeout(r, 20000))]).then(() => {
     setLoader(1, 'C’est prêt !');
     setTimeout(hideLoader, Math.max(250, 900 - (performance.now() - t0)));
-    // les grandes cartes se chargent ensuite, une par une, sans gêner
-    const mk = Object.fromEntries((typeof LEVEL_MAPS !== 'undefined' ? Object.values(LEVEL_MAPS) : []).filter(M => M.art).map(M => [M.art, M.mask || 'mask-' + M.art]));
-    maps.reduce((p, n) => p.then(() => loadOne(n)).then(() => loadOne(mk[n] || 'mask-' + n)), Promise.resolve());
+    // les grandes cartes ne sont plus toutes gardées en mémoire : chacune se charge au début de son niveau
+    // (on prépare seulement en avance la carte du prochain niveau à jouer, sans la décoder)
+    prefetchNextMap();
   });
 }
 
@@ -393,6 +406,7 @@ function startGame(cfg){
   const l = cfg.mode === 'campaign' ? cfg.l : 0, LM = typeof LEVEL_MAPS !== 'undefined' && LEVEL_MAPS[`${cfg.g}-${l}`];
   const G = cfg.mode === 'survival' ? SURVIVAL_MAP : LM ? {...GARDENS[cfg.g], ...LM} : GARDENS[cfg.g];
   const names = [G.art, G.art && (G.mask || 'mask-' + G.art), ...((G.over || []).map(([, k]) => 'pont-' + k)), ...(cfg.mode === 'survival' ? TIER_IMGS : [])];
+  freeMaps(names);
   showLoader(LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)]);
   const t0 = performance.now();
   Promise.race([needImages(names, .1, .95), new Promise(r => setTimeout(r, 15000))]).then(() => {
@@ -1137,6 +1151,85 @@ function waterSpots(){
   WATERFX = {mk:m.art, W, H, cells, glints, rings:[], next:0};
   return WATERFX;
 }
+// eau vivante : la partie bleue de l'illustration est recopiée, puis redessinée en fines bandes qui ondulent,
+// avec des reflets qui glissent et le reflet de la Lune dans la plus grande étendue d'eau
+let WATERANIM = null;
+function waterAnim(){
+  const m = placeMask(), art = MAP && MAP.G.art && IMG[MAP.G.art];
+  if (!m || !art) return null;
+  if (WATERANIM && WATERANIM.mk === m.art && WATERANIM.W === W && WATERANIM.H === H) return WATERANIM.ok ? WATERANIM : null;
+  WATERANIM = {mk:m.art, W, H, ok:false};
+  const sc = Math.max(W/art.width, H/art.height), aw = art.width*sc, ah = art.height*sc, x0 = (W - aw)/2, y0 = (H - ah)/2;
+  // l'eau d'après le masque, et seulement là où l'illustration est vraiment bleue (pas le pont, les pierres ni les nénuphars)
+  const vw = m.w*2, vh = m.h*2, cv = document.createElement('canvas'); cv.width = vw; cv.height = vh;
+  const vx = cv.getContext('2d', {willReadFrequently:true}); vx.drawImage(art, 0, 0, vw, vh);
+  const id = vx.getImageData(0, 0, vw, vh), d = id.data;
+  let bx0 = vw, by0 = vh, bx1 = -1, by1 = -1, n = 0;
+  const wetG = new Uint8Array(vw*vh);
+  for (let y = 0; y < vh; y++) for (let x = 0; x < vw; x++){
+    const i = (y*vw + x)*4, mi = ((y >> 1)*m.w + (x >> 1))*4, r = d[i], g = d[i+1], b = d[i+2];
+    const w = m.d[mi] > 127 && b > 70 && b > r + 25 && b > g;
+    d[i] = d[i+1] = d[i+2] = 255; d[i+3] = w ? 255 : 0;
+    if (w){ wetG[y*vw + x] = 1; n++; if (x < bx0) bx0 = x; if (y < by0) by0 = y; if (x > bx1) bx1 = x; if (y > by1) by1 = y; }
+  }
+  if (n < 30) return null;
+  vx.putImageData(id, 0, 0);
+  // la plus grande nappe d'eau, pour y poser le reflet de la Lune
+  const lab = new Int32Array(vw*vh), sizes = [0]; let best = 0;
+  for (let i = 0; i < vw*vh; i++) if (wetG[i] && !lab[i]){
+    const id2 = sizes.length, st = [i]; lab[i] = id2; let cnt = 0, sx = 0, sy = 0, mnx = vw, mxx = 0, mny = vh, mxy = 0;
+    while (st.length){ const j = st.pop(), x = j % vw, y = (j - x)/vw; cnt++; sx += x; sy += y; if (x < mnx) mnx = x; if (x > mxx) mxx = x; if (y < mny) mny = y; if (y > mxy) mxy = y;
+      for (const k of [j - 1, j + 1, j - vw, j + vw]) if (k >= 0 && k < vw*vh && wetG[k] && !lab[k] && Math.abs((k % vw) - x) <= 1){ lab[k] = id2; st.push(k); } }
+    sizes.push({cnt, cx:sx/cnt, cy:sy/cnt, w:mxx - mnx, h:mxy - mny});
+    if (!best || cnt > sizes[best].cnt) best = id2;
+  }
+  const P = 1.6;   // pixels de travail par unité de jeu
+  const gx = v => x0 + v/vw*aw, gy = v => y0 + v/vh*ah;
+  const X0 = Math.floor(gx(bx0) - 6), Y0 = Math.floor(gy(by0) - 6), X1 = Math.ceil(gx(bx1 + 1) + 6), Y1 = Math.ceil(gy(by1 + 1) + 6);
+  const cw = Math.max(8, Math.round((X1 - X0)*P)), ch = Math.max(8, Math.round((Y1 - Y0)*P));
+  const mk = c2(cw, ch, x => { x.filter = 'blur(2px)'; x.drawImage(cv, (X0 - x0)/aw*vw, (Y0 - y0)/ah*vh, (X1 - X0)/aw*vw, (Y1 - Y0)/ah*vh, 0, 0, cw, ch); x.filter = 'none'; });
+  const patch = c2(cw, ch, x => x.drawImage(art, (X0 - x0)/sc, (Y0 - y0)/sc, (X1 - X0)/sc, (Y1 - Y0)/sc, 0, 0, cw, ch));
+  // reflets : un motif doux qui glisse
+  const glint = c2(128, 128, x => { for (let i = 0; i < 26; i++){ const px = (i*53) % 128, py = (i*37 + (i % 3)*11) % 128, r = 6 + (i % 4)*3;
+    const g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, 'rgba(200,235,255,.9)'); g.addColorStop(1, 'rgba(200,235,255,0)');
+    x.fillStyle = g; x.save(); x.translate(px, py); x.scale(2.2, .45); x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.restore(); } });
+  const B = sizes[best];
+  const moon = B && B.cnt > 60 ? {x:gx(B.cx), y:gy(B.cy - B.h*.12), w:Math.min(26, B.w/vw*aw*.18), h:Math.min(20, B.h/vh*ah*.35)} : null;
+  Object.assign(WATERANIM, {ok:true, X0, Y0, X1, Y1, cw, ch, P, mk, patch, glint, moon, tmp:c2(cw, ch), gp:null});
+  return WATERANIM;
+}
+function c2(w, h, f){ const c = document.createElement('canvas'); c.width = w; c.height = h; if (f) f(c.getContext('2d')); return c; }
+function drawWaterAnim(c){
+  if (c !== ctx || S.opts?.lowfx) return;
+  const A = waterAnim(); if (!A) return;
+  const t = performance.now()/1000, x = A.tmp.getContext('2d'), P = A.P;
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, A.cw, A.ch);
+  const st = 3;
+  for (let y = 0; y < A.ch; y += st){
+    const yy = y/P, ox = (Math.sin(yy*.55 + t*1.7)*1.1 + Math.sin(yy*.19 - t*1.1)*.7)*P;
+    x.drawImage(A.patch, 0, y, A.cw, st, ox, y, A.cw, st);
+  }
+  // reflets qui glissent
+  A.gp ||= x.createPattern(A.glint, 'repeat');
+  x.globalCompositeOperation = 'lighter';
+  for (const [vx, vy, al, sc] of [[9, 2, .22, 1], [-6, 3, .16, 1.6]]){
+    x.save(); x.globalAlpha = al; x.translate((t*vx*P) % (128*sc), (t*vy*P) % (128*sc)); x.scale(sc, sc*.6); x.fillStyle = A.gp; x.fillRect(-128, -128, A.cw/sc + 256, A.ch/(sc*.6) + 256); x.restore();
+  }
+  // la Lune qui se reflète, découpée par les vaguelettes
+  if (A.moon){
+    const M = A.moon, mx = (M.x - A.X0)*P, my = (M.y - A.Y0)*P;
+    const g = x.createRadialGradient(mx, my, 0, mx, my, M.w*2.2*P); g.addColorStop(0, 'rgba(190,220,255,.22)'); g.addColorStop(1, 'rgba(190,220,255,0)');
+    x.globalAlpha = 1; x.fillStyle = g; x.beginPath(); x.ellipse(mx, my, M.w*2.2*P, M.h*1.2*P, 0, 0, 7); x.fill();
+    for (let i = 0; i < 7; i++){
+      const k = (i - 3)/3, yy = my + k*M.h*.55*P, ww = M.w*(1 - Math.abs(k)*.55)*(.75 + .25*Math.sin(t*2.6 + i*1.9))*P;
+      x.globalAlpha = .55 - Math.abs(k)*.3; x.fillStyle = '#eef8ff';
+      x.beginPath(); x.ellipse(mx + Math.sin(t*2.1 + i*2.3)*1.4*P, yy, ww, Math.max(1, .9*P), 0, 0, 7); x.fill();
+    }
+  }
+  x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; x.drawImage(A.mk, 0, 0);
+  x.globalCompositeOperation = 'source-over';
+  c.drawImage(A.tmp, A.X0, A.Y0, A.X1 - A.X0, A.Y1 - A.Y0);
+}
 function drawWater(c){
   const w = waterSpots(); if (!w || !w.cells.length) return;
   const t = performance.now()/1000;
@@ -1246,13 +1339,37 @@ function smokePuffs(c, x0, y0, u, rise = 72, drift = 1){
 }
 function drawSmoke(c){ const sm = MAP.G.smoke; if (sm) smokePuffs(c, sm[0], sm[1], 1); }
 
+// brume au loin : de grands voiles pâles qui glissent lentement en haut de la carte
+let MISTSPR = null;
+function drawMist(c){
+  if (!MAP.G.art || S.opts?.lowfx) return;
+  MISTSPR ||= c2(256, 96, x => { const g = x.createRadialGradient(128, 48, 0, 128, 48, 128); g.addColorStop(0, 'rgba(185,200,255,.55)'); g.addColorStop(.6, 'rgba(170,185,245,.22)'); g.addColorStop(1, 'rgba(160,175,240,0)');
+    x.save(); x.scale(1, 96/256*1.0); x.translate(0, 0); x.restore(); x.fillStyle = g; x.save(); x.translate(128, 48); x.scale(1, .375); x.translate(-128, -48); x.beginPath(); x.arc(128, 48, 128, 0, 7); x.fill(); x.restore(); });
+  const t = performance.now()/1000, V = view(c), top = V.y;
+  c.save();
+  for (let i = 0; i < 6; i++){
+    const w = 260 + (i % 3)*90, h = w*.3, sp = 4 + (i % 3)*2.5, span = W + w*2;
+    const x = ((i*173 + t*sp) % span) - w, y = top + 18 + (i % 3)*26 + Math.sin(t*.2 + i)*6;
+    c.globalAlpha = .26 + .08*Math.sin(t*.3 + i*1.7);
+    c.drawImage(MISTSPR, x, y - h/2, w, h);
+  }
+  c.restore();
+}
+let FLYSPR = null;
+function fireflySprite(){
+  return FLYSPR ||= c2(32, 32, x => { const g = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+    g.addColorStop(0, 'rgba(255,250,200,1)'); g.addColorStop(.12, 'rgba(255,240,140,.95)'); g.addColorStop(.35, 'rgba(255,220,90,.35)'); g.addColorStop(1, 'rgba(255,200,60,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 32, 32); });
+}
 function draw(){
   const k = scale*dpr, t = S.time;
   ctx.setTransform(k, 0, 0, k, OX*dpr, OY*dpr);
   drawGround(ctx);
   drawLevelLeaves(ctx);
   drawHouse(ctx);
+  drawWaterAnim(ctx);
   drawWater(ctx);
+  drawMist(ctx);
   drawLevelFalls(ctx);
   drawSmoke(ctx);
 
@@ -1281,6 +1398,12 @@ function draw(){
     const ly = d.k === 'lampe' ? d.y - d.s*.35 : d.y, lr = d.k === 'lampe' ? 64 : 34, col = d.k === 'lampe' ? '255,200,100' : '255,120,220';
     const gr = ctx.createRadialGradient(d.x, ly, 0, d.x, ly, lr); gr.addColorStop(0, `rgba(${col},${.22 + .05*Math.sin(t*2 + d.x)})`); gr.addColorStop(1, `rgba(${col},0)`);
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(d.x, ly, lr, 0, 7); ctx.fill();
+  }
+  // un halo doux sous chaque plante, de sa couleur, qui respire
+  for (const p of S.plants) if (p.type !== 'lanterne' && p !== S.moving){
+    const col = lv(p).col || '#ffe066', r = 30 + p.level*4, a = .13 + .04*Math.sin(t*1.6 + p.x*.07);
+    const gr = ctx.createRadialGradient(p.x, p.y - 8, 0, p.x, p.y - 8, r); gr.addColorStop(0, hexA(col, a)); gr.addColorStop(.6, hexA(col, a*.35)); gr.addColorStop(1, hexA(col, 0));
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y - 8, r, 0, 7); ctx.fill();
   }
   ctx.globalCompositeOperation = 'source-over';
   for (const p of S.plants) if (p.type === 'lanterne'){
@@ -1395,7 +1518,10 @@ function draw(){
   }
   for (const q of S.parts){ ctx.globalAlpha = Math.max(0, q.life); ctx.fillStyle = q.c; star(ctx, q.x, q.y, q.s); }
   ctx.globalAlpha = 1;
-  for (const m of MAP.motes){ ctx.fillStyle = `rgba(255,240,150,${.35 + .35*Math.sin(t*3 + m.p)})`; ctx.beginPath(); ctx.arc(m.x, m.y, 1.8, 0, 7); ctx.fill(); }
+  { const spr = fireflySprite();   // lucioles : elles s'allument et s'éteignent doucement, chacune à son rythme
+    for (const m of MAP.motes){ const b = Math.max(0, Math.sin(t*(.9 + (m.p % 1)*.8) + m.p*3)), a = .15 + .85*b*b, sz = 9 + 5*b;
+      ctx.globalAlpha = a; ctx.drawImage(spr, m.x - sz, m.y - sz, sz*2, sz*2); }
+    ctx.globalAlpha = 1; }
   ctx.globalCompositeOperation = 'source-over';
   ctx.font = '700 14px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
   for (const q of S.pops){
@@ -1862,7 +1988,7 @@ function showMenu(){
       <button class="vround" data-act="stats" aria-label="Statistiques">${ic('icone-stats', '▮', 'vri')}</button>
       <button class="vround" data-act="settings" aria-label="Réglages">${ic('icone-reglages', '⚙', 'vri')}</button>
     </div>
-  </div>` + (canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-192.png" alt="">Installer l’appli</button>` : ''), true);
+  </div>` + (canInstall() ? `<button class="install" data-act="install"><img src="assets/icon-v3-192.png" alt="">Installer l’appli</button>` : ''), true);
   const vil = $('vil'), bub = screen.querySelector('.vbub'), ph = vilPhrases(fresh, freshP); let pi = 0;
   vilWater(screen.querySelector('.vwater'));
   const say = () => { bub.classList.remove('on'); void bub.offsetWidth; bub.textContent = ph[pi % ph.length]; bub.classList.add('on'); pi++; };
@@ -1986,7 +2112,7 @@ function showDefi(){
   show(fxScene('defi-fond-v2.jpg', 'fxdefi2 fxcover', `<b class="stitle" style="${fxAt(762, 71, 486, 96)}">Défi du jour</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
-    + (art ? `<div class="dwater" style="${fxAt(440, 583, 236, 92)}"><canvas class="dwcv" data-art="assets/img/${art}.jpg"></canvas></div>` : '')
+    + (art ? `<div class="dwater" style="${fxAt(440, 583, 236, 92)}"><canvas class="dwcv" data-art="assets/img/${art}${imgExt(art)}"></canvas></div>` : '')
     + `<b class="dlvl" style="${fxAt(489, 750, 135, 70)}">${D.g*3 + D.l + 1}</b>`
     + `<div class="dpar" style="${fxAt(1222, 276, 470, 450)}">
         <div class="dic">${(DEFI_ICO[D.rule.id] || DEFI_ICO.coeurs)()}</div>
@@ -2830,14 +2956,19 @@ addEventListener('pageshow', () => { pinPage(); resize(); });
 if (window.visualViewport){ visualViewport.addEventListener('resize', pinPage); visualViewport.addEventListener('scroll', pinPage); }
 document.addEventListener('focusout', () => setTimeout(pinPage, 50));
 
-let last = performance.now();
+let last = performance.now(), lastDraw = 0;
+// économie de batterie : on ne redessine pas la partie quand un écran plein la cache,
+// et on la redessine moins souvent (30 images/s, puis 15 sous un panneau) quand rien ne bouge vraiment
 function loop(now){
   const raw = Math.min(.05, (now - last)/1000); last = now;
   if (S && MAP){
+    const covered = !screen.hidden && !screen.classList.contains('over');
     if (!S.over && !S.paused && screen.hidden) update(raw*S.speed);
     const a = Math.min(1, raw*9);
     scale += (tScale - scale)*a; OX += (tOX - OX)*a; OY += (tOY - OY)*a;
-    draw(); ui();
+    const busy = screen.hidden && !S.paused && !S.over && (S.state === 'wave' || S.enemies.length || S.placing || S.moving || S.sel || Math.abs(tScale - scale) > .002 || Math.abs(tOX - OX) > .3 || Math.abs(tOY - OY) > .3);
+    const gap = covered ? Infinity : !screen.hidden ? 1000/15 : busy ? 0 : 1000/30;
+    if (now - lastDraw >= gap - 2){ lastDraw = now; draw(); ui(); }
   }
   requestAnimationFrame(loop);
 }
@@ -2903,7 +3034,7 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {setDay:n => { DAY_OFF = n; }, spawn:(t, n) => spawn(t, n || 1, 1), posAt:(d, r) => posAt(d, r), endGame:w => endGame(w), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGameNow({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel,
+window.JN = {setDay:n => { DAY_OFF = n; }, spawn:(t, n) => spawn(t, n || 1, 1), posAt:(d, r) => posAt(d, r), endGame:w => endGame(w), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGame({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel,
   // pour les tests automatiques (robot joueur) : avancer le temps, planter, améliorer
   step:dt => update(dt), get W(){ return W; }, get H(){ return H; }, plantCost,
   place:(t, x, y) => { const n = S.plants.length; S.placing = t; tryPlace(x, y, false); S.placing = null; S.ghost = null; return S.plants.length > n; },
