@@ -6133,5 +6133,27 @@
    "assets/hf/src/da-diorama-ref.jpg"
   ],
   "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. IMPORTANT, KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures. The path is the most important element: trace it exactly over the path of the first image, pixel for pixel, same entry and exit points on the edges, do not add, remove or move any house, building or path branch."
+ },
+ {
+  "name": "diorama-survie-b",
+  "model": "grok",
+  "aspect": "4:3",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-survie-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. IMPORTANT, KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures. There is exactly ONE house (bottom right) and ONE hollow tree (top right); do not add any other house or building. The path is the most important element: trace it exactly over the path of the first image, same loops, same entry and exit points."
+ },
+ {
+  "name": "diorama-survie-c",
+  "model": "grok",
+  "aspect": "4:3",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-survie-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. IMPORTANT, KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures. There is exactly ONE house (bottom right) and ONE hollow tree (top right); do not add any other house or building. The path is the most important element: trace it exactly over the path of the first image, same loops, same entry and exit points."
  }
 ]
