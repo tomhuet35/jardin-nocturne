@@ -5660,5 +5660,346 @@
    "assets/hf/src/da-defi-ref.jpg"
   ],
   "prompt": "Redraw the FIRST reference image (a tower-defense level map). KEEP EXACTLY the same layout and framing: the dirt path must follow exactly the same curve, same width and same position from the house door to the right edge; the house with purple roof at the left, the stream, the wooden bridge, the pond with lily pads and the mushroom stay at exactly the same places and sizes; same horizon line. Only the art style and rendering change. No text, no UI, no characters, no shadows creatures. STYLE C, 'magical fairy tale night': dreamy bioluminescent garden, the path is edged with softly glowing moss and tiny blue mushrooms, glowing flowers (cyan, pink, violet) and floating light particles everywhere, deep purple-blue palette with magical teal glows, the pond and stream shine with light, tall glowing ferns and enchanted trees frame the edges, starry sky with an aurora."
+ },
+ {
+  "name": "diorama-n1",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n1-da3-v6.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n2",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n2-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n3",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n3-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n4",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n4-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n5",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n5-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n6",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n6-da3-v5.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n7",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n7-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n8",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n8-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n9",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n9-da3-v5.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n10",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n10-da3-v5.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n11",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n11-da3-v5.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n12",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n12-da3-v5.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n13",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n13-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n14",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n14-da3-v5.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n15",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n15-da3-v6.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n16",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n16-da3-v6.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n17",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n17-da3-v7.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n18",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n18-da3-v6.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n19",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n19-da3-v5.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n20",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n20-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n21",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n21-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n22",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n22-da3-v5.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n23",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n23-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n24",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n24-da3-v6.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n25",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n25-da3-v7.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n26",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n26-da3-v6.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n27",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n27-da3-v7.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n28",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n28-da3-v6.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n29",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n29-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-n30",
+  "model": "grok",
+  "aspect": "3:2",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-n30-da3-v5.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
+ },
+ {
+  "name": "diorama-survie",
+  "model": "grok",
+  "aspect": "4:3",
+  "res": "2k",
+  "refs": [
+   "assets/hf/src/map-survie-da3-v4.jpg",
+   "assets/hf/src/da-diorama-ref.jpg"
+  ],
+  "prompt": "Redraw the FIRST reference image (a tower-defense level map) in EXACTLY the art style of the SECOND reference image: premium mobile tower defense diorama, bold thick dark outlines, chunky stylized shapes, rich saturated but night-tinted colours, crisp cel-shaded moonlight with soft cast shadows, glowing warm windows and lanterns, textured grass with tufts, textured path with pebbles. KEEP EXACTLY the same layout and framing as the first image: every path, road, bridge, river, pond, cloud road, island, house, tree, rock and landmark stays at exactly the same place, same shape and same size; the path keeps exactly the same curve and width; same horizon. Frame the scene with decorative props (hedges, bushes, rocks, trees, fences, barrels, little lamps, or cloud banks and floating rocks if the level is in the sky) ONLY along the outer borders of the picture; keep the open ground next to the path clear and empty so plants can be placed there. No text, no UI, no characters, no creatures."
  }
 ]
