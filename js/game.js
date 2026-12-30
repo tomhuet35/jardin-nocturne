@@ -1930,9 +1930,9 @@ function showGift(){
   const btn = ready ? `<button class="gbtn" data-act="giftTake" style="${fxAt(720, 800, 560, 118)}">${ic('ico2-graine', '✦', 'gbi')}<b>Ouvrir : +${GIFTS[cur]}</b></button>`
     : `<div class="gbtn off" style="${fxAt(620, 812, 760, 100)}"><b>Reviens demain pour le jour ${((cur) % 7) + 1} !</b></div>`;
   const tip = ready ? (cur === 6 ? 'C’est le gros cadeau de la semaine !' : 'Une lettre t’attend dans la boîte !') : 'Tu as déjà ouvert ton cadeau aujourd’hui.';
-  show(fxScene('cadeau-fond-v2.jpg', 'fxgift2', `<b class="stitle" style="${fxAt(740, 74, 550, 88)}">Cadeau du jour</b>`
-    + fxBack(70, 66, 110) + fxCount(1640, 24, 320, 104)
-    + `<div class="sluc" style="${fxAt(140, 14, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
+  show(fxScene('cadeau-fond-v2.jpg', 'fxgift2 fxcover', `<b class="stitle" style="${fxAt(740, 74, 550, 88)}">Cadeau du jour</b>`
+    + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
+    + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + boite + envs + btn), true);
 }
 const MIS_ICON = {kill:'icone-mis-ombres', survWave:'icone-infini', win:'icone-mis-etoile-v2', win3:'icone-mis-3etoiles', winNoLuc:'icone-mis-dodo', winFew:'icone-mis-petit', plant:'icone-mis-planter', upgrade:'icone-ameliorer', defi:'icone-defi'};
@@ -1962,10 +1962,10 @@ function showMissions(){
   const d = new Date(), hrs = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d)/36e5));
   const tip = L.some(m => m.p >= m.n && !m.got) ? 'Touche les graines pour les prendre !' : bonusOk ? 'Les trois lanternes brillent : prends ton bonus !'
     : got >= 3 ? 'Bravo ! Reviens demain pour de nouvelles missions.' : 'Réussis les missions pour allumer les lanternes !';
-  show(fxScene('missions-fond-v3.jpg', 'fxmis2', `<b class="stitle" style="${fxAt(735, 64, 540, 88)}">Missions du jour</b>`
-    + fxBack(70, 66, 110) + fxCount(1640, 24, 320, 104)
-    + `<div class="sluc" style="${fxAt(140, 14, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
-    + plaques + lant + bonus + `<p class="mtime" style="${fxAt(40, 900, 520, 60)}">Nouvelles missions dans ${hrs} h</p>`), true);
+  show(fxScene('missions-fond-v3.jpg', 'fxmis2 fxcover', `<b class="stitle" style="${fxAt(735, 64, 540, 88)}">Missions du jour</b>`
+    + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
+    + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
+    + plaques + lant + bonus + `<p class="mtime" style="${fxAt(40, 880, 520, 60)}">Nouvelles missions dans ${hrs} h</p>`), true);
 }
 // icône de chaque règle du défi
 const DEFI_ICO = {
@@ -2036,9 +2036,9 @@ function showUpgrades(){
           : `<p class="snote">${ic('icone-cadenas', '🔒', 'slk2')}Elle arrive au niveau ${PLANT_UNLOCK[t] + 1}</p>`}
       <div class="sfoot"><i class="sfl"></i><p>Les améliorations sont gardées pour toujours.</p></div></div>`;
   const tip = o ? (lvTot(t) >= 6 ? 'Elle est au maximum, bravo !' : (save.graines || 0) >= UPG_PRICE[Math.min(upLv(t, 'prix'), upLv(t, 'vite'))] ? 'Tu peux l’améliorer !' : 'Gagne des étoiles pour avoir des graines.') : 'Celle-là, on la découvrira bientôt…';
-  show(fxScene('serre-fond-v6.jpg', 'fxupg fxserre', `<b class="stitle" style="${fxAt(760, 66, 490, 88)}">La serre</b>`
-    + fxBack(70, 66, 110) + fxCount(1640, 24, 320, 104)
-    + `<div class="sluc" style="${fxAt(140, 14, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
+  show(fxScene('serre-fond-v6.jpg', 'fxupg fxserre fxcover', `<b class="stitle" style="${fxAt(760, 66, 490, 88)}">La serre</b>`
+    + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
+    + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + pots + panel), true);
   upPop = null;
 }
