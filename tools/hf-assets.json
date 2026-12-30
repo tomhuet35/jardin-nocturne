@@ -6741,5 +6741,96 @@
    "assets/hf/src/cur-n1.jpg"
   ],
   "prompt": "Edit this tower-defense level map. Keep EXACTLY the same art style (premium mobile diorama, thick dark outlines, cel-shading), the same layout and framing: the same path with the same curve and width, the same house, stream, bridge, pond and mushroom at the same places. No text, no UI, no characters. Change only this: make it MORE DETAILED and textured while keeping the same amount of vegetation: finely painted grass blades, small pebbles and wheel ruts on the path, wood grain on the fences and the bridge, sparkling water with reflections, little mushrooms, snails, stones and flowers scattered with care, richer lighting nuances."
+ },
+ {
+  "name": "maq-ecran-upgrades-v1",
+  "model": "grok",
+  "prompt": "Redesign this mobile game screen (first reference image is the current screen) for a children's tower defense game, landscape 2:1. Keep the same layout and the same interface elements in the same places: round back button top-left, a title plate at the top center, a counter at the top right, and the panels and buttons of the first image. The screen of the greenhouse where the player upgrades plants: the inside of the cosy glass greenhouse at night, wooden shelves with potted plant characters, warm light; on the right a wooden panel for the selected plant. Art style: exactly the art style of the second and third reference images (the new village of the game): clean hand-painted 2D mobile game art, soft night, deep green grass, rounded purple rocks, purple roof tiles, warm wood, glowing golden lanterns, dark blue night sky with a few purple clouds, simple readable shapes, few details, premium quality, not AI-looking. All interface plates, buttons and panels must be EMPTY: no text, no letters, no numbers anywhere.",
+  "refs": [
+   "assets/hf/refs/ecran-upgrades.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/lieu-serre.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic"
+ },
+ {
+  "name": "maq-ecran-gift-v1",
+  "model": "grok",
+  "prompt": "Redesign this mobile game screen (first reference image is the current screen) for a children's tower defense game, landscape 2:1. Keep the same layout and the same interface elements in the same places: round back button top-left, a title plate at the top center, a counter at the top right, and the panels and buttons of the first image. The daily gift screen: the wooden mailbox on the left on a small lawn, a clothesline with 7 envelopes for the 7 days, a big golden button at the bottom. Art style: exactly the art style of the second and third reference images (the new village of the game): clean hand-painted 2D mobile game art, soft night, deep green grass, rounded purple rocks, purple roof tiles, warm wood, glowing golden lanterns, dark blue night sky with a few purple clouds, simple readable shapes, few details, premium quality, not AI-looking. All interface plates, buttons and panels must be EMPTY: no text, no letters, no numbers anywhere.",
+  "refs": [
+   "assets/hf/refs/ecran-gift.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/lieu-cadeau.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic"
+ },
+ {
+  "name": "maq-ecran-missions-v1",
+  "model": "grok",
+  "prompt": "Redesign this mobile game screen (first reference image is the current screen) for a children's tower defense game, landscape 2:1. Keep the same layout and the same interface elements in the same places: round back button top-left, a title plate at the top center, a counter at the top right, and the panels and buttons of the first image. The daily missions screen: the big wooden mission board with a purple tiled roof holding 3 paper mission cards, small lanterns under each card, a counter under the board. Art style: exactly the art style of the second and third reference images (the new village of the game): clean hand-painted 2D mobile game art, soft night, deep green grass, rounded purple rocks, purple roof tiles, warm wood, glowing golden lanterns, dark blue night sky with a few purple clouds, simple readable shapes, few details, premium quality, not AI-looking. All interface plates, buttons and panels must be EMPTY: no text, no letters, no numbers anywhere.",
+  "refs": [
+   "assets/hf/refs/ecran-missions.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/lieu-missions.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic"
+ },
+ {
+  "name": "maq-ecran-defi-v1",
+  "model": "grok",
+  "prompt": "Redesign this mobile game screen (first reference image is the current screen) for a children's tower defense game, landscape 2:1. Keep the same layout and the same interface elements in the same places: round back button top-left, a title plate at the top center, a counter at the top right, and the panels and buttons of the first image. The daily challenge screen: the stone wishing well with its purple roof on the left, a paper scroll panel on the right describing the challenge, a golden button at the bottom right. Art style: exactly the art style of the second and third reference images (the new village of the game): clean hand-painted 2D mobile game art, soft night, deep green grass, rounded purple rocks, purple roof tiles, warm wood, glowing golden lanterns, dark blue night sky with a few purple clouds, simple readable shapes, few details, premium quality, not AI-looking. All interface plates, buttons and panels must be EMPTY: no text, no letters, no numbers anywhere.",
+  "refs": [
+   "assets/hf/refs/ecran-defi.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/lieu-puits.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic"
+ },
+ {
+  "name": "maq-ecran-trophies-v1",
+  "model": "grok",
+  "prompt": "Redesign this mobile game screen (first reference image is the current screen) for a children's tower defense game, landscape 2:1. Keep the same layout and the same interface elements in the same places: round back button top-left, a title plate at the top center, a counter at the top right, and the panels and buttons of the first image. The trophies screen: the open wooden trophy cabinet with a purple roof, shelves with trophy silhouettes, and on the right a parchment panel for the selected trophy. Art style: exactly the art style of the second and third reference images (the new village of the game): clean hand-painted 2D mobile game art, soft night, deep green grass, rounded purple rocks, purple roof tiles, warm wood, glowing golden lanterns, dark blue night sky with a few purple clouds, simple readable shapes, few details, premium quality, not AI-looking. All interface plates, buttons and panels must be EMPTY: no text, no letters, no numbers anywhere.",
+  "refs": [
+   "assets/hf/refs/ecran-trophies.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/lieu-vitrine.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic"
+ },
+ {
+  "name": "maq-ecran-survival-v1",
+  "model": "grok",
+  "prompt": "Redesign this mobile game screen (first reference image is the current screen) for a children's tower defense game, landscape 2:1. Keep the same layout and the same interface elements in the same places: round back button top-left, a title plate at the top center, a counter at the top right, and the panels and buttons of the first image. The survival mode screen: under the great tree, a framed preview card of a level map on the left with arrows, and on the right three difficulty buttons (easy, normal, hard) with medals and a big golden play button. Art style: exactly the art style of the second and third reference images (the new village of the game): clean hand-painted 2D mobile game art, soft night, deep green grass, rounded purple rocks, purple roof tiles, warm wood, glowing golden lanterns, dark blue night sky with a few purple clouds, simple readable shapes, few details, premium quality, not AI-looking. All interface plates, buttons and panels must be EMPTY: no text, no letters, no numbers anywhere.",
+  "refs": [
+   "assets/hf/refs/ecran-survival.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/lieu-arbre.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic"
+ },
+ {
+  "name": "maq-ecran-settings-v1",
+  "model": "grok",
+  "prompt": "Redesign this mobile game screen (first reference image is the current screen) for a children's tower defense game, landscape 2:1. Keep the same layout and the same interface elements in the same places: round back button top-left, a title plate at the top center, a counter at the top right, and the panels and buttons of the first image. The settings screen: the village at night blurred in the background, a large wooden panel with rows of options and on/off switches on the left, and a column of buttons on the right. Art style: exactly the art style of the second and third reference images (the new village of the game): clean hand-painted 2D mobile game art, soft night, deep green grass, rounded purple rocks, purple roof tiles, warm wood, glowing golden lanterns, dark blue night sky with a few purple clouds, simple readable shapes, few details, premium quality, not AI-looking. All interface plates, buttons and panels must be EMPTY: no text, no letters, no numbers anywhere.",
+  "refs": [
+   "assets/hf/refs/ecran-settings.jpg",
+   "assets/hf/refs/accueil-v5.jpg",
+   "assets/hf/refs/lieu-maison.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, words, numbers, watermark, blurry, low resolution, photo, 3d render, realistic"
  }
 ]
