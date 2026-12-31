@@ -322,7 +322,7 @@ const mkPat = (im, sc, c = ctx) => { const p = c.createPattern(im, 'repeat'); p.
 const IMGP = {};
 function onImg(n, im){
   IMG[n] = im;
-  if (n === 'rosee' || n === 'da-ico-rosee') dropImgs();
+  if (n === 'rosee' || n === 'da-ico-rosee' || n === 'hud-rosee-v1') dropImgs();
   if (ICONS.includes(n) || UIIMG.includes(n)){ staticIcons(); if (UIIMG.includes(n)) document.body.classList.add('ui-' + n); }
   if (MAP && n === MAP.G.art) layout(true);
   if ((n.startsWith('icone') || /^(sol|chemin)-/.test(n)) && !screen.hidden && curScreen) curScreen();
@@ -377,8 +377,8 @@ function loadImages(){
 }
 
 function dropImgs(){
-  if (!IMG.rosee && !IMG['da-ico-rosee']) return;
-  const rs = IMG['da-ico-rosee'] ? 'da-ico-rosee' : 'rosee';
+  if (!IMG.rosee && !IMG['da-ico-rosee'] && !IMG['hud-rosee-v1']) return;
+  const rs = IMG['hud-rosee-v1'] ? 'hud-rosee-v1' : IMG['da-ico-rosee'] ? 'da-ico-rosee' : 'rosee';
   for (const i of document.querySelectorAll('.drop')) Object.assign(i.style, {background:`url(assets/img/${rs}.png) center/contain no-repeat`, transform:'none', borderRadius:'0', width:'18px', height:'18px'});
 }
 
@@ -2244,7 +2244,7 @@ const DEFI_ICO = {
   coeurs:() => '<span class="dhearts">' + '<img src="assets/img/ico2-coeur.png" alt="">'.repeat(3) + '</span>',
   vite:() => '<img class="dico" src="assets/img/icone-defi-vite.png" alt="">',
   ronces:() => '<span class="dico dron"><img src="assets/img/perso-ronce.png" alt=""></span>',
-  riche:() => '<span class="dhearts">' + '<img src="assets/img/rosee.png" alt="">'.repeat(3) + '</span>',
+  riche:() => '<span class="dhearts">' + '<img src="assets/img/hud-rosee-v1.png" alt="">'.repeat(3) + '</span>',
   petit:() => '<img class="dico" src="assets/img/icone-mis-petit.png" alt="">',
   givre:() => '<img class="dico" src="assets/img/icone-defi-givre.png" alt="">',
 };
@@ -2854,7 +2854,7 @@ function recordParty(){
 }
 // paliers de la Survie : toutes les 10 vagues, une récompense à choisir parmi trois
 const PALIER = [
-  {id:'rosee', ico:'da-ico-rosee', t:n => `+${150 + n*10} rosée`, d:() => 'Pour planter tout de suite', go:n => { S.gold += 150 + n*10; }},
+  {id:'rosee', ico:'hud-rosee-v1', t:n => `+${150 + n*10} rosée`, d:() => 'Pour planter tout de suite', go:n => { S.gold += 150 + n*10; }},
   {id:'coeurs', ico:'ico2-coeur', t:() => '+5 cœurs', d:() => 'Et 5 cœurs de plus au maximum', go:() => { S.lives += 5; S.maxLives += 5; }},
   {id:'cadence', ico:'icone-up-vite', t:() => 'Tir rapide', d:() => 'Toutes tes plantes tirent 10 % plus vite', go:() => { S.bRate = (S.bRate || 1)*.9; }},
   {id:'portee', ico:'icone-up-brille', t:() => 'Longue vue', d:() => 'Toutes tes plantes voient 10 % plus loin', go:() => { S.bRange = (S.bRange || 1)*1.1; }},
