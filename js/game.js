@@ -396,7 +396,28 @@ let curScreen = null;
 
 /* ================= État de partie ================= */
 let S = null;
-const lv = p => { const D = PLANTS[p.type]; return p.level < 2 ? D.base[p.level] : D[p.branch][p.level-2]; };
+const lv0 = p => { const D = PLANTS[p.type]; return p.level < 2 ? D.base[p.level] : D[p.branch][p.level-2]; };
+// niveau d'une plante, avec les bonus d'un Piment voisin (force et portée en plus)
+const lv = p => {
+  const L = lv0(p), b = p.pb;
+  if (!b || (!b.dmg && !b.rng)) return L;
+  const k = `${p.level}${p.branch}${b.dmg}${b.rng}`;
+  if (p._lk !== k){ p._lk = k; p._lb = Object.assign({}, L, {range:L.range*(1 + b.rng)}, L.dmg ? {dmg:L.dmg + b.dmg} : {}); }
+  return p._lb;
+};
+// bonus donnés par les Piments : chaque plante prend le meilleur Piment qui la touche
+function pimentBuffs(){
+  const pims = S.plants.filter(q => q.type === 'gland' && !(q.frozen > 0));
+  for (const p of S.plants){
+    if (p.type === 'gland' || !pims.length){ p.pb = null; continue; }
+    let spd = 0, dmg = 0, rng = 0;
+    for (const q of pims){
+      const L = lv0(q); if (dist(p, q) > L.range*rangeMul()*(q.hill ? HILL : 1)) continue;
+      spd = Math.max(spd, (L.spd || 0) + .03*upLv('gland', 'vite')); dmg = Math.max(dmg, L.pdmg || 0); rng = Math.max(rng, L.prng || 0);
+    }
+    p.pb = spd || dmg || rng ? {spd, dmg, rng} : null;
+  }
+}
 const rangeMul = () => (S && S.dim > 0 ? .65 : 1)*(S && S.fog ? .78 : 1)*(S && S.bRange || 1);
 const HILL = 1.2;
 const onHill = (x, y) => MAP.deco.some(d => d.k === 'colline' && Math.hypot(d.x - x, d.y - y) < d.s*.42);
@@ -621,7 +642,7 @@ function update(dt){
     for (const e of S.enemies){
       const D = SHADOWS[e.type];
       let slow = 0;
-      if (!D.fly) for (const p of S.plants) if ((p.type === 'ronce' || p.type === 'gland') && !(p.frozen > 0) && dist(p, e) < R(p) + e.r*.5) slow = Math.max(slow, Math.min(.9, lv(p).slow + (p.type === 'ronce' ? .04*upLv('ronce', 'vite') : 0)));
+      if (!D.fly) for (const p of S.plants) if (p.type === 'ronce' && !(p.frozen > 0) && dist(p, e) < R(p) + e.r*.5) slow = Math.max(slow, Math.min(.9, lv(p).slow + (p.type === 'ronce' ? .04*upLv('ronce', 'vite') : 0)));
       // Givrée : dès qu'une plante non gelée est à sa portée, elle quitte le chemin, saute dessus, la gèle et disparaît (elle se sacrifie)
       if (D.freeze && !e.dead){
         if (e.jump){
@@ -659,14 +680,16 @@ function update(dt){
     }
 
     const inRange = (p, r, lit) => S.enemies.filter(e => !e.dead && (!lit || targetable(e)) && dist(p, e) <= r + e.r);
+    pimentBuffs();
     for (const p of S.plants){
+      if (p.frozen > 0 && p.pb){ p.frozen = 0; p.thaw = .6; S.fx.push({x:p.x, y:p.y, r:24, t:0, life:.5, c:'#ffb04a', k:'ring'}); }   // un Piment voisin fait fondre le givre
       const L = lv(p), r = R(p);
       if (p.frozen > 0){ p.frozen -= dt; if (p.frozen <= 0) p.thaw = .6; continue; }   // gelée par une Givrée : elle ne tire plus
       if (p.thaw > 0) p.thaw -= dt;   // vient de dégeler : protégée un instant
       // elle se tourne vers l'ombre qu'elle vise, avec un petit demi-tour
       if ((p.ft = (p.ft || 0) - dt) <= 0){ p.ft = .12; const fe = faceTarget(p, L, r); if (fe && Math.abs(fe.x - p.x) > 3) p.face = fe.x < p.x ? -1 : 1; }
       { const f = p.face || 1; p.fs = (p.fs ?? f) + (f - (p.fs ?? f))*Math.min(1, dt*16); }
-      p.cd = Math.max(0, (p.cd || 0) - dt);
+      p.cd = Math.max(0, (p.cd || 0) - dt*(1 + (p.pb ? p.pb.spd : 0)));   // réchauffée par un Piment : elle recharge plus vite
       if (p.flash > 0) p.flash -= dt;
       if (p.type === 'ronce' && L.freeze){
         p.fcd = (p.fcd ?? L.every) - dt;
@@ -702,14 +725,8 @@ function update(dt){
           p.cd = L.rate*rateMul(p.type); p.flash = .12;
         }
       } else if (p.type === 'gland'){
-        // Gland-Gardien : ses racines bloquent (voie A) ou il pique tout autour (voie B)
-        if (L.root || L.dmg){
-          const ts = S.enemies.filter(e => !e.dead && !inTunnel(e) && !SHADOWS[e.type].fly && dist(p, e) <= r + e.r);
-          if (ts.length){
-            for (const e of ts){ if (L.root) stunFor(e, L.root); if (L.dmg) damage(e, L.dmg); }
-            S.fx.push({x:p.x, y:p.y, r, t:0, life:.5, c:L.root ? '#8a6440' : L.acc, k:'roots'}); p.cd = L.rate*rateMul(p.type); p.flash = .12; SND.play('gland', {pan:sPan(p.x)});
-          }
-        }
+        // Piment : il ne tire pas, il réchauffe ; une petite vague de chaleur de temps en temps
+        if (p.cd <= 0){ S.fx.push({x:p.x, y:p.y, r, t:0, life:.8, c:L.acc, k:'ring'}); p.cd = 2.2; }
       } else if (p.type === 'sniper'){
         // Iris Chasseur : tire n'importe où sur la carte, sauf tout près de lui
         const ts = S.enemies.filter(e => !e.dead && targetable(e) && dist(p, e) - e.r >= L.minR).sort((a, b) => prog(b) - prog(a));
@@ -1557,6 +1574,9 @@ function draw(){
     if (f.k === 'light'){   // Lanterne : une vague de lumière douce
       const gr = ctx.createRadialGradient(f.x, f.y, Rr*.5, f.x, f.y, Rr); gr.addColorStop(0, hexA(f.c, 0)); gr.addColorStop(.78, hexA(f.c, .3*a)); gr.addColorStop(1, hexA(f.c, 0));
       ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(f.x, f.y, Rr, 0, 7); ctx.fill();
+    } else if (f.k === 'ring'){   // Piment : une vague de chaleur douce
+      const gr = ctx.createRadialGradient(f.x, f.y, Rr*.6, f.x, f.y, Rr); gr.addColorStop(0, hexA(f.c, 0)); gr.addColorStop(.85, hexA(f.c, .22*a)); gr.addColorStop(1, hexA(f.c, 0));
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(f.x, f.y, Rr, 0, 7); ctx.fill();
     } else if (f.k === 'roots'){   // Gland : des racines qui sortent du sol tout autour
       ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = hexA(f.c, .9*a); ctx.lineCap = 'round';
       for (let n = 0; n < 8; n++){
@@ -1830,7 +1850,7 @@ function ui(){
     if (cache.iPort !== key){ cache.iPort = key; const c = $('iPort').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 60, 60); drawPlant(c, p.type, 30, 34, L, -1, 0, 1); } }
   setText('iStats', (p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/(L.rate*rateMul(p.type))).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
     : p.type === 'lotus' ? `Portée ${L.range} · Force ${L.dmg} · repousse ${L.knock}${L.splash ? ' · éclaboussures' : ''}${L.slow ? ' · ralentit' : ''}`
-    : p.type === 'gland' ? `Ralentit de ${Math.round(L.slow*100)} % autour de lui${L.root ? ' · ses racines bloquent les ombres' : ''}${L.dmg ? ' · force ' + L.dmg + ' sur toutes les ombres autour' : ''}`
+    : p.type === 'gland' ? `Les plantes autour tirent ${Math.round(((L.spd || 0) + .03*upLv('gland', 'vite'))*100)} % plus vite${L.pdmg ? ' · force +' + L.pdmg : ''}${L.prng ? ' · portée +' + Math.round(L.prng*100) + ' %' : ''} · fait fondre le givre`
     : p.type === 'sniper' ? `Tire n’importe où sur la carte, sauf tout près · Force ${L.dmg}${L.stun ? ' · étourdit' : ''}`
     : p.type === 'nuage' ? `Repousse les ombres de ${L.push}${L.dmg ? ' · force ' + L.dmg : ''}${L.stun ? ' · étourdit' : ''}${L.slowA ? ' · ralentit' : ''}`
     : p.type === 'tournesol' ? `Récolte ${Math.round(L.dew*(1 + .15*upLv('tournesol', 'vite')))} rosée après chaque vague${L.heal ? ' · soigne ' + L.heal + ' cœur' + (L.heal > 1 ? 's' : '') : ''}`
@@ -2360,7 +2380,7 @@ function showUpgrades(){
         <span class="splw" style="bottom:${U(30)};height:${U(ph)}"><img class="spl" src="${pic(t)}" alt=""></span><i class="scorn"></i>${dots}${o ? '' : ic('icone-cadenas', '🔒', 'slk')}</button>`; }
     const [cx, by, ph] = SERRE_POT[t], w = 210;
     return `<button class="${cls}" data-act="upSel" data-t="${t}" aria-label="${esc(PLANTS[t].name)}" style="${fxAt(cx - w/2, by - ph - 14, w, ph + 20)};--d:${(-i*.6).toFixed(1)}s">
-      <span class="splw pot" style="bottom:${U(6)};height:${U(ph)}"><img class="spl" src="assets/img/serre-pot-${t}.webp" alt=""></span>
+      <span class="splw pot" style="bottom:${U(6)};height:${U(ph)}"><img class="spl" src="assets/img/serre-pot-${t === 'gland' ? 'gland-v2' : t}.webp" alt=""></span>
       ${o ? '' : `<img class="scl" src="assets/img/serre-cloche-v1.webp" alt="" style="left:${U(0)};bottom:${U(2)};width:${U(w)};height:${U(ph + 18)}">${ic('icone-cadenas', '🔒', 'slk')}`}
       <i class="scorn"></i>${dots}</button>`; }).join('');
   const t = upSel, P = PLANTS[t], o = isOpen(t);

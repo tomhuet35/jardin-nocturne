@@ -79,16 +79,18 @@ PLANTS.etoile = { name:'Fleur d’Étoile', cost:800, glow:44, sz:1.15,
     {name:'Nova', col:'#c08aff', acc:'#f0e0ff', range:235, rate:2.2, dmg:30, stars:1, splash:36, cost:700, desc:'Une étoile géante qui explose (force 30)'},
     {name:'Supernova', col:'#d040ff', acc:'#ffd23f', range:270, rate:2, dmg:90, stars:1, splash:54, stun:.45, cost:1500, desc:'Explosion énorme qui étourdit (force 90)'}]};
 // ——— plantes du Monde 2 ———
-PLANTS.gland = { name:'Gland-Gardien', cost:350, glow:30,
+// Le Piment (remplace le Gland) : il ne tire pas, il réchauffe les plantes autour de lui.
+//   spd : elles tirent plus vite · pdmg : force en plus à chaque tir (voie A) · prng : portée en plus (voie B) · il dégèle les plantes gelées
+PLANTS.gland = { name:'Piment', cost:350, glow:30, aura:true,
   base:[
-    {name:'Gland-Gardien', col:'#b07a3c', acc:'#7fd65a', range:72, rate:1, slow:.3},
-    {name:'Gland Germé', col:'#9a6630', acc:'#a8e26a', range:82, rate:1, slow:.36, cost:220, desc:'Ralentit plus fort et plus loin'}],
+    {name:'Piment', col:'#e8402a', acc:'#ffb04a', range:72, rate:1, spd:.2},
+    {name:'Piment Orange', col:'#ff8a1e', acc:'#ffd27a', range:80, rate:1, spd:.3, cost:220, desc:'Réchauffe plus loin : les plantes tirent 30 % plus vite'}],
   a:[
-    {name:'Jeune Chêne', col:'#6fa83c', acc:'#c8f08a', range:95, rate:5, slow:.42, root:.8, cost:360, desc:'Ses racines bloquent les ombres autour de lui'},
-    {name:'Chêne Ancien', col:'#4f8a2c', acc:'#ffd23f', range:110, rate:4, slow:.5, root:1.2, cost:700, desc:'Grandes racines qui bloquent plus souvent'}],
+    {name:'Piment Cramoisi', col:'#c8102e', acc:'#ff8a7a', range:84, rate:1, spd:.3, pdmg:1, cost:360, desc:'Les plantes autour frappent plus fort (+1)'},
+    {name:'Piment Prune', col:'#6a1b7a', acc:'#e08aff', range:90, rate:1, spd:.3, pdmg:2, cost:700, desc:'Les plantes autour frappent beaucoup plus fort (+2)'}],
   b:[
-    {name:'Gland Chevalier', col:'#c08040', acc:'#ffe0a0', range:85, rate:.6, slow:.36, dmg:1, cost:380, desc:'Frappe toutes les ombres autour de lui'},
-    {name:'Gland Paladin', col:'#ffc83d', acc:'#fff3b0', range:95, rate:.5, slow:.42, dmg:4, cost:760, desc:'Frappe toutes les ombres autour (force 4)'}]};
+    {name:'Piment Soleil', col:'#ffd21e', acc:'#fff3a0', range:88, rate:1, spd:.3, prng:.2, cost:380, desc:'Les plantes autour tirent 20 % plus loin'},
+    {name:'Piment Doré', col:'#ffb81e', acc:'#fff0b8', range:96, rate:1, spd:.3, prng:.35, cost:700, desc:'Les plantes autour tirent 35 % plus loin'}]};
 PLANTS.sniper = { name:'Iris Chasseur', cost:600, glow:32, sniper:true,
   base:[
     {name:'Iris Chasseur', col:'#5b7cff', acc:'#ffd23f', range:2000, minR:85, rate:1.8, dmg:8},
@@ -122,7 +124,7 @@ const UPG_VITE = {
   ronce:    {name:'Ralentit plus', v:k => `+${k*4} %`, u:'de ralentissement'},
   tournesol:{name:'Récolte plus', v:k => `+${k*15} %`, u:'de rosée'},
   lanterne: {name:'Brille plus vite', v:k => `+${SPD[k]} %`, u:'de vitesse'},
-  gland:    {name:'Agit plus vite', v:k => `+${SPD[k]} %`, u:'de vitesse'},
+  gland:    {name:'Réchauffe plus', v:k => `+${k*3} %`, u:'de vitesse donnée'},
   nuage:    {name:'Souffle plus vite', v:k => `+${SPD[k]} %`, u:'de vitesse'},
   def:      {name:'Tire plus vite', v:k => `+${SPD[k]} %`, u:'de tirs'},
 };
@@ -161,7 +163,7 @@ const IMGS = {
   lotus:    {base:['lotus-1-da3','lotus-2-da3'], a:['lotus-geant-da3','lotus-royal-da3'], b:['lotus-tourbillon-da3','lotus-maelstrom-da3']},
   tournesol:{base:['tournesol-1-da3','tournesol-p1-2-da3'], a:['tournesol-p1-soleil-da3','tournesol-p1-astre-da3'], b:['tournesol-p1-gueri-da3','tournesol-p1-coeur-da3']},
   prisme:   {base:['prisme-1-da3','prisme-2-da3'], a:['prisme-arcenciel-da3','prisme-aurore-da3'], b:['prisme-eclats-da3','prisme-diamant-da3']},
-  gland:    {base:['gland-1-da3','gland-q1-2-da3'], a:['gland-q1-a1-da3','gland-q1-a2-da3'], b:['gland-q1-b1-da3','gland-q1-b2-da3']},
+  gland:    {base:['piment-1','piment-2'], a:['piment-a1','piment-a2'], b:['piment-b1','piment-b2']},
   sniper:   {base:['sniper-1-da3','sniper-2-da3'], a:['sniper-percant-da3','sniper-royal-da3'], b:['sniper-rafale-da3','sniper-eclair-da3']},
   nuage:    {base:['nuage-1-da3','nuage-2-da3'], a:['nuage-orage-da3','nuage-tempete-da3'], b:['nuage-doux-da3','nuage-arcenciel-da3']},
   etoile:   {base:['fleur-etoile-1-da3','fleur-etoile-2-da3'], a:['fleur-etoile-pluie-da3','fleur-etoile-meteore-da3'], b:['fleur-etoile-nova-da3','fleur-etoile-supernova-da3']},
@@ -510,16 +512,16 @@ const STORY = {
     {t:'« Pardon… J’avais si peur d’être oubliée. » Les cinq Étoiles-Gardiennes l’emmènent avec elles dans le ciel.', bg:'histoire-m2-fin-da3', fx:{k:'rise', s:[{i:'etoile-gardienne-lune', x:84, y:26, h:24, d:.1}, {i:'petite-etoile-joie', x:62, y:40, h:24, d:.6}]},
       a:[L(18, 'float'), ...['racines', 'givre', 'brumes', 'nuages'].map((n, k) => ({i:'etoile-gardienne-' + n, x:30 + k*12, y:22 + (k % 2)*6, h:20, e:'fade', l:'float', d:.1 + k*.1, glow:true}))]},
     {t:'Désormais, chaque nuit, elle clignote au-dessus du jardin pour te dire merci. Bravo, grand jardinier !', bg:'histoire-m2-fin-da3',
-      a:[L(10, 'jump'), {i:'petite-etoile-joie', x:52, y:20, h:14, e:'fade', l:'pulse', d:.2, glow:true}, {i:'luciole-1-da3', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-da3', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'gland-1-da3', x:46, y:70, h:20, e:'pop', l:'jump', d:.5},
+      a:[L(10, 'jump'), {i:'petite-etoile-joie', x:52, y:20, h:14, e:'fade', l:'pulse', d:.2, glow:true}, {i:'luciole-1-da3', x:24, y:68, h:18, e:'pop', l:'jump', d:.3}, {i:'lanterne-1-da3', x:35, y:66, h:22, e:'pop', l:'jump', d:.4}, {i:'piment-1', x:46, y:70, h:20, e:'pop', l:'jump', d:.5},
          {i:'sniper-1-da3', x:57, y:66, h:24, e:'pop', l:'jump', d:.6}, {i:'nuage-1-da3', x:68, y:66, h:22, e:'pop', l:'jump', d:.7}, {i:'fleur-etoile-1-da3', x:80, y:62, h:28, e:'pop', l:'jump', d:.8}]},
     {t:'Si tu veux encore jouer, le mode Survie t’attend…', bg:'histoire-m2-fin-da3',
       a:[L(30, 'bob'), {i:'icone-lune', x:70, y:46, h:26, e:'pop', l:'spin', d:.4, glow:true}]},
   ],
   'p-gland': [
-    {t:'Un Gland-Gardien s’est réveillé dans la forêt ! Il ralentit toutes les ombres autour de lui.', bg:'histoire-m2-1-da3',
-      a:[L(18, 'jump'), {i:'gland-1-da3', x:62, y:64, h:32, e:'rise', l:'bob', d:.4}]},
+    {t:'Un Piment s’est réveillé dans la forêt ! Il réchauffe les plantes autour de lui : elles tirent plus vite, et il fait fondre le givre.', bg:'histoire-m2-1-da3',
+      a:[L(18, 'jump'), {i:'piment-1', x:62, y:64, h:32, e:'rise', l:'bob', d:.4}]},
     {t:'Plus tard, il deviendra un vieux chêne dont les racines bloquent les ombres… ou un paladin qui les frappe toutes d’un coup !', bg:'histoire-m2-1-da3',
-      a:[L(14), {i:'gland-q1-a2-da3', x:52, y:62, h:36, e:'pop', l:'bob', d:.3}, {i:'gland-q1-b2-da3', x:78, y:64, h:32, e:'pop', l:'bob', d:.6}]},
+      a:[L(14), {i:'piment-a2', x:52, y:62, h:36, e:'pop', l:'bob', d:.3}, {i:'piment-b2', x:78, y:64, h:32, e:'pop', l:'bob', d:.6}]},
   ],
   'p-sniper': [
     {t:'Voici l’Iris Chasseur ! Il vise de très loin : n’importe où sur la carte… sauf juste à côté de lui.', bg:'histoire-m2-2-da3',
