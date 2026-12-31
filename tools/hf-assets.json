@@ -7741,5 +7741,49 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, tree trunk, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "ui-maq-bois",
+  "model": "grok",
+  "prompt": "Première image : une capture d'écran d'un jeu mobile de tower defense pour enfants, en paysage. Deuxième image : le style graphique (la nouvelle DA) du jeu. Redessine UNIQUEMENT l'interface de la première image dans le style de la deuxième image : simple, 2D, nuit douce, contours propres, peu de détails, belle qualité, pas trop « IA ». Garde EXACTEMENT la même carte de jeu (même chemin, même puits, mêmes arbres, même cadrage) et la même disposition de l'interface : en haut à gauche trois compteurs empilés (lune « Vague 0 / 10 », feuille « 470 », cœur « 20 ») ; une colonne de quatre boutons ronds (lecture, avance rapide ×1, recommencer, pause) ; à droite un tiroir « Plantes » avec une grille de cartes de plantes (une luciole 100, une fleur 160, un buisson 120, une carte verrouillée avec un cadenas) et une petite bulle d'aide en bas. Garde les mêmes textes et nombres, lisibles. Style de l'interface : petits panneaux en bois clair et chaud avec des feuilles vertes, comme des écriteaux du jardin ; les compteurs sont de petites planches arrondies ; le tiroir est une étagère en bois ; les boutons sont des rondelles de bois avec des icônes crème. Pas d'autre texte, pas de logo, pas de filigrane.",
+  "refs": [
+   "assets/hf/refs/ui-actuel.png",
+   "assets/hf/refs/da-accueil-v2.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k"
+ },
+ {
+  "name": "ui-maq-lune",
+  "model": "grok",
+  "prompt": "Première image : une capture d'écran d'un jeu mobile de tower defense pour enfants, en paysage. Deuxième image : le style graphique (la nouvelle DA) du jeu. Redessine UNIQUEMENT l'interface de la première image dans le style de la deuxième image : simple, 2D, nuit douce, contours propres, peu de détails, belle qualité, pas trop « IA ». Garde EXACTEMENT la même carte de jeu (même chemin, même puits, mêmes arbres, même cadrage) et la même disposition de l'interface : en haut à gauche trois compteurs empilés (lune « Vague 0 / 10 », feuille « 470 », cœur « 20 ») ; une colonne de quatre boutons ronds (lecture, avance rapide ×1, recommencer, pause) ; à droite un tiroir « Plantes » avec une grille de cartes de plantes (une luciole 100, une fleur 160, un buisson 120, une carte verrouillée avec un cadenas) et une petite bulle d'aide en bas. Garde les mêmes textes et nombres, lisibles. Style de l'interface : panneaux bleu nuit arrondis un peu transparents, avec un fin liseré doré doux, comme éclairés par la lune ; boutons ronds bleu nuit à icônes dorées ; cartes de plantes sombres avec un léger halo. Pas d'autre texte, pas de logo, pas de filigrane.",
+  "refs": [
+   "assets/hf/refs/ui-actuel.png",
+   "assets/hf/refs/da-accueil-v2.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k"
+ },
+ {
+  "name": "ui-maq-papier",
+  "model": "grok",
+  "prompt": "Première image : une capture d'écran d'un jeu mobile de tower defense pour enfants, en paysage. Deuxième image : le style graphique (la nouvelle DA) du jeu. Redessine UNIQUEMENT l'interface de la première image dans le style de la deuxième image : simple, 2D, nuit douce, contours propres, peu de détails, belle qualité, pas trop « IA ». Garde EXACTEMENT la même carte de jeu (même chemin, même puits, mêmes arbres, même cadrage) et la même disposition de l'interface : en haut à gauche trois compteurs empilés (lune « Vague 0 / 10 », feuille « 470 », cœur « 20 ») ; une colonne de quatre boutons ronds (lecture, avance rapide ×1, recommencer, pause) ; à droite un tiroir « Plantes » avec une grille de cartes de plantes (une luciole 100, une fleur 160, un buisson 120, une carte verrouillée avec un cadenas) et une petite bulle d'aide en bas. Garde les mêmes textes et nombres, lisibles. Style de l'interface : style papier découpé : étiquettes crème en papier épais aux bords doux et légère ombre, accents vert feuille et orange ; le tiroir est une grande feuille de papier crème ; boutons ronds en papier coloré. Pas d'autre texte, pas de logo, pas de filigrane.",
+  "refs": [
+   "assets/hf/refs/ui-actuel.png",
+   "assets/hf/refs/da-accueil-v2.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k"
+ },
+ {
+  "name": "ui-maq-mini",
+  "model": "grok",
+  "prompt": "Première image : une capture d'écran d'un jeu mobile de tower defense pour enfants, en paysage. Deuxième image : le style graphique (la nouvelle DA) du jeu. Redessine UNIQUEMENT l'interface de la première image dans le style de la deuxième image : simple, 2D, nuit douce, contours propres, peu de détails, belle qualité, pas trop « IA ». Garde EXACTEMENT la même carte de jeu (même chemin, même puits, mêmes arbres, même cadrage) et la même disposition de l'interface : en haut à gauche trois compteurs empilés (lune « Vague 0 / 10 », feuille « 470 », cœur « 20 ») ; une colonne de quatre boutons ronds (lecture, avance rapide ×1, recommencer, pause) ; à droite un tiroir « Plantes » avec une grille de cartes de plantes (une luciole 100, une fleur 160, un buisson 120, une carte verrouillée avec un cadenas) et une petite bulle d'aide en bas. Garde les mêmes textes et nombres, lisibles. Style de l'interface : très épuré et minimal : petites pastilles sombres arrondies avec texte blanc, sans cadre décoré ; le tiroir est une bande sombre fine et discrète avec des cartes simples ; boutons ronds plats et petits. Le jardin doit prendre le plus de place possible. Pas d'autre texte, pas de logo, pas de filigrane.",
+  "refs": [
+   "assets/hf/refs/ui-actuel.png",
+   "assets/hf/refs/da-accueil-v2.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k"
  }
 ]
