@@ -1106,6 +1106,8 @@ function drawGround(c){
       c.fillStyle = gr; c.fillRect(V.x, V.y, V.w, V.h);
     }
     c.drawImage(art, (W - aw)/2, (H - ah)/2, aw, ah);
+    // sous le tiroir (flouté par lui) : la carte continue en miroir, pour que le flou prolonge le jardin
+    if (c === ctx && drawer.classList.contains('open') && V.x + V.w > (W + aw)/2 + 1){ const xr = (W + aw)/2; c.save(); c.translate(2*xr, 0); c.scale(-1, 1); c.drawImage(art, (W - aw)/2, (H - ah)/2, aw, ah); c.restore(); }
   }
   const sol = !art && (IMG['sol-' + (MAP.g + 1)] || IMG.herbe);
   if (sol){ const pat = c === ctx ? (patGrass ||= mkPat(sol, .3)) : mkPat(sol, .3, c); c.fillStyle = pat; c.fillRect(V.x, V.y, V.w, V.h); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(V.x, V.y, V.w, V.h); c.globalAlpha = 1; }
