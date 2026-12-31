@@ -7566,5 +7566,60 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, letters, flames, hearts, aura, sparkles, glow ring, multiple characters, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment4-q2",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1, petit, qui occupe environ 60 % de la hauteur). Garde le même style exactement : contour sombre, rendu brillant, couleurs vives, petit visage simple au sourire et aux joues roses, tige verte recourbée. Mais la plante doit changer VRAIMENT de forme, de taille et de couleur, pour qu'on voie tout de suite qu'elle est plus forte : NIVEAU 2, Piment Orange : la plante a grandi (elle occupe environ 70 % de la hauteur de l'image) : sa tige est plus haute et se divise en deux ; au bout il y a maintenant DEUX piments orange vif : un grand piment orange au visage souriant et un plus petit piment orange à côté, sans visage. Quatre feuilles vertes. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment4-a1",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1, petit, qui occupe environ 60 % de la hauteur). Garde le même style exactement : contour sombre, rendu brillant, couleurs vives, petit visage simple au sourire et aux joues roses, tige verte recourbée. Mais la plante doit changer VRAIMENT de forme, de taille et de couleur, pour qu'on voie tout de suite qu'elle est plus forte : VOIE A niveau 3, Piment Cramoisi (puissance) : la plante devient un petit buisson trapu et costaud (environ 78 % de la hauteur), une tige épaisse qui se divise en trois branches, TROIS piments rouge cramoisi dodus et épais pointés vers l'extérieur, le piment du centre est le plus gros avec un visage décidé aux sourcils froncés et un petit sourire, feuilles vertes plus grandes et dentelées. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment4-a2",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1, petit, qui occupe environ 60 % de la hauteur). Garde le même style exactement : contour sombre, rendu brillant, couleurs vives, petit visage simple au sourire et aux joues roses, tige verte recourbée. Mais la plante doit changer VRAIMENT de forme, de taille et de couleur, pour qu'on voie tout de suite qu'elle est plus forte : VOIE A niveau 4, Piment Prune (grande puissance) : la plante est devenue un grand buisson massif et impressionnant (environ 88 % de la hauteur), tige épaisse et noueuse, CINQ piments violet prune très sombres et brillants qui pendent tout autour comme des fruits lourds, un énorme piment prune au centre avec un visage fier aux sourcils froncés, grandes feuilles vert foncé. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment4-b1",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1, petit, qui occupe environ 60 % de la hauteur). Garde le même style exactement : contour sombre, rendu brillant, couleurs vives, petit visage simple au sourire et aux joues roses, tige verte recourbée. Mais la plante doit changer VRAIMENT de forme, de taille et de couleur, pour qu'on voie tout de suite qu'elle est plus forte : VOIE B niveau 3, Piment Soleil (distance) : la plante devient haute et élancée (environ 82 % de la hauteur), une longue tige fine et droite, TROIS piments jaune soleil longs et fins qui pointent vers le haut comme des flèches ou des antennes, celui du sommet a un visage souriant qui regarde au loin, quelques petites feuilles le long de la tige. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment4-b2",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1, petit, qui occupe environ 60 % de la hauteur). Garde le même style exactement : contour sombre, rendu brillant, couleurs vives, petit visage simple au sourire et aux joues roses, tige verte recourbée. Mais la plante doit changer VRAIMENT de forme, de taille et de couleur, pour qu'on voie tout de suite qu'elle est plus forte : VOIE B niveau 4, Piment Doré (grande distance) : la plante est devenue un petit arbre très haut (environ 92 % de la hauteur), un tronc vert élancé avec une couronne de feuilles en haut, CINQ piments dorés longs et brillants dressés vers le ciel en éventail comme des rayons, le grand piment doré du centre a un visage joyeux qui regarde au loin. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
  }
 ]
