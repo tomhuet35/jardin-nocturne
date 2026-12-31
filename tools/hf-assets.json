@@ -7511,5 +7511,60 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment3-q2",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1, qui occupe environ 60 % de la hauteur). Garde EXACTEMENT le même personnage et le même style : même forme de piment courbé, même visage au clin d'œil et au sourire, même contour sombre, même rendu brillant, même tige verte recourbée, mêmes feuilles vertes. Change seulement sa couleur et sa taille : le piment est maintenant orange vif brillant, et il est un peu plus grand : il occupe environ 70 % de la hauteur de l'image, avec une tige un peu plus haute et des feuilles un peu plus grandes. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, flames, hearts, aura, sparkles, glow ring, multiple characters, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment3-a1",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1, qui occupe environ 60 % de la hauteur). Garde EXACTEMENT le même personnage et le même style : même forme de piment courbé, même visage au clin d'œil et au sourire, même contour sombre, même rendu brillant, même tige verte recourbée, mêmes feuilles vertes. Change seulement sa couleur et sa taille : le piment est maintenant rouge cramoisi profond et brillant, et il est encore plus grand : il occupe environ 78 % de la hauteur, le piment est plus long et plus dodu, trois feuilles. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, flames, hearts, aura, sparkles, glow ring, multiple characters, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment3-a2",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1, qui occupe environ 60 % de la hauteur). Garde EXACTEMENT le même personnage et le même style : même forme de piment courbé, même visage au clin d'œil et au sourire, même contour sombre, même rendu brillant, même tige verte recourbée, mêmes feuilles vertes. Change seulement sa couleur et sa taille : le piment est maintenant violet prune très sombre et brillant avec des reflets roses, et il est le plus grand de tous : il occupe environ 86 % de la hauteur, le piment est long, dodu et fier, trois grandes feuilles. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, flames, hearts, aura, sparkles, glow ring, multiple characters, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment3-b1",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1, qui occupe environ 60 % de la hauteur). Garde EXACTEMENT le même personnage et le même style : même forme de piment courbé, même visage au clin d'œil et au sourire, même contour sombre, même rendu brillant, même tige verte recourbée, mêmes feuilles vertes. Change seulement sa couleur et sa taille : le piment est maintenant jaune soleil brillant, et il est encore plus grand : il occupe environ 78 % de la hauteur, le piment est plus long et plus dodu, trois feuilles. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, flames, hearts, aura, sparkles, glow ring, multiple characters, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment3-b2",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1, qui occupe environ 60 % de la hauteur). Garde EXACTEMENT le même personnage et le même style : même forme de piment courbé, même visage au clin d'œil et au sourire, même contour sombre, même rendu brillant, même tige verte recourbée, mêmes feuilles vertes. Change seulement sa couleur et sa taille : le piment est maintenant doré lumineux brillant avec des reflets orangés, et il est le plus grand de tous : il occupe environ 86 % de la hauteur, le piment est long, dodu et fier, trois grandes feuilles. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, flames, hearts, aura, sparkles, glow ring, multiple characters, scenery, realistic, photo, 3d render, arms"
  }
 ]
