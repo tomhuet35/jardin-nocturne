@@ -362,7 +362,7 @@ function needImages(names, from = 0, to = 1){
   return Promise.all(names.map(n => loadOne(n).then(() => { done++; setLoader(from + (to - from)*done/names.length); })));
 }
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-da3-nue', 'maison-v2', 'fleche-entree', 'lumi', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-da3-nue', 'bois-cadenas', 'maison-v2', 'fleche-entree', 'lumi', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
   const one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
@@ -1742,7 +1742,7 @@ function buildShop(){
       const U = UNLOCK_AT[type] || 'Plus tard';
       b.className = 'card locked'; b.setAttribute('aria-label', `${D.name}, se débloque : ${U}`);
       const lc = document.createElement('canvas'); lc.width = 96; lc.height = 96; lc.dataset.type = type; icons.push(lc);
-      const lk = document.createElement('span'); lk.className = 'lockb'; lk.innerHTML = IMG['da-cadenas'] ? ic('da-cadenas', '🔒') : ic('icone-cadenas', '🔒');
+      const lk = document.createElement('span'); lk.className = 'lockb'; lk.innerHTML = IMG['bois-cadenas'] ? ic('bois-cadenas', '🔒') : ic('icone-cadenas', '🔒');
       const tx = document.createElement('span'); tx.className = 'unl'; tx.textContent = U;
       b.append(lc, lk);
       b.onclick = () => { SND.play('error'); toast(`${D.name} : se débloque au ${U.toLowerCase()} de la campagne`, 2.4); };
@@ -3026,7 +3026,7 @@ function renderStory(){
 }
 function showPause(){
   curScreen = null; SND.duck(true);
-  show(`<div class="panel">
+  show(`<div class="panel pbois">
     <h2>Pause</h2>
     <button class="btn go" data-act="resume">Reprendre</button>
     <button class="btn" data-act="restart">Recommencer</button>
@@ -3034,7 +3034,7 @@ function showPause(){
 }
 function show100(){
   curScreen = null; SND.play('win');
-  show(`<div class="panel">
+  show(`<div class="panel pbois">
     <h2>100 vagues !</h2>
     <p class="sub">Incroyable, tu as tenu 100 vagues. Tu veux continuer en mode infini pour battre ton record ?</p>
     <button class="btn go" data-act="endless">Continuer</button>
@@ -3070,7 +3070,7 @@ function showEnd(win, st){
   const back = `data-act="${c.defi ? 'menu' : surv ? 'survival' : 'campaign'}"`, backTxt = c.defi ? 'Accueil' : surv ? 'Survie' : 'Carte';
   const where = surv ? 'Survie' : `${esc(GARDENS[c.g].name)} · niveau ${c.g*3 + (c.l || 0) + 1}`;
   const gain = S.gain ? `<div class="egain">${ic('ico2-graine', '✦', 'egi')}<b>+${S.gain}</b></div>` : '';
-  const pan = `<img class="epan" src="assets/img/fin-panneau-v1.webp" alt="" style="${fxAt(620, 200, 760, 554)}">`;
+  const pan = `<img class="epan" src="assets/img/fin-panneau-bois-v1.webp" alt="" style="${fxAt(620, 200, 760, 554)}">`;
   const count = fxCount(1640, 46, 320, 104);
   const backIco = c.defi || surv ? '<svg class="eico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 L24 8 L42 24" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22 V40 H36 V22" fill="currentColor"/></svg>' : END_IMG.map;
   let html;
@@ -3087,7 +3087,7 @@ function showEnd(win, st){
     html = `<div class="econfs">${conf}</div>${count}
       <div class="elumi win" style="${fxAt(230, 250, 390)}"><img src="assets/img/lumi.png" alt=""></div>
       ${pan}${stars}
-      <b class="etit" style="${fxAt(742, 211, 516, 94)}">${c.defi ? 'Défi réussi !' : 'Victoire !'}</b>
+      <b class="etit" style="${fxAt(799, 212, 417, 62)}">${c.defi ? 'Défi réussi !' : 'Victoire !'}</b>
       <div class="ebody" style="${fxAt(680, 322, 640, 350)}"><span class="ewhere">${where}</span><i class="eline"></i>${gain}
         <p class="esub">${sub}</p><span class="ekills">Ombres dissipées : ${S.kills || 0}</span></div>
       ${btns}`;
@@ -3099,7 +3099,7 @@ function showEnd(win, st){
     html = `${count}
       <div class="elumi lose" style="${fxAt(300, 330, 340)}"><img src="assets/img/lumi-triste-v1.webp" alt=""></div>
       ${pan}
-      <b class="etit" style="${fxAt(742, 211, 516, 94)}">${title}</b>
+      <b class="etit" style="${fxAt(799, 212, 417, 62)}">${title}</b>
       <div class="ebody lose" style="${fxAt(680, 322, 640, 350)}"><span class="eline1">${line}</span><i class="eline"></i><span class="ewave">${info}</span>${gain}
         <div class="etip"><img src="assets/img/ico-ampoule-v1.webp" alt=""><p><b>Astuce :</b> ${tip}</p></div></div>
       <button class="ebig" data-act="restart" style="${fxAt(690, 792, 440, 124)}">${END_IMG.replay2}<b>Réessayer</b></button>
