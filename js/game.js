@@ -383,12 +383,12 @@ function dropImgs(){
 }
 
 const UIIMG = ['btn-play', 'btn-vitesse', 'btn-pause', 'btn-auto', 'pill-large', 'pill', 'banniere', 'banniere-titre'];
-const ICONS = ['icone-stats', 'ico2-graine', 'ico2-coeur', 'ico2-etoile', 'ico2-etoile-grande', 'ico2-etoile-grise', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
+const ICONS = ['icone-stats', 'hud-lune-v1', 'hud-rosee-v1', 'ico2-graine', 'ico2-coeur', 'ico2-etoile', 'ico2-etoile-grande', 'ico2-etoile-grise', 'da-ico-lune', 'da-ico-rosee', 'da-cadenas', 'icone-graine', 'icone-ameliorer', 'icone-cadeau', 'icone-missions', 'icone-defi', 'icone-infini', 'icone-mis-ombres', 'icone-mis-etoile-v2', 'icone-mis-3etoiles', 'icone-mis-dodo', 'icone-mis-petit', 'icone-mis-planter', 'icone-up-prix', 'icone-up-vite', 'icone-up-ralentit', 'icone-up-brille', 'icone-up-recolte', 'icone-up-souffle', 'cadenas-or', 'icone-carte', 'icone-infini', 'icone-reglages', 'icone-stats', 'icone-trophee', 'rosee', 'icone-coeur', 'icone-lune', 'icone-etoile', 'icone-eclat', 'icone-cadenas', 'icone-play', 'icone-pause', 'icone-vitesse', 'icone-auto', 'icone-retour', 'icone-fleur-v2', 'icone-luciole', 'icone-lotus', 'icone-feuille', 'icone-croissant'];
 // une icône générée si elle existe, sinon le texte de secours
 const ic = (n, alt, cls = 'ico') => IMG[n] ? `<img class="${cls}" src="assets/img/${n}.png" alt="">` : alt;
 function staticIcons(){
   const sw = (pill, n, d) => { if (IMG[d]) n = d; const i = $(pill).querySelector('i, img.hico'); if (IMG[n] && i && !i.src?.endsWith('/' + n + '.png')) i.outerHTML = ic(n, '', 'hico'); };
-  sw('hLives', 'icone-coeur', 'ico2-coeur'); sw('hWave', 'icone-lune', 'da-ico-lune'); sw('hGold', 'rosee', 'da-ico-rosee');
+  sw('hLives', 'icone-coeur', 'ico2-coeur'); sw('hWave', 'icone-lune', 'hud-lune-v1'); sw('hGold', 'rosee', 'hud-rosee-v1');
   if (IMG['btn-pause']) $('pauseBtn').innerHTML = ''; else if (IMG['icone-pause']) $('pauseBtn').innerHTML = ic('icone-pause', 'II', 'bico');
   cache.waveBtn = null;
 }
@@ -1828,7 +1828,7 @@ const cache = {};
 function setText(id, v){ if (cache[id] !== v){ cache[id] = v; $(id).textContent = v; } }
 function ui(){
   setText('lives', S.sandbox ? '∞' : String(Math.max(0, S.lives)));
-  { const on = S.cfg.mode === 'survival' && !S.sandbox, h = $('hRec'); if (h){ h.hidden = !on; if (on){ const b = Math.max(S.recordStart || 0, S.recordBeat ? S.wave : 0); setText('rec', S.recordBeat ? `Record ${b} !` : `Record ${b}`); h.classList.toggle('beat', !!S.recordBeat); } } }
+  { const on = S.cfg.mode === 'survival' && !S.sandbox, h = $('hRec'); if (h){ h.hidden = true; if (on){ const b = Math.max(S.recordStart || 0, S.recordBeat ? S.wave : 0); setText('rec', S.recordBeat ? `Record ${b} !` : `Record ${b}`); h.classList.toggle('beat', !!S.recordBeat); } } }
   setText('gold', S.sandbox ? '∞' : String(Math.floor(S.gold)));
   setText('wave', S.sandbox && !S.wave ? 'Bac à sable' : 'Vague ' + (S.total === Infinity ? `${S.wave}${S.endless || S.sandbox ? '' : ' / 100'}` : `${S.wave} / ${S.total}`));
   { const h = (IMG['btn-vitesse'] ? '' : ic('icone-vitesse', '»', 'bico')) + `<small>×${S.speed}</small>`; if (cache.speedBtn !== h){ cache.speedBtn = h; $('speedBtn').innerHTML = h; } }
@@ -3028,8 +3028,11 @@ function renderStory(){
 }
 function showPause(){
   curScreen = null; SND.duck(true);
+  const surv = S && S.cfg && S.cfg.mode === 'survival' && !S.sandbox;
+  const rb = surv ? Math.max(S.recordStart || 0, S.recordBeat ? S.wave : 0) : 0;
+  const rec = surv ? `<div class="prec${S.recordBeat ? ' beat' : ''}">${ic('icone-trophee', '🏆', 'preci')}<span>${S.recordBeat ? 'Nouveau record' : 'Record'} : <b>${rb}</b> vague${rb > 1 ? 's' : ''}</span></div>` : '';
   show(`<div class="panel pbois">
-    <h2>Pause</h2>
+    <h2>Pause</h2>${rec}
     <button class="btn go" data-act="resume">Reprendre</button>
     <button class="btn" data-act="restart">Recommencer</button>
     <button class="btn ghost" data-act="quit">Quitter</button></div>`, false, true);
