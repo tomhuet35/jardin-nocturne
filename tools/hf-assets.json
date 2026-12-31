@@ -7669,5 +7669,77 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment6-a2-1",
+  "model": "grok",
+  "prompt": "Dessine la forme finale de la voie PUISSANCE : le MÊME buisson que la première image (même construction, même style, même tige verte et mêmes feuilles dentelées), mais un peu plus grand et plus fort : il occupe environ 88 % de la hauteur, il porte CINQ piments dodus et brillants d'un beau violet prune avec des reflets roses (au lieu de rouges), le piment du centre est le plus gros avec un visage décidé aux sourcils froncés et un petit sourire, les autres ont de petits visages décidés. Mignon, rond et lisible, pas de tronc d'arbre. Même style exactement que la première image : contour sombre, rendu brillant, couleurs vives, petits visages simples aux joues roses. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/perso-piment4-a1.png",
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, tree trunk, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment6-a2-2",
+  "model": "grok",
+  "prompt": "Dessine la forme finale de la voie PUISSANCE : le MÊME buisson que la première image (même construction, même style, même tige verte et mêmes feuilles dentelées), mais un peu plus grand et plus fort : il occupe environ 88 % de la hauteur, il porte CINQ piments dodus et brillants d'un beau violet prune avec des reflets roses (au lieu de rouges), le piment du centre est le plus gros avec un visage décidé aux sourcils froncés et un petit sourire, les autres ont de petits visages décidés. Mignon, rond et lisible, pas de tronc d'arbre. Même style exactement que la première image : contour sombre, rendu brillant, couleurs vives, petits visages simples aux joues roses. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/perso-piment4-a1.png",
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, tree trunk, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment6-a2-3",
+  "model": "grok",
+  "prompt": "Dessine la forme finale de la voie PUISSANCE : le MÊME buisson que la première image (même construction, même style, même tige verte et mêmes feuilles dentelées), mais un peu plus grand et plus fort : il occupe environ 88 % de la hauteur, il porte CINQ piments dodus et brillants d'un beau violet prune avec des reflets roses (au lieu de rouges), le piment du centre est le plus gros avec un visage décidé aux sourcils froncés et un petit sourire, les autres ont de petits visages décidés. Mignon, rond et lisible, pas de tronc d'arbre. Même style exactement que la première image : contour sombre, rendu brillant, couleurs vives, petits visages simples aux joues roses. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/perso-piment4-a1.png",
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, tree trunk, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment6-b2-1",
+  "model": "grok",
+  "prompt": "Dessine la forme finale de la voie DISTANCE : la MÊME plante que la première image (même construction, même style, même tige verte solide et mêmes feuilles rondes), mais un peu plus haute : elle occupe environ 90 % de la hauteur, elle porte CINQ piments dorés brillants dressés vers le haut en éventail (au lieu de trois jaunes), le piment du centre est le plus grand avec un visage joyeux qui regarde au loin, les autres ont de petits visages souriants. Silhouette élancée mais bien fournie en feuilles, pas une tige nue. Même style exactement que la première image : contour sombre, rendu brillant, couleurs vives, petits visages simples aux joues roses. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/perso-piment5-b1-1.png",
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, tree trunk, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment6-b2-2",
+  "model": "grok",
+  "prompt": "Dessine la forme finale de la voie DISTANCE : la MÊME plante que la première image (même construction, même style, même tige verte solide et mêmes feuilles rondes), mais un peu plus haute : elle occupe environ 90 % de la hauteur, elle porte CINQ piments dorés brillants dressés vers le haut en éventail (au lieu de trois jaunes), le piment du centre est le plus grand avec un visage joyeux qui regarde au loin, les autres ont de petits visages souriants. Silhouette élancée mais bien fournie en feuilles, pas une tige nue. Même style exactement que la première image : contour sombre, rendu brillant, couleurs vives, petits visages simples aux joues roses. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/perso-piment5-b1-1.png",
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, tree trunk, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment6-b2-3",
+  "model": "grok",
+  "prompt": "Dessine la forme finale de la voie DISTANCE : la MÊME plante que la première image (même construction, même style, même tige verte solide et mêmes feuilles rondes), mais un peu plus haute : elle occupe environ 90 % de la hauteur, elle porte CINQ piments dorés brillants dressés vers le haut en éventail (au lieu de trois jaunes), le piment du centre est le plus grand avec un visage joyeux qui regarde au loin, les autres ont de petits visages souriants. Silhouette élancée mais bien fournie en feuilles, pas une tige nue. Même style exactement que la première image : contour sombre, rendu brillant, couleurs vives, petits visages simples aux joues roses. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/perso-piment5-b1-1.png",
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, tree trunk, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
  }
 ]
