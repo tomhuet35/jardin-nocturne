@@ -7280,5 +7280,49 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v3",
+  "model": "grok",
+  "prompt": "Dessine une nouvelle plante pour ce jeu mobile pour enfants, en respectant STRICTEMENT le style des 8 plantes de la première image : même épaisseur de contour sombre, mêmes couleurs vives et brillantes, même ombrage simple et lisse, même petit visage tout simple (yeux en arc ou petits yeux noirs, bouche souriante, joues roses), même taille de tête, même construction avec une tige verte et deux feuilles comme la Fleur-Nuage, l'Iris et le Tournesol. La plante n'a PAS de bras et PAS de jambes. La plante : le Piment, qui réchauffe et encourage les plantes autour de lui. C'est un piment rouge vif tout droit, dressé vers le haut au bout d'une tige verte, avec deux feuilles vertes en bas de la tige ; son visage est dans le piment : yeux fermés souriants, joues roses ; sa petite queue verte forme une collerette. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "arms, hands, legs, text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v4",
+  "model": "grok",
+  "prompt": "Dessine une nouvelle plante pour ce jeu mobile pour enfants, en respectant STRICTEMENT le style des 8 plantes de la première image : même épaisseur de contour sombre, mêmes couleurs vives et brillantes, même ombrage simple et lisse, même petit visage tout simple (yeux en arc ou petits yeux noirs, bouche souriante, joues roses), même taille de tête, même construction avec une tige verte et deux feuilles comme la Fleur-Nuage, l'Iris et le Tournesol. La plante n'a PAS de bras et PAS de jambes. La plante : le Piment, qui réchauffe et encourage les plantes autour de lui. C'est un piment rouge bien dodu qui pend sous une tige courbée vers le bas (comme la Fleur-Lanterne de la référence), avec deux feuilles ; visage joyeux et malicieux, un clin d'œil ; le bout du piment brille d'une petite lueur orange. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "arms, hands, legs, text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v5",
+  "model": "grok",
+  "prompt": "Dessine une nouvelle plante pour ce jeu mobile pour enfants, en respectant STRICTEMENT le style des 8 plantes de la première image : même épaisseur de contour sombre, mêmes couleurs vives et brillantes, même ombrage simple et lisse, même petit visage tout simple (yeux en arc ou petits yeux noirs, bouche souriante, joues roses), même taille de tête, même construction avec une tige verte et deux feuilles comme la Fleur-Nuage, l'Iris et le Tournesol. La plante n'a PAS de bras et PAS de jambes. La plante : le Piment, qui réchauffe et encourage les plantes autour de lui. C'est un piment rouge et orange légèrement courbé, posé droit au bout d'une tige avec deux feuilles, la pointe du piment se termine par une petite flamme orange douce ; visage décidé et souriant, joues roses. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "arms, hands, legs, text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v6",
+  "model": "grok",
+  "prompt": "Dessine une nouvelle plante pour ce jeu mobile pour enfants, en respectant STRICTEMENT le style des 8 plantes de la première image : même épaisseur de contour sombre, mêmes couleurs vives et brillantes, même ombrage simple et lisse, même petit visage tout simple (yeux en arc ou petits yeux noirs, bouche souriante, joues roses), même taille de tête, même construction avec une tige verte et deux feuilles comme la Fleur-Nuage, l'Iris et le Tournesol. La plante n'a PAS de bras et PAS de jambes. La plante : le Piment, qui réchauffe et encourage les plantes autour de lui. C'est un petit buisson de piment : une tige verte avec deux feuilles et trois petits piments (rouge, orange, jaune) disposés en éventail, seul celui du milieu a un visage souriant aux yeux fermés ; une douce chaleur orange autour. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "arms, hands, legs, text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
  }
 ]
