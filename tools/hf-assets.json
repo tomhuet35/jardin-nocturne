@@ -7236,5 +7236,49 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-gingembre-v1",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : une plante qui réchauffe et encourage les plantes autour d'elle (elles tirent plus vite) et les dégèle quand le givre arrive. Gingembre : une racine de gingembre noueuse et dodue, couleur beige doré, avec un visage joyeux et décidé, deux petites pousses vertes sur la tête comme une houppette, ses bras noueux levés pour encourager, une douce chaleur orangée rayonne autour de lui. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-gingembre-v2",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : une plante qui réchauffe et encourage les plantes autour d'elle (elles tirent plus vite) et les dégèle quand le givre arrive. Gingembre : une racine de gingembre en forme de petit bonhomme trapu, beige doré, avec une écharpe de feuilles vertes, un grand sourire et les poings sur les hanches comme un coach, de petites étincelles chaudes orange tournent autour de lui. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v1",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : une plante qui réchauffe et encourage les plantes autour d'elle (elles tirent plus vite) et les dégèle quand le givre arrive. Piment : un piment rouge vif brillant avec une petite queue verte en forme de chapeau, un visage énergique et souriant, deux petits bras qui font le signe de la victoire, une petite flamme douce dansant au-dessus de sa tête. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v2",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : une plante qui réchauffe et encourage les plantes autour d'elle (elles tirent plus vite) et les dégèle quand le givre arrive. Piment : un petit plant de piment dans la terre, avec une tige verte et trois piments rouges et orange qui ont chacun un visage joyeux, comme une petite troupe qui encourage, une chaleur dorée les entoure. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
  }
 ]
