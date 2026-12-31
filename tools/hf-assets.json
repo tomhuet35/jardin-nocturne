@@ -7785,5 +7785,49 @@
   ],
   "aspect": "2:1",
   "res": "2k"
+ },
+ {
+  "name": "bois-planche-v1",
+  "model": "grok",
+  "prompt": "Dessine UN SEUL écriteau en bois horizontal, vide, comme les compteurs en haut à gauche de l'image : une planche allongée aux coins bien arrondis, bord plus foncé, veinures légères. Elle est centrée et occupe 90 % de la largeur et environ 30 % de la hauteur. Même style exactement que l'interface en bois de l'image : bois clair et chaud, contour brun foncé propre, rendu 2D simple et net, peu de détails, belle qualité. Sur un fond uni blanc pur, sans ombre portée, sans décor. Aucun texte, aucun chiffre, aucune lettre, pas de logo.",
+  "refs": [
+   "assets/hf/refs/ui-bois-choisi.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, plants, characters, scenery, shadow, background, 3d render, photo"
+ },
+ {
+  "name": "bois-boutons-v1",
+  "model": "grok",
+  "prompt": "Dessine QUATRE boutons ronds en bois alignés et bien espacés, comme les boutons de gauche de l'image : des rondelles de bois avec un anneau plus foncé. Chacun porte une icône crème simple et grosse : 1) un triangle lecture, 2) deux triangles avance rapide, 3) deux flèches en cercle, 4) deux barres pause. Tous de la même taille. Même style exactement que l'interface en bois de l'image : bois clair et chaud, contour brun foncé propre, rendu 2D simple et net, peu de détails, belle qualité. Sur un fond uni blanc pur, sans ombre portée, sans décor. Aucun texte, aucun chiffre, aucune lettre, pas de logo.",
+  "refs": [
+   "assets/hf/refs/ui-bois-choisi.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, plants, characters, scenery, shadow, background, 3d render, photo"
+ },
+ {
+  "name": "bois-tiroir-v1",
+  "model": "grok",
+  "prompt": "Dessine le cadre du tiroir « Plantes » de l'image, mais VIDE : un grand cadre vertical en bois avec du lierre vert sur les deux côtés, une planche de titre en bois vide en haut au centre, et à l'intérieur un fond de bois foncé uni, sans étagère, sans carte, sans plante. Le cadre remplit toute l'image. Même style exactement que l'interface en bois de l'image : bois clair et chaud, contour brun foncé propre, rendu 2D simple et net, peu de détails, belle qualité. Sur un fond uni blanc pur, sans ombre portée, sans décor. Aucun texte, aucun chiffre, aucune lettre, pas de logo.",
+  "refs": [
+   "assets/hf/refs/ui-bois-choisi.png"
+  ],
+  "aspect": "2:3",
+  "res": "2k",
+  "negative": "text, letters, numbers, plants, characters, scenery, shadow, background, 3d render, photo"
+ },
+ {
+  "name": "bois-case-v1",
+  "model": "grok",
+  "prompt": "Dessine UNE case vide en bois, comme les cases des plantes dans le tiroir de l'image : un carré aux coins arrondis, avec un cadre de bois clair en relief et un intérieur en bois plus foncé, vide. Elle est centrée et occupe 85 % de l'image. Même style exactement que l'interface en bois de l'image : bois clair et chaud, contour brun foncé propre, rendu 2D simple et net, peu de détails, belle qualité. Sur un fond uni blanc pur, sans ombre portée, sans décor. Aucun texte, aucun chiffre, aucune lettre, pas de logo.",
+  "refs": [
+   "assets/hf/refs/ui-bois-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, plants, characters, scenery, shadow, background, 3d render, photo"
  }
 ]
