@@ -7148,5 +7148,38 @@
   "aspect": "2:1",
   "res": "2k",
   "negative": "text, letters, numbers, buttons, interface, panels, characters, map drawing on parchment, blurry"
+ },
+ {
+  "name": "perso-mousse-v1",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : la Mousse-Câline, une plante gentille qui encourage et réchauffe les plantes autour d'elle. Une petite boule de mousse vert tendre toute ronde et douce comme un coussin, avec de grands yeux brillants et des joues roses, deux petits bras de mousse ouverts comme pour faire un câlin, une petite fleur blanche sur la tête, posée sur un petit lit de cailloux ronds. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes rondes et simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-mousse-v2",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : la Mousse-Câline, une plante gentille qui encourage et réchauffe les plantes autour d'elle. Un petit tapis de mousse en forme de cœur avec une bouille souriante, de petites feuilles douces comme des oreilles, entouré de minuscules champignons lumineux dorés, et un petit cœur de lumière dorée qui flotte au-dessus. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes rondes et simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-mousse-v3",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : la Mousse-Câline, une plante gentille qui encourage et réchauffe les plantes autour d'elle. Une petite créature de mousse moelleuse en forme de goutte, avec un gros sourire et des yeux fermés de bonheur, une écharpe de lierre autour du cou et une petite lanterne-bourgeon dorée qui pend d'une tige au-dessus de sa tête, assise dans un petit pot en terre cuite. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes rondes et simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
  }
 ]
