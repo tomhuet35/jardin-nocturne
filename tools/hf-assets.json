@@ -7881,5 +7881,28 @@
   "aspect": "2:1",
   "res": "2k",
   "negative": "glossy, shiny, neon, glow, text, labels, scary, realistic, 3d render, photo"
+ },
+ {
+  "name": "bois-panneau-v1",
+  "model": "grok",
+  "prompt": "Redessine le panneau de la première image (un parchemin avec une bannière de titre en haut) en BOIS : un grand panneau rectangulaire en planches de bois clair aux coins arrondis, avec un cadre de bois plus foncé, un peu de lierre vert et deux petites fleurs roses aux coins du haut, et en haut au centre une planche de titre en bois vide qui dépasse un peu du bord. L'intérieur est une grande zone de bois clair lisse et vide, pour écrire du texte dessus. Même forme et mêmes proportions que la première image, le panneau remplit l'image. Même style exactement que l'interface en bois de la deuxième image : bois clair et chaud, contour brun foncé propre, rendu 2D simple et net, peu de détails, belle qualité. Sur un fond uni blanc pur, sans ombre portée, sans décor. Aucun texte, aucun chiffre, aucune lettre, pas de logo.",
+  "refs": [
+   "assets/hf/refs/fin-panneau-actuel.png",
+   "assets/hf/refs/ui-bois-choisi.png"
+  ],
+  "aspect": "4:3",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, scenery, shadow, background, 3d render, photo"
+ },
+ {
+  "name": "bois-cadenas-v1",
+  "model": "grok",
+  "prompt": "Dessine UN cadenas fermé, simple et mignon : le corps en bois clair avec un contour brun foncé et un trou de serrure brun foncé, l'anse en métal doré. Il est centré et occupe 80 % de l'image. Même style exactement que l'interface en bois de la deuxième image : bois clair et chaud, contour brun foncé propre, rendu 2D simple et net, peu de détails, belle qualité. Sur un fond uni blanc pur, sans ombre portée, sans décor. Aucun texte, aucun chiffre, aucune lettre, pas de logo.",
+  "refs": [
+   "assets/hf/refs/ui-bois-choisi.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, scenery, shadow, background, 3d render, photo"
  }
 ]
