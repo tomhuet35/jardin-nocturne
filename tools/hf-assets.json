@@ -7396,5 +7396,65 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-q2",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment Fumant, niveau 1). Garde EXACTEMENT le même personnage et le même style : même piment courbé comme une petite queue de dragon, même visage, même contour sombre épais, mêmes couleurs vives et brillantes, même tige avec ses feuilles, même cadrage. Niveau 2, « Piment Ardent » : le même piment, un peu plus grand, d'un rouge plus profond, avec deux volutes de vapeur chaude au-dessus de la tête et une feuille de plus sur la tige. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/perso-piment-v10.png",
+   "assets/hf/refs/plantes-style2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment-a1",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment Fumant, niveau 1). Garde EXACTEMENT le même personnage et le même style : même piment courbé comme une petite queue de dragon, même visage, même contour sombre épais, mêmes couleurs vives et brillantes, même tige avec ses feuilles, même cadrage. Voie A niveau 3, « Piment Braise » (sa chaleur porte plus loin) : le même piment devenu rouge-orangé, de petites braises dorées qui flottent en cercle autour de lui, la vapeur devient une petite flamme douce au-dessus de sa tête. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/perso-piment-v10.png",
+   "assets/hf/refs/plantes-style2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment-a2",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment Fumant, niveau 1). Garde EXACTEMENT le même personnage et le même style : même piment courbé comme une petite queue de dragon, même visage, même contour sombre épais, mêmes couleurs vives et brillantes, même tige avec ses feuilles, même cadrage. Voie A niveau 4, « Piment Volcan » (chaleur qui porte très loin) : le même piment plus grand et majestueux, rouge vif avec des reflets dorés, une couronne de flammes orange au sommet, un grand anneau de chaleur dorée lumineuse autour de lui, air fier. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/perso-piment-v10.png",
+   "assets/hf/refs/plantes-style2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment-b1",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment Fumant, niveau 1). Garde EXACTEMENT le même personnage et le même style : même piment courbé comme une petite queue de dragon, même visage, même contour sombre épais, mêmes couleurs vives et brillantes, même tige avec ses feuilles, même cadrage. Voie B niveau 3, « Piment Câlin » (il soigne le village) : le même piment avec un petit cœur rose qui sort de sa vapeur, des joues plus roses, des yeux doux, une petite feuille en forme de cœur sur sa tige. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/perso-piment-v10.png",
+   "assets/hf/refs/plantes-style2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment-b2",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment Fumant, niveau 1). Garde EXACTEMENT le même personnage et le même style : même piment courbé comme une petite queue de dragon, même visage, même contour sombre épais, mêmes couleurs vives et brillantes, même tige avec ses feuilles, même cadrage. Voie B niveau 4, « Cœur-de-Feu » (soigne le village à chaque vague) : le même piment plus grand, rouge et rose, sa vapeur forme trois petits cœurs dorés qui s'envolent, une douce lueur rose et dorée autour de lui, sourire tendre. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/perso-piment-v10.png",
+   "assets/hf/refs/plantes-style2.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render, arms"
  }
 ]
