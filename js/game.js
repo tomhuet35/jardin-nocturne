@@ -2807,7 +2807,7 @@ function showSurvival(){
   show(fxScene('survie-fond-v1.jpg', 'fxset fxsurv fxcover', `<img class="scadre" src="assets/img/cadre-titre-v2.webp" alt="" style="${fxAt(685, 40, 640, 146)}">
     <b class="stitle" style="${fxAt(762, 65, 486, 96)}">Survie</b>${fxBack(70, 90, 110)}${fxCount(1640, 46, 320, 104)}
     <div class="smode" style="${fxAt(1120, 182, 720, 66)}"><button class="${sbx ? '' : 'on'}" data-act="smode" data-m="0">Survie</button><button class="${sbx ? 'on' : ''}" data-act="smode" data-m="1">Bac à sable</button></div>
-    <div class="scard paper${open ? '' : ' lock'}" style="${fxAt(578, 522, 406, 250)}">
+    <div class="scard${open ? '' : ' lock'}" style="${fxAt(150, 200, 900, 700)}">
       <img class="smapi" src="assets/img/${G.art}${imgExt(G.art)}" alt="">
       ${open ? '' : `<div class="slockc">${ic('cadenas-or', '🔒', 'slki')}<p>${esc(m.lock)}</p></div>`}
       <div class="sname"><b>${esc(m.name)}</b><span class="sdots">${SURV_MAPS.length < 2 ? '' : SURV_MAPS.map((x, i) => `<i class="${i === mi ? 'on' : ''}${x.open() ? '' : ' off'}"></i>`).join('')}</span></div>
