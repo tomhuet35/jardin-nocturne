@@ -7829,5 +7829,44 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, letters, numbers, plants, characters, scenery, shadow, background, 3d render, photo"
+ },
+ {
+  "name": "ombres-maq-fidele",
+  "model": "grok",
+  "prompt": "Première image : les 5 ombres (les ennemis) actuelles d'un jeu de tower defense pour enfants, de gauche à droite : la Brume (une goutte de fumée avec un sourire), la Furtive (allongée, elle file très vite), la Nuée (trois toutes petites ombres collées), la Voilée (un petit fantôme pâle et doux), le Colosse (une grosse ombre lourde). Deuxième image : la nouvelle direction artistique du jeu (2D simple, nuit douce, peu de détails, belle qualité). Troisième image : un personnage du jeu dans ce style. Redessine ces 5 MÊMES ombres, dans le même ordre, alignées de gauche à droite, bien espacées et de tailles différentes comme dans la première image, dans la nouvelle direction artistique. On doit les reconnaître tout de suite. Elles restent mignonnes, un peu espiègles, jamais effrayantes. Elles doivent bien se voir sur l'herbe verte foncée et sur le chemin brun du jeu. Style : fidèle au style de la troisième image : contour sombre propre, couleurs violettes et bleues plus douces, rendu un peu brillant mais moins néon, petits visages simples avec des yeux blancs. Fond uni vert herbe foncé. Pas de texte, pas d'étiquette, pas de décor.",
+  "refs": [
+   "assets/hf/refs/ombres-actuelles.png",
+   "assets/hf/refs/da-carte-n1.jpg",
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, labels, scary, horror, realistic, 3d render, photo"
+ },
+ {
+  "name": "ombres-maq-doudou",
+  "model": "grok",
+  "prompt": "Première image : les 5 ombres (les ennemis) actuelles d'un jeu de tower defense pour enfants, de gauche à droite : la Brume (une goutte de fumée avec un sourire), la Furtive (allongée, elle file très vite), la Nuée (trois toutes petites ombres collées), la Voilée (un petit fantôme pâle et doux), le Colosse (une grosse ombre lourde). Deuxième image : la nouvelle direction artistique du jeu (2D simple, nuit douce, peu de détails, belle qualité). Troisième image : un personnage du jeu dans ce style. Redessine ces 5 MÊMES ombres, dans le même ordre, alignées de gauche à droite, bien espacées et de tailles différentes comme dans la première image, dans la nouvelle direction artistique. On doit les reconnaître tout de suite. Elles restent mignonnes, un peu espiègles, jamais effrayantes. Elles doivent bien se voir sur l'herbe verte foncée et sur le chemin brun du jeu. Style : des petites boules de brume toutes douces et rondes, aspect un peu duveteux comme de la fumée en peluche, violet et bleu nuit pastel, contour doux, gros yeux ronds brillants, joues un peu roses. Fond uni vert herbe foncé. Pas de texte, pas d'étiquette, pas de décor.",
+  "refs": [
+   "assets/hf/refs/ombres-actuelles.png",
+   "assets/hf/refs/da-carte-n1.jpg",
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, labels, scary, horror, realistic, 3d render, photo"
+ },
+ {
+  "name": "ombres-maq-silhouette",
+  "model": "grok",
+  "prompt": "Première image : les 5 ombres (les ennemis) actuelles d'un jeu de tower defense pour enfants, de gauche à droite : la Brume (une goutte de fumée avec un sourire), la Furtive (allongée, elle file très vite), la Nuée (trois toutes petites ombres collées), la Voilée (un petit fantôme pâle et doux), le Colosse (une grosse ombre lourde). Deuxième image : la nouvelle direction artistique du jeu (2D simple, nuit douce, peu de détails, belle qualité). Troisième image : un personnage du jeu dans ce style. Redessine ces 5 MÊMES ombres, dans le même ordre, alignées de gauche à droite, bien espacées et de tailles différentes comme dans la première image, dans la nouvelle direction artistique. On doit les reconnaître tout de suite. Elles restent mignonnes, un peu espiègles, jamais effrayantes. Elles doivent bien se voir sur l'herbe verte foncée et sur le chemin brun du jeu. Style : des silhouettes d'ombre très simples presque plates, violet nuit profond avec un fin liseré lumineux lavande tout autour, de grands yeux qui brillent en blanc-jaune, très peu de détails, formes très lisibles. Fond uni vert herbe foncé. Pas de texte, pas d'étiquette, pas de décor.",
+  "refs": [
+   "assets/hf/refs/ombres-actuelles.png",
+   "assets/hf/refs/da-carte-n1.jpg",
+   "assets/hf/refs/piment-choisi.png"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, labels, scary, horror, realistic, 3d render, photo"
  }
 ]
