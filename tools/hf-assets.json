@@ -7324,5 +7324,77 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "arms, hands, legs, text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v7",
+  "model": "grok",
+  "prompt": "Dessine une nouvelle plante pour ce jeu mobile pour enfants : le Piment, joyeux et plein d'énergie, qui réchauffe et encourage les plantes autour de lui. Garde la personnalité énergique du piment de la deuxième image, mais dessine-le STRICTEMENT dans le style des plantes de la première image : contour sombre épais, couleurs vives et brillantes, ombrage simple et lisse, petit visage tout simple aux joues roses, formes rondes. La plante : une fleur dont les pétales sont six petits piments rouges disposés en couronne autour d'un grand visage rond orange et souriant (construite comme le Tournesol de la référence), tige verte et deux feuilles. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style2.jpg",
+   "assets/hf/perso-piment-v1.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v8",
+  "model": "grok",
+  "prompt": "Dessine une nouvelle plante pour ce jeu mobile pour enfants : le Piment, joyeux et plein d'énergie, qui réchauffe et encourage les plantes autour de lui. Garde la personnalité énergique du piment de la deuxième image, mais dessine-le STRICTEMENT dans le style des plantes de la première image : contour sombre épais, couleurs vives et brillantes, ombrage simple et lisse, petit visage tout simple aux joues roses, formes rondes. La plante : un piment rouge très court et tout rond, dodu comme une petite boule, avec une queue verte en spirale sur la tête et deux petites feuilles en bas ; gros yeux brillants, sourire malicieux, joues roses ; deux petites feuilles levées comme des bras pour encourager. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style2.jpg",
+   "assets/hf/perso-piment-v1.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v9",
+  "model": "grok",
+  "prompt": "Dessine une nouvelle plante pour ce jeu mobile pour enfants : le Piment, joyeux et plein d'énergie, qui réchauffe et encourage les plantes autour de lui. Garde la personnalité énergique du piment de la deuxième image, mais dessine-le STRICTEMENT dans le style des plantes de la première image : contour sombre épais, couleurs vives et brillantes, ombrage simple et lisse, petit visage tout simple aux joues roses, formes rondes. La plante : un piment rouge dodu planté dans la terre, avec une petite couronne de flammes orange sur la tête à la place de la queue, sourcils décidés et grand sourire, deux feuilles à sa base. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style2.jpg",
+   "assets/hf/perso-piment-v1.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v10",
+  "model": "grok",
+  "prompt": "Dessine une nouvelle plante pour ce jeu mobile pour enfants : le Piment, joyeux et plein d'énergie, qui réchauffe et encourage les plantes autour de lui. Garde la personnalité énergique du piment de la deuxième image, mais dessine-le STRICTEMENT dans le style des plantes de la première image : contour sombre épais, couleurs vives et brillantes, ombrage simple et lisse, petit visage tout simple aux joues roses, formes rondes. La plante : un piment rouge courbé comme une petite virgule, la pointe enroulée comme une queue de dragon mignon, petites joues rouge vif, yeux pétillants, une petite bouffée de vapeur chaude qui sort du haut, posé sur une tige avec deux feuilles. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style2.jpg",
+   "assets/hf/perso-piment-v1.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v11",
+  "model": "grok",
+  "prompt": "Dessine une nouvelle plante pour ce jeu mobile pour enfants : le Piment, joyeux et plein d'énergie, qui réchauffe et encourage les plantes autour de lui. Garde la personnalité énergique du piment de la deuxième image, mais dessine-le STRICTEMENT dans le style des plantes de la première image : contour sombre épais, couleurs vives et brillantes, ombrage simple et lisse, petit visage tout simple aux joues roses, formes rondes. La plante : un piment rouge et jaune debout dans un petit pot en terre cuite, avec un bandeau de feuille verte sur le front comme un sportif, un sourire confiant, deux petites feuilles en bras, de petites étincelles chaudes autour. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style2.jpg",
+   "assets/hf/perso-piment-v1.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
+ },
+ {
+  "name": "perso-piment-v12",
+  "model": "grok",
+  "prompt": "Dessine une nouvelle plante pour ce jeu mobile pour enfants : le Piment, joyeux et plein d'énergie, qui réchauffe et encourage les plantes autour de lui. Garde la personnalité énergique du piment de la deuxième image, mais dessine-le STRICTEMENT dans le style des plantes de la première image : contour sombre épais, couleurs vives et brillantes, ombrage simple et lisse, petit visage tout simple aux joues roses, formes rondes. La plante : un piment rouge brillant au bout d'une tige, qui serre contre lui une petite braise dorée en forme de cœur entre deux feuilles, yeux doux et sourire tendre, chaleur dorée autour. Vue de face, une seule plante centrée, en entier, sur un fond uni bleu nuit très sombre. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style2.jpg",
+   "assets/hf/perso-piment-v1.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, painterly, realistic, photo, 3d render"
  }
 ]
