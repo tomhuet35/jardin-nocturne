@@ -7621,5 +7621,53 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, letters, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment5-b1-1",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1 ; deuxième image : sa forme du niveau 2, orange, à deux piments). Garde le même style exactement : contour sombre, rendu brillant, couleurs vives, petits visages simples aux joues roses, tige verte recourbée, feuilles rondes. VOIE B niveau 3, Piment Soleil (distance) : la plante est plus haute que le niveau 2 (environ 80 % de la hauteur de l'image) mais reste bien fournie : une tige verte solide avec six feuilles, qui porte TROIS piments jaune soleil dodus dressés vers le haut en forme de V, le piment du milieu, le plus grand, a un visage souriant qui regarde au loin. Silhouette en hauteur, comme une plante qui guette. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png",
+   "assets/hf/perso-piment4-q2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment5-b1-2",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1 ; deuxième image : sa forme du niveau 2, orange, à deux piments). Garde le même style exactement : contour sombre, rendu brillant, couleurs vives, petits visages simples aux joues roses, tige verte recourbée, feuilles rondes. VOIE B niveau 3, Piment Soleil (distance) : la plante est plus haute que le niveau 2 (environ 80 % de la hauteur de l'image) mais reste bien fournie : une tige verte solide avec six feuilles, qui porte TROIS piments jaune soleil dodus dressés vers le haut en forme de V, le piment du milieu, le plus grand, a un visage souriant qui regarde au loin. Silhouette en hauteur, comme une plante qui guette. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png",
+   "assets/hf/perso-piment4-q2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment5-b2-1",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1 ; deuxième image : sa forme du niveau 2, orange, à deux piments). Garde le même style exactement : contour sombre, rendu brillant, couleurs vives, petits visages simples aux joues roses, tige verte recourbée, feuilles rondes. VOIE B niveau 4, Piment Doré (grande distance) : la plante la plus haute (environ 90 % de la hauteur de l'image), une tige verte solide et feuillue, avec une grande couronne de CINQ piments dorés brillants et dodus dressés vers le haut en éventail, comme une main ouverte vers le ciel, le grand piment doré du centre a un visage joyeux. Beaucoup de feuilles le long de la tige, silhouette fière et élancée. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png",
+   "assets/hf/perso-piment4-q2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
+ },
+ {
+  "name": "perso-piment5-b2-2",
+  "model": "grok",
+  "prompt": "Dessine une forme améliorée de cette plante d'un jeu mobile pour enfants (première image : le Piment rouge, niveau 1 ; deuxième image : sa forme du niveau 2, orange, à deux piments). Garde le même style exactement : contour sombre, rendu brillant, couleurs vives, petits visages simples aux joues roses, tige verte recourbée, feuilles rondes. VOIE B niveau 4, Piment Doré (grande distance) : la plante la plus haute (environ 90 % de la hauteur de l'image), une tige verte solide et feuillue, avec une grande couronne de CINQ piments dorés brillants et dodus dressés vers le haut en éventail, comme une main ouverte vers le ciel, le grand piment doré du centre a un visage joyeux. Beaucoup de feuilles le long de la tige, silhouette fière et élancée. Pas d'effet en plus : pas de flammes, pas de cœurs, pas d'aura, pas d'étincelles, pas de pot. Vue de face, une seule plante centrée, en entier, sur un fond uni blanc. Pas de texte, pas de décor.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png",
+   "assets/hf/perso-piment4-q2.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, thin stick, bare stem, flames, hearts, aura, sparkles, pot, scenery, realistic, photo, 3d render, arms"
  }
 ]
