@@ -7904,5 +7904,57 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, letters, numbers, characters, scenery, shadow, background, 3d render, photo"
+ },
+ {
+  "name": "hud-lune-v1a",
+  "model": "grok",
+  "prompt": "Dessine un croissant de lune doré et jaune chaud, avec un petit visage endormi tout mignon et des joues roses, et une petite étoile qui brille à côté. Il remplace la lune de la première image. Même style exactement que le cœur de la troisième image : icône de jeu mobile pour enfants, 2D simple, contour brun-violet foncé propre, brillance douce, petit visage mignon souriant. Une seule icône, centrée, qui occupe 80 % de l'image, sur un fond uni blanc pur, sans ombre portée. Aucun texte, aucun chiffre, aucune lettre.",
+  "refs": [
+   "assets/hf/refs/da-ico-lune.png",
+   "assets/hf/refs/da-ico-rosee.png",
+   "assets/hf/refs/ico2-coeur.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, background, shadow, scenery, 3d render, photo"
+ },
+ {
+  "name": "hud-lune-v1b",
+  "model": "grok",
+  "prompt": "Dessine un croissant de lune doré et jaune chaud, avec un petit visage endormi tout mignon et des joues roses, et une petite étoile qui brille à côté. Il remplace la lune de la première image. Même style exactement que le cœur de la troisième image : icône de jeu mobile pour enfants, 2D simple, contour brun-violet foncé propre, brillance douce, petit visage mignon souriant. Une seule icône, centrée, qui occupe 80 % de l'image, sur un fond uni blanc pur, sans ombre portée. Aucun texte, aucun chiffre, aucune lettre.",
+  "refs": [
+   "assets/hf/refs/da-ico-lune.png",
+   "assets/hf/refs/da-ico-rosee.png",
+   "assets/hf/refs/ico2-coeur.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, background, shadow, scenery, 3d render, photo"
+ },
+ {
+  "name": "hud-rosee-v1a",
+  "model": "grok",
+  "prompt": "Dessine une goutte de rosée bien ronde, d'un bleu clair lumineux, avec un petit visage souriant et des joues roses, un reflet blanc brillant en haut, et une petite feuille verte collée sur le côté. Elle remplace la goutte de la deuxième image. Même style exactement que le cœur de la troisième image : icône de jeu mobile pour enfants, 2D simple, contour brun-violet foncé propre, brillance douce, petit visage mignon souriant. Une seule icône, centrée, qui occupe 80 % de l'image, sur un fond uni blanc pur, sans ombre portée. Aucun texte, aucun chiffre, aucune lettre.",
+  "refs": [
+   "assets/hf/refs/da-ico-lune.png",
+   "assets/hf/refs/da-ico-rosee.png",
+   "assets/hf/refs/ico2-coeur.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, background, shadow, scenery, 3d render, photo"
+ },
+ {
+  "name": "hud-rosee-v1b",
+  "model": "grok",
+  "prompt": "Dessine une goutte de rosée bien ronde, d'un bleu clair lumineux, avec un petit visage souriant et des joues roses, un reflet blanc brillant en haut, et une petite feuille verte collée sur le côté. Elle remplace la goutte de la deuxième image. Même style exactement que le cœur de la troisième image : icône de jeu mobile pour enfants, 2D simple, contour brun-violet foncé propre, brillance douce, petit visage mignon souriant. Une seule icône, centrée, qui occupe 80 % de l'image, sur un fond uni blanc pur, sans ombre portée. Aucun texte, aucun chiffre, aucune lettre.",
+  "refs": [
+   "assets/hf/refs/da-ico-lune.png",
+   "assets/hf/refs/da-ico-rosee.png",
+   "assets/hf/refs/ico2-coeur.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, background, shadow, scenery, 3d render, photo"
  }
 ]
