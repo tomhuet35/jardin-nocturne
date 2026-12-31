@@ -7181,5 +7181,60 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-mousse-v4",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : une plante gentille qui encourage les plantes autour d'elle (elles tirent plus vite) et les réchauffe quand le givre arrive. Mère-Fougère : une grande fougère gracieuse avec un visage doux et bienveillant au centre, ses frondes enroulées forment des bras protecteurs ouverts, de petites spores dorées lumineuses flottent autour d'elle comme des encouragements. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-mousse-v5",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : une plante gentille qui encourage les plantes autour d'elle (elles tirent plus vite) et les réchauffe quand le givre arrive. Grand-Père Champignon : un champignon trapu au chapeau violet tacheté de points lumineux, avec une longue barbe de mousse verte, de petits yeux souriants, il tient un bâton de brindille avec une goutte de rosée lumineuse au bout. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-mousse-v6",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : une plante gentille qui encourage les plantes autour d'elle (elles tirent plus vite) et les réchauffe quand le givre arrive. Hérisson de mousse : un petit hérisson tout rond dont le dos est couvert de mousse verte et de minuscules fleurs roses et blanches à la place des piquants, un museau mignon, des yeux brillants, il rayonne d'une lueur chaude. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-mousse-v7",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : une plante gentille qui encourage les plantes autour d'elle (elles tirent plus vite) et les réchauffe quand le givre arrive. Fleur-Tambour : une fleur joyeuse aux pétales orange et rouges dont le cœur est un petit tambour en bois, deux feuilles-baguettes en guise de bras qui tapent dessus, des petites notes de lumière dorée s'envolent. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
+ },
+ {
+  "name": "perso-mousse-v8",
+  "model": "grok",
+  "prompt": "Dessine un nouveau personnage plante pour un jeu mobile de tower defense pour enfants : une plante gentille qui encourage les plantes autour d'elle (elles tirent plus vite) et les réchauffe quand le givre arrive. Chouette de mousse : une petite chouette ronde faite de mousse et de feuilles, avec de grands yeux dorés lumineux et doux, de petites ailes de feuilles ouvertes, une couronne de fleurs blanches sur la tête, perchée sur une souche. Vue de face, un seul personnage centré, en entier, sur un fond uni violet très sombre. Exactement dans le même style que les plantes de la première image : illustration 2D peinte à la main, contours nets et sombres, formes simples, couleurs vives et douces, petite lueur magique. Qualité premium de jeu mobile, simple et lisible même en petit. Pas de texte, pas d'autre personnage, pas de décor.",
+  "refs": [
+   "assets/hf/refs/plantes-style.jpg"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, letters, multiple characters, scenery, background details, blurry, photo, 3d render"
  }
 ]
