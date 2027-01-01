@@ -2254,14 +2254,14 @@ function showMissions(){
         <p class="mtx">${esc(m.txt)}</p>
         <span class="mct">${m.p.toLocaleString('fr-FR')} / ${m.n.toLocaleString('fr-FR')}</span></div>
       <div class="mbar mbar-${MIS_BAR}${f >= 1 ? ' full' : ''}" style="${fxAt(gx + 4, gy - 17, gw - 8, 34)}"><i style="width:${(f*100).toFixed(1)}%"></i>${[1, 2, 3, 4].map(k => `<b style="left:${k*20}%"></b>`).join('')}</div>`; }).join('');
-  const lant = MIS_LANT.map(([x, y], i) => i < got ? `<i class="mlg" style="${fxAt(x - 110, y - 110, 220, 220)}"></i><span class="mlon" style="${fxAt(x - 61, y - 117, 122, 194)};--d:${(-i*.7).toFixed(1)}s"><img src="assets/img/mis-lanterne-on-v1.webp" alt=""></span>` : '').join('');
+  const lant = MIS_LANT.map(([x, y], i) => i < got ? `<i class="mlg" style="${fxAt(x - 110, y - 110, 220, 220)}"></i><span class="mlon" style="${fxAt(x - 61, y - 117, 122, 194)};--d:${(-i*.7).toFixed(1)}s"><img src="assets/img/mis-lanterne-on-v2-${i + 1}.webp" alt=""></span>` : '').join('');
   const bonusOk = got >= 3 && !save.mis.bonus;
   const bonus = save.mis.bonus ? `<span class="mbon got" style="${fxAt(905, 852, 190, 74)}">✓ Bonus</span>`
     : `<${bonusOk ? 'button data-act="misBonus"' : 'span'} class="mbon${bonusOk ? ' ready' : ''}" style="${fxAt(905, 852, 190, 74)}">${ic('ico2-graine', '✦', 'mpi')}<b>+${MIS_BONUS}</b></${bonusOk ? 'button' : 'span'}>`;
   const d = new Date(), hrs = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d)/36e5));
   const tip = L.some(m => m.p >= m.n && !m.got) ? 'Touche les graines pour les prendre !' : bonusOk ? 'Les trois lanternes brillent : prends ton bonus !'
     : got >= 3 ? 'Bravo ! Reviens demain pour de nouvelles missions.' : 'Réussis les missions pour allumer les lanternes !';
-  show(fxScene('missions-fond-v6.jpg', 'fxmis2 fxcover', `<b class="stitle" style="${fxAt(762, 59, 486, 96)}">Missions du jour</b>`
+  show(fxScene('missions-fond-v7.jpg', 'fxmis2 fxcover', `<b class="stitle" style="${fxAt(762, 59, 486, 96)}">Missions du jour</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + plaques + lant + bonus + `<p class="mtime" style="${fxAt(40, 880, 520, 60)}">Nouvelles missions dans ${hrs} h</p>`), true);
