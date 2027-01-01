@@ -8035,5 +8035,29 @@
   "aspect": "2:1",
   "res": "2k",
   "negative": "text, letters, numbers, characters, potted plants on the shelf, 3d render, photo"
+ },
+ {
+  "name": "serre-maq-logique-a",
+  "model": "grok",
+  "prompt": "Première image : la serre vue de l'extérieur dans le village du jeu. Deuxième image : l'écran actuel de l'intérieur de la serre. Redessine l'INTÉRIEUR de CETTE serre de la première image, pour que ce soit logique : même armature en métal bleu-vert en arches, mêmes grandes vitres claires un peu dorées par la lumière, même muret en pierres grises en bas, même sol en carreaux jaune doré, même lierre vert qui grimpe sur l'armature, mêmes pots en terre cuite avec des fleurs roses posés par terre sur les côtés, la nuit étoilée et la lune à travers les vitres. Garde EXACTEMENT la même disposition et le même cadrage que la deuxième image : le cadre de titre doré vide en haut au centre, la grande étagère en bois à trois planches à gauche avec ses planches vides, le grand panneau crème encadré de doré à droite, vide. Lumière chaude et douce à l'intérieur, comme sur la première image. Style 2D simple, contours propres, peu de détails, belle qualité, pas trop « IA ». Aucun texte, aucun chiffre, aucune plante sur l'étagère, aucun personnage.",
+  "refs": [
+   "assets/hf/refs/serre-exterieur.png",
+   "assets/hf/refs/da-serre-v9.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, plants on the shelf, purple floor, 3d render, photo"
+ },
+ {
+  "name": "serre-maq-logique-b",
+  "model": "grok",
+  "prompt": "Première image : la serre vue de l'extérieur dans le village du jeu. Deuxième image : l'écran actuel de l'intérieur de la serre. Redessine l'INTÉRIEUR de CETTE serre de la première image, pour que ce soit logique : même armature en métal bleu-vert en arches, mêmes grandes vitres claires un peu dorées par la lumière, même muret en pierres grises en bas, même sol en carreaux jaune doré, même lierre vert qui grimpe sur l'armature, mêmes pots en terre cuite avec des fleurs roses posés par terre sur les côtés, la nuit étoilée et la lune à travers les vitres. Garde EXACTEMENT la même disposition et le même cadrage que la deuxième image : le cadre de titre doré vide en haut au centre, la grande étagère en bois à trois planches à gauche avec ses planches vides, le grand panneau crème encadré de doré à droite, vide. Ambiance un peu plus nocturne : lumière dorée de deux lanternes accrochées à l'armature, et le reflet bleu de la lune sur les vitres. Style 2D simple, contours propres, peu de détails, belle qualité, pas trop « IA ». Aucun texte, aucun chiffre, aucune plante sur l'étagère, aucun personnage.",
+  "refs": [
+   "assets/hf/refs/serre-exterieur.png",
+   "assets/hf/refs/da-serre-v9.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, plants on the shelf, purple floor, 3d render, photo"
  }
 ]
