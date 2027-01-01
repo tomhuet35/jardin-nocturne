@@ -8229,5 +8229,93 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, background, ground, grass, shadow, scary, 3d render, photo"
+ },
+ {
+  "name": "maison-modele-chaume",
+  "model": "grok",
+  "prompt": "Transforme cette maison en chaumière : gros toit de chaume doré et arrondi qui descend bas, murs blancs à colombages en bois brun, petite cheminée en pierre. Même cadrage exactement que l'image : même angle de vue de trois quarts, même taille, même place dans l'image, porte d'entrée au même endroit avec ses petites marches en pierre en bas, fenêtres allumées jaune chaud. Même style que l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-v3-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-modele-champignon",
+  "model": "grok",
+  "prompt": "Transforme cette maison en maison champignon : le toit est un grand chapeau de champignon rouge à pois blancs qui déborde, les murs sont un pied de champignon crème arrondi, fenêtres rondes. Même cadrage exactement que l'image : même angle de vue de trois quarts, même taille, même place dans l'image, porte d'entrée au même endroit avec ses petites marches en pierre en bas, fenêtres allumées jaune chaud. Même style que l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-v3-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-modele-rondins",
+  "model": "grok",
+  "prompt": "Transforme cette maison en chalet en rondins de bois : murs en gros rondins bruns, toit en bardeaux de bois vert sapin, grande cheminée en pierre sur le côté, petit porche en bois. Même cadrage exactement que l'image : même angle de vue de trois quarts, même taille, même place dans l'image, porte d'entrée au même endroit avec ses petites marches en pierre en bas, fenêtres allumées jaune chaud. Même style que l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-v3-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-modele-tourelle",
+  "model": "grok",
+  "prompt": "Transforme cette maison en maison de magicien : murs en pierre bleu-gris, une petite tourelle ronde sur le côté avec un toit pointu bleu nuit décoré de petites étoiles dorées, fenêtres rondes. Même cadrage exactement que l'image : même angle de vue de trois quarts, même taille, même place dans l'image, porte d'entrée au même endroit avec ses petites marches en pierre en bas, fenêtres allumées jaune chaud. Même style que l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-v3-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-modele-briques",
+  "model": "grok",
+  "prompt": "Transforme cette maison en maison en briques roses sur deux étages, étroite et haute, toit d'ardoise bleue pointu avec une lucarne, volets blancs. Même cadrage exactement que l'image : même angle de vue de trois quarts, même taille, même place dans l'image, porte d'entrée au même endroit avec ses petites marches en pierre en bas, fenêtres allumées jaune chaud. Même style que l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-v3-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-modele-mousse",
+  "model": "grok",
+  "prompt": "Transforme cette maison en maison de fée fleurie : murs en pierre claire couverts de lierre, toit arrondi en mousse verte plein de petites fleurs roses et blanches, porte ronde. Même cadrage exactement que l'image : même angle de vue de trois quarts, même taille, même place dans l'image, porte d'entrée au même endroit avec ses petites marches en pierre en bas, fenêtres allumées jaune chaud. Même style que l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-v3-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-modele-colline",
+  "model": "grok",
+  "prompt": "Transforme cette maison en maison de hobbit : une petite colline herbeuse arrondie avec une porte ronde verte au milieu, deux fenêtres rondes, une petite cheminée qui sort de l'herbe en haut. Même cadrage exactement que l'image : même angle de vue de trois quarts, même taille, même place dans l'image, porte d'entrée au même endroit avec ses petites marches en pierre en bas, fenêtres allumées jaune chaud. Même style que l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-v3-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-modele-bonbon",
+  "model": "grok",
+  "prompt": "Transforme cette maison en maison en pain d'épice : murs en biscuit brun doré, toit couvert de glaçage blanc qui coule, décorée de bonbons colorés et de sucres d'orge. Même cadrage exactement que l'image : même angle de vue de trois quarts, même taille, même place dans l'image, porte d'entrée au même endroit avec ses petites marches en pierre en bas, fenêtres allumées jaune chaud. Même style que l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-v3-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
  }
 ]
