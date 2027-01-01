@@ -7980,5 +7980,27 @@
   "aspect": "2:1",
   "res": "2k",
   "negative": "text, numbers, faces, background, ground, shadow, different pots, 3d render, photo"
+ },
+ {
+  "name": "charge-lanterne-v1a",
+  "model": "grok",
+  "prompt": "Deux lanternes de jardin IDENTIQUES posées côte à côte, bien espacées, même taille, même forme, pour un jeu mobile pour enfants. Une lanterne carrée simple en métal sombre brun-violet avec un anneau en haut, une vitre et une petite base, comme les lanternes de la première image. À gauche : la lanterne ÉTEINTE, vitre sombre bleu-gris, aucune lumière. À droite : exactement la même lanterne ALLUMÉE, avec une flamme dorée chaude à l'intérieur et la vitre jaune lumineuse. Style 2D simple, contours bruns propres, peu de détails, belle qualité. Fond uni blanc pur, sans ombre portée, sans halo autour, sans sol. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/da-missions-v6.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "negative": "text, background, ground, shadow, glow halo, different lanterns, 3d render, photo"
+ },
+ {
+  "name": "charge-lanterne-v1b",
+  "model": "grok",
+  "prompt": "Deux lanternes de jardin IDENTIQUES posées côte à côte, bien espacées, même taille, même forme, pour un jeu mobile pour enfants. Une lanterne carrée simple en métal sombre brun-violet avec un anneau en haut, une vitre et une petite base, comme les lanternes de la première image. À gauche : la lanterne ÉTEINTE, vitre sombre bleu-gris, aucune lumière. À droite : exactement la même lanterne ALLUMÉE, avec une flamme dorée chaude à l'intérieur et la vitre jaune lumineuse. Style 2D simple, contours bruns propres, peu de détails, belle qualité. Fond uni blanc pur, sans ombre portée, sans halo autour, sans sol. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/da-missions-v6.jpg"
+  ],
+  "aspect": "3:2",
+  "res": "2k",
+  "negative": "text, background, ground, shadow, glow halo, different lanterns, 3d render, photo"
  }
 ]
