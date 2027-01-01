@@ -7956,5 +7956,29 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, letters, numbers, background, shadow, scenery, 3d render, photo"
+ },
+ {
+  "name": "charge-pousse-v1a",
+  "model": "grok",
+  "prompt": "Une planche de 5 dessins alignés de gauche à droite, bien espacés, tous à la même taille et à la même hauteur, pour l'écran de chargement d'un jeu mobile pour enfants. Dans chaque dessin : EXACTEMENT le même petit pot en bois rond (planches de bois clair cerclées de deux anneaux de bois plus foncé), rempli de terre, vu un peu de face, posé au même endroit en bas. Seule la plante change et grandit d'un dessin à l'autre : 1) une graine qui dépasse à peine de la terre, 2) une toute petite pousse avec deux feuilles, 3) une tige plus haute avec quatre feuilles, 4) une plante haute avec un bouton de fleur fermé, 5) une grande fleur épanouie aux pétales roses et dorés qui brille doucement, avec un petit halo doré et quelques étincelles. Style exactement comme la deuxième image : 2D simple, contours bruns propres, couleurs douces, peu de détails, belle qualité, pas trop « IA ». Fond uni blanc pur, sans ombre portée, sans sol. Aucun texte, aucun chiffre, aucun visage.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png",
+   "assets/hf/refs/da-serre-v9.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, numbers, faces, background, ground, shadow, different pots, 3d render, photo"
+ },
+ {
+  "name": "charge-pousse-v1b",
+  "model": "grok",
+  "prompt": "Une planche de 5 dessins alignés de gauche à droite, bien espacés, tous à la même taille et à la même hauteur, pour l'écran de chargement d'un jeu mobile pour enfants. Dans chaque dessin : EXACTEMENT le même petit pot en bois rond (planches de bois clair cerclées de deux anneaux de bois plus foncé), rempli de terre, vu un peu de face, posé au même endroit en bas. Seule la plante change et grandit d'un dessin à l'autre : 1) une graine qui dépasse à peine de la terre, 2) une toute petite pousse avec deux feuilles, 3) une tige plus haute avec quatre feuilles, 4) une plante haute avec un bouton de fleur fermé, 5) une grande fleur épanouie aux pétales roses et dorés qui brille doucement, avec un petit halo doré et quelques étincelles. Style exactement comme la deuxième image : 2D simple, contours bruns propres, couleurs douces, peu de détails, belle qualité, pas trop « IA ». Fond uni blanc pur, sans ombre portée, sans sol. Aucun texte, aucun chiffre, aucun visage.",
+  "refs": [
+   "assets/hf/refs/piment-choisi.png",
+   "assets/hf/refs/da-serre-v9.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, numbers, faces, background, ground, shadow, different pots, 3d render, photo"
  }
 ]
