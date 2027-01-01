@@ -8002,5 +8002,38 @@
   "aspect": "3:2",
   "res": "2k",
   "negative": "text, background, ground, shadow, glow halo, different lanterns, 3d render, photo"
+ },
+ {
+  "name": "serre-maq-bois",
+  "model": "grok",
+  "prompt": "Redessine cette image de fond d'un jeu mobile pour enfants en gardant EXACTEMENT la même disposition et le même cadrage : le cadre de titre doré vide en haut au centre, la grande étagère en bois à trois planches à gauche (mêmes places, planches vides pour poser des pots), et le grand panneau crème encadré de doré à droite, vide. Change seulement le décor autour : l'intérieur d'une serre chaleureuse en bois : poutres en bois clair, grandes fenêtres carrées qui montrent la nuit étoilée, lianes et plantes suspendues au plafond, petites guirlandes de lumières dorées, sol en planches. Style 2D simple, contours propres, couleurs de nuit douces, peu de détails, belle qualité, pas trop « IA ». Aucun texte, aucun chiffre, aucune plante en pot sur l'étagère, aucun personnage.",
+  "refs": [
+   "assets/hf/refs/da-serre-v9.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, potted plants on the shelf, 3d render, photo"
+ },
+ {
+  "name": "serre-maq-lune",
+  "model": "grok",
+  "prompt": "Redessine cette image de fond d'un jeu mobile pour enfants en gardant EXACTEMENT la même disposition et le même cadrage : le cadre de titre doré vide en haut au centre, la grande étagère en bois à trois planches à gauche (mêmes places, planches vides pour poser des pots), et le grand panneau crème encadré de doré à droite, vide. Change seulement le décor autour : une serre ronde en verre sous un grand dôme, éclairée par la lune : armature fine blanche et vert d'eau, lumière bleue douce, quelques grandes feuilles vertes et des fleurs blanches, sol en pierres claires, ambiance calme et apaisante. Style 2D simple, contours propres, couleurs de nuit douces, peu de détails, belle qualité, pas trop « IA ». Aucun texte, aucun chiffre, aucune plante en pot sur l'étagère, aucun personnage.",
+  "refs": [
+   "assets/hf/refs/da-serre-v9.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, potted plants on the shelf, 3d render, photo"
+ },
+ {
+  "name": "serre-maq-cabane",
+  "model": "grok",
+  "prompt": "Redessine cette image de fond d'un jeu mobile pour enfants en gardant EXACTEMENT la même disposition et le même cadrage : le cadre de titre doré vide en haut au centre, la grande étagère en bois à trois planches à gauche (mêmes places, planches vides pour poser des pots), et le grand panneau crème encadré de doré à droite, vide. Change seulement le décor autour : l'intérieur d'une petite cabane de jardinier cosy : murs en planches, petits outils de jardin accrochés au mur (arrosoir, pelle, râteau), sacs de graines, une petite fenêtre ronde sur la nuit, une lanterne chaude, sol en terre battue avec un tapis. Style 2D simple, contours propres, couleurs de nuit douces, peu de détails, belle qualité, pas trop « IA ». Aucun texte, aucun chiffre, aucune plante en pot sur l'étagère, aucun personnage.",
+  "refs": [
+   "assets/hf/refs/da-serre-v9.jpg"
+  ],
+  "aspect": "2:1",
+  "res": "2k",
+  "negative": "text, letters, numbers, characters, potted plants on the shelf, 3d render, photo"
  }
 ]
