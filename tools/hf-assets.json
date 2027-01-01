@@ -8317,5 +8317,77 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-classique-bois",
+  "model": "grok",
+  "prompt": "Dessine une maison qui mélange les deux maisons des images. Elle a le toit en tuiles violettes arrondies de la maison classique, avec sa cheminée en pierre (comme sur l'image qui montre ce toit), et les murs en gros rondins de bois brun de la maison en bois, avec son petit porche en bois, sa porte cintrée, sa lanterne, ses jardinières de fleurs roses, ses marches et son banc (comme sur l'image qui montre ces murs). Même cadrage que la maison aux murs : même angle de vue de trois quarts, même taille, même place, porte au même endroit, fenêtres allumées jaune chaud. Même style que les images : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-bois-blanc.png",
+   "assets/hf/refs/maison-v3-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-classique-magicien",
+  "model": "grok",
+  "prompt": "Dessine une maison qui mélange les deux maisons des images. Elle a le toit en tuiles violettes arrondies de la maison classique, avec sa cheminée en pierre (comme sur l'image qui montre ce toit), et les murs en pierre bleu-gris de la maison du magicien, avec ses fenêtres rondes, sa porte en bois cintrée, sa lanterne, ses jardinières de fleurs roses, ses marches en pierre et son banc (comme sur l'image qui montre ces murs). Même cadrage que la maison aux murs : même angle de vue de trois quarts, même taille, même place, porte au même endroit, fenêtres allumées jaune chaud. Même style que les images : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-magicien-blanc.png",
+   "assets/hf/refs/maison-v3-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-bois-classique",
+  "model": "grok",
+  "prompt": "Dessine une maison qui mélange les deux maisons des images. Elle a le toit en bardeaux de bois vert sapin de la maison en bois, avec sa cheminée en pierre (comme sur l'image qui montre ce toit), et les murs en pierre grise de la maison classique, avec ses fenêtres arrondies, sa porte en bois cintrée, sa lanterne, ses jardinières de fleurs roses, ses marches en pierre et son banc (comme sur l'image qui montre ces murs). Même cadrage que la maison aux murs : même angle de vue de trois quarts, même taille, même place, porte au même endroit, fenêtres allumées jaune chaud. Même style que les images : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-v3-blanc.png",
+   "assets/hf/refs/maison-bois-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-bois-magicien",
+  "model": "grok",
+  "prompt": "Dessine une maison qui mélange les deux maisons des images. Elle a le toit en bardeaux de bois vert sapin de la maison en bois, avec sa cheminée en pierre (comme sur l'image qui montre ce toit), et les murs en pierre bleu-gris de la maison du magicien, avec ses fenêtres rondes, sa porte en bois cintrée, sa lanterne, ses jardinières de fleurs roses, ses marches en pierre et son banc (comme sur l'image qui montre ces murs). Même cadrage que la maison aux murs : même angle de vue de trois quarts, même taille, même place, porte au même endroit, fenêtres allumées jaune chaud. Même style que les images : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-magicien-blanc.png",
+   "assets/hf/refs/maison-bois-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-magicien-classique",
+  "model": "grok",
+  "prompt": "Dessine une maison qui mélange les deux maisons des images. Elle a le toit d'ardoise bleu nuit de la maison du magicien, avec sa petite tourelle ronde au toit pointu bleu nuit décoré d'étoiles dorées (comme sur l'image qui montre ce toit), et les murs en pierre grise de la maison classique, avec ses fenêtres arrondies, sa porte en bois cintrée, sa lanterne, ses jardinières de fleurs roses, ses marches en pierre et son banc (comme sur l'image qui montre ces murs). Même cadrage que la maison aux murs : même angle de vue de trois quarts, même taille, même place, porte au même endroit, fenêtres allumées jaune chaud. Même style que les images : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-v3-blanc.png",
+   "assets/hf/refs/maison-magicien-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-magicien-bois",
+  "model": "grok",
+  "prompt": "Dessine une maison qui mélange les deux maisons des images. Elle a le toit d'ardoise bleu nuit de la maison du magicien, avec sa petite tourelle ronde au toit pointu bleu nuit décoré d'étoiles dorées (comme sur l'image qui montre ce toit), et les murs en gros rondins de bois brun de la maison en bois, avec son petit porche en bois, sa porte cintrée, sa lanterne, ses jardinières de fleurs roses, ses marches et son banc (comme sur l'image qui montre ces murs). Même cadrage que la maison aux murs : même angle de vue de trois quarts, même taille, même place, porte au même endroit, fenêtres allumées jaune chaud. Même style que les images : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces, belle qualité. Une seule maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-bois-blanc.png",
+   "assets/hf/refs/maison-magicien-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
  }
 ]
