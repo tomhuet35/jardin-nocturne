@@ -339,7 +339,9 @@ function loadOne(n){
   });
 }
 const loader = $('loader');
-function setLoader(k, txt){ if (!loader) return; if (txt) $('ldtxt').textContent = txt; $('ldfill').style.width = Math.round(Math.max(0, Math.min(1, k))*100) + '%'; }
+function setLoader(k, txt){ if (!loader) return; if (txt) $('ldtxt').textContent = txt; k = Math.max(0, Math.min(1, k)); $('ldfill').style.width = Math.round(k*100) + '%';
+  // la pousse grandit avec le chargement : graine, pousse, tige, bouton, puis la fleur qui brille à 100 %
+  const st = k >= .999 ? 4 : Math.min(3, Math.floor(k/.25)); document.querySelectorAll('#ldpot .ldst').forEach((im, i) => im.classList.toggle('on', i === st)); $('ldpot').classList.toggle('fleur', st === 4); }
 function showLoader(txt){ if (!loader) return; setLoader(0, txt); loader.classList.remove('hide'); loader.hidden = false; }
 function hideLoader(){ if (!loader) return; loader.classList.add('hide'); setTimeout(() => { if (loader.classList.contains('hide')) loader.hidden = true; }, 450); }
 // attend une liste d'images en faisant avancer la barre
@@ -3323,7 +3325,7 @@ resize(); loadImages(); drawHandle(); showMenu();
 requestAnimationFrame(loop);
 
 // accès pour les tests automatiques
-window.JN = {setDay:n => { DAY_OFF = n; }, spawn:(t, n) => spawn(t, n || 1, 1), posAt:(d, r) => posAt(d, r), endGame:w => endGame(w), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGame({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel,
+window.JN = {setDay:n => { DAY_OFF = n; }, loader:(k, t) => { if (k < 0) return hideLoader(); if (loader.hidden || loader.classList.contains('hide')) showLoader(t); setLoader(k, t); }, spawn:(t, n) => spawn(t, n || 1, 1), posAt:(d, r) => posAt(d, r), endGame:w => endGame(w), damage:(e, v) => damage(e, v), centerOnPath:(x, y, a) => centerOnPath(x, y, a), get S(){ return S; }, get MAP(){ return MAP; }, save, play:(g, l) => startGame({mode:'campaign', g, l}), playLoad:(g, l) => startGame({mode:'campaign', g, l}), invalid:(x, y, t) => invalid(x, y, null, t || 'luciole'), paceNow, maskAt, startGame, startGameNow, startWave, sbSend, lv, playLevel,
   // pour les tests automatiques (robot joueur) : avancer le temps, planter, améliorer
   step:dt => update(dt), get W(){ return W; }, get H(){ return H; }, plantCost,
   place:(t, x, y) => { const n = S.plants.length; S.placing = t; tryPlace(x, y, false); S.placing = null; S.ghost = null; return S.plants.length > n; },
