@@ -1649,7 +1649,7 @@ function draw(){
 /* ================= Entrées ================= */
 function invalid(x, y, ignore, type){
   if (x < 16 || x > W-16 || y < (MAP.G.art ? -12 : 16) || y > (MAP.G.art ? H+18 : H-16)) return 'Trop près du bord';
-  if (!onDeck(x, y) && MAP.seg.some(s => distSeg(x, y, s) < (MAP.G.pathW || 52)/2 + 8)) return 'On ne peut pas planter sur le chemin';
+  if (!onDeck(x, y) && MAP.seg.some(s => distSeg(x, y, s) < (MAP.G.pathW || 52)/2 + 3)) return 'On ne peut pas planter sur le chemin';   // marge réduite (8 → 3) : on plante au bord du chemin
   if (placeMask()){
     const pts = around(x, y, 7);
     if (type === 'lotus'){ if (!pts[0].water || pts.filter(p => p.water).length < 4) return 'Le Lotus ne pousse que dans l’eau'; }
