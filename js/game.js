@@ -362,7 +362,7 @@ function needImages(names, from = 0, to = 1){
   return Promise.all(names.map(n => loadOne(n).then(() => { done++; setLoader(from + (to - from)*done/names.length); })));
 }
 function loadImages(){
-  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-da3-nue', 'bois-cadenas', 'maison-v2', 'fleche-entree', 'lumi', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
+  const names = [...Object.values(IMGS).flatMap(o => Object.values(o).flat()), ...Object.values(SHADOWS).map(d => d.img).filter(Boolean), 'ombre-ecorce-da3-nue', 'bois-cadenas-v2', 'maison-v2', 'fleche-entree', 'lumi', 'herbe', 'chemin', ...UIIMG, ...Object.values(DECO_IMG),
     ...[1, 2, 3, 4, 5].flatMap(i => ['sol-' + i, 'chemin-' + i]), ...ICONS];
   const t0 = performance.now(), fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
   const one = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
@@ -1744,7 +1744,7 @@ function buildShop(){
       const U = UNLOCK_AT[type] || 'Plus tard';
       b.className = 'card locked'; b.setAttribute('aria-label', `${D.name}, se débloque : ${U}`);
       const lc = document.createElement('canvas'); lc.width = 96; lc.height = 96; lc.dataset.type = type; icons.push(lc);
-      const lk = document.createElement('span'); lk.className = 'lockb'; lk.innerHTML = IMG['bois-cadenas'] ? ic('bois-cadenas', '🔒') : ic('icone-cadenas', '🔒');
+      const lk = document.createElement('span'); lk.className = 'lockb'; lk.innerHTML = IMG['bois-cadenas-v2'] ? ic('bois-cadenas-v2', '🔒') : ic('icone-cadenas', '🔒');
       const tx = document.createElement('span'); tx.className = 'unl'; tx.textContent = U;
       b.append(lc, lk);
       b.onclick = () => { SND.play('error'); toast(`${D.name} : se débloque au ${U.toLowerCase()} de la campagne`, 2.4); };
