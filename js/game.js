@@ -1730,8 +1730,9 @@ function drawHandle(){}
 /* ================= Panneau latéral ================= */
 const shop = $('shop'), icons = [];
 const UNLOCK_AT = Object.fromEntries(Object.entries(PLANT_UNLOCK).map(([t, i]) => [t, 'Niveau ' + (i + 1)]));
+const IK = Math.min(6, Math.ceil((window.devicePixelRatio || 1)*2));   // cases nettes sur écran Retina
 function drawShopIcons(){
-  for (const ic of icons){ const c = ic.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 48, 48); drawPlant(c, ic.dataset.type, 24, 28, PLANTS[ic.dataset.type].base[0], -1, 0, 1); }
+  for (const ic of icons){ if (ic.width !== 48*IK){ ic.width = ic.height = 48*IK; } const c = ic.getContext('2d'); c.setTransform(IK, 0, 0, IK, 0, 0); c.clearRect(0, 0, 48, 48); drawPlant(c, ic.dataset.type, 24, 28, PLANTS[ic.dataset.type].base[0], -1, 0, 1); }
 }
 function buildShop(){
   shop.textContent = ''; icons.length = 0;
@@ -1849,7 +1850,7 @@ function ui(){
   const L = lv(p);
   setText('iName', L.name);
   { const key = `${p.type}-${p.level}-${p.branch}-${!!IMG[L.img]}`;
-    if (cache.iPort !== key){ cache.iPort = key; const c = $('iPort').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 60, 60); drawPlant(c, p.type, 30, 34, L, -1, 0, 1); } }
+    if (cache.iPort !== key){ cache.iPort = key; const pc = $('iPort'); if (pc.width !== 60*IK){ pc.width = pc.height = 60*IK; } const c = pc.getContext('2d'); c.setTransform(IK, 0, 0, IK, 0, 0); c.clearRect(0, 0, 60, 60); drawPlant(c, p.type, 30, 34, L, -1, 0, 1); } }
   setText('iStats', (p.type === 'luciole' ? `Portée ${L.range} · Force ${L.dmg} · ${(1/(L.rate*rateMul(p.type))).toFixed(1)} tirs/s${L.shots > 1 ? ' · ' + L.shots + ' étincelles' : ''}${L.chain ? ' · rebondit ' + L.chain + ' fois' : ''}`
     : p.type === 'lotus' ? `Portée ${L.range} · Force ${L.dmg} · repousse ${L.knock}${L.splash ? ' · éclaboussures' : ''}${L.slow ? ' · ralentit' : ''}`
     : p.type === 'gland' ? `Les plantes autour tirent ${Math.round(((L.spd || 0) + .03*upLv('gland', 'vite'))*100)} % plus vite${L.pdmg ? ' · force +' + L.pdmg : ''}${L.prng ? ' · portée +' + Math.round(L.prng*100) + ' %' : ''} · fait fondre le givre`
@@ -3075,7 +3076,7 @@ function showEnd(win, st){
   const back = `data-act="${c.defi ? 'menu' : surv ? 'survival' : 'campaign'}"`, backTxt = c.defi ? 'Accueil' : surv ? 'Survie' : 'Carte';
   const where = surv ? 'Survie' : `${esc(GARDENS[c.g].name)} · niveau ${c.g*3 + (c.l || 0) + 1}`;
   const gain = S.gain ? `<div class="egain">${ic('ico2-graine', '✦', 'egi')}<b>+${S.gain}</b></div>` : '';
-  const pan = `<img class="epan" src="assets/img/fin-panneau-bois-v1.webp" alt="" style="${fxAt(620, 200, 760, 554)}">`;
+  const pan = `<img class="epan" src="assets/img/fin-panneau-v1.webp" alt="" style="${fxAt(620, 200, 760, 554)}">`;
   const count = fxCount(1640, 46, 320, 104);
   const backIco = c.defi || surv ? '<svg class="eico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 L24 8 L42 24" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22 V40 H36 V22" fill="currentColor"/></svg>' : END_IMG.map;
   let html;
@@ -3092,7 +3093,7 @@ function showEnd(win, st){
     html = `<div class="econfs">${conf}</div>${count}
       <div class="elumi win" style="${fxAt(230, 250, 390)}"><img src="assets/img/lumi.png" alt=""></div>
       ${pan}${stars}
-      <b class="etit" style="${fxAt(799, 212, 417, 62)}">${c.defi ? 'Défi réussi !' : 'Victoire !'}</b>
+      <b class="etit" style="${fxAt(742, 211, 516, 94)}">${c.defi ? 'Défi réussi !' : 'Victoire !'}</b>
       <div class="ebody" style="${fxAt(680, 322, 640, 350)}"><span class="ewhere">${where}</span><i class="eline"></i>${gain}
         <p class="esub">${sub}</p><span class="ekills">Ombres dissipées : ${S.kills || 0}</span></div>
       ${btns}`;
@@ -3104,7 +3105,7 @@ function showEnd(win, st){
     html = `${count}
       <div class="elumi lose" style="${fxAt(300, 330, 340)}"><img src="assets/img/lumi-triste-v1.webp" alt=""></div>
       ${pan}
-      <b class="etit" style="${fxAt(799, 212, 417, 62)}">${title}</b>
+      <b class="etit" style="${fxAt(742, 211, 516, 94)}">${title}</b>
       <div class="ebody lose" style="${fxAt(680, 322, 640, 350)}"><span class="eline1">${line}</span><i class="eline"></i><span class="ewave">${info}</span>${gain}
         <div class="etip"><img src="assets/img/ico-ampoule-v1.webp" alt=""><p><b>Astuce :</b> ${tip}</p></div></div>
       <button class="ebig" data-act="restart" style="${fxAt(690, 792, 440, 124)}">${END_IMG.replay2}<b>Réessayer</b></button>
