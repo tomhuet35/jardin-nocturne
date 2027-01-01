@@ -340,8 +340,10 @@ function loadOne(n){
 }
 const loader = $('loader');
 function setLoader(k, txt){ if (!loader) return; if (txt) $('ldtxt').textContent = txt; k = Math.max(0, Math.min(1, k)); $('ldfill').style.width = Math.round(k*100) + '%';
-  // la pousse grandit avec le chargement : graine, pousse, tige, bouton, puis la fleur qui brille à 100 %
-  const st = k >= .999 ? 4 : Math.min(3, Math.floor(k/.25)); document.querySelectorAll('#ldpot .ldst').forEach((im, i) => im.classList.toggle('on', i === st)); $('ldpot').classList.toggle('fleur', st === 4); }
+  // une lanterne de plus s'allume à chaque cinquième du chargement, et Lumi vole jusqu'à la suivante
+  const L = document.querySelectorAll('#ldrow .ldl'), n = Math.min(5, Math.floor(k*5 + 1e-6));
+  L.forEach((l, i) => l.classList.toggle('lit', i < n));
+  const t = L[Math.min(4, n)], lu = $('ldlumi'); if (t && lu) lu.style.left = (t.offsetLeft + t.offsetWidth/2) + 'px'; }
 function showLoader(txt){ if (!loader) return; setLoader(0, txt); loader.classList.remove('hide'); loader.hidden = false; }
 function hideLoader(){ if (!loader) return; loader.classList.add('hide'); setTimeout(() => { if (loader.classList.contains('hide')) loader.hidden = true; }, 450); }
 // attend une liste d'images en faisant avancer la barre
