@@ -1886,7 +1886,29 @@ function toast(msg, sec = 2.2){
 /* ================= Écrans ================= */
 const screen = $('screen');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(html, full = false, over = false){ screen.innerHTML = html; screen.hidden = false; screen.classList.toggle('full', full); screen.classList.toggle('over', over); }
+// met à jour un écran sans tout recréer : les images déjà là ne se rechargent pas (pas de flash), le défilement reste en place
+function morph(a, b){
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || (a.nodeType !== 1 && a.nodeType !== 3)){ a.replaceWith(b); return; }
+  if (a.nodeType === 3){ if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+  for (const at of [...a.attributes]) if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+  for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+  const ac = [...a.childNodes], bc = [...b.childNodes];
+  for (let i = 0; i < Math.max(ac.length, bc.length); i++){
+    if (i >= bc.length) ac[i].remove();
+    else if (i >= ac.length) a.appendChild(bc[i]);
+    else morph(ac[i], bc[i]);
+  }
+}
+function show(html, full = false, over = false){
+  const cur = screen.firstElementChild;
+  if (!screen.hidden && cur && screen.childElementCount === 1 && cur.classList.contains('fx')){
+    const t = document.createElement('template'); t.innerHTML = html; const nw = t.content.firstElementChild;
+    if (t.content.childElementCount === 1 && nw && nw.className === cur.className){
+      morph(cur, nw); screen.classList.toggle('full', full); screen.classList.toggle('over', over); return;
+    }
+  }
+  screen.innerHTML = html; screen.hidden = false; screen.classList.toggle('full', full); screen.classList.toggle('over', over);
+}
 function hideScreen(){ curScreen = null; screen.hidden = true; screen.innerHTML = ''; }
 const starTxt = n => IMG['ico2-etoile'] ? [0, 1, 2].map(i => `<img class="sico${i < n ? '' : ' off'}" src="assets/img/ico2-etoile.png" alt="">`).join('') : '★'.repeat(n) + '☆'.repeat(3-n);
 
