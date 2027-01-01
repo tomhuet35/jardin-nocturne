@@ -8059,5 +8059,65 @@
   "aspect": "2:1",
   "res": "2k",
   "negative": "text, letters, numbers, characters, plants on the shelf, purple floor, 3d render, photo"
+ },
+ {
+  "name": "rosee-maq-1",
+  "model": "grok",
+  "prompt": "Une goutte de rosée en forme de vraie goutte d'eau (ronde en bas, pointue en haut), bleu clair lumineux, avec un petit visage souriant et des joues roses, et un reflet blanc. Même style que le cœur de la première image : icône de jeu mobile pour enfants, 2D simple, contour foncé propre, brillance douce, belle qualité. Une seule icône centrée qui occupe 80 % de l'image, fond uni blanc pur, sans ombre portée. Aucun texte, aucun chiffre.",
+  "refs": [
+   "assets/hf/refs/ico2-coeur.png",
+   "assets/hf/refs/hud-rosee-v1.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, numbers, background, shadow, scenery, 3d render, photo"
+ },
+ {
+  "name": "rosee-maq-2",
+  "model": "grok",
+  "prompt": "Une goutte d'eau en forme de vraie goutte (pointue en haut), comme un cristal bleu transparent et brillant, sans visage, avec un grand reflet blanc et une petite étoile scintillante. Même style que le cœur de la première image : icône de jeu mobile pour enfants, 2D simple, contour foncé propre, brillance douce, belle qualité. Une seule icône centrée qui occupe 80 % de l'image, fond uni blanc pur, sans ombre portée. Aucun texte, aucun chiffre.",
+  "refs": [
+   "assets/hf/refs/ico2-coeur.png",
+   "assets/hf/refs/hud-rosee-v1.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, numbers, background, shadow, scenery, 3d render, photo"
+ },
+ {
+  "name": "rosee-maq-3",
+  "model": "grok",
+  "prompt": "Une goutte de rosée bleue bien ronde posée sur une petite feuille verte, la feuille dépasse en dessous, petit reflet blanc, sans visage. Même style que le cœur de la première image : icône de jeu mobile pour enfants, 2D simple, contour foncé propre, brillance douce, belle qualité. Une seule icône centrée qui occupe 80 % de l'image, fond uni blanc pur, sans ombre portée. Aucun texte, aucun chiffre.",
+  "refs": [
+   "assets/hf/refs/ico2-coeur.png",
+   "assets/hf/refs/hud-rosee-v1.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, numbers, background, shadow, scenery, 3d render, photo"
+ },
+ {
+  "name": "rosee-maq-4",
+  "model": "grok",
+  "prompt": "Une goutte d'eau bleu turquoise en forme de vraie goutte, avec une petite lumière dorée qui brille à l'intérieur comme une luciole, sans visage. Même style que le cœur de la première image : icône de jeu mobile pour enfants, 2D simple, contour foncé propre, brillance douce, belle qualité. Une seule icône centrée qui occupe 80 % de l'image, fond uni blanc pur, sans ombre portée. Aucun texte, aucun chiffre.",
+  "refs": [
+   "assets/hf/refs/ico2-coeur.png",
+   "assets/hf/refs/hud-rosee-v1.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, numbers, background, shadow, scenery, 3d render, photo"
+ },
+ {
+  "name": "rosee-maq-5",
+  "model": "grok",
+  "prompt": "Trois petites gouttes de rosée bleues groupées (une grande devant, deux plus petites derrière), en forme de vraies gouttes, brillantes, sans visage. Même style que le cœur de la première image : icône de jeu mobile pour enfants, 2D simple, contour foncé propre, brillance douce, belle qualité. Une seule icône centrée qui occupe 80 % de l'image, fond uni blanc pur, sans ombre portée. Aucun texte, aucun chiffre.",
+  "refs": [
+   "assets/hf/refs/ico2-coeur.png",
+   "assets/hf/refs/hud-rosee-v1.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, numbers, background, shadow, scenery, 3d render, photo"
  }
 ]
