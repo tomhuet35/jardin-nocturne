@@ -8119,5 +8119,115 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, numbers, background, shadow, scenery, 3d render, photo"
+ },
+ {
+  "name": "deco-fanions",
+  "model": "grok",
+  "prompt": "Une guirlande de petits fanions colorés (rose, jaune, bleu, vert) tendue entre deux petits poteaux en bois plantés dans le sol. Même style exactement que la maison de l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, peu de détails, belle qualité. Un seul objet, centré, vu un peu de face comme la maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-accueil.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo"
+ },
+ {
+  "name": "deco-guirlande",
+  "model": "grok",
+  "prompt": "Une guirlande de petites ampoules rondes dorées allumées, tendue entre deux petits poteaux en bois plantés dans le sol. Même style exactement que la maison de l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, peu de détails, belle qualité. Un seul objet, centré, vu un peu de face comme la maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-accueil.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo"
+ },
+ {
+  "name": "deco-nichoir",
+  "model": "grok",
+  "prompt": "Un petit nichoir à oiseaux en bois avec un toit violet, posé en haut d'un poteau en bois. Même style exactement que la maison de l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, peu de détails, belle qualité. Un seul objet, centré, vu un peu de face comme la maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-accueil.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo"
+ },
+ {
+  "name": "deco-brouette",
+  "model": "grok",
+  "prompt": "Une petite brouette en bois remplie de fleurs roses, jaunes et blanches. Même style exactement que la maison de l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, peu de détails, belle qualité. Un seul objet, centré, vu un peu de face comme la maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-accueil.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo"
+ },
+ {
+  "name": "deco-citrouilles",
+  "model": "grok",
+  "prompt": "Trois citrouilles oranges rondes empilées avec quelques feuilles vertes, sans visage. Même style exactement que la maison de l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, peu de détails, belle qualité. Un seul objet, centré, vu un peu de face comme la maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-accueil.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo"
+ },
+ {
+  "name": "deco-bac",
+  "model": "grok",
+  "prompt": "Un long bac à fleurs en bois rempli de fleurs roses et jaunes. Même style exactement que la maison de l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, peu de détails, belle qualité. Un seul objet, centré, vu un peu de face comme la maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-accueil.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo"
+ },
+ {
+  "name": "deco-lanternes",
+  "model": "grok",
+  "prompt": "Un petit poteau en bois courbé avec deux lanternes en papier rondes, rose et orange, qui brillent doucement. Même style exactement que la maison de l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, peu de détails, belle qualité. Un seul objet, centré, vu un peu de face comme la maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-accueil.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo"
+ },
+ {
+  "name": "deco-sapin",
+  "model": "grok",
+  "prompt": "Un petit sapin de Noël décoré de boules rouges et dorées et d'une étoile dorée en haut, avec un peu de neige sur les branches. Même style exactement que la maison de l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, peu de détails, belle qualité. Un seul objet, centré, vu un peu de face comme la maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-accueil.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo"
+ },
+ {
+  "name": "deco-citrouille-halloween",
+  "model": "grok",
+  "prompt": "Une citrouille d'Halloween orange avec un visage souriant tout gentil et mignon (pas effrayant), une bougie brille à l'intérieur. Même style exactement que la maison de l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, peu de détails, belle qualité. Un seul objet, centré, vu un peu de face comme la maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-accueil.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo"
+ },
+ {
+  "name": "deco-arche",
+  "model": "grok",
+  "prompt": "Une petite arche en bois couverte de fleurs de printemps roses et blanches et de feuilles vertes. Même style exactement que la maison de l'image : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres, couleurs douces de nuit, peu de détails, belle qualité. Un seul objet, centré, vu un peu de face comme la maison, sur un fond uni blanc pur, sans ombre portée, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-accueil.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, scary, 3d render, photo"
  }
 ]
