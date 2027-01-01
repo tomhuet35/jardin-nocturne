@@ -1656,7 +1656,7 @@ function invalid(x, y, ignore, type){
   if (!onDeck(x, y) && MAP.seg.some(s => distSeg(x, y, s) < (MAP.G.pathW || 52)/2 + 3)) return 'On ne peut pas planter sur le chemin';   // marge réduite (8 → 3) : on plante au bord du chemin
   if (placeMask()){
     const pts = around(x, y, 7);
-    if (type === 'lotus'){ if (!pts[0].water || pts.filter(p => p.water).length < 4) return 'Le Lotus ne pousse que dans l’eau'; }
+    if (type === 'lotus'){ if (!pts[0].water || pts.filter(p => p.water).length < 3) return 'Le Lotus ne pousse que dans l’eau'; }   // 3 points suffisent : ruisseaux étroits
     else {
       if (pts.some(p => p.water)) return 'Seul le Lotus pousse dans l’eau';
       if (pts[0].obst || pts.filter(p => p.obst).length >= 2) return 'Il y a déjà quelque chose ici';
