@@ -885,7 +885,7 @@ body:has(#screen.over:not([hidden])) #toast{visibility:hidden}
 
 @keyframes drift{to{transform:scale(1.05) translate(-1%,1%)}}
 .hshade{position:absolute;inset:0;background:radial-gradient(ellipse 30% 55% at 50% 55%,rgba(18,13,51,.3),rgba(18,13,51,0) 100%)}
-.ff{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;border-radius:50%;background:var(--ffc,#fff3a0);box-shadow:0 0 10px 4px var(--ffg,rgba(255,220,90,.7));animation:fly var(--d) ease-in-out infinite alternate,blink var(--b) ease-in-out infinite;pointer-events:none}
+.ff{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;border-radius:50%;background:#fff3a0;box-shadow:0 0 10px 4px rgba(255,220,90,.7);animation:fly var(--d) ease-in-out infinite alternate,blink var(--b) ease-in-out infinite;pointer-events:none}
 @keyframes fly{to{transform:translate(var(--mx),var(--my))}}
 @keyframes blink{0%,100%{opacity:.15}50%{opacity:1}}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -1214,10 +1214,10 @@ body .wnode.moon.sel{animation:none}
 <div id="rotate"><img src="assets/img/logo-lumi-v1.png" alt="Lumi TD" style="width:min(70vw,300px)" onerror="this.remove()"><div class="ph"></div><b>Tourne ton téléphone</b><span style="color:var(--muted);font-size:16px">Lumi TD se joue à l’horizontale.</span></div>
 
 <div id="loader"><div class="ldsky"></div><img class="ldlogo" src="assets/img/logo-lumi-v1.png" alt="Lumi TD" onerror="this.style.display='none'"><div class="ldrow" id="ldrow"><span class="ldl"><i class="glow"></i><img class="off" src="assets/img/charge-lanterne-eteinte-v2.png" alt=""><img class="on" src="assets/img/charge-lanterne-allumee-v2.png" alt=""></span><span class="ldl"><i class="glow"></i><img class="off" src="assets/img/charge-lanterne-eteinte-v2.png" alt=""><img class="on" src="assets/img/charge-lanterne-allumee-v2.png" alt=""></span><span class="ldl"><i class="glow"></i><img class="off" src="assets/img/charge-lanterne-eteinte-v2.png" alt=""><img class="on" src="assets/img/charge-lanterne-allumee-v2.png" alt=""></span><span class="ldl"><i class="glow"></i><img class="off" src="assets/img/charge-lanterne-eteinte-v2.png" alt=""><img class="on" src="assets/img/charge-lanterne-allumee-v2.png" alt=""></span><span class="ldl"><i class="glow"></i><img class="off" src="assets/img/charge-lanterne-eteinte-v2.png" alt=""><img class="on" src="assets/img/charge-lanterne-allumee-v2.png" alt=""></span><img class="ldlumi" id="ldlumi" src="assets/img/charge-lumi-v1.png" alt=""></div><p id="ldtxt">Le jardin s’éveille…</p><div class="ldbar"><i id="ldfill"></i></div><span class="ldfly"></span><span class="ldfly b"></span><span class="ldfly c"></span><span class="ldfly d"></span></div>
-<script src="js/version.js?v=20270101-230954"></script>
-<script src="js/data.js?v=20270101-230954"></script>
-<script src="js/audio.js?v=20270101-230954"></script>
-<script src="js/game.js?v=20270101-230954"></script>
+<script src="js/version.js?v=20270101-231640"></script>
+<script src="js/data.js?v=20270101-231640"></script>
+<script src="js/audio.js?v=20270101-231640"></script>
+<script src="js/game.js?v=20270101-231640"></script>
 <div id="iosfix" onclick="this.classList.add('vu')"><svg viewBox="0 0 32 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="12" height="20" rx="2.5"/><path d="M5 18a11 11 0 0 0 9 10"/><path d="M11 26l3 2-1 3"/></svg><span>Pour jouer en plein écran : tourne ton téléphone à la verticale, puis remets-le à l'horizontale.</span></div>
 <style>
 /* ——— nouvelle DA (peinte) : écran de jeu d'après la maquette du niveau 1 (1846 × 852) ———
@@ -1688,42 +1688,23 @@ body.da #dyn.more #shop{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 ca
 @keyframes ldbob{50%{transform:translateY(calc(-1.6*var(--vh,1vh)))}}
 </style>
 <style>
-/* Décorer l'accueil */
-.vdeco{position:absolute;pointer-events:none;object-fit:contain;animation:dpop .5s cubic-bezier(.3,1.6,.5,1) both}
-.vdeco.glow{filter:drop-shadow(0 0 6px rgba(255,214,110,.75))}
-@keyframes dpop{from{transform:scale(.6) translateY(8%);opacity:0}}
-.vsaison{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.vsaison i{position:absolute;top:-4%;width:calc(7px*var(--s));height:calc(7px*var(--s));border-radius:50%;background:#fff;opacity:.85;box-shadow:0 0 6px rgba(255,255,255,.7);animation:dfall var(--d) linear var(--o) infinite}
-.vsaison.printemps i{background:#ffb3d4;border-radius:70% 0 70% 0;box-shadow:none;width:calc(9px*var(--s));height:calc(6px*var(--s))}
-.vsaison.halloween i{background:#ff9a3c;box-shadow:0 0 8px #ff7a1a;width:calc(5px*var(--s));height:calc(5px*var(--s));animation-name:drise;top:auto;bottom:-4%}
-@keyframes dfall{to{transform:translate(6vw,110vh) rotate(360deg)}}
-@keyframes drise{to{transform:translate(-4vw,-100vh);opacity:0}}
-.vwrap.decor .vglow,.vwrap.decor .varrow,.vwrap.decor .vnotif,.vwrap.decor .vlogo,.vwrap.decor .vround,.vwrap.decor .vneed,.vwrap.decor .vlumi{display:none}
-.vwrap.decor .vhot{outline:2px dashed rgba(255,230,160,.55);outline-offset:-4px;border-radius:18px}
+/* Décorer l'accueil : changer de maison (panneau à gauche, dans la forêt) */
+.vwrap.decor .vglow,.vwrap.decor .varrow,.vwrap.decor .vnotif,.vwrap.decor .vlogo,.vwrap.decor .vround,.vwrap.decor .vneed,.vwrap.decor .vlumi,.vwrap.decor .vbub{display:none}
 .vlay.dflash{animation:dflash .6s ease}
 @keyframes dflash{50%{filter:brightness(1.5) drop-shadow(0 0 12px #fff2b0)}}
-.dpan{position:absolute;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));background:var(--panel);border:3px solid var(--line);border-radius:20px;padding:8px 56px 8px 10px;display:flex;flex-direction:column;gap:7px;z-index:30;box-shadow:0 6px 18px rgba(8,3,22,.55);animation:dup .3s ease both}
-@keyframes dup{from{transform:translateY(110%)}}
-.dchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.dchips::-webkit-scrollbar{display:none}
-.dchip{flex:none;padding:5px 11px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#e9ddff;font:inherit;font-size:13px;font-weight:700;white-space:nowrap}
-.dchip.on{background:#ffd56b;border-color:#fff0bf;color:#4a2410}
-.dopts{display:flex;gap:9px;align-items:center;overflow-x:auto;scrollbar-width:none;min-height:60px}
-.dopts::-webkit-scrollbar{display:none}
-.dsw,.ditem{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;color:#ffe7a8;font:inherit;font-size:12px;font-weight:800}
-.dsw i{width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,255,255,.35);box-shadow:inset 0 -5px 8px rgba(0,0,0,.25)}
-.dsw.on i{border-color:#fff;box-shadow:0 0 0 3px #ffd56b,inset 0 -5px 8px rgba(0,0,0,.25)}
-.dsw b,.ditem b{display:flex;align-items:center;gap:2px;min-height:15px}
+.dpan{position:absolute;left:max(8px,env(safe-area-inset-left));top:8px;bottom:max(8px,env(safe-area-inset-bottom));width:92px;background:var(--panel);border:3px solid var(--line);border-radius:20px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:30;box-shadow:0 6px 18px rgba(8,3,22,.55);animation:dleft .3s ease both}
+@keyframes dleft{from{transform:translateX(-130%)}}
+.dlist{flex:1;min-height:0;width:100%;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0;-webkit-overflow-scrolling:touch}
+.dlist::-webkit-scrollbar{display:none}
+.dhouse{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;padding:0;color:#ffe7a8;font:inherit;font-size:12px;font-weight:800}
+.dhouse>img{width:66px;height:62px;object-fit:contain;padding:3px;border-radius:14px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
+.dhouse.on>img{border-color:#ffd56b;background:rgba(255,213,107,.2);box-shadow:0 0 0 2px #fff0bf}
+.dhouse b,.dbuy{display:flex;align-items:center;gap:2px;min-height:15px}
 .dgi{width:13px;height:13px}
-.ditem>img{width:46px;height:42px;object-fit:contain;padding:2px;border-radius:12px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
-.ditem.on>img{border-color:#ffd56b;background:rgba(255,213,107,.18)}
-.ditem.pv>img{border-color:#fff;box-shadow:0 0 0 2px #ffd56b}
-.dbuy{flex:none;margin-left:auto;display:flex;align-items:center;gap:4px;padding:9px 14px;border-radius:16px;border:3px solid #fff0bf;background:linear-gradient(#ffd56b,#f0a93a);color:#4a2410;font:inherit;font-size:15px;font-weight:900;animation:dpop .35s ease both}
+.dbuy{flex:none;padding:7px 10px;border-radius:14px;border:3px solid #fff0bf;background:linear-gradient(#ffd56b,#f0a93a);color:#4a2410;font:inherit;font-size:15px;font-weight:900;animation:dpop .35s ease both}
+@keyframes dpop{from{transform:scale(.6);opacity:0}}
 .dbuy.poor{filter:grayscale(.7);opacity:.75}
-.dtxt{margin:0;color:#e9ddff;font-size:13px;flex:1}
-.dtog{flex:none;padding:8px 14px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#e9ddff;font:inherit;font-weight:800}
-.dtog.on{background:#7bd58a;border-color:#d8ffd9;color:#123d1a}
-.dclose{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:3px solid #fff0bf;background:linear-gradient(#8be39a,#3fae5a);color:#fff;font-size:20px;font-weight:900;text-shadow:0 2px 0 #1c5a2b}
+.dclose{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid #fff0bf;background:linear-gradient(#8be39a,#3fae5a);color:#fff;font-size:20px;font-weight:900;text-shadow:0 2px 0 #1c5a2b}
 .vpaint svg{display:block}
 </style>
 </body>
