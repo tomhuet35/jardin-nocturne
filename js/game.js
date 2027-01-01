@@ -2427,7 +2427,7 @@ function showUpgrades(){
           : `<p class="snote">${ic('icone-cadenas', '🔒', 'slk2')}Elle arrive au niveau ${PLANT_UNLOCK[t] + 1}</p>`}
       <div class="sfoot"><i class="sfl"></i><p>Les améliorations sont gardées pour toujours.</p></div></div>`;
   const tip = o ? (lvTot(t) >= 6 ? 'Elle est au maximum, bravo !' : (save.graines || 0) >= UPG_PRICE[Math.min(upLv(t, 'prix'), upLv(t, 'vite'))] ? 'Tu peux l’améliorer !' : 'Gagne des étoiles pour avoir des graines.') : 'Celle-là, on la découvrira bientôt…';
-  show(fxScene('serre-fond-v9.jpg', 'fxupg fxserre fxcover', `<b class="stitle" style="${fxAt(762, 59, 486, 96)}">La serre</b>`
+  show(fxScene('serre-fond-v10.jpg', 'fxupg fxserre fxcover', `<b class="stitle" style="${fxAt(762, 59, 486, 96)}">La serre</b>`
     + fxBack(70, 90, 110) + fxCount(1640, 46, 320, 104)
     + `<div class="sluc" style="${fxAt(140, 40, 190)}"><img src="assets/img/lumi.png" alt=""><p class="sbub">${tip}</p></div>`
     + pots + panel), true);
