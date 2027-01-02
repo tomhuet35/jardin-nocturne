@@ -8389,5 +8389,16 @@
   "aspect": "1:1",
   "res": "2k",
   "negative": "text, background, ground, grass, shadow, scary, 3d render, photo, several houses"
+ },
+ {
+  "name": "maison-classique-classique",
+  "model": "grok",
+  "prompt": "Redessine exactement la même maison que l'image : même toit en tuiles violettes arrondies, même cheminée en pierre, mêmes murs en pierre grise, mêmes fenêtres arrondies allumées jaune chaud, même porte en bois cintrée, même lanterne, mêmes jardinières de fleurs roses, mêmes marches en pierre et même banc. Même angle de vue de trois quarts, même taille, même place dans l'image. Même style : 2D simple pour un jeu mobile pour enfants, contours bruns foncés propres et nets tout autour de la maison, couleurs douces, belle qualité. Une seule maison sur un fond uni blanc pur, sans ombre portée, sans halo, sans sol, sans herbe autour. Aucun texte.",
+  "refs": [
+   "assets/hf/refs/maison-v3-blanc.png"
+  ],
+  "aspect": "1:1",
+  "res": "2k",
+  "negative": "text, background, ground, grass, shadow, glow, halo, 3d render, photo, several houses"
  }
 ]
