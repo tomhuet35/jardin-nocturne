@@ -2093,57 +2093,68 @@ function showResumeAsk(){
     if (b.dataset.r === 'go'){ const rr = save.resume; startGame({...rr.cfg, resume:rr}); } else clearResume(); };
   document.body.appendChild(d);
 }
-// ——— Décorer l'accueil : changer de maison ———
+// ——— Décorer l'accueil : choisir le toit et les murs de la maison ———
 const MAISON_PRICE = 80;
-const MAISON_BOX = [1101, 117, 888, 785];   // place d'un autre modèle de maison (plus grande que l'ancienne, pour les formes différentes)
-const MAISONS = [   /*MODELES*/
-  {k:'classique', n:'La maison de Lumi', fumee:[1474, 327]},
-  {k:'chaume', n:'La chaumière', fumee:[1444, 246]},
-  {k:'champignon', n:'Le champignon'},
-  {k:'rondins', n:'Le chalet', fumee:[1436, 241]},
-  {k:'tourelle', n:'La tour du magicien'},
-  {k:'briques', n:'La maison rose'},
-  {k:'mousse', n:'La maison fleurie', fumee:[1437, 251]},
-  {k:'colline', n:'Le terrier', fumee:[1460, 326]},
-];
-const maisonSmoke = () => (MAISONS.find(m => m.k === maisonCur()) || MAISONS[0]).fumee;
-const deco = () => (save.deco ||= {own:{}, maison:'classique'});
-let maisonPrev = null;   // modèle regardé mais pas encore acheté
-const maisonCur = () => maisonPrev || (MAISONS.some(m => m.k === deco().maison) ? deco().maison : 'classique');
-const maisonSrc = k => k === 'classique' ? 'assets/img/village5-maison-v3.webp' : `assets/img/village5-maison-${k}-v1.webp`;
-const maisonBox = k => k === 'classique' ? VIL_LAYER.maison : MAISON_BOX;
+const MAISON_BOX = [1101, 117, 888, 785];   // place de la maison sur l'accueil
+const MSTYLES = ['classique', 'bois', 'magicien'];
+const MAISON_FUMEE = {'classique-classique':[1423, 274], 'classique-bois':[1425, 254], 'classique-magicien':[1426, 273], 'bois-classique':[1425, 253], 'bois-bois':[1424, 255], 'bois-magicien':[1424, 253]};   // haut de la cheminée (le toit du magicien n'en a pas)
+function deco(){
+  const D = save.deco ||= {own:{}};
+  D.own ||= {};
+  if (D.maison !== undefined){   // ancienne sauvegarde : maisons entières
+    const was = {rondins:'bois', tourelle:'magicien'}, kept = was[D.maison];
+    for (const k of Object.keys(D.own)) if (!k.includes('.')){ const s = was[k];
+      if (s){ D.own['toit.' + s] = D.own['murs.' + s] = 1; } else save.graines = (save.graines || 0) + MAISON_PRICE;   // rend les graines des maisons retirées
+      delete D.own[k]; }
+    if (kept){ D.toit = D.murs = kept; }
+    delete D.maison; delete D.sel; delete D.on; delete D.saison; persist();
+  }
+  if (!MSTYLES.includes(D.toit)) D.toit = 'classique';
+  if (!MSTYLES.includes(D.murs)) D.murs = 'classique';
+  return D;
+}
+let maisonPrev = null, decoTab = 'toit';   // aperçu pas encore acheté : {p:'toit'|'murs', s}
+const mPart = p => maisonPrev && maisonPrev.p === p ? maisonPrev.s : deco()[p];
+const maisonCur = () => `${mPart('toit')}-${mPart('murs')}`;
+const maisonSrc = k => `assets/img/village5-maison-${k}-v1.webp`;
+const maisonBox = () => MAISON_BOX;
+const maisonSmoke = () => MAISON_FUMEE[maisonCur()];
 function maisonApply(){
   const im = screen.querySelector('.vlay[data-k="maison"]'); if (!im) return;
-  const k = maisonCur(), src = maisonSrc(k);
-  if (im.getAttribute('src') !== src){ im.src = src; im.setAttribute('style', vbox(...maisonBox(k))); im.classList.remove('dflash'); void im.offsetWidth; im.classList.add('dflash'); }
-  const f = maisonSmoke();   // la fumée suit la cheminée (pas de fumée sans cheminée)
-  screen.querySelectorAll('.vsmoke').forEach((s, i) => s.setAttribute('style', `${vp(...(f || MAISONS[0].fumee))};animation-delay:${i*1.4}s${f ? '' : ';display:none'}`));
+  const src = maisonSrc(maisonCur());
+  if (im.getAttribute('src') !== src){ im.src = src; im.classList.remove('dflash'); void im.offsetWidth; im.classList.add('dflash'); }
+  const f = maisonSmoke();   // la fumée suit la cheminée
+  screen.querySelectorAll('.vsmoke').forEach((s, i) => s.setAttribute('style', `${vp(...(f || MAISON_FUMEE['classique-classique']))};animation-delay:${i*1.4}s${f ? '' : ';display:none'}`));
 }
 function decoOpen(){
   const w = screen.querySelector('.vwrap'); if (!w) return;
-  w.classList.add('decor');
+  w.classList.add('decor'); decoTab = 'toit'; maisonPrev = null;
   let pan = w.querySelector('.dpan'); if (!pan){ pan = document.createElement('div'); pan.className = 'dpan'; w.appendChild(pan); }
   decoPanel();
 }
 function decoClose(){ maisonPrev = null; maisonApply(); const w = screen.querySelector('.vwrap'); w?.classList.remove('decor'); w?.querySelector('.dpan')?.remove(); SND.play('tap'); }
+const ICO_TOIT = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22 L20 7 L36 22 Z" fill="#b06ad8" stroke="#3a1a52" stroke-width="3" stroke-linejoin="round"/><path d="M10 22 V33 H30 V22" fill="none" stroke="#e9ddff" stroke-width="3" stroke-dasharray="3 3" stroke-linejoin="round"/></svg>';
+const ICO_MURS = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 L20 7 L36 20" fill="none" stroke="#e9ddff" stroke-width="3" stroke-dasharray="3 3" stroke-linejoin="round"/><rect x="9" y="19" width="22" height="15" rx="2" fill="#c9b8a6" stroke="#4a2a18" stroke-width="3"/><path d="M9 26 H31 M16 19 V26 M24 26 V34" stroke="#4a2a18" stroke-width="2"/></svg>';
 function decoPanel(){
   const w = screen.querySelector('.vwrap'), pan = w && w.querySelector('.dpan'); if (!pan) return;
-  const D = deco(), cur = maisonCur(), keep = pan.querySelector('.dlist')?.scrollTop || 0;
-  const list = MAISONS.map(m => { const own = m.k === 'classique' || D.own[m.k], sel = D.maison === m.k || (m.k === 'classique' && !MAISONS.some(q => q.k === D.maison));
-    return `<button class="dhouse${cur === m.k ? ' on' : ''}" data-dm="${m.k}" aria-label="${esc(m.n)}"><img src="${maisonSrc(m.k)}" alt=""><b>${own ? (sel ? '✓' : '') : `${ic('ico2-graine', '✦', 'dgi')}${MAISON_PRICE}`}</b></button>`; }).join('');
+  const D = deco(), p = decoTab;
+  const list = MSTYLES.map(s => { const own = s === 'classique' || D.own[p + '.' + s], k = p === 'toit' ? `${s}-${mPart('murs')}` : `${mPart('toit')}-${s}`;
+    return `<button class="dhouse${mPart(p) === s ? ' on' : ''}" data-ds="${s}"><img src="${maisonSrc(k)}" alt=""><b>${own ? (D[p] === s ? '✓' : '') : `${ic('ico2-graine', '✦', 'dgi')}${MAISON_PRICE}`}</b></button>`; }).join('');
   const buy = maisonPrev ? `<button class="dbuy${(save.graines || 0) < MAISON_PRICE ? ' poor' : ''}" data-dbuy="1">${ic('ico2-graine', '✦', 'dgi')}${MAISON_PRICE}</button>` : '';
-  pan.innerHTML = `<button class="dclose" data-dclose="1" aria-label="Fermer">✓</button><div class="dlist">${list}</div>${buy}`;
-  pan.querySelector('.dlist').scrollTop = keep;
+  pan.innerHTML = `<button class="dclose" data-dclose="1" aria-label="Fermer">✓</button>
+    <div class="dtabs"><button class="dtab${p === 'toit' ? ' on' : ''}" data-dt="toit" aria-label="Toit">${ICO_TOIT}</button><button class="dtab${p === 'murs' ? ' on' : ''}" data-dt="murs" aria-label="Murs">${ICO_MURS}</button></div>
+    <div class="dlist">${list}</div>${buy}`;
   pan.onclick = e => {
     const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
     if (b.dataset.dclose) return decoClose();
-    if (b.dataset.dm){ const k = b.dataset.dm;
-      if (k === 'classique' || D.own[k]){ D.maison = k; maisonPrev = null; persist(); SND.play('plant'); }
-      else { maisonPrev = maisonPrev === k ? null : k; SND.play('blip'); }
+    if (b.dataset.dt){ if (decoTab !== b.dataset.dt){ decoTab = b.dataset.dt; maisonPrev = null; maisonApply(); SND.play('blip'); } return decoPanel(); }
+    if (b.dataset.ds){ const s = b.dataset.ds;
+      if (s === 'classique' || D.own[p + '.' + s]){ D[p] = s; maisonPrev = null; persist(); SND.play('plant'); }
+      else { maisonPrev = maisonPrev && maisonPrev.s === s ? null : {p, s}; SND.play('blip'); }
       maisonApply(); return decoPanel(); }
     if (b.dataset.dbuy && maisonPrev){
       if ((save.graines || 0) < MAISON_PRICE){ SND.play('error'); toast('Pas assez de graines', 1.6); return; }
-      save.graines -= MAISON_PRICE; D.own[maisonPrev] = 1; D.maison = maisonPrev; maisonPrev = null; persist(); SND.play('upgradeMax');
+      save.graines -= MAISON_PRICE; D.own[maisonPrev.p + '.' + maisonPrev.s] = 1; D[maisonPrev.p] = maisonPrev.s; maisonPrev = null; persist(); SND.play('upgradeMax');
       const gp = screen.querySelector('.vtop .vpill b'); if (gp) gp.textContent = (save.graines || 0).toLocaleString('fr-FR');
       maisonApply(); return decoPanel(); }
   };
@@ -2179,7 +2190,7 @@ function showMenu(){
   const gard = VIL_STARS.map(([x, y], i) => (save.camp[`${5 + i}-2`] || unlockAll()) ? `<div class="vgs" style="${vp(x, y)};--o:${-i*.7}s"><i></i><img src="assets/img/etoile-gardienne-${VIL_GARD[i]}.png" alt=""></div>` : '').join('');
   const libre = VIL_STARS.filter((_, i) => save.camp[`${5 + i}-2`] || unlockAll());
   const cons = libre.length > 1 ? `<svg class="vcons" viewBox="0 0 ${VIL_W} ${VIL_H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${libre.map(p => p.join(',')).join(' ')}"/></svg>` : '';
-  const lay = VIL.filter(v => ok.includes(v.k)).sort((a, b) => VIL_ORDER.indexOf(a.k) - VIL_ORDER.indexOf(b.k)).map(v => { const [x, y, w, h] = v.k === 'maison' ? maisonBox(maisonCur()) : VIL_LAYER[v.k];
+  const lay = VIL.filter(v => ok.includes(v.k)).sort((a, b) => VIL_ORDER.indexOf(a.k) - VIL_ORDER.indexOf(b.k)).map(v => { const [x, y, w, h] = v.k === 'maison' ? maisonBox() : VIL_LAYER[v.k];
     return `<img class="vlay${fresh.includes(v.k) ? (v.k === 'arbre' ? ' nw nwv' : ' nw') : ''}" data-k="${v.k}" src="${v.k === 'maison' ? maisonSrc(maisonCur()) : `assets/img/village5-${v.k}-${v.k === 'serre' ? 'v3' : 'v2'}.webp`}" alt="" style="${vbox(x, y, w, h)}">${fresh.includes(v.k) ? `<i class="vburst" style="${vp(x + w/2, y + h/2)}"></i>` : ''}`; }).join('');
   // pas de texte : les lieux réparés et jamais visités brillent, avec une petite flèche qui sautille ; une bulle signale cadeau, mission ou défi
   const vu = save.vilVu || [], open = v => v.a && ok.includes(v.k);
@@ -2201,7 +2212,7 @@ function showMenu(){
       <canvas class="vwater" style="${vbox(...WATER_BOX)}"></canvas>
       <div class="vsky">${shoot}${tw}${cons}${gard}</div>
       ${lay}
-      ${[0, 1.4, 2.8, 4.2].map(d => `<i class="vsmoke" style="${vp(...(maisonSmoke() || MAISONS[0].fumee))};animation-delay:${d}s${maisonSmoke() ? '' : ';display:none'}"></i>`).join('')}
+      ${[0, 1.4, 2.8, 4.2].map(d => `<i class="vsmoke" style="${vp(...(maisonSmoke() || MAISON_FUMEE['classique-classique']))};animation-delay:${d}s${maisonSmoke() ? '' : ';display:none'}"></i>`).join('')}
       ${fresh.includes('arbre') ? `<video class="vrest" src="assets/video/rest-arbre.mp4" muted playsinline autoplay preload="auto" style="${vbox(336, 0, 1076, 866)}"></video>` : ''}
       <div class="vff">${ff}</div>
       <div class="vbugs">${[['#e9d8ff', '#b9a0f0', 12, 0, 26], ['#bfe6ff', '#6fb4ff', 55, -9, 34], ['#ffe2b8', '#f0b06a', 78, -21, 30]].map(([c1, c2, y, d, dur]) => `<i class="vbug" style="top:${y}%;--d:${d}s;--t:${dur}s"><b>${BUG_SVG(c1, c2)}</b></i>`).join('')}</div>
